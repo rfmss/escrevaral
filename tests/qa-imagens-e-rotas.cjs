@@ -152,9 +152,7 @@ function isValidPng(buf) {
       '/assets/library/reader-cinemateca-acervo.webp',
       '/assets/library/real-gabinete-hero.webp',
       '/assets/library/tome-objeto-livro.webp',
-      '/assets/library/estante-cafe-bistro.webp',
-      '/assets/library/estante-livros-outono.webp',
-      '/assets/library/estante-trepadeira-outono.webp'
+      '/assets/library/estante-casa-cora-stage.webp'
     ];
     for (const u of urlsToFetch) {
       const resp = await fetch('http://127.0.0.1:' + port + u);

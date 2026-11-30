@@ -1,6 +1,6 @@
 /* Gerado: editar src/app/service-worker.template.js. */
-const CACHE_NAME = "scrvrl-offline-v6-65-fbe95b9f2097";
-const RUNTIME_CACHE = "scrvrl-runtime-fbe95b9f2097";
+const CACHE_NAME = "scrvrl-offline-v6-65-e4d2ea775bbe";
+const RUNTIME_CACHE = "scrvrl-runtime-e4d2ea775bbe";
 const ASSET_VERSION = "20261014-scrvrl-exame-v6-65";
 const REQUIRED_ASSETS = [
   {
@@ -12,8 +12,8 @@ const REQUIRED_ASSETS = [
     "sha256": "a032fd4505698b9e8f6eae3dae210ac76c9ecb8cedd5f6d19ac48883fed97b1f"
   },
   {
-    "url": "./assets/20261014-scrvrl-exame-v6-65/styles.8deb8b729b87a768.css",
-    "sha256": "8deb8b729b87a7684b2094f180432774daf555fc1bf21e307ed6fe6a5d05eb88"
+    "url": "./assets/20261014-scrvrl-exame-v6-65/styles.e331ed33dd69760a.css",
+    "sha256": "e331ed33dd69760afd95b52932eccd32761f54b32736775b0e3dce0c4d404eae"
   }
 ];
 const BUNKER_ASSETS = [
@@ -54,6 +54,7 @@ const BUNKER_ASSETS = [
   "./assets/library/banner-titulo.webp",
   "./assets/library/cartorio-mucha-crest.webp",
   "./assets/library/estante-cafe-bistro.webp",
+  "./assets/library/estante-casa-cora-stage.webp",
   "./assets/library/estante-livros-outono.webp",
   "./assets/library/estante-trepadeira-outono.webp",
   "./assets/library/oficina-mucha-crown.webp",
@@ -101,7 +102,7 @@ async function checkedAsset(asset) {
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE_NAME);
-    const index = await checkedAsset({ url: './index.html', sha256: 'fc053520434078a84ccf10f3a2390f97ff5bd6b34f9bc6e48b31c7183840c7e3' });
+    const index = await checkedAsset({ url: './index.html', sha256: '519faa856500d47881756f512bf6500c0e936b51400fa116fbc1170c07cfcf1a' });
     if (!index.ok || (await index.clone().text()).indexOf('content="' + ASSET_VERSION + '"') < 0) throw new Error('Documento de outra versão');
     await Promise.all(REQUIRED_ASSETS.map(async asset => cache.put(asset.url, await checkedAsset(asset))));
     await cache.put('./index.html', index.clone()); await cache.put('./', index);

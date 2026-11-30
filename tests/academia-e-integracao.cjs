@@ -196,13 +196,11 @@ assert.ok(temasLinuxCss.includes('.esc-drawer-mini') && temasLinuxCss.includes('
 assert.ok(temasLinuxCss.includes('.esc-cafe-diorama') && temasLinuxCss.includes('.esc-cafe-scene-br'), 'temas-linux.css inclui o diorama parisiense responsivo da Estante');
 assert.equal((temasLinuxCss.match(/DIORAMA PARISIENSE NA ESTANTE/g) || []).length, 1, 'temas-linux.css define o bloco do diorama parisiense uma única vez');
 const builtIndexHtml = fs.readFileSync(path.join(rootDir, 'index.html'), 'utf8');
-assert.ok(builtIndexHtml.includes('id="esc-cafe-diorama"') && builtIndexHtml.includes('assets/library/estante-cafe-bistro.webp') && builtIndexHtml.includes('assets/library/estante-livros-outono.webp') && builtIndexHtml.includes('assets/library/estante-trepadeira-outono.webp'), 'index.html gerado inclui o diorama AFK Journey em WebP local na Estante');
+assert.ok(builtIndexHtml.includes('id="esc-cafe-diorama"') && builtIndexHtml.includes('assets/library/estante-casa-cora-stage.webp'), 'index.html gerado inclui o cenário panorâmico Casa Velha da Ponte em WebP local na Estante');
 assert.ok(builtIndexHtml.includes('esc-cafe-caption') && builtIndexHtml.includes('Casa Velha da Ponte'), 'index.html inclui legenda cultural brasileira da Casa Velha da Ponte na Estante');
-for (const dioramaArt of ['estante-cafe-bistro.webp', 'estante-livros-outono.webp', 'estante-trepadeira-outono.webp']) {
-  assert.ok(fs.existsSync(path.join(rootDir, 'assets/library', dioramaArt)), 'assets/library/' + dioramaArt + ' presente para uso offline');
-}
+assert.ok(fs.existsSync(path.join(rootDir, 'assets/library', 'estante-casa-cora-stage.webp')), 'assets/library/estante-casa-cora-stage.webp presente para uso offline');
 const builtPortableHtml = fs.readFileSync(path.join(rootDir, 'escrevaral.html'), 'utf8');
-assert.ok(!builtPortableHtml.includes('assets/library/estante-cafe-bistro.webp') && !builtPortableHtml.includes('class="esc-cafe-caption"'), 'escrevaral.html portátil omite <img> e legenda do diorama para zero ícone quebrado offline');
+assert.ok(!builtPortableHtml.includes('assets/library/estante-casa-cora-stage.webp') && !builtPortableHtml.includes('class="esc-cafe-caption"'), 'escrevaral.html portátil omite <img> e legenda do cenário para zero ícone quebrado offline');
 assert.ok(academiaJs.includes('esc-academy-place-caption') && academiaJs.includes('esc-academy-tome-place') && academiaJs.includes('Real Gabinete Português de Leitura') && academiaJs.includes('Biblioteca Brasiliana Mindlin'), 'academia.js exibe legendas culturais brasileiras no hero e nos 2 tomos');
 const controladorSrc = fs.readFileSync(path.join(rootDir, 'src/editor/controlador.js'), 'utf8');
 assert.ok(controladorSrc.includes('function purgeEntrySafe(') && controladorSrc.includes('function silenceSound('), 'controlador.js protege exclusão direta sem textos órfãos e silencia som sem sobrescrever preferência');
