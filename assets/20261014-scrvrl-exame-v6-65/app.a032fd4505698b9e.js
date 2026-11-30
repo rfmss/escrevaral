@@ -16286,6 +16286,7 @@
       filtersOpen: false,
       navCollapsed: false,
       listsCollapsed: false,
+      oficinaOpen: false,
       expandedProjects: {},
       mobilePane: 'editor'
     };
@@ -16306,6 +16307,7 @@
         if (typeof saved.shortcutId === 'string') { state.shortcutId = saved.shortcutId; }
         if (typeof saved.navCollapsed === 'boolean') { state.navCollapsed = saved.navCollapsed; }
         if (typeof saved.listsCollapsed === 'boolean') { state.listsCollapsed = saved.listsCollapsed; }
+        if (typeof saved.oficinaOpen === 'boolean') { state.oficinaOpen = saved.oficinaOpen; }
         if (saved.expandedProjects && typeof saved.expandedProjects === 'object') { state.expandedProjects = saved.expandedProjects; }
       } catch (ignore) {}
     }
@@ -16339,6 +16341,15 @@
       document.body.setAttribute('data-mobile-pane', activePane);
       var navBtn = byId('esc-nav-toggle');
       var listBtn = byId('esc-lists-toggle');
+      var ofiBtn = byId('esc-oficina-toggle');
+      var ofiGrid = byId('esc-oficina-grid');
+      if (ofiBtn) {
+        ofiBtn.setAttribute('aria-expanded', state.oficinaOpen ? 'true' : 'false');
+        ofiBtn.title = state.oficinaOpen ? 'Recolher instrumentos da Oficina' : 'Abrir instrumentos da Oficina';
+      }
+      if (ofiGrid) {
+        ofiGrid.hidden = !state.oficinaOpen;
+      }
       if (navBtn) {
         navBtn.setAttribute('aria-pressed', state.navCollapsed ? 'true' : 'false');
         navBtn.title = state.navCollapsed ? 'Mostrar coluna de projetos' : 'Ocultar coluna de projetos';
@@ -17445,6 +17456,11 @@
     on(byId('esc-mobile-nav'), 'click', function () { state.mobilePane = 'nav'; applyColumnState(); });
     on(byId('esc-mobile-items'), 'click', function () { state.mobilePane = 'items'; applyColumnState(); });
     on(byId('esc-mobile-editor'), 'click', function () { state.mobilePane = 'editor'; applyColumnState(); });
+    on(byId('esc-oficina-toggle'), 'click', function () {
+      state.oficinaOpen = !state.oficinaOpen;
+      saveState();
+      applyColumnState();
+    });
 
     on(document, 'click', function (ev) {
       var pop = byId('esc-color-popover');
@@ -18322,8 +18338,13 @@
     if (!window.getComputedStyle || !manuscript.style || !manuscript.clientHeight) { return; }
     var style = window.getComputedStyle(manuscript), line = parseFloat(style.lineHeight) || parseFloat(style.fontSize) * 1.7;
     var target = typingLineTarget();
-    manuscript.style.paddingTop = Math.max(0, target - line / 2) + 'px';
-    manuscript.style.paddingBottom = Math.max(0, manuscript.clientHeight - target - line / 2) + 'px';
+    if (immersion || machineEnabled) {
+      manuscript.style.paddingTop = Math.max(0, target - line / 2) + 'px';
+      manuscript.style.paddingBottom = Math.max(0, manuscript.clientHeight - target - line / 2) + 'px';
+    } else {
+      manuscript.style.paddingTop = '22px';
+      manuscript.style.paddingBottom = Math.max(64, Math.round(manuscript.clientHeight * 0.42)) + 'px';
+    }
     focusMeasure = null;
   }
   function centerTypingLine() {

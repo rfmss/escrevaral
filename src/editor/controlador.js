@@ -812,8 +812,13 @@
     if (!window.getComputedStyle || !manuscript.style || !manuscript.clientHeight) { return; }
     var style = window.getComputedStyle(manuscript), line = parseFloat(style.lineHeight) || parseFloat(style.fontSize) * 1.7;
     var target = typingLineTarget();
-    manuscript.style.paddingTop = Math.max(0, target - line / 2) + 'px';
-    manuscript.style.paddingBottom = Math.max(0, manuscript.clientHeight - target - line / 2) + 'px';
+    if (immersion || machineEnabled) {
+      manuscript.style.paddingTop = Math.max(0, target - line / 2) + 'px';
+      manuscript.style.paddingBottom = Math.max(0, manuscript.clientHeight - target - line / 2) + 'px';
+    } else {
+      manuscript.style.paddingTop = '22px';
+      manuscript.style.paddingBottom = Math.max(64, Math.round(manuscript.clientHeight * 0.42)) + 'px';
+    }
     focusMeasure = null;
   }
   function centerTypingLine() {

@@ -3414,7 +3414,7 @@ body[data-theme="escuro"] #ptbr-dashboard .ptbr-syntax-term[aria-pressed="true"]
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 10px 12px;
+    padding: 6px 12px;
     border-bottom: 1px solid var(--esc-border);
   }
 
@@ -3424,7 +3424,7 @@ body[data-theme="escuro"] #ptbr-dashboard .ptbr-syntax-term[aria-pressed="true"]
     gap: 8px;
     background: transparent;
     border: 0;
-    padding: 4px;
+    padding: 2px 4px;
     color: var(--esc-ink);
     font: 600 16px/1.2 'Oswald', 'Arial Narrow', Arial, sans-serif;
     letter-spacing: 0.5px;
@@ -3437,19 +3437,19 @@ body[data-theme="escuro"] #ptbr-dashboard .ptbr-syntax-term[aria-pressed="true"]
   }
 
   .esc-new-project-wrap {
-    padding: 10px 12px;
+    padding: 6px 12px;
     border-bottom: 1px dotted var(--esc-border);
   }
 
   #esc-new-project {
     display: block;
     width: 100%;
-    min-height: 38px;
-    padding: 8px 10px;
+    min-height: 30px;
+    padding: 5px 10px;
     border: 1px solid var(--esc-muted);
     background: var(--esc-paper);
     color: var(--esc-ink);
-    font: 600 13px/1.3 Arial, sans-serif;
+    font: 600 12.5px/1.25 Arial, sans-serif;
     text-align: center;
     cursor: pointer;
     border-radius: 3px;
@@ -3461,8 +3461,9 @@ body[data-theme="escuro"] #ptbr-dashboard .ptbr-syntax-term[aria-pressed="true"]
 
   .esc-nav-scroll {
     flex: 1 1 auto;
+    min-height: 160px;
     overflow-y: auto;
-    padding: 8px 22px 12px 0;
+    padding: 6px 22px 10px 0;
   }
 
   .esc-nav-section-label {
@@ -3990,13 +3991,13 @@ body[data-theme="escuro"] #ptbr-dashboard .ptbr-syntax-term[aria-pressed="true"]
     box-sizing: border-box;
     margin: 0;
     height: auto;
-    min-height: 44px;
-    padding: 6px 20px;
+    min-height: 36px;
+    padding: 4px 16px;
     display: flex;
     align-items: center;
     justify-content: flex-start;
     flex-wrap: wrap;
-    gap: 8px;
+    gap: 6px;
     border-bottom: 1px solid rgba(33, 41, 33, 0.1);
     background: transparent;
   }
@@ -4015,7 +4016,30 @@ body[data-theme="escuro"] #ptbr-dashboard .ptbr-syntax-term[aria-pressed="true"]
     max-width: none;
     min-width: 0;
     margin: 0;
-    padding: 14px 32px 6px;
+    padding: 7px 20px 5px;
+    border-bottom: 0;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  body[data-view="workspace"] #writing-space .note-heading .eyebrow {
+    display: none;
+  }
+  body[data-view="workspace"] #writing-space .note-heading .title {
+    flex: 1 1 auto;
+    min-width: 0;
+    font-size: 22px;
+    line-height: 1.2;
+    padding: 0;
+    margin: 0;
+  }
+  body[data-view="workspace"] #writing-space .note-heading .manuscript-date {
+    flex: 0 0 auto;
+    margin: 0;
+    font-size: 11px;
+    line-height: 1.2;
+    opacity: 0.72;
   }
 
   body[data-view="workspace"] #writing-space .global-search,
@@ -7587,7 +7611,7 @@ body[data-theme="escuro"] #ptbr-dashboard .ptbr-syntax-term[aria-pressed="true"]
   /* Cabeçalho da coluna do meio limpo e alinhado sem degrau lateral isolado */
   body[data-view="workspace"] #esc-items-header {
     border-left: 0 !important;
-    padding: 12px 12px 10px !important;
+    padding: 8px 12px 7px !important;
     color: #212921 !important;
   }
 
@@ -9873,8 +9897,9 @@ body[data-theme="escuro"] #ptbr-dashboard .ptbr-syntax-term[aria-pressed="true"]
   body[data-view="workspace"] #writing-space .writing-toolbar {
     display: flex;
     align-items: center;
-    gap: 2px !important;
-    padding: 6px 20px !important;
+    min-height: 34px !important;
+    gap: 1px !important;
+    padding: 3px 16px !important;
   }
   body[data-view="workspace"] #writing-space .writing-toolbar #desk-documents {
     display: none !important;
@@ -9882,49 +9907,54 @@ body[data-theme="escuro"] #ptbr-dashboard .ptbr-syntax-term[aria-pressed="true"]
   body[data-view="workspace"] #writing-space .writing-toolbar button {
     display: inline-flex;
     align-items: center;
-    gap: 4px;
-    min-height: 29px !important;
-    height: 29px;
-    padding: 0 6px !important;
+    gap: 3px;
+    min-height: 26px !important;
+    height: 26px;
+    padding: 0 5px !important;
     border: 1px solid transparent;
     border-radius: var(--esc-radius-sm);
-    font: 500 12.5px/1 Arial, Helvetica, sans-serif !important;
+    font: 500 11.5px/1 Arial, Helvetica, sans-serif !important;
     white-space: nowrap;
   }
   body[data-view="workspace"] #writing-space .writing-toolbar .esc-tool-sep {
-    margin: 0 3px;
+    margin: 0 2px;
+    height: 14px;
   }
   body[data-view="workspace"] #writing-space .writing-toolbar .esc-ui-ico {
-    width: 14px;
-    height: 14px;
+    width: 13px;
+    height: 13px;
   }
   body[data-view="workspace"] #writing-space .writing-toolbar .size-control {
     border-left: 0 !important;
-    padding-left: 2px !important;
-    gap: 1px;
+    padding-left: 1px !important;
+    gap: 0;
+  }
+  body[data-view="workspace"] #writing-space .writing-toolbar .size-control output {
+    min-width: 20px;
+    font-size: 11.5px;
   }
   body[data-view="workspace"] #writing-space .writing-toolbar .size-control button {
-    min-width: 24px !important;
-    padding: 0 6px !important;
+    min-width: 21px !important;
+    padding: 0 4px !important;
     justify-content: center;
   }
   body[data-view="workspace"] #writing-space .writing-toolbar .esc-sep-end {
     margin-left: auto;
   }
 
-  /* Rodapé Editorial da Coluna 1: Card Academia + Seção Oficina com ícones limpos */
+  /* Rodapé Editorial da Coluna 1: Card Academia + Seção Oficina recolhível com ícones limpos */
   body[data-view="workspace"] .esc-nav-footer {
-    padding: 10px 10px 12px !important;
+    padding: 6px 10px 8px !important;
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: 5px;
   }
   body[data-view="workspace"] .esc-academy-card-btn {
     display: flex !important;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
     width: 100%;
-    padding: 9px 10px !important;
+    padding: 6px 10px !important;
     margin: 0 !important;
     background: var(--esc-elevated) !important;
     border: 1px solid var(--esc-line-soft) !important;
@@ -9939,8 +9969,8 @@ body[data-theme="escuro"] #ptbr-dashboard .ptbr-syntax-term[aria-pressed="true"]
     border-color: var(--esc-line-strong) !important;
   }
   .esc-academy-ico {
-    width: 18px !important;
-    height: 18px !important;
+    width: 16px !important;
+    height: 16px !important;
     opacity: 0.9 !important;
   }
   .esc-academy-card-text {
@@ -9950,45 +9980,48 @@ body[data-theme="escuro"] #ptbr-dashboard .ptbr-syntax-term[aria-pressed="true"]
     flex: 1 1 auto;
   }
   .esc-academy-card-text strong {
-    font: 600 12.5px/1.25 Arial, Helvetica, sans-serif;
+    font: 600 12px/1.2 Arial, Helvetica, sans-serif;
     color: #111511;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
   }
   .esc-academy-card-text small {
-    font: 400 11px/1.25 Arial, Helvetica, sans-serif;
+    font: 400 10.5px/1.2 Arial, Helvetica, sans-serif;
     color: #455241;
-    margin-top: 2px;
+    margin-top: 1px;
   }
   .esc-academy-chevron {
-    font: 600 16px/1 Arial, sans-serif;
+    font: 600 15px/1 Arial, sans-serif;
     color: #455241;
     opacity: 0.7;
     flex-shrink: 0;
   }
   .esc-oficina-label {
-    margin: 4px 2px 0 !important;
+    margin: 2px 0 0 !important;
     padding: 0 !important;
   }
   body[data-view="workspace"] .esc-nav-tools-grid {
     display: grid !important;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 2px 4px;
+    gap: 2px 3px;
     margin: 0 !important;
+  }
+  body[data-view="workspace"] .esc-nav-tools-grid[hidden] {
+    display: none !important;
   }
   body[data-view="workspace"] .esc-nav-tool-btn {
     display: inline-flex !important;
     align-items: center;
-    gap: 6px;
+    gap: 4px;
     width: 100%;
     margin: 0 !important;
-    padding: 6px 7px !important;
+    padding: 5px 5px !important;
     border: 0 !important;
     border-radius: var(--esc-radius-sm) !important;
     background: transparent !important;
     color: #212921 !important;
-    font: 500 12px/1.25 Arial, Helvetica, sans-serif !important;
+    font: 500 11.5px/1.2 Arial, Helvetica, sans-serif !important;
     text-align: left;
     white-space: nowrap;
     overflow: hidden;
@@ -9999,8 +10032,8 @@ body[data-theme="escuro"] #ptbr-dashboard .ptbr-syntax-term[aria-pressed="true"]
     background: rgba(33, 41, 33, 0.065) !important;
   }
   body[data-view="workspace"] .esc-nav-tool-btn .esc-ui-ico {
-    width: 14px;
-    height: 14px;
+    width: 13px;
+    height: 13px;
   }
   body[data-view="workspace"] .esc-nav-tool-btn span {
     min-width: 0;
@@ -10265,7 +10298,7 @@ body[data-theme="escuro"] #ptbr-dashboard .ptbr-syntax-term[aria-pressed="true"]
 
   /* Coluna de notas (#items-column): geometria coerente (controles 3px alinhados, lista reta ponta a ponta) */
   body[data-view="workspace"] #items-column .esc-search-wrap {
-    padding: 8px 12px !important;
+    padding: 6px 12px !important;
     border-bottom: 1px solid rgba(33, 41, 33, 0.1) !important;
   }
   body[data-view="workspace"] #items-column #esc-new-note {
@@ -10327,7 +10360,7 @@ body[data-theme="escuro"] #ptbr-dashboard .ptbr-syntax-term[aria-pressed="true"]
   }
   body[data-view="workspace"] #items-column #esc-items-list > .esc-item-card {
     margin: 0 !important;
-    padding: 11px 12px 10px 12px !important;
+    padding: 8px 12px !important;
     border: 0 !important;
     border-left: 3px solid transparent !important;
     border-bottom: 1px solid rgba(33, 41, 33, 0.09) !important;
@@ -10350,16 +10383,34 @@ body[data-theme="escuro"] #ptbr-dashboard .ptbr-syntax-term[aria-pressed="true"]
     box-shadow: none !important;
     opacity: 1 !important;
   }
+  body[data-view="workspace"] #items-column #esc-items-list .esc-item-actions {
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    margin-top: 0 !important;
+    transition: max-height 160ms ease, opacity 160ms ease, margin-top 160ms ease;
+  }
+  body[data-view="workspace"] #items-column #esc-items-list > .esc-item-card:hover .esc-item-actions,
+  body[data-view="workspace"] #items-column #esc-items-list > .esc-item-card:focus-within .esc-item-actions,
+  body[data-view="workspace"] #items-column #esc-items-list > .esc-item-card.is-selected .esc-item-actions,
+  body[data-view="workspace"] #items-column #esc-items-list > .esc-trashed-folder-card .esc-item-actions {
+    max-height: 44px;
+    opacity: 1;
+    margin-top: 4px !important;
+  }
+  @media (hover: none) {
+    body[data-view="workspace"] #items-column #esc-items-list .esc-item-actions {
+      max-height: 44px;
+      opacity: 1;
+      margin-top: 4px !important;
+    }
+  }
   body[data-view="workspace"] #items-column #esc-items-list .esc-item-act {
     border: 0 !important;
     border-radius: 3px !important;
     background: transparent !important;
-    opacity: 0.48;
-    transition: opacity 180ms ease, background-color 160ms ease, color 160ms ease;
-  }
-  body[data-view="workspace"] #items-column #esc-items-list > .esc-item-card:hover .esc-item-act,
-  body[data-view="workspace"] #items-column #esc-items-list > .esc-item-card.is-selected .esc-item-act {
-    opacity: 0.78;
+    opacity: 0.72;
+    transition: opacity 160ms ease, background-color 160ms ease, color 160ms ease;
   }
   body[data-view="workspace"] #items-column #esc-items-list .esc-item-act:hover {
     background: rgba(33, 41, 33, 0.09) !important;
@@ -11228,19 +11279,21 @@ body[data-theme="escuro"] #ptbr-dashboard .ptbr-syntax-term[aria-pressed="true"]
   }
   .esc-pomo-info {
     display: flex;
-    flex-direction: column;
+    flex-direction: row;
+    align-items: baseline;
+    gap: 6px;
   }
   .esc-pomo-phase {
-    font-size: 10px;
+    font-size: 9.5px;
     text-transform: uppercase;
-    letter-spacing: 0.6px;
+    letter-spacing: 0.5px;
     color: #455241;
     color: var(--esc-muted, #455241);
   }
   .esc-pomo-time {
     font-family: "Courier Prime", "Courier New", monospace;
-    font-size: 16px;
-    line-height: 1.2;
+    font-size: 14px;
+    line-height: 1.15;
   }
   .esc-pomo-btns {
     display: flex;
@@ -13468,7 +13521,7 @@ body[data-theme="escuro"] #ptbr-dashboard .ptbr-syntax-term[aria-pressed="true"]
   body[data-view="workspace"] #navigation .esc-academy-card-btn {
     position: relative;
     overflow: hidden;
-    padding: 9px 11px !important;
+    padding: 6px 10px !important;
     border: 1px solid rgba(126, 88, 36, 0.34) !important;
     border-left: 3px solid rgba(139, 90, 30, 0.68) !important;
     border-radius: 3px !important;
@@ -14248,10 +14301,23 @@ body[data-theme="escuro"] #ptbr-dashboard .ptbr-syntax-term[aria-pressed="true"]
     display: flex;
     align-items: center;
     gap: 6px;
-    margin: 7px 2px 4px !important;
-    padding: 0 !important;
+    width: 100%;
+    margin: 2px 0 0 !important;
+    padding: 4px 4px !important;
+    min-height: 0 !important;
+    border: 0 !important;
+    border-radius: 4px !important;
+    background: transparent !important;
     color: #3a4c3e !important;
     letter-spacing: 0.14em !important;
+    cursor: pointer;
+    text-align: left;
+    transition: background-color 160ms ease, color 160ms ease;
+  }
+  body[data-view="workspace"] #navigation .esc-oficina-toggle:hover,
+  body[data-view="workspace"] #navigation .esc-oficina-toggle:focus-visible {
+    background: rgba(33, 41, 33, 0.065) !important;
+    color: #1c2f23 !important;
   }
   body[data-view="workspace"] #navigation .esc-oficina-label::before {
     content: "";
@@ -14261,11 +14327,20 @@ body[data-theme="escuro"] #ptbr-dashboard .ptbr-syntax-term[aria-pressed="true"]
     flex-shrink: 0;
     background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M6 0.8 L7.5 4.5 L11.2 6 L7.5 7.5 L6 11.2 L4.5 7.5 L0.8 6 L4.5 4.5 Z' fill='%239e7834'/%3E%3C/svg%3E") center/contain no-repeat;
   }
-  body[data-view="workspace"] #navigation .esc-oficina-label::after {
-    content: "";
+  body[data-view="workspace"] #navigation .esc-oficina-line {
     flex: 1 1 auto;
     height: 1px;
     background: rgba(154, 118, 52, 0.36);
+  }
+  body[data-view="workspace"] #navigation .esc-oficina-chevron {
+    font-size: 11px;
+    line-height: 1;
+    letter-spacing: 0;
+    opacity: 0.78;
+    transition: transform 180ms ease;
+  }
+  body[data-view="workspace"] #navigation .esc-oficina-toggle[aria-expanded="true"] .esc-oficina-chevron {
+    transform: rotate(180deg);
   }
 
   body[data-view="workspace"] #navigation .esc-nav-tool-btn {
@@ -14832,7 +14907,12 @@ body[data-theme="escuro"] #ptbr-dashboard .ptbr-syntax-term[aria-pressed="true"]
   body[data-theme="escuro"][data-view="workspace"] #navigation .esc-oficina-label {
     color: #c8b27c !important;
   }
-  body[data-theme="escuro"][data-view="workspace"] #navigation .esc-oficina-label::after {
+  body[data-theme="escuro"][data-view="workspace"] #navigation .esc-oficina-toggle:hover,
+  body[data-theme="escuro"][data-view="workspace"] #navigation .esc-oficina-toggle:focus-visible {
+    background: rgba(214, 178, 102, 0.09) !important;
+    color: #e8cf94 !important;
+  }
+  body[data-theme="escuro"][data-view="workspace"] #navigation .esc-oficina-line {
     background: rgba(214, 178, 102, 0.28);
   }
   body[data-theme="escuro"][data-view="workspace"] #navigation .esc-nav-tool-btn .esc-ui-ico {
@@ -15245,8 +15325,8 @@ SOFTWARE.
         <span class="esc-academy-card-text"><strong>Academia e Literatura</strong><small>Guias editoriais e obras</small></span>
         <span class="esc-academy-chevron" aria-hidden="true">›</span>
       </button>
-      <p class="esc-nav-section-label esc-oficina-label">Oficina</p>
-      <div class="esc-nav-tools-grid" role="group" aria-label="Ferramentas do escritor">
+      <button id="esc-oficina-toggle" type="button" class="esc-nav-section-label esc-oficina-label esc-oficina-toggle" aria-expanded="false" aria-controls="esc-oficina-grid"><span class="esc-oficina-name">Oficina</span><span class="esc-oficina-line" aria-hidden="true"></span><span class="esc-oficina-chevron" aria-hidden="true">▾</span></button>
+      <div id="esc-oficina-grid" class="esc-nav-tools-grid" role="group" aria-label="Ferramentas do escritor" hidden>
         <button id="esc-open-chalk" type="button" class="esc-nav-tool-btn" title="Rabisque ideias e tramas do projeto"><svg class="esc-ui-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="1.5"/><path d="M7 12c1.5-2.5 3.5-2.5 5 0s3.5 2.5 5 0"/><path d="M8 21h8"/></svg><span>Quadro de giz</span></button>
         <button id="esc-open-universe" type="button" class="esc-nav-tool-btn" title="Capítulos, cenas, personagens e cenários"><svg class="esc-ui-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg><span>Universo</span></button>
         <button id="esc-open-lineage" type="button" class="esc-nav-tool-btn" title="Histórico e versões salvas deste texto"><svg class="esc-ui-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg><span>Versões</span></button>
@@ -15254,7 +15334,6 @@ SOFTWARE.
         <button id="esc-open-usos" type="button" class="esc-nav-tool-btn" aria-expanded="false" title="Usos da língua: dicionário acolhedor de dificuldades do português brasileiro"><svg class="esc-ui-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/><path d="M9 10h6"/><path d="M12 7v6"/></svg><span>Usos da língua</span></button>
         <button id="esc-open-calculator" type="button" class="esc-nav-tool-btn" title="Calculadora editorial de laudas, tempo e orçamento"><svg class="esc-ui-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8"/><path d="M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 19h.01M12 19h.01M16 19h.01"/></svg><span>Calculadora</span></button>
         <button id="esc-open-calendar" type="button" class="esc-nav-tool-btn" title="Agenda e planejamento diário de escrita"><svg class="esc-ui-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span>Calendário</span></button>
-        <button id="esc-open-packages" type="button" class="esc-nav-tool-btn" title="Preferências, exportação e modo offline"><svg class="esc-ui-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span>Ajustes</span></button>
         <button id="esc-open-about" type="button" class="esc-nav-tool-btn" aria-expanded="false" title="Sobre o Escrevaral, privacidade, limites legais do Cartório e licenças"><svg class="esc-ui-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg><span>Sobre</span></button>
       </div>
     </footer>
@@ -15339,9 +15418,9 @@ SOFTWARE.
         <label class="sr-only" for="manuscrito">Manuscrito</label>
         <p id="esc-sonnet-editor-hint" class="esc-sonnet-editor-hint" hidden>Escreva seu primeiro verso. Enter começa o próximo.</p>
         <div class="editor-viewport" id="editor-viewport">
-        <textarea id="manuscrito" placeholder="O texto é seu." spellcheck="false" autocorrect="off" autocapitalize="off" style="padding-top: 137.655px; padding-bottom: 197.495px; font-size: 21px;"></textarea>
+        <textarea id="manuscrito" placeholder="O texto é seu." spellcheck="false" autocorrect="off" autocapitalize="off" style="padding-top: 22px; padding-bottom: 140px; font-size: 21px;"></textarea>
         <div id="esc-rich-editor" class="esc-rich-editor" contenteditable="true" hidden aria-label="Manuscrito formatado"></div>
-        <div id="focus-before" class="focus-mask" aria-hidden="true" style="height: 138px;"></div><div id="focus-after" class="focus-mask" aria-hidden="true" style="top: 176.85px;"></div>
+        <div id="focus-before" class="focus-mask" aria-hidden="true" style="height: 22px;"></div><div id="focus-after" class="focus-mask" aria-hidden="true" style="top: 62px;"></div>
         </div>
         <footer class="paper-footer"><button id="desk-paste" title="Colar o trecho guardado no Escrevaral" hidden>Colar</button>
           <span id="save-status" role="status" aria-live="polite">Guardado neste aparelho.</span>
@@ -35494,6 +35573,7 @@ SOFTWARE.
       filtersOpen: false,
       navCollapsed: false,
       listsCollapsed: false,
+      oficinaOpen: false,
       expandedProjects: {},
       mobilePane: 'editor'
     };
@@ -35514,6 +35594,7 @@ SOFTWARE.
         if (typeof saved.shortcutId === 'string') { state.shortcutId = saved.shortcutId; }
         if (typeof saved.navCollapsed === 'boolean') { state.navCollapsed = saved.navCollapsed; }
         if (typeof saved.listsCollapsed === 'boolean') { state.listsCollapsed = saved.listsCollapsed; }
+        if (typeof saved.oficinaOpen === 'boolean') { state.oficinaOpen = saved.oficinaOpen; }
         if (saved.expandedProjects && typeof saved.expandedProjects === 'object') { state.expandedProjects = saved.expandedProjects; }
       } catch (ignore) {}
     }
@@ -35547,6 +35628,15 @@ SOFTWARE.
       document.body.setAttribute('data-mobile-pane', activePane);
       var navBtn = byId('esc-nav-toggle');
       var listBtn = byId('esc-lists-toggle');
+      var ofiBtn = byId('esc-oficina-toggle');
+      var ofiGrid = byId('esc-oficina-grid');
+      if (ofiBtn) {
+        ofiBtn.setAttribute('aria-expanded', state.oficinaOpen ? 'true' : 'false');
+        ofiBtn.title = state.oficinaOpen ? 'Recolher instrumentos da Oficina' : 'Abrir instrumentos da Oficina';
+      }
+      if (ofiGrid) {
+        ofiGrid.hidden = !state.oficinaOpen;
+      }
       if (navBtn) {
         navBtn.setAttribute('aria-pressed', state.navCollapsed ? 'true' : 'false');
         navBtn.title = state.navCollapsed ? 'Mostrar coluna de projetos' : 'Ocultar coluna de projetos';
@@ -36653,6 +36743,11 @@ SOFTWARE.
     on(byId('esc-mobile-nav'), 'click', function () { state.mobilePane = 'nav'; applyColumnState(); });
     on(byId('esc-mobile-items'), 'click', function () { state.mobilePane = 'items'; applyColumnState(); });
     on(byId('esc-mobile-editor'), 'click', function () { state.mobilePane = 'editor'; applyColumnState(); });
+    on(byId('esc-oficina-toggle'), 'click', function () {
+      state.oficinaOpen = !state.oficinaOpen;
+      saveState();
+      applyColumnState();
+    });
 
     on(document, 'click', function (ev) {
       var pop = byId('esc-color-popover');
@@ -37530,8 +37625,13 @@ SOFTWARE.
     if (!window.getComputedStyle || !manuscript.style || !manuscript.clientHeight) { return; }
     var style = window.getComputedStyle(manuscript), line = parseFloat(style.lineHeight) || parseFloat(style.fontSize) * 1.7;
     var target = typingLineTarget();
-    manuscript.style.paddingTop = Math.max(0, target - line / 2) + 'px';
-    manuscript.style.paddingBottom = Math.max(0, manuscript.clientHeight - target - line / 2) + 'px';
+    if (immersion || machineEnabled) {
+      manuscript.style.paddingTop = Math.max(0, target - line / 2) + 'px';
+      manuscript.style.paddingBottom = Math.max(0, manuscript.clientHeight - target - line / 2) + 'px';
+    } else {
+      manuscript.style.paddingTop = '22px';
+      manuscript.style.paddingBottom = Math.max(64, Math.round(manuscript.clientHeight * 0.42)) + 'px';
+    }
     focusMeasure = null;
   }
   function centerTypingLine() {

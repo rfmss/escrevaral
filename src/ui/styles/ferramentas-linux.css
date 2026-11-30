@@ -17,19 +17,21 @@
   }
   .esc-pomo-info {
     display: flex;
-    flex-direction: column;
+    flex-direction: row;
+    align-items: baseline;
+    gap: 6px;
   }
   .esc-pomo-phase {
-    font-size: 10px;
+    font-size: 9.5px;
     text-transform: uppercase;
-    letter-spacing: 0.6px;
+    letter-spacing: 0.5px;
     color: #455241;
     color: var(--esc-muted, #455241);
   }
   .esc-pomo-time {
     font-family: "Courier Prime", "Courier New", monospace;
-    font-size: 16px;
-    line-height: 1.2;
+    font-size: 14px;
+    line-height: 1.15;
   }
   .esc-pomo-btns {
     display: flex;

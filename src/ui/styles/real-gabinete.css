@@ -30,7 +30,7 @@
   body[data-view="workspace"] #navigation .esc-academy-card-btn {
     position: relative;
     overflow: hidden;
-    padding: 9px 11px !important;
+    padding: 6px 10px !important;
     border: 1px solid rgba(126, 88, 36, 0.34) !important;
     border-left: 3px solid rgba(139, 90, 30, 0.68) !important;
     border-radius: 3px !important;

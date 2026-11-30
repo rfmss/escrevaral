@@ -27,10 +27,23 @@
     display: flex;
     align-items: center;
     gap: 6px;
-    margin: 7px 2px 4px !important;
-    padding: 0 !important;
+    width: 100%;
+    margin: 2px 0 0 !important;
+    padding: 4px 4px !important;
+    min-height: 0 !important;
+    border: 0 !important;
+    border-radius: 4px !important;
+    background: transparent !important;
     color: #3a4c3e !important;
     letter-spacing: 0.14em !important;
+    cursor: pointer;
+    text-align: left;
+    transition: background-color 160ms ease, color 160ms ease;
+  }
+  body[data-view="workspace"] #navigation .esc-oficina-toggle:hover,
+  body[data-view="workspace"] #navigation .esc-oficina-toggle:focus-visible {
+    background: rgba(33, 41, 33, 0.065) !important;
+    color: #1c2f23 !important;
   }
   body[data-view="workspace"] #navigation .esc-oficina-label::before {
     content: "";
@@ -40,11 +53,20 @@
     flex-shrink: 0;
     background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M6 0.8 L7.5 4.5 L11.2 6 L7.5 7.5 L6 11.2 L4.5 7.5 L0.8 6 L4.5 4.5 Z' fill='%239e7834'/%3E%3C/svg%3E") center/contain no-repeat;
   }
-  body[data-view="workspace"] #navigation .esc-oficina-label::after {
-    content: "";
+  body[data-view="workspace"] #navigation .esc-oficina-line {
     flex: 1 1 auto;
     height: 1px;
     background: rgba(154, 118, 52, 0.36);
+  }
+  body[data-view="workspace"] #navigation .esc-oficina-chevron {
+    font-size: 11px;
+    line-height: 1;
+    letter-spacing: 0;
+    opacity: 0.78;
+    transition: transform 180ms ease;
+  }
+  body[data-view="workspace"] #navigation .esc-oficina-toggle[aria-expanded="true"] .esc-oficina-chevron {
+    transform: rotate(180deg);
   }
 
   body[data-view="workspace"] #navigation .esc-nav-tool-btn {
@@ -611,7 +633,12 @@
   body[data-theme="escuro"][data-view="workspace"] #navigation .esc-oficina-label {
     color: #c8b27c !important;
   }
-  body[data-theme="escuro"][data-view="workspace"] #navigation .esc-oficina-label::after {
+  body[data-theme="escuro"][data-view="workspace"] #navigation .esc-oficina-toggle:hover,
+  body[data-theme="escuro"][data-view="workspace"] #navigation .esc-oficina-toggle:focus-visible {
+    background: rgba(214, 178, 102, 0.09) !important;
+    color: #e8cf94 !important;
+  }
+  body[data-theme="escuro"][data-view="workspace"] #navigation .esc-oficina-line {
     background: rgba(214, 178, 102, 0.28);
   }
   body[data-theme="escuro"][data-view="workspace"] #navigation .esc-nav-tool-btn .esc-ui-ico {
