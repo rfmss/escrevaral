@@ -14402,7 +14402,7 @@ body[data-theme="escuro"] #ptbr-dashboard .ptbr-syntax-term[aria-pressed="true"]
       inset 3px 0 0 rgba(181, 140, 62, 0.22) !important;
   }
 
-  /* Cabeçalho nobre Verde Musgo Real + Filigrana dos Eternos + Coroa Pena-de-Ouro discreta */
+  /* Cabeçalho nobre Verde Musgo Real + Moldura Alphonse Mucha Art Nouveau (sem bola solta) */
   #usos-lingua > .sheet-heading,
   #sobre > .sheet-heading,
   #lineage-panel > .sheet-heading,
@@ -14410,52 +14410,76 @@ body[data-theme="escuro"] #ptbr-dashboard .ptbr-syntax-term[aria-pressed="true"]
   #mesa > .sheet-heading {
     position: relative;
     overflow: visible !important;
-    margin-top: 24px !important;
-    padding: 14px 18px !important;
-    margin-bottom: 14px !important;
-    border-radius: 8px !important;
-    border: 1.5px solid rgba(181, 140, 62, 0.82) !important;
-    background-color: #1b2d22 !important;
-    background-image: var(--esc-of-eternos-banner), var(--esc-of-grain-dark) !important;
-    background-repeat: no-repeat, repeat !important;
-    background-position: right center, 0 0 !important;
-    background-size: auto 100%, 84px 84px !important;
+    margin-top: 10px !important;
+    padding: 13px 16px !important;
+    margin-bottom: 16px !important;
+    border-radius: 5px !important;
+    border: 10px solid transparent !important;
+    border-width: 10px 14px !important;
+    border-image-source: var(--esc-uni-mucha-border) !important;
+    border-image-slice: 44 60 44 60 !important;
+    border-image-width: 16px 22px 16px 22px !important;
+    border-image-outset: 2px 2px 2px 2px !important;
+    border-image-repeat: round stretch !important;
+    background-color: #18281e !important;
+    background-image: var(--esc-of-grain-dark) !important;
+    background-repeat: repeat !important;
+    background-position: 0 0 !important;
+    background-size: 84px 84px !important;
     color: #f2ebd9 !important;
     box-shadow:
-      0 4px 12px rgba(13, 24, 17, 0.2),
-      inset 0 0 0 2px rgba(232, 198, 120, 0.12) !important;
+      0 5px 16px rgba(10, 20, 14, 0.22),
+      inset 0 0 24px rgba(7, 15, 10, 0.56) !important;
+  }
+  #usos-lingua > .sheet-heading::before,
+  #sobre > .sheet-heading::before,
+  #lineage-panel > .sheet-heading::before,
+  #utilidades > .sheet-heading::before,
+  #mesa > .sheet-heading::before,
+  #usos-lingua > .sheet-heading::after,
+  #sobre > .sheet-heading::after,
+  #lineage-panel > .sheet-heading::after,
+  #utilidades > .sheet-heading::after,
+  #mesa > .sheet-heading::after {
+    content: "" !important;
+    position: absolute !important;
+    left: 50% !important;
+    width: min(56%, 174px) !important;
+    height: 18px !important;
+    z-index: 4 !important;
+    pointer-events: none !important;
+    opacity: 0.96 !important;
+    background-image: var(--esc-uni-mucha-clasp) !important;
+    background-repeat: no-repeat !important;
+    background-position: center center !important;
+    background-size: contain !important;
+    filter: none !important;
+  }
+  #usos-lingua > .sheet-heading::before,
+  #sobre > .sheet-heading::before,
+  #lineage-panel > .sheet-heading::before,
+  #utilidades > .sheet-heading::before,
+  #mesa > .sheet-heading::before {
+    top: -16px !important;
+    bottom: auto !important;
+    transform: translateX(-50%) !important;
   }
   #usos-lingua > .sheet-heading::after,
   #sobre > .sheet-heading::after,
   #lineage-panel > .sheet-heading::after,
   #utilidades > .sheet-heading::after,
-  #mesa > .sheet-heading::after,
-  #story-screen .finish-heading::after,
-  #chalkboard .chalk-heading::after {
-    content: "";
-    position: absolute;
-    left: 50%;
-    top: -31px;
-    width: min(46%, 148px);
-    height: 34px;
-    transform: translateX(-50%);
-    z-index: 4;
-    pointer-events: none;
-    opacity: 0.9;
-    background-image: var(--esc-of-crown-art, none);
-    background-repeat: no-repeat;
-    background-position: center bottom;
-    background-size: contain;
-    filter: drop-shadow(0 1px 4px rgba(10, 18, 12, 0.28));
+  #mesa > .sheet-heading::after {
+    top: auto !important;
+    bottom: -16px !important;
+    transform: translateX(-50%) scaleY(-1) !important;
   }
-  body[data-theme="escuro"] #usos-lingua > .sheet-heading::after,
-  body[data-theme="escuro"] #sobre > .sheet-heading::after,
-  body[data-theme="escuro"] #lineage-panel > .sheet-heading::after,
-  body[data-theme="escuro"] #utilidades > .sheet-heading::after,
-  body[data-theme="escuro"] #mesa > .sheet-heading::after,
-  body[data-theme="escuro"] #story-screen .finish-heading::after,
-  body[data-theme="escuro"] #chalkboard .chalk-heading::after {
-    filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.45)) brightness(1.06) contrast(1.04);
+  #usos-lingua > .sheet-heading > *,
+  #sobre > .sheet-heading > *,
+  #lineage-panel > .sheet-heading > *,
+  #utilidades > .sheet-heading > *,
+  #mesa > .sheet-heading > * {
+    position: relative;
+    z-index: 2;
   }
   /* Símbolos literários discretos de cada área da Oficina (§, ❦, ❖, ✦, ⧗, ✧, ✎, ✠) */
   #usos-lingua > .sheet-heading h2,
@@ -14494,7 +14518,7 @@ body[data-theme="escuro"] #ptbr-dashboard .ptbr-syntax-term[aria-pressed="true"]
   #usos-lingua > .sheet-heading h2::before { content: "§"; }
   #sobre > .sheet-heading h2::before { content: "❦"; }
   #lineage-panel > .sheet-heading h2::before { content: "❖"; font-size: 13px; }
-  #utilidades > .sheet-heading h2::before { content: "⧗"; font-size: 13px; }
+  #utilidades > .sheet-heading h2::before { content: "◈"; font-size: 13px; }
   #mesa > .sheet-heading h2::before { content: "✦"; font-size: 13px; }
   #esc-cartorio-overlay .cart-head h2::before { content: "✠"; font-size: 13px; }
   #story-screen .finish-heading h2::before { content: "✧"; font-size: 14px; }
@@ -14703,14 +14727,53 @@ body[data-theme="escuro"] #ptbr-dashboard .ptbr-syntax-term[aria-pressed="true"]
   }
   #esc-cartorio-overlay .cart-head {
     position: relative;
-    overflow: hidden;
-    background-color: #1b2d22 !important;
-    background-image: var(--esc-of-eternos-banner), var(--esc-of-grain-dark) !important;
-    background-repeat: no-repeat, repeat !important;
-    background-position: right center, 0 0 !important;
-    background-size: auto 100%, 84px 84px !important;
-    border-bottom: 1.5px solid #b58c3e !important;
+    overflow: visible !important;
+    margin: 12px 14px 4px !important;
+    padding: 13px 18px !important;
+    border-radius: 5px !important;
+    border: 10px solid transparent !important;
+    border-width: 10px 14px !important;
+    border-image-source: var(--esc-uni-mucha-border) !important;
+    border-image-slice: 44 60 44 60 !important;
+    border-image-width: 16px 22px 16px 22px !important;
+    border-image-outset: 2px !important;
+    border-image-repeat: round stretch !important;
+    background-color: #18281e !important;
+    background-image: var(--esc-of-grain-dark) !important;
+    background-repeat: repeat !important;
+    background-position: 0 0 !important;
+    background-size: 84px 84px !important;
     color: #f2ebd9 !important;
+    box-shadow:
+      0 5px 16px rgba(10, 20, 14, 0.22),
+      inset 0 0 24px rgba(7, 15, 10, 0.56) !important;
+  }
+  #esc-cartorio-overlay .cart-head::before,
+  #esc-cartorio-overlay .cart-head::after {
+    content: "" !important;
+    position: absolute !important;
+    left: 50% !important;
+    width: min(46%, 184px) !important;
+    height: 18px !important;
+    z-index: 4 !important;
+    pointer-events: none !important;
+    opacity: 0.96 !important;
+    background-image: var(--esc-uni-mucha-clasp) !important;
+    background-repeat: no-repeat !important;
+    background-position: center center !important;
+    background-size: contain !important;
+  }
+  #esc-cartorio-overlay .cart-head::before {
+    top: -16px !important;
+    transform: translateX(-50%) !important;
+  }
+  #esc-cartorio-overlay .cart-head::after {
+    bottom: -16px !important;
+    transform: translateX(-50%) scaleY(-1) !important;
+  }
+  #esc-cartorio-overlay .cart-head > * {
+    position: relative;
+    z-index: 2;
   }
   #esc-cartorio-overlay .cart-eyebrow {
     color: #e8c678 !important;
@@ -14766,13 +14829,16 @@ body[data-theme="escuro"] #ptbr-dashboard .ptbr-syntax-term[aria-pressed="true"]
     border-color: #e8c678 !important;
   }
   #esc-cartorio-overlay .cart-btn-secondary,
-  #esc-cartorio-overlay .cart-guard-btn {
+  #esc-cartorio-overlay .cart-guard-btn,
+  #esc-cartorio-overlay .cart-guard-toggle {
     background-color: #acc0a0 !important;
     color: #142419 !important;
     border: 1px solid rgba(122, 92, 34, 0.48) !important;
   }
   #esc-cartorio-overlay .cart-btn-secondary:hover,
-  #esc-cartorio-overlay .cart-guard-btn:hover {
+  #esc-cartorio-overlay .cart-guard-btn:hover,
+  #esc-cartorio-overlay .cart-guard-toggle:hover,
+  #esc-cartorio-overlay .cart-guard-toggle[aria-pressed="true"] {
     background-color: #18281e !important;
     color: #f2e8cf !important;
     border-color: #c8a252 !important;
@@ -14819,35 +14885,171 @@ body[data-theme="escuro"] #ptbr-dashboard .ptbr-syntax-term[aria-pressed="true"]
     border-color: #e8c678 !important;
   }
 
-  /* Calculadora Editorial flutuante */
+  /* Calculadora Editorial flutuante — 100% Reino Verde Musgo + Moldura Mucha + Responsiva */
   .esc-calculator {
+    width: 332px !important;
+    max-width: calc(100vw - 24px) !important;
+    max-height: calc(100vh - 84px) !important;
+    overflow-y: auto !important;
     background-color: #9eb194 !important;
     background-image: var(--esc-of-grain-light) !important;
     background-repeat: repeat !important;
     background-size: 84px 84px !important;
+    color: #132117 !important;
     border: 1.5px solid #96722e !important;
     border-radius: 8px !important;
     box-shadow:
-      0 14px 36px rgba(12, 24, 17, 0.36),
-      inset 0 0 0 2px rgba(232, 198, 120, 0.2) !important;
-    overflow: hidden;
+      0 16px 40px rgba(10, 20, 14, 0.38),
+      inset 0 0 0 3px rgba(196, 212, 185, 0.38),
+      inset 0 0 0 4px rgba(150, 114, 46, 0.34) !important;
   }
   .esc-calculator .esc-calc-head {
-    background-color: #1b2d22 !important;
-    background-image: var(--esc-of-eternos-banner), var(--esc-of-grain-dark) !important;
-    background-repeat: no-repeat, repeat !important;
-    background-position: right center, 0 0 !important;
-    background-size: auto 100%, 84px 84px !important;
-    color: #f3ecda !important;
-    border-bottom: 1.5px solid #b58c3e !important;
+    position: relative;
+    margin: 8px 8px 0 !important;
+    padding: 8px 12px !important;
+    border-radius: 4px !important;
+    border: 8px solid transparent !important;
+    border-width: 8px 12px !important;
+    border-image-source: var(--esc-uni-mucha-border) !important;
+    border-image-slice: 44 60 44 60 !important;
+    border-image-width: 14px 18px 14px 18px !important;
+    border-image-outset: 1px !important;
+    border-image-repeat: round stretch !important;
+    background-color: #18281e !important;
+    background-image: var(--esc-of-grain-dark) !important;
+    background-repeat: repeat !important;
+    background-size: 84px 84px !important;
+    color: #f4eedf !important;
+    font-family: var(--esc-font-serif, 'Noto Serif', Georgia, serif) !important;
+    box-shadow: inset 0 0 18px rgba(7, 15, 10, 0.56) !important;
+  }
+  .esc-calculator .esc-calc-close {
+    width: 26px !important;
+    height: 26px !important;
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px !important;
+    border: 1px solid rgba(232, 198, 120, 0.45) !important;
+    background: rgba(12, 22, 16, 0.72) !important;
+    color: #f2ebd9 !important;
+  }
+  .esc-calculator .esc-calc-close:hover {
+    background: #284232 !important;
+    border-color: #f0d38d !important;
   }
   .esc-calculator .esc-calc-tabs {
-    border-bottom-color: rgba(154, 118, 52, 0.36) !important;
-    background: rgba(27, 45, 34, 0.06);
+    margin: 8px 8px 0 !important;
+    border: 1px solid rgba(122, 92, 34, 0.38) !important;
+    border-radius: 5px !important;
+    overflow: hidden;
+    background: rgba(24, 40, 30, 0.08) !important;
+  }
+  .esc-calculator .esc-calc-tab {
+    color: #17271c !important;
+    padding: 7px 4px !important;
+    font-weight: 600 !important;
+    border-right: 1px solid rgba(122, 92, 34, 0.22) !important;
+    transition: background-color 140ms ease, color 140ms ease;
+  }
+  .esc-calculator .esc-calc-tab:last-child {
+    border-right: 0 !important;
+  }
+  .esc-calculator .esc-calc-tab:hover {
+    background: rgba(24, 40, 30, 0.16) !important;
   }
   .esc-calculator .esc-calc-tab[aria-selected="true"] {
-    background: #1b2d22 !important;
-    color: #f0e3c2 !important;
+    background: #18281e !important;
+    color: #f2e8cf !important;
+    box-shadow: inset 0 -2px 0 #c8a252 !important;
+  }
+  .esc-calculator .esc-calc-body {
+    padding: 10px 12px 12px !important;
+  }
+  .esc-calculator .esc-calc-field span {
+    color: #24382a !important;
+    font-weight: 600 !important;
+  }
+  .esc-calculator .esc-calc-field input {
+    background: #c3d1b9 !important;
+    color: #132117 !important;
+    border: 1px solid rgba(122, 92, 34, 0.46) !important;
+    border-radius: 5px !important;
+  }
+  .esc-calculator .esc-calc-field input:focus {
+    outline: none !important;
+    border-color: #8c6a2b !important;
+    box-shadow: 0 0 0 2px rgba(181, 140, 62, 0.28) !important;
+  }
+  .esc-calculator .esc-calc-key {
+    background: #b7c7ac !important;
+    color: #132117 !important;
+    border: 1px solid rgba(122, 92, 34, 0.42) !important;
+    border-radius: 5px !important;
+    transition: background-color 130ms ease, color 130ms ease, border-color 130ms ease;
+  }
+  .esc-calculator .esc-calc-key:hover {
+    background: #18281e !important;
+    color: #f2e8cf !important;
+    border-color: #c8a252 !important;
+  }
+  .esc-calculator .esc-calc-unit-row {
+    gap: 5px !important;
+    margin-bottom: 8px !important;
+  }
+  .esc-calculator .esc-filter-chip,
+  .esc-calculator .esc-item-act {
+    background: #acc0a0 !important;
+    color: #142419 !important;
+    border: 1px solid rgba(122, 92, 34, 0.46) !important;
+    border-radius: 4px !important;
+    padding: 4px 9px !important;
+    font-size: 11.5px !important;
+    cursor: pointer;
+    transition: background-color 130ms ease, color 130ms ease, border-color 130ms ease;
+  }
+  .esc-calculator .esc-filter-chip:hover,
+  .esc-calculator .esc-item-act:hover,
+  .esc-calculator .esc-filter-chip[aria-pressed="true"] {
+    background: #18281e !important;
+    color: #f2e8cf !important;
+    border-color: #c8a252 !important;
+  }
+  .esc-calculator .esc-calc-submit {
+    background: #18281e !important;
+    color: #f2ebd8 !important;
+    border: 1px solid #b58c3e !important;
+    border-radius: 5px !important;
+    padding: 8px 10px !important;
+    transition: background-color 140ms ease, border-color 140ms ease;
+  }
+  .esc-calculator .esc-calc-submit:hover {
+    background: #264030 !important;
+    border-color: #e8c678 !important;
+  }
+  .esc-calculator .esc-calc-result {
+    background: #c3d1b9 !important;
+    color: #132117 !important;
+    border: 1px solid rgba(122, 92, 34, 0.46) !important;
+    border-left: 3.5px solid #8c6a2b !important;
+    border-radius: 6px !important;
+  }
+  .esc-calculator .esc-calc-result strong {
+    color: #132117 !important;
+    font-family: var(--esc-font-serif, 'Noto Serif', Georgia, serif) !important;
+  }
+  .esc-calculator .esc-calc-result p {
+    color: #293d2f !important;
+  }
+  @media (max-width: 520px) {
+    .esc-calculator {
+      left: 12px !important;
+      right: 12px !important;
+      top: 54px !important;
+      width: auto !important;
+      max-width: none !important;
+      max-height: calc(100vh - 68px) !important;
+    }
   }
 
   /* Universo da obra (#story-screen) e moldura do Quadro de giz (#chalkboard) */
@@ -15081,39 +15283,46 @@ body[data-theme="escuro"] #ptbr-dashboard .ptbr-syntax-term[aria-pressed="true"]
     color: #d4b672 !important;
   }
   body[data-theme="escuro"] #esc-cartorio-overlay .cart-btn-secondary,
-  body[data-theme="escuro"] #esc-cartorio-overlay .cart-guard-btn {
+  body[data-theme="escuro"] #esc-cartorio-overlay .cart-guard-btn,
+  body[data-theme="escuro"] #esc-cartorio-overlay .cart-guard-toggle {
     background-color: #213428 !important;
     color: #dce4da !important;
     border-color: rgba(204, 166, 94, 0.36) !important;
   }
   body[data-theme="escuro"] #esc-cartorio-overlay .cart-btn-secondary:hover,
-  body[data-theme="escuro"] #esc-cartorio-overlay .cart-guard-btn:hover {
+  body[data-theme="escuro"] #esc-cartorio-overlay .cart-guard-btn:hover,
+  body[data-theme="escuro"] #esc-cartorio-overlay .cart-guard-toggle:hover,
+  body[data-theme="escuro"] #esc-cartorio-overlay .cart-guard-toggle[aria-pressed="true"] {
     background-color: #2c4535 !important;
     color: #f4ebd6 !important;
     border-color: #e3c47d !important;
   }
 
   /* =========================================================================
-   * 6. MOLDURA ALPHONSE MUCHA ART NOUVEAU — EXCLUSIVO UNIVERSO DO PROJETO (#story-screen)
+   * 6. MOLDURA ALPHONSE MUCHA ART NOUVEAU — TODA A OFICINA
    *    Contornos finos entrelaçados e linhas oscilantes em simetria orgânica,
-   *    sem coroa/bola isolada no topo; acabamento artesanal no banner e nos cartões.
+   *    sem coroa/bola isolada no topo; acabamento unificado em todas as ferramentas.
    * ========================================================================= */
+  :root,
+  body,
   #story-screen {
     --esc-uni-mucha-border: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' width='320' height='120' viewBox='0 0 320 120' stroke-linecap='round' stroke-linejoin='round'%3E%3Cdefs%3E%3Cg id='c'%3E%3Cpath d='M60 10H34C22 10 17 13.5 13.8 19 11.2 23.2 10 27.5 10 36V44' stroke='%23c8a252' stroke-width='1.9' fill='none'/%3E%3Cpath d='M60 8.5H35C22.5 8.5 16.2 12.4 12.8 18 10.2 22.2 8.5 27 8.5 36V44' stroke='%23eed28e' stroke-width='.65' stroke-opacity='.55' fill='none'/%3E%3Cpath d='M60 20.5H39C28 20.5 20.5 27 20.5 38V44' stroke='%23937230' stroke-width='1.1' stroke-opacity='.76' fill='none'/%3E%3Cpath d='M60 15.2C48 15.2 43 7 32 7 20.5 7 15.2 13 15.2 24 15.2 32 21 36 15.2 44' stroke='%23eed28e' stroke-width='1.45' fill='none'/%3E%3Cpath d='M60 15.2C48 15.2 43 23 32 23 23 23 17.5 18.5 13 13 9 18 7.5 25 7.5 34 7.5 39 11 41.5 15.2 44' stroke='%23c8a252' stroke-width='1.1' stroke-opacity='.86' fill='none'/%3E%3Cpath d='M47 20.5C38 21.2 32.5 25 28.8 31 26 35.5 29 39.2 32.8 37.8 35.8 36.6 35.6 32.8 32.8 31.8' stroke='%23eed28e' stroke-width='.95' stroke-opacity='.68' fill='none'/%3E%3Cpath d='M20.5 41.5C21.5 34 25 29 31 25.5' stroke='%23c8a252' stroke-width='.7' stroke-opacity='.48' fill='none'/%3E%3Cpath d='M5.5 5.5C12 6.5 17 11.5 18 18 11.5 17 6.5 12 5.5 5.5Z' fill='%23234a35' stroke='%23eed28e' stroke-width='1.05'/%3E%3Cpath d='M7.5 7.5L14.8 14.8' stroke='%23eed28e' stroke-width='.55' stroke-opacity='.62'/%3E%3Cpath d='M16 6.2C21.5 3.6 28 3.8 34 6.6' stroke='%23eed28e' stroke-width='.75' stroke-opacity='.6' fill='none'/%3E%3Cpath d='M6.2 16C3.6 21.5 3.8 28 6.6 34' stroke='%23eed28e' stroke-width='.75' stroke-opacity='.6' fill='none'/%3E%3Ccircle cx='32.5' cy='15.2' r='1.3' fill='%23eed28e' fill-opacity='.8'/%3E%3C/g%3E%3Cg id='h'%3E%3Cline x1='60' y1='10' x2='260' y2='10' stroke='%23c8a252' stroke-width='1.65' stroke-opacity='.9'/%3E%3Cline x1='60' y1='8.5' x2='260' y2='8.5' stroke='%23eed28e' stroke-width='.6' stroke-opacity='.46'/%3E%3Cline x1='60' y1='20.5' x2='260' y2='20.5' stroke='%23937230' stroke-width='1.0' stroke-opacity='.72'/%3E%3Cpath d='M60 15.2C84 15.2 92 5.2 118 5.2 144 5.2 152 24.4 178 24.4 204 24.4 214 5.2 234 5.2 247 5.2 252 15.2 260 15.2' stroke='%23eed28e' stroke-width='1.4' fill='none'/%3E%3Cpath d='M60 15.2C84 15.2 92 24.4 118 24.4 144 24.4 152 5.2 178 5.2 204 5.2 214 24.4 234 24.4 247 24.4 252 15.2 260 15.2' stroke='%23c8a252' stroke-width='1.05' stroke-opacity='.82' fill='none'/%3E%3Cpath d='M98 6.4C108 3.2 128 3.2 138 6.4' stroke='%23eed28e' stroke-width='.7' stroke-opacity='.55' fill='none'/%3E%3Cpath d='M158 23.2C168 26.6 188 26.6 198 23.2' stroke='%23eed28e' stroke-width='.7' stroke-opacity='.55' fill='none'/%3E%3Cpath d='M111 15.2Q118 11.8 125 15.2Q118 18.6 111 15.2Z' fill='%2318281e' stroke='%23eed28e' stroke-width='.9' stroke-opacity='.82'/%3E%3Cpath d='M171 15.2Q178 11.8 185 15.2Q178 18.6 171 15.2Z' fill='%2318281e' stroke='%23eed28e' stroke-width='.9' stroke-opacity='.82'/%3E%3Ccircle cx='148' cy='15.2' r='1.2' fill='%23eed28e' fill-opacity='.75'/%3E%3Ccircle cx='234' cy='15.2' r='1.1' fill='%23eed28e' fill-opacity='.68'/%3E%3Ccircle cx='60' cy='15.2' r='1.5' fill='%23eed28e' fill-opacity='.88'/%3E%3Ccircle cx='260' cy='15.2' r='1.5' fill='%23eed28e' fill-opacity='.88'/%3E%3C/g%3E%3Cg id='v'%3E%3Cline x1='10' y1='44' x2='10' y2='76' stroke='%23c8a252' stroke-width='1.65' stroke-opacity='.9'/%3E%3Cline x1='8.5' y1='44' x2='8.5' y2='76' stroke='%23eed28e' stroke-width='.6' stroke-opacity='.46'/%3E%3Cline x1='20.5' y1='44' x2='20.5' y2='76' stroke='%23937230' stroke-width='1.0' stroke-opacity='.72'/%3E%3Cpath d='M15.2 44C15.2 51 8 53 8 60 8 67 15.2 69 15.2 76' stroke='%23eed28e' stroke-width='1.3' fill='none'/%3E%3Cpath d='M15.2 44C15.2 51 22.4 53 22.4 60 22.4 67 15.2 69 15.2 76' stroke='%23c8a252' stroke-width='1.0' stroke-opacity='.82' fill='none'/%3E%3Ccircle cx='15.2' cy='60' r='1.35' fill='%23eed28e' fill-opacity='.76'/%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23c' xlink:href='%23c'/%3E%3Cuse href='%23c' xlink:href='%23c' transform='translate(320 0) scale(-1 1)'/%3E%3Cuse href='%23c' xlink:href='%23c' transform='translate(0 120) scale(1 -1)'/%3E%3Cuse href='%23c' xlink:href='%23c' transform='translate(320 120) scale(-1 -1)'/%3E%3Cuse href='%23h' xlink:href='%23h'/%3E%3Cuse href='%23h' xlink:href='%23h' transform='translate(0 120) scale(1 -1)'/%3E%3Cuse href='%23v' xlink:href='%23v'/%3E%3Cuse href='%23v' xlink:href='%23v' transform='translate(320 0) scale(-1 1)'/%3E%3C/svg%3E");
     --esc-uni-mucha-clasp: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' width='260' height='28' viewBox='0 0 260 28' stroke-linecap='round' stroke-linejoin='round'%3E%3Cdefs%3E%3Cg id='k'%3E%3Cpath d='M58 14C80 14 96 10.5 120 10.5H130V22H118C94 22 76 18.5 58 17.5Z' fill='%2318281e' stroke='none'/%3E%3Cpath d='M8 14C34 14 54 14 76 14 94 14 103 4.2 118 4.2 124 4.2 127.5 8 130 14' stroke='%23f0d694' stroke-width='1.5' fill='none'/%3E%3Cpath d='M26 14C48 14 66 20 86 20 103 20 109 9.2 121 9.2 125.5 9.2 128 11.4 130 14' stroke='%23c8a252' stroke-width='1.15' fill='none'/%3E%3Cpath d='M46 14C66 14 78 7.5 96 7.5 110 7.5 115 21.8 125 21.8 127.8 21.8 129 19 130 16' stroke='%238e6e2e' stroke-width='1.05' stroke-opacity='.88' fill='none'/%3E%3Cpath d='M74 11C88 4.8 103 1.8 119 2' stroke='%23f0d694' stroke-width='.68' stroke-opacity='.58' fill='none'/%3E%3Cpath d='M86 21.8C97 24.4 110 24.8 121 23' stroke='%23c8a252' stroke-width='.62' stroke-opacity='.5' fill='none'/%3E%3Ccircle cx='88' cy='14' r='1.25' fill='%23f0d694' fill-opacity='.8'/%3E%3Ccircle cx='58' cy='14' r='1.05' fill='%23f0d694' fill-opacity='.68'/%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23k' xlink:href='%23k'/%3E%3Cuse href='%23k' xlink:href='%23k' transform='translate(260 0) scale(-1 1)'/%3E%3Cpath d='M120 14Q130 9 140 14Q130 19 120 14Z' fill='%23234a35' stroke='%23f0d694' stroke-width='1.2'/%3E%3Ccircle cx='130' cy='14' r='1.35' fill='%23f0d694' fill-opacity='.94'/%3E%3C/svg%3E");
     --esc-uni-card-border: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' width='200' height='200' viewBox='0 0 200 200' stroke-linecap='round' stroke-linejoin='round'%3E%3Cdefs%3E%3Cg id='c'%3E%3Cpath d='M48 8H24C14 8 8 14 8 24V48' stroke='%238a6b2f' stroke-width='1.35' stroke-opacity='.72' fill='none'/%3E%3Cpath d='M48 16.5H28C20 16.5 16.5 20 16.5 28V48' stroke='%23a38344' stroke-width='.85' stroke-opacity='.48' fill='none'/%3E%3Cpath d='M48 12.2C39 12.2 35 5.5 25 5.5 14.5 5.5 12.2 12.2 12.2 22 12.2 31 17 37 12.2 48' stroke='%237b5f29' stroke-width='1.05' stroke-opacity='.64' fill='none'/%3E%3Cpath d='M48 12.2C39 12.2 35 19 25 19 19 19 14.5 14.5 10 10 6.5 15 5.5 21 5.5 28 5.5 36 9 40 12.2 48' stroke='%23a38344' stroke-width='.85' stroke-opacity='.54' fill='none'/%3E%3Cpath d='M4.5 4.5C9.5 5.5 13.5 9.5 14.5 14.5 9.5 13.5 5.5 9.5 4.5 4.5Z' fill='none' stroke='%238a6b2f' stroke-width='.95' stroke-opacity='.66'/%3E%3Cpath d='M35 16.5C28 17.5 23 21 20.5 26.5 19 29.8 21.5 32 24 30.8' stroke='%23a38344' stroke-width='.75' stroke-opacity='.46' fill='none'/%3E%3Ccircle cx='25' cy='12.2' r='1' fill='%238a6b2f' fill-opacity='.52'/%3E%3C/g%3E%3Cg id='h'%3E%3Cline x1='48' y1='8' x2='152' y2='8' stroke='%238a6b2f' stroke-width='1.25' stroke-opacity='.65'/%3E%3Cline x1='48' y1='16.5' x2='152' y2='16.5' stroke='%23a38344' stroke-width='.75' stroke-opacity='.4'/%3E%3Cpath d='M48 12.2C62 12.2 66 5.8 82 5.8 98 5.8 102 18.6 118 18.6 134 18.6 138 12.2 152 12.2' stroke='%237b5f29' stroke-width='.95' stroke-opacity='.56' fill='none'/%3E%3Cpath d='M48 12.2C62 12.2 66 18.6 82 18.6 98 18.6 102 5.8 118 5.8 134 5.8 138 12.2 152 12.2' stroke='%23a38344' stroke-width='.75' stroke-opacity='.42' fill='none'/%3E%3Ccircle cx='100' cy='12.2' r='.95' fill='%238a6b2f' fill-opacity='.48'/%3E%3Ccircle cx='48' cy='12.2' r='1.15' fill='%238a6b2f' fill-opacity='.52'/%3E%3Ccircle cx='152' cy='12.2' r='1.15' fill='%238a6b2f' fill-opacity='.52'/%3E%3C/g%3E%3Cg id='v'%3E%3Cline x1='8' y1='48' x2='8' y2='152' stroke='%238a6b2f' stroke-width='1.25' stroke-opacity='.65'/%3E%3Cline x1='16.5' y1='48' x2='16.5' y2='152' stroke='%23a38344' stroke-width='.75' stroke-opacity='.4'/%3E%3Cpath d='M12.2 48C12.2 62 5.8 66 5.8 82 5.8 98 18.6 102 18.6 118 18.6 134 12.2 138 12.2 152' stroke='%237b5f29' stroke-width='.95' stroke-opacity='.56' fill='none'/%3E%3Cpath d='M12.2 48C12.2 62 18.6 66 18.6 82 18.6 98 5.8 102 5.8 118 5.8 134 12.2 138 12.2 152' stroke='%23a38344' stroke-width='.75' stroke-opacity='.42' fill='none'/%3E%3Ccircle cx='12.2' cy='100' r='.95' fill='%238a6b2f' fill-opacity='.48'/%3E%3Ccircle cx='12.2' cy='48' r='1.15' fill='%238a6b2f' fill-opacity='.52'/%3E%3Ccircle cx='12.2' cy='152' r='1.15' fill='%238a6b2f' fill-opacity='.52'/%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23c' xlink:href='%23c'/%3E%3Cuse href='%23c' xlink:href='%23c' transform='translate(200 0) scale(-1 1)'/%3E%3Cuse href='%23c' xlink:href='%23c' transform='translate(0 200) scale(1 -1)'/%3E%3Cuse href='%23c' xlink:href='%23c' transform='translate(200 200) scale(-1 -1)'/%3E%3Cuse href='%23h' xlink:href='%23h'/%3E%3Cuse href='%23h' xlink:href='%23h' transform='translate(0 200) scale(1 -1)'/%3E%3Cuse href='%23v' xlink:href='%23v'/%3E%3Cuse href='%23v' xlink:href='%23v' transform='translate(200 0) scale(-1 1)'/%3E%3C/svg%3E");
   }
+  body[data-theme="escuro"],
   body[data-theme="escuro"] #story-screen {
     --esc-uni-mucha-clasp: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' width='260' height='28' viewBox='0 0 260 28' stroke-linecap='round' stroke-linejoin='round'%3E%3Cdefs%3E%3Cg id='k'%3E%3Cpath d='M58 14C80 14 96 10.5 120 10.5H130V22H118C94 22 76 18.5 58 17.5Z' fill='%23101b14' stroke='none'/%3E%3Cpath d='M8 14C34 14 54 14 76 14 94 14 103 4.2 118 4.2 124 4.2 127.5 8 130 14' stroke='%23f2d998' stroke-width='1.5' fill='none'/%3E%3Cpath d='M26 14C48 14 66 20 86 20 103 20 109 9.2 121 9.2 125.5 9.2 128 11.4 130 14' stroke='%23cfa95c' stroke-width='1.15' fill='none'/%3E%3Cpath d='M46 14C66 14 78 7.5 96 7.5 110 7.5 115 21.8 125 21.8 127.8 21.8 129 19 130 16' stroke='%23937230' stroke-width='1.05' stroke-opacity='.88' fill='none'/%3E%3Cpath d='M74 11C88 4.8 103 1.8 119 2' stroke='%23f2d998' stroke-width='.68' stroke-opacity='.58' fill='none'/%3E%3Cpath d='M86 21.8C97 24.4 110 24.8 121 23' stroke='%23cfa95c' stroke-width='.62' stroke-opacity='.5' fill='none'/%3E%3Ccircle cx='88' cy='14' r='1.25' fill='%23f2d998' fill-opacity='.8'/%3E%3Ccircle cx='58' cy='14' r='1.05' fill='%23f2d998' fill-opacity='.68'/%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23k' xlink:href='%23k'/%3E%3Cuse href='%23k' xlink:href='%23k' transform='translate(260 0) scale(-1 1)'/%3E%3Cpath d='M120 14Q130 9 140 14Q130 19 120 14Z' fill='%23234a35' stroke='%23f2d998' stroke-width='1.2'/%3E%3Ccircle cx='130' cy='14' r='1.35' fill='%23f2d998' fill-opacity='.94'/%3E%3C/svg%3E");
     --esc-uni-card-border: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' width='200' height='200' viewBox='0 0 200 200' stroke-linecap='round' stroke-linejoin='round'%3E%3Cdefs%3E%3Cg id='c'%3E%3Cpath d='M48 8H24C14 8 8 14 8 24V48' stroke='%23cfa95c' stroke-width='1.35' stroke-opacity='.72' fill='none'/%3E%3Cpath d='M48 16.5H28C20 16.5 16.5 20 16.5 28V48' stroke='%23a68542' stroke-width='.85' stroke-opacity='.48' fill='none'/%3E%3Cpath d='M48 12.2C39 12.2 35 5.5 25 5.5 14.5 5.5 12.2 12.2 12.2 22 12.2 31 17 37 12.2 48' stroke='%23e3c47d' stroke-width='1.05' stroke-opacity='.64' fill='none'/%3E%3Cpath d='M48 12.2C39 12.2 35 19 25 19 19 19 14.5 14.5 10 10 6.5 15 5.5 21 5.5 28 5.5 36 9 40 12.2 48' stroke='%23a68542' stroke-width='.85' stroke-opacity='.54' fill='none'/%3E%3Cpath d='M4.5 4.5C9.5 5.5 13.5 9.5 14.5 14.5 9.5 13.5 5.5 9.5 4.5 4.5Z' fill='none' stroke='%23cfa95c' stroke-width='.95' stroke-opacity='.66'/%3E%3Cpath d='M35 16.5C28 17.5 23 21 20.5 26.5 19 29.8 21.5 32 24 30.8' stroke='%23a68542' stroke-width='.75' stroke-opacity='.46' fill='none'/%3E%3Ccircle cx='25' cy='12.2' r='1' fill='%23cfa95c' fill-opacity='.52'/%3E%3C/g%3E%3Cg id='h'%3E%3Cline x1='48' y1='8' x2='152' y2='8' stroke='%23cfa95c' stroke-width='1.25' stroke-opacity='.65'/%3E%3Cline x1='48' y1='16.5' x2='152' y2='16.5' stroke='%23a68542' stroke-width='.75' stroke-opacity='.4'/%3E%3Cpath d='M48 12.2C62 12.2 66 5.8 82 5.8 98 5.8 102 18.6 118 18.6 134 18.6 138 12.2 152 12.2' stroke='%23e3c47d' stroke-width='.95' stroke-opacity='.56' fill='none'/%3E%3Cpath d='M48 12.2C62 12.2 66 18.6 82 18.6 98 18.6 102 5.8 118 5.8 134 5.8 138 12.2 152 12.2' stroke='%23a68542' stroke-width='.75' stroke-opacity='.42' fill='none'/%3E%3Ccircle cx='100' cy='12.2' r='.95' fill='%23cfa95c' fill-opacity='.48'/%3E%3Ccircle cx='48' cy='12.2' r='1.15' fill='%23cfa95c' fill-opacity='.52'/%3E%3Ccircle cx='152' cy='12.2' r='1.15' fill='%23cfa95c' fill-opacity='.52'/%3E%3C/g%3E%3Cg id='v'%3E%3Cline x1='8' y1='48' x2='8' y2='152' stroke='%23cfa95c' stroke-width='1.25' stroke-opacity='.65'/%3E%3Cline x1='16.5' y1='48' x2='16.5' y2='152' stroke='%23a68542' stroke-width='.75' stroke-opacity='.4'/%3E%3Cpath d='M12.2 48C12.2 62 5.8 66 5.8 82 5.8 98 18.6 102 18.6 118 18.6 134 12.2 138 12.2 152' stroke='%23e3c47d' stroke-width='.95' stroke-opacity='.56' fill='none'/%3E%3Cpath d='M12.2 48C12.2 62 18.6 66 18.6 82 18.6 98 5.8 102 5.8 118 5.8 134 12.2 138 12.2 152' stroke='%23a68542' stroke-width='.75' stroke-opacity='.42' fill='none'/%3E%3Ccircle cx='12.2' cy='100' r='.95' fill='%23cfa95c' fill-opacity='.48'/%3E%3Ccircle cx='12.2' cy='48' r='1.15' fill='%23cfa95c' fill-opacity='.52'/%3E%3Ccircle cx='12.2' cy='152' r='1.15' fill='%23cfa95c' fill-opacity='.52'/%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23c' xlink:href='%23c'/%3E%3Cuse href='%23c' xlink:href='%23c' transform='translate(200 0) scale(-1 1)'/%3E%3Cuse href='%23c' xlink:href='%23c' transform='translate(0 200) scale(1 -1)'/%3E%3Cuse href='%23c' xlink:href='%23c' transform='translate(200 200) scale(-1 -1)'/%3E%3Cuse href='%23h' xlink:href='%23h'/%3E%3Cuse href='%23h' xlink:href='%23h' transform='translate(0 200) scale(1 -1)'/%3E%3Cuse href='%23v' xlink:href='%23v'/%3E%3Cuse href='%23v' xlink:href='%23v' transform='translate(200 0) scale(-1 1)'/%3E%3C/svg%3E");
   }
 
-  /* Banner do Universo: sem linhas geométricas óbvias no fundo; veludo musgo fosco + moldura Mucha contínua */
-  #story-screen .finish-heading {
+  /* Banners largos do Universo e Quadro de giz: veludo musgo fosco + moldura Mucha contínua */
+  #story-screen .finish-heading,
+  #chalkboard .chalk-heading {
     position: relative;
     overflow: visible !important;
     margin-top: 10px !important;
-    padding: 20px 30px !important;
+    padding: 18px 28px !important;
     border-radius: 6px !important;
     border: 14px solid transparent !important;
     border-width: 14px 20px !important;
@@ -15133,7 +15342,9 @@ body[data-theme="escuro"] #ptbr-dashboard .ptbr-syntax-term[aria-pressed="true"]
   }
   /* Nós simétricos entrelaçados coaxiais às bordas superior e inferior (sem bola solta) */
   #story-screen .finish-heading::before,
-  #story-screen .finish-heading::after {
+  #story-screen .finish-heading::after,
+  #chalkboard .chalk-heading::before,
+  #chalkboard .chalk-heading::after {
     content: "" !important;
     position: absolute !important;
     left: 50% !important;
@@ -15148,28 +15359,33 @@ body[data-theme="escuro"] #ptbr-dashboard .ptbr-syntax-term[aria-pressed="true"]
     background-size: contain !important;
     filter: none !important;
   }
-  #story-screen .finish-heading::before {
+  #story-screen .finish-heading::before,
+  #chalkboard .chalk-heading::before {
     top: -22px !important;
     bottom: auto !important;
     transform: translateX(-50%) !important;
   }
-  #story-screen .finish-heading::after {
+  #story-screen .finish-heading::after,
+  #chalkboard .chalk-heading::after {
     top: auto !important;
     bottom: -22px !important;
     transform: translateX(-50%) scaleY(-1) !important;
   }
-  #story-screen .finish-heading > div,
-  #story-screen #story-close {
+  #story-screen .finish-heading > *,
+  #chalkboard .chalk-heading > * {
     position: relative;
     z-index: 2;
   }
-  #story-screen #story-close {
+  #story-screen #story-close,
+  #chalkboard #chalk-close {
     border-radius: 3px !important;
     padding: 7px 14px !important;
     border: 1px solid rgba(232, 198, 120, 0.52) !important;
     box-shadow: inset 0 0 0 2px rgba(24, 40, 30, 0.72), inset 0 0 0 3px rgba(200, 162, 82, 0.24) !important;
   }
-  body[data-theme="escuro"] #story-screen .finish-heading {
+  body[data-theme="escuro"] #story-screen .finish-heading,
+  body[data-theme="escuro"] #chalkboard .chalk-heading,
+  body[data-theme="escuro"] #esc-cartorio-overlay .cart-head {
     background-color: #101b14 !important;
     box-shadow:
       0 8px 26px rgba(0, 0, 0, 0.42),
@@ -15317,32 +15533,463 @@ body[data-theme="escuro"] #ptbr-dashboard .ptbr-syntax-term[aria-pressed="true"]
     border-top-color: rgba(207, 169, 92, 0.26) !important;
   }
 
-  /* Controles internos unificados em toda a Oficina (Gavetas, Ajustes, Utilidades, Quadro) */
+  /* Controles internos, Calendário, Pomodoro, Cartório, Ajustes e seletores de arquivo (zero botão escapando!) */
+  #esc-cartorio-overlay .cart-cert {
+    border: 12px solid transparent !important;
+    border-image-source: var(--esc-uni-card-border) !important;
+    border-image-slice: 48 48 48 48 !important;
+    border-image-width: 22px !important;
+    border-image-outset: 1px !important;
+    border-image-repeat: round !important;
+    border-radius: 4px !important;
+  }
+  #esc-cartorio-overlay .cart-mini-btn,
+  #esc-cartorio-overlay .cart-file-btn {
+    background-color: #acc0a0 !important;
+    color: #142419 !important;
+    border: 1px solid rgba(122, 92, 34, 0.48) !important;
+    border-radius: 5px !important;
+    transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+  }
+  #esc-cartorio-overlay .cart-mini-btn:hover,
+  #esc-cartorio-overlay .cart-file-btn:hover {
+    background-color: #18281e !important;
+    color: #f2e8cf !important;
+    border-color: #c8a252 !important;
+  }
+  #esc-cartorio-overlay .cart-dropzone {
+    background-color: #b7c7ac !important;
+    border: 1.5px dashed rgba(122, 92, 34, 0.56) !important;
+    color: #15251a !important;
+  }
+  #esc-cartorio-overlay .cart-doc-row {
+    background-color: #c3d1b9 !important;
+    border-color: rgba(122, 92, 34, 0.34) !important;
+  }
+  #esc-cartorio-overlay .cart-paste-box {
+    background-color: #c3d1b9 !important;
+    color: #132117 !important;
+    border: 1px solid rgba(122, 92, 34, 0.46) !important;
+  }
+
+  /* Calendário e Pomodoro (#utilidades): 100% Reino Verde Musgo + responsivo + input[type=file] oculto */
+  #utilidades .calendar-nav {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 6px !important;
+    margin-bottom: 10px !important;
+  }
+  #utilidades .calendar-nav h3 {
+    margin: 0 !important;
+    font-family: var(--esc-font-serif, 'Noto Serif', Georgia, serif) !important;
+    color: #132117 !important;
+    text-align: center;
+    flex: 1 1 auto;
+  }
+  #utilidades .calendar-nav button,
+  #utilidades #calendar-today,
+  #utilidades .calendar-months button,
+  #utilidades #calendar-export,
+  #utilidades label[for="calendar-import"],
+  #utilidades .utility-actions button,
+  #utilidades #calculator-keys button {
+    background-color: #acc0a0 !important;
+    color: #142419 !important;
+    border: 1px solid rgba(122, 92, 34, 0.46) !important;
+    border-radius: 5px !important;
+    transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+  }
+  #utilidades .calendar-nav button:hover,
+  #utilidades #calendar-today:hover,
+  #utilidades .calendar-months button:hover,
+  #utilidades #calendar-export:hover,
+  #utilidades label[for="calendar-import"]:hover,
+  #utilidades .utility-actions button:hover,
+  #utilidades #calculator-keys button:hover {
+    background-color: #18281e !important;
+    color: #f2e8cf !important;
+    border-color: #c8a252 !important;
+  }
+  #utilidades .calendar-months {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 4px !important;
+    margin: 8px 0 12px !important;
+  }
+  #utilidades .calendar-months button {
+    padding: 4px 8px !important;
+    min-height: 30px !important;
+    font-size: 12px !important;
+  }
+  #utilidades .calendar-months button[aria-pressed="true"] {
+    background-color: #18281e !important;
+    color: #f2e8cf !important;
+    border-color: #c8a252 !important;
+  }
+  #utilidades .calendar-table {
+    border-radius: 8px !important;
+    overflow: hidden;
+    border-collapse: separate !important;
+    border-spacing: 0;
+  }
+  #utilidades .calendar-table th {
+    color: #4d3b19 !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.04em;
+    border-bottom: 1px solid rgba(122, 92, 34, 0.28) !important;
+  }
+  #utilidades .calendar-table button {
+    background-color: transparent !important;
+    color: #132117 !important;
+    border: 1px solid transparent !important;
+    border-radius: 4px !important;
+  }
+  #utilidades .calendar-table button:hover {
+    background-color: rgba(24, 40, 30, 0.14) !important;
+    border-color: rgba(122, 92, 34, 0.36) !important;
+  }
+  #utilidades .calendar-table button[aria-current="date"] {
+    border-color: #96722e !important;
+    font-weight: 700 !important;
+  }
+  #utilidades .calendar-table button[aria-pressed="true"] {
+    background-color: #18281e !important;
+    color: #f2e8cf !important;
+    border-color: #c8a252 !important;
+  }
+  #utilidades #calendar-day-heading {
+    border-top: 1px solid rgba(122, 92, 34, 0.34) !important;
+    color: #132117 !important;
+    font-family: var(--esc-font-serif, 'Noto Serif', Georgia, serif) !important;
+  }
+  #utilidades .calendar-item {
+    border-bottom-color: rgba(122, 92, 34, 0.28) !important;
+  }
+  #utilidades .calendar-document {
+    background-color: #b7c7ac !important;
+    border: 1px solid rgba(122, 92, 34, 0.36) !important;
+    border-left: 3px solid #8c6a2b !important;
+    border-radius: 5px !important;
+    padding: 8px 12px !important;
+    color: #132117 !important;
+  }
+  #utilidades #calendar-form {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: 8px !important;
+    margin: 12px 0 !important;
+    padding: 12px !important;
+    background-color: #b7c7ac !important;
+    border: 1px solid rgba(122, 92, 34, 0.38) !important;
+    border-radius: 8px !important;
+  }
+  #utilidades #calendar-form > label[for="calendar-text"] {
+    flex: 1 0 100%;
+    font-weight: 600;
+    font-size: 12.5px;
+    color: #182a1e;
+  }
+  #utilidades #calendar-text {
+    flex: 1 1 180px !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+  }
+  #utilidades #calendar-kind {
+    flex: 0 0 auto !important;
+    margin: 0 !important;
+    min-height: 38px !important;
+    background-color: #c2d0b8 !important;
+    color: #132117 !important;
+    border: 1px solid rgba(122, 92, 34, 0.44) !important;
+    border-radius: 5px !important;
+  }
+  #utilidades #calendar-form button[type="submit"],
+  #utilidades #pomodoro-start {
+    background-color: #18281e !important;
+    color: #f2ebd8 !important;
+    border: 1px solid #b58c3e !important;
+    border-radius: 5px !important;
+    margin: 0 !important;
+    min-height: 38px !important;
+    padding: 6px 14px !important;
+  }
+  #utilidades #calendar-form button[type="submit"]:hover,
+  #utilidades #pomodoro-start:hover {
+    background-color: #264030 !important;
+    border-color: #e8c678 !important;
+  }
+  /* Botões de exportar/importar calendário lado a lado, sem input[type=file] nativo aparecendo */
+  #utilidades #calendar-export,
+  #utilidades label[for="calendar-import"] {
+    position: relative;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-height: 38px !important;
+    padding: 7px 13px !important;
+    margin: 6px 8px 6px 0 !important;
+    font: 600 13px/1.25 var(--esc-font-ui, Arial, Helvetica, sans-serif) !important;
+    cursor: pointer !important;
+    vertical-align: middle;
+  }
+  #utilidades label[for="calendar-import"]:focus-within,
+  #mesa .file-label:focus-within,
+  #chalkboard .chalk-upload:focus-within {
+    outline: 2px solid #8c6a2b !important;
+    outline-offset: 2px !important;
+  }
+  #utilidades #calendar-import,
+  #mesa #import-file,
+  #chalkboard #chalk-import {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    padding: 0 !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip: rect(0, 0, 0, 0) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+    opacity: 0 !important;
+  }
+  #utilidades .utility-clock {
+    background-color: #b7c7ac !important;
+    border: 1px solid rgba(122, 92, 34, 0.42) !important;
+    border-radius: 8px !important;
+    color: #132117 !important;
+  }
+
+  /* Todos os botões, labels de arquivo e controles de Ajustes (#mesa) e Quadro de giz (#chalkboard) */
+  #mesa .setting-row > button,
+  #mesa .theme-choice button,
+  #mesa #paste-mode,
+  #mesa #trash-current,
+  #mesa #note-project-save,
+  #mesa #notebook-parent-save,
   #mesa .actions button,
   #mesa .file-label,
-  #utilidades button:not(.close-panel),
+  #mesa #import-copied,
+  #mesa #transfer-box button,
+  #mesa .esc-folder-actions button,
+  #mesa #open-about-from-settings,
   #chalkboard .chalk-tools button,
   #chalkboard .chalk-actions button,
-  #chalkboard .chalk-upload,
-  #esc-cartorio-overlay .cart-btn {
-    border-color: rgba(122, 92, 34, 0.44) !important;
+  #chalkboard .chalk-upload {
+    position: relative;
+    background-color: #acc0a0 !important;
+    color: #142419 !important;
+    border: 1px solid rgba(122, 92, 34, 0.46) !important;
+    border-radius: 5px !important;
+    transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+  }
+  #mesa .setting-row > button:hover,
+  #mesa .theme-choice button:hover,
+  #mesa #paste-mode:hover,
+  #mesa #trash-current:hover,
+  #mesa #note-project-save:hover,
+  #mesa #notebook-parent-save:hover,
+  #mesa .actions button:hover,
+  #mesa .file-label:hover,
+  #mesa #import-copied:hover,
+  #mesa #transfer-box button:hover,
+  #mesa .esc-folder-actions button:hover,
+  #mesa #open-about-from-settings:hover,
+  #chalkboard .chalk-tools button:hover,
+  #chalkboard .chalk-actions button:hover,
+  #chalkboard .chalk-upload:hover {
+    background-color: #18281e !important;
+    color: #f2e8cf !important;
+    border-color: #c8a252 !important;
+  }
+  #mesa button[aria-pressed="true"],
+  #chalkboard .chalk-tools button[aria-pressed="true"] {
+    background-color: #18281e !important;
+    color: #f2e8cf !important;
+    border-color: #c8a252 !important;
+  }
+  #mesa .esc-folder-box {
+    background-color: #c2d0b8 !important;
+    border: 1px solid rgba(122, 92, 34, 0.36) !important;
+    border-radius: 6px !important;
+  }
+  #mesa a {
+    color: #203b28 !important;
+    text-decoration-color: rgba(122, 92, 34, 0.65) !important;
   }
   #mesa input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
   #mesa select,
-  #utilidades input,
-  #lineage-panel input,
-  #story-screen input,
+  #mesa textarea,
+  #utilidades input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+  #utilidades select,
+  #lineage-panel input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+  #story-screen input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
   #story-screen textarea,
   #story-screen select {
     background-color: #c2d0b8 !important;
     color: #132117 !important;
     border: 1px solid rgba(122, 92, 34, 0.44) !important;
+    border-radius: 5px !important;
+  }
+
+  /* Modo Noturno completo para Calculadora, Calendário, Cartório, Ajustes e Quadro */
+  body[data-theme="escuro"] .esc-calculator .esc-calc-head {
+    background-color: #101b14 !important;
+  }
+  body[data-theme="escuro"] .esc-calculator .esc-calc-tabs {
+    border-color: rgba(204, 166, 94, 0.3) !important;
+    background: rgba(8, 16, 11, 0.36) !important;
+  }
+  body[data-theme="escuro"] .esc-calculator .esc-calc-tab {
+    color: #c5d4c6 !important;
+    border-right-color: rgba(204, 166, 94, 0.2) !important;
+  }
+  body[data-theme="escuro"] .esc-calculator .esc-calc-tab[aria-selected="true"] {
+    background: #1f3326 !important;
+    color: #f2e8cf !important;
+    box-shadow: inset 0 -2px 0 #d4af64 !important;
+  }
+  body[data-theme="escuro"] .esc-calculator .esc-calc-field span {
+    color: #c2d2c3 !important;
+  }
+  body[data-theme="escuro"] .esc-calculator .esc-calc-field input,
+  body[data-theme="escuro"] .esc-calculator .esc-calc-result {
+    background: #0f1a13 !important;
+    color: #e2ebe1 !important;
+    border-color: rgba(204, 166, 94, 0.34) !important;
+  }
+  body[data-theme="escuro"] .esc-calculator .esc-calc-result strong {
+    color: #f2e8cf !important;
+  }
+  body[data-theme="escuro"] .esc-calculator .esc-calc-result p {
+    color: #b7c8b8 !important;
+  }
+  body[data-theme="escuro"] .esc-calculator .esc-calc-key,
+  body[data-theme="escuro"] .esc-calculator .esc-filter-chip,
+  body[data-theme="escuro"] .esc-calculator .esc-item-act {
+    background: #1c2d22 !important;
+    color: #dce4da !important;
+    border-color: rgba(204, 166, 94, 0.32) !important;
+  }
+  body[data-theme="escuro"] .esc-calculator .esc-calc-key:hover,
+  body[data-theme="escuro"] .esc-calculator .esc-filter-chip:hover,
+  body[data-theme="escuro"] .esc-calculator .esc-item-act:hover,
+  body[data-theme="escuro"] .esc-calculator .esc-filter-chip[aria-pressed="true"] {
+    background: #2b4434 !important;
+    color: #f4ebd6 !important;
+    border-color: #e3c47d !important;
+  }
+  body[data-theme="escuro"] .esc-calculator .esc-calc-submit {
+    background: #22382a !important;
+    color: #f2ebd8 !important;
+    border-color: #cfa95c !important;
+  }
+  body[data-theme="escuro"] #esc-cartorio-overlay .cart-mini-btn,
+  body[data-theme="escuro"] #esc-cartorio-overlay .cart-file-btn,
+  body[data-theme="escuro"] #utilidades .calendar-nav button,
+  body[data-theme="escuro"] #utilidades #calendar-today,
+  body[data-theme="escuro"] #utilidades .calendar-months button,
+  body[data-theme="escuro"] #utilidades #calendar-export,
+  body[data-theme="escuro"] #utilidades label[for="calendar-import"],
+  body[data-theme="escuro"] #utilidades .utility-actions button,
+  body[data-theme="escuro"] #utilidades #calculator-keys button,
+  body[data-theme="escuro"] #mesa .setting-row > button,
+  body[data-theme="escuro"] #mesa .theme-choice button,
+  body[data-theme="escuro"] #mesa #paste-mode,
+  body[data-theme="escuro"] #mesa #trash-current,
+  body[data-theme="escuro"] #mesa #note-project-save,
+  body[data-theme="escuro"] #mesa #notebook-parent-save,
+  body[data-theme="escuro"] #mesa .actions button,
+  body[data-theme="escuro"] #mesa .file-label,
+  body[data-theme="escuro"] #mesa #import-copied,
+  body[data-theme="escuro"] #mesa #transfer-box button,
+  body[data-theme="escuro"] #mesa .esc-folder-actions button,
+  body[data-theme="escuro"] #mesa #open-about-from-settings,
+  body[data-theme="escuro"] #chalkboard .chalk-tools button,
+  body[data-theme="escuro"] #chalkboard .chalk-actions button,
+  body[data-theme="escuro"] #chalkboard .chalk-upload {
+    background-color: #1f3126 !important;
+    color: #dce4da !important;
+    border-color: rgba(204, 166, 94, 0.34) !important;
+  }
+  body[data-theme="escuro"] #esc-cartorio-overlay .cart-mini-btn:hover,
+  body[data-theme="escuro"] #esc-cartorio-overlay .cart-file-btn:hover,
+  body[data-theme="escuro"] #utilidades .calendar-nav button:hover,
+  body[data-theme="escuro"] #utilidades #calendar-today:hover,
+  body[data-theme="escuro"] #utilidades .calendar-months button:hover,
+  body[data-theme="escuro"] #utilidades #calendar-export:hover,
+  body[data-theme="escuro"] #utilidades label[for="calendar-import"]:hover,
+  body[data-theme="escuro"] #utilidades .utility-actions button:hover,
+  body[data-theme="escuro"] #utilidades #calculator-keys button:hover,
+  body[data-theme="escuro"] #mesa .setting-row > button:hover,
+  body[data-theme="escuro"] #mesa .theme-choice button:hover,
+  body[data-theme="escuro"] #mesa #paste-mode:hover,
+  body[data-theme="escuro"] #mesa #trash-current:hover,
+  body[data-theme="escuro"] #mesa #note-project-save:hover,
+  body[data-theme="escuro"] #mesa #notebook-parent-save:hover,
+  body[data-theme="escuro"] #mesa .actions button:hover,
+  body[data-theme="escuro"] #mesa .file-label:hover,
+  body[data-theme="escuro"] #mesa #import-copied:hover,
+  body[data-theme="escuro"] #mesa #transfer-box button:hover,
+  body[data-theme="escuro"] #mesa .esc-folder-actions button:hover,
+  body[data-theme="escuro"] #mesa #open-about-from-settings:hover,
+  body[data-theme="escuro"] #chalkboard .chalk-tools button:hover,
+  body[data-theme="escuro"] #chalkboard .chalk-actions button:hover,
+  body[data-theme="escuro"] #chalkboard .chalk-upload:hover {
+    background-color: #2b4434 !important;
+    color: #f4ebd6 !important;
+    border-color: #e3c47d !important;
+  }
+  body[data-theme="escuro"] #utilidades .calendar-months button[aria-pressed="true"],
+  body[data-theme="escuro"] #utilidades .calendar-table button[aria-pressed="true"],
+  body[data-theme="escuro"] #mesa button[aria-pressed="true"],
+  body[data-theme="escuro"] #chalkboard .chalk-tools button[aria-pressed="true"] {
+    background-color: #2b4434 !important;
+    color: #f2e8cf !important;
+    border-color: #e3c47d !important;
+  }
+  body[data-theme="escuro"] #utilidades .calendar-nav h3,
+  body[data-theme="escuro"] #utilidades #calendar-day-heading,
+  body[data-theme="escuro"] #utilidades .utility-clock {
+    color: #f0e4c6 !important;
+  }
+  body[data-theme="escuro"] #utilidades .calendar-table,
+  body[data-theme="escuro"] #utilidades #calendar-form,
+  body[data-theme="escuro"] #utilidades .calendar-document,
+  body[data-theme="escuro"] #utilidades .utility-clock,
+  body[data-theme="escuro"] #esc-cartorio-overlay .cart-dropzone,
+  body[data-theme="escuro"] #mesa .esc-folder-box {
+    background-color: #1b2b20 !important;
+    border-color: rgba(204, 166, 94, 0.3) !important;
+    color: #dce4da !important;
+  }
+  body[data-theme="escuro"] #utilidades .calendar-table th {
+    color: #d6b979 !important;
+    border-bottom-color: rgba(204, 166, 94, 0.24) !important;
+  }
+  body[data-theme="escuro"] #utilidades .calendar-table button {
+    color: #dce4da !important;
+  }
+  body[data-theme="escuro"] #utilidades #calendar-form > label[for="calendar-text"] {
+    color: #e5d8b8 !important;
+  }
+  body[data-theme="escuro"] #esc-cartorio-overlay .cart-doc-row,
+  body[data-theme="escuro"] #esc-cartorio-overlay .cart-paste-box {
+    background-color: #142119 !important;
+    border-color: rgba(204, 166, 94, 0.28) !important;
+    color: #dce4da !important;
+  }
+  body[data-theme="escuro"] #mesa a {
+    color: #e2c580 !important;
   }
   body[data-theme="escuro"] #mesa input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
   body[data-theme="escuro"] #mesa select,
-  body[data-theme="escuro"] #utilidades input,
-  body[data-theme="escuro"] #lineage-panel input,
-  body[data-theme="escuro"] #story-screen input,
+  body[data-theme="escuro"] #mesa textarea,
+  body[data-theme="escuro"] #utilidades input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+  body[data-theme="escuro"] #utilidades select,
+  body[data-theme="escuro"] #lineage-panel input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+  body[data-theme="escuro"] #story-screen input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
   body[data-theme="escuro"] #story-screen textarea,
   body[data-theme="escuro"] #story-screen select {
     background-color: #111c15 !important;
