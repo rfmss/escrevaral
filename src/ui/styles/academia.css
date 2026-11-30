@@ -260,23 +260,24 @@
     text-shadow: 0 2px 10px rgba(10, 4, 1, 0.96), 0 1px 2px rgba(0, 0, 0, 0.92);
   }
 
-  /* Legendinha discreta da arquitetura literária brasileira na base do Hero */
+  /* Legendinha discreta da arquitetura literária brasileira na base do Hero (sem caixa/borda) */
   #esc-academy-overlay .esc-academy-place-caption {
     position: relative;
     z-index: 4;
     display: inline-block;
     max-width: 94%;
-    margin: 2px auto 0;
-    padding: 5px 14px;
-    border-radius: 99px;
-    background: rgba(20, 10, 5, 0.78);
-    border: 1px solid rgba(235, 194, 114, 0.42);
-    color: #ead9ba;
-    font: 400 11px/1.38 var(--esc-font-ui, Arial, Helvetica, sans-serif);
-    letter-spacing: 0.01em;
+    margin: 4px auto 0;
+    padding: 0;
+    border-radius: 0;
+    background: transparent;
+    border: none;
+    color: rgba(242, 230, 206, 0.92);
+    font: 400 11.5px/1.4 var(--esc-font-ui, Arial, Helvetica, sans-serif);
+    letter-spacing: 0.015em;
+    text-shadow: 0 1px 3px rgba(10, 5, 2, 0.96), 0 2px 10px rgba(8, 4, 1, 0.84);
   }
   #esc-academy-overlay .esc-academy-place-caption strong {
-    color: #f3cf86;
+    color: #f5d896;
     font-weight: 700;
   }
 

@@ -107,10 +107,114 @@
     return wrap;
   }
 
+  /* Parallax leve do cartão postal da Estante (scroll de cadernos + micro-movimento de mouse).
+   * 100% ES5, respeita prefers-reduced-motion e hiberna o rAF quando está em repouso. */
+  function initEstanteParallax() {
+    if (typeof document === 'undefined' || !document.getElementById) { return; }
+    var gabinete = document.getElementById('gabinete');
+    if (!gabinete || gabinete.getAttribute('data-parallax-ready') === '1') { return; }
+    var bg = gabinete.querySelector('.esc-cafe-stage-bg');
+    var branchTl = gabinete.querySelector('.esc-cafe-branch-tl');
+    var branchBl = gabinete.querySelector('.esc-cafe-branch-bl');
+    var list = document.getElementById('notebook-list');
+    if (!bg && !branchTl && !branchBl) { return; }
+    if (typeof window !== 'undefined' && window.matchMedia) {
+      try {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { return; }
+      } catch (e) {}
+    }
+    gabinete.setAttribute('data-parallax-ready', '1');
+
+    var targetMx = 0, targetMy = 0, curMx = 0, curMy = 0;
+    var targetScroll = 0, curScroll = 0;
+    var rafId = 0;
+
+    function clamp(v, lo, hi) {
+      return v < lo ? lo : (v > hi ? hi : v);
+    }
+
+    function applyTransforms() {
+      var bgX = (-curMx * 6).toFixed(2);
+      var bgY = (-curMy * 4 - clamp(curScroll * 0.07, 0, 22)).toFixed(2);
+      if (bg) {
+        bg.style.transform = 'translate3d(' + bgX + 'px,' + bgY + 'px,0)';
+      }
+      var tlX = (curMx * 13).toFixed(2);
+      var tlY = (curMy * 8 - clamp(curScroll * 0.24, 0, 44)).toFixed(2);
+      if (branchTl) {
+        branchTl.style.transform = 'translate3d(' + tlX + 'px,' + tlY + 'px,0)';
+      }
+      var blX = (curMx * 10).toFixed(2);
+      var blY = (curMy * 6 - clamp(curScroll * 0.16, 0, 32)).toFixed(2);
+      if (branchBl) {
+        branchBl.style.transform = 'translate3d(' + blX + 'px,' + blY + 'px,0)';
+      }
+    }
+
+    function tick() {
+      rafId = 0;
+      curMx += (targetMx - curMx) * 0.1;
+      curMy += (targetMy - curMy) * 0.1;
+      curScroll += (targetScroll - curScroll) * 0.16;
+      applyTransforms();
+      if (
+        Math.abs(targetMx - curMx) > 0.002 ||
+        Math.abs(targetMy - curMy) > 0.002 ||
+        Math.abs(targetScroll - curScroll) > 0.2
+      ) {
+        rafId = root.requestAnimationFrame ? root.requestAnimationFrame(tick) : 0;
+      }
+    }
+
+    function wake() {
+      if (!rafId && root.requestAnimationFrame) {
+        rafId = root.requestAnimationFrame(tick);
+      } else if (!root.requestAnimationFrame) {
+        curMx = targetMx;
+        curMy = targetMy;
+        curScroll = targetScroll;
+        applyTransforms();
+      }
+    }
+
+    if (list && list.addEventListener) {
+      list.addEventListener('scroll', function () {
+        targetScroll = list.scrollTop || 0;
+        wake();
+      }, { passive: true });
+    }
+
+    if (gabinete.addEventListener) {
+      gabinete.addEventListener('mousemove', function (ev) {
+        if (document.body && document.body.getAttribute('data-view') !== 'gabinete') { return; }
+        var rect = gabinete.getBoundingClientRect();
+        if (!rect || !rect.width || !rect.height) { return; }
+        targetMx = clamp(((ev.clientX - rect.left) / rect.width) * 2 - 1, -1, 1);
+        targetMy = clamp(((ev.clientY - rect.top) / rect.height) * 2 - 1, -1, 1);
+        wake();
+      }, { passive: true });
+
+      gabinete.addEventListener('mouseleave', function () {
+        targetMx = 0;
+        targetMy = 0;
+        wake();
+      }, { passive: true });
+    }
+  }
+
+  if (typeof document !== 'undefined') {
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initEstanteParallax);
+    } else {
+      initEstanteParallax();
+    }
+  }
+
   root.Escr.ornaments = {
     attachCorners: attachCorners,
     createCorner: createCorner,
     createStairRod: createStairRod,
-    createColophon: createColophon
+    createColophon: createColophon,
+    initEstanteParallax: initEstanteParallax
   };
 }(typeof window !== 'undefined' ? window : this));

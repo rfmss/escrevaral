@@ -12084,23 +12084,24 @@ body[data-theme="escuro"] #ptbr-dashboard .ptbr-syntax-term[aria-pressed="true"]
     text-shadow: 0 2px 10px rgba(10, 4, 1, 0.96), 0 1px 2px rgba(0, 0, 0, 0.92);
   }
 
-  /* Legendinha discreta da arquitetura literária brasileira na base do Hero */
+  /* Legendinha discreta da arquitetura literária brasileira na base do Hero (sem caixa/borda) */
   #esc-academy-overlay .esc-academy-place-caption {
     position: relative;
     z-index: 4;
     display: inline-block;
     max-width: 94%;
-    margin: 2px auto 0;
-    padding: 5px 14px;
-    border-radius: 99px;
-    background: rgba(20, 10, 5, 0.78);
-    border: 1px solid rgba(235, 194, 114, 0.42);
-    color: #ead9ba;
-    font: 400 11px/1.38 var(--esc-font-ui, Arial, Helvetica, sans-serif);
-    letter-spacing: 0.01em;
+    margin: 4px auto 0;
+    padding: 0;
+    border-radius: 0;
+    background: transparent;
+    border: none;
+    color: rgba(242, 230, 206, 0.92);
+    font: 400 11.5px/1.4 var(--esc-font-ui, Arial, Helvetica, sans-serif);
+    letter-spacing: 0.015em;
+    text-shadow: 0 1px 3px rgba(10, 5, 2, 0.96), 0 2px 10px rgba(8, 4, 1, 0.84);
   }
   #esc-academy-overlay .esc-academy-place-caption strong {
-    color: #f3cf86;
+    color: #f5d896;
     font-weight: 700;
   }
 
@@ -16026,30 +16027,35 @@ body[data-theme="escuro"] #ptbr-dashboard .ptbr-syntax-term[aria-pressed="true"]
   }
 
   /* =========================================================================
-   * 7. ESTANTE DE CADERNOS (#gabinete) — REINO DA OFICINA VERDE MUSGO + MUCHA
-   *    Remove logo redundante da 2ª barra, elimina "Voltar à escrita" duplicado,
-   *    enquadra a mesa com a moldura Alphonse Mucha sussurrada, alinha Cadernos
-   *    e Post-its no mesmo eixo e livra os cadernos das ilustrações de canto.
+   * 7. ESTANTE DE CADERNOS (#gabinete) — CARTÃO POSTAL FULL-BLEED + PARALLAX
+   *    Arte panorâmica responsiva atrás da tela inteira sem molduras,
+   *    legendas limpas sem caixa/borda, plaquinhas penduradas por cordinhas
+   *    fixas no beiral (não sobem na rolagem) e galhos em parallax leve.
    * ========================================================================= */
   #gabinete {
     top: 44px !important;
     bottom: 48px !important;
-    background-color: #9eb194 !important;
-    background-image: var(--esc-of-grain-light) !important;
-    background-repeat: repeat !important;
-    background-size: 84px 84px !important;
-    color: #132117 !important;
+    background-color: #16221a !important;
+    background-image: none !important;
+    color: #f0e8d4 !important;
+    overflow: hidden !important;
   }
 
-  /* Barra superior da Estante: sem logo redundante, faixa única limpa (46px) com busca + Ajustes */
+  /* Barra superior translúcida sobre o cartão postal: atua como beiral/varão das cordinhas */
   #gabinete .os-bar {
-    height: 46px !important;
-    left: 24px !important;
-    right: 24px !important;
-    padding: 0 4px !important;
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    height: 50px !important;
+    padding: 0 24px !important;
     gap: 12px !important;
-    background-color: transparent !important;
-    border-bottom: 1px solid rgba(122, 92, 34, 0.28) !important;
+    z-index: 12 !important;
+    background-color: rgba(13, 22, 16, 0.44) !important;
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    border-bottom: 1px solid rgba(218, 185, 112, 0.34) !important;
+    box-shadow: 0 2px 14px rgba(6, 12, 8, 0.24) !important;
   }
   #gabinete .os-bar .os-signature {
     display: none !important;
@@ -16057,54 +16063,65 @@ body[data-theme="escuro"] #ptbr-dashboard .ptbr-syntax-term[aria-pressed="true"]
   #gabinete .os-bar .cabinet-search {
     position: relative;
     flex: 1 1 320px !important;
-    max-width: 460px !important;
+    max-width: 440px !important;
     margin: 0 !important;
   }
   #gabinete .os-bar #cabinet-search {
     width: 100% !important;
     min-height: 32px !important;
-    padding: 5px 28px 5px 11px !important;
-    border: 1px solid rgba(122, 92, 34, 0.38) !important;
+    padding: 5px 28px 5px 12px !important;
+    border: 1px solid rgba(218, 185, 112, 0.36) !important;
     border-radius: 5px !important;
-    background-color: #b7c7ac !important;
-    color: #132117 !important;
+    background-color: rgba(16, 28, 20, 0.62) !important;
+    color: #f2ebda !important;
     font: 400 13px/1.3 var(--esc-font-ui, Arial, Helvetica, sans-serif) !important;
+  }
+  #gabinete .os-bar #cabinet-search::placeholder {
+    color: rgba(226, 219, 202, 0.72) !important;
   }
   #gabinete .os-bar #cabinet-search:focus {
     outline: none !important;
-    border-color: #8c6a2b !important;
-    background-color: #c3d1b9 !important;
+    border-color: #e6c67c !important;
+    background-color: rgba(18, 32, 23, 0.82) !important;
+  }
+  #gabinete .os-bar #cabinet-clear {
+    color: #e6c67c !important;
   }
   #gabinete .os-bar #cabinet-settings {
     margin-left: auto !important;
     min-height: 32px !important;
-    padding: 5px 12px !important;
-    border: 1px solid rgba(122, 92, 34, 0.42) !important;
+    padding: 5px 13px !important;
+    border: 1px solid rgba(218, 185, 112, 0.42) !important;
     border-radius: 5px !important;
-    background-color: #acc0a0 !important;
-    color: #142419 !important;
+    background-color: rgba(16, 28, 20, 0.62) !important;
+    color: #f2ebda !important;
     font: 600 12.5px/1.2 var(--esc-font-ui, Arial, Helvetica, sans-serif) !important;
   }
   #gabinete .os-bar #cabinet-settings:hover {
-    background-color: #18281e !important;
-    color: #f2e8cf !important;
-    border-color: #c8a252 !important;
+    background-color: rgba(34, 56, 42, 0.9) !important;
+    color: #faf4e6 !important;
+    border-color: #f0d38d !important;
   }
 
-  /* Superfície da mesa aproveitando toda a área liberada */
+  /* Cartão postal full-bleed: ocupa 100% da Estante, sem molduras ou bordas */
   #gabinete #desktop-surface {
-    top: 52px !important;
-    bottom: 8px !important;
-    left: 24px !important;
-    right: 24px !important;
+    position: absolute !important;
+    top: 0 !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
   }
 
-  /* Cenário panorâmico Street Fighter — Casa Velha da Ponte (Cora Coralina), sem excesso de molduras */
   #gabinete .esc-cafe-diorama {
-    border-radius: 8px !important;
-    border: 1px solid rgba(138, 104, 40, 0.44) !important;
-    background-color: #1c2c21 !important;
-    box-shadow: 0 8px 26px rgba(10, 20, 14, 0.24) !important;
+    position: absolute !important;
+    top: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    border-radius: 0 !important;
+    border: none !important;
+    background-color: #16221a !important;
+    box-shadow: none !important;
     overflow: hidden !important;
   }
   #gabinete .esc-cafe-frame,
@@ -16117,69 +16134,167 @@ body[data-theme="escuro"] #ptbr-dashboard .ptbr-syntax-term[aria-pressed="true"]
   #gabinete .esc-cafe-scene-br {
     display: none !important;
   }
+  /* Imagem panorâmica responsiva com margem de 4% para o parallax suave nunca exibir fresta */
   #gabinete .esc-cafe-stage-bg {
     position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
+    top: -4%;
+    left: -4%;
+    width: 108%;
+    height: 108%;
     object-fit: cover;
-    object-position: center 62%;
+    object-position: center 56%;
     display: block;
-    filter: saturate(0.92) contrast(0.98);
+    filter: saturate(0.94) contrast(0.98);
+    will-change: transform;
   }
-  /* Véu atmosférico fosco (zero gradiente CSS): preserva a pintura e dá contraste firme aos textos e itens */
+  /* Véu atmosférico fosco (zero gradiente CSS): garante contraste firme para todos os textos e cadernos */
   #gabinete .esc-cafe-scrim {
     position: absolute;
     top: 0;
     right: 0;
     bottom: 0;
     left: 0;
-    background-color: rgba(20, 33, 24, 0.28);
+    background-color: rgba(16, 28, 20, 0.24);
     box-shadow:
-      inset 0 76px 96px -22px rgba(12, 22, 16, 0.52),
-      inset 0 -58px 76px -18px rgba(10, 18, 13, 0.56),
-      inset 140px 0 130px -60px rgba(14, 24, 18, 0.34);
+      inset 0 92px 96px -22px rgba(10, 18, 13, 0.56),
+      inset 0 -68px 80px -14px rgba(8, 15, 11, 0.68),
+      inset 160px 0 140px -60px rgba(10, 18, 13, 0.36);
     pointer-events: none;
   }
-  #gabinete .esc-cafe-caption {
-    right: 16px !important;
-    bottom: 12px !important;
-    padding: 4px 12px !important;
-    border-radius: 5px !important;
-    background-color: rgba(14, 24, 18, 0.8) !important;
-    border: 1px solid rgba(212, 177, 104, 0.38) !important;
-    color: #e2d5b5 !important;
-    text-shadow: none !important;
+
+  /* Galhos botânicos em primeiro plano (parallax óptico + brisa leve, sem bloquear cliques) */
+  @keyframes esc-branch-breeze {
+    0%, 100% { transform: rotate(0deg); }
+    50% { transform: rotate(1.15deg); }
   }
-  #gabinete .esc-cafe-caption strong {
-    color: #f3dc9d !important;
+  @keyframes esc-branch-breeze-alt {
+    0%, 100% { transform: rotate(0deg); }
+    50% { transform: rotate(-1.05deg); }
+  }
+  #gabinete .esc-cafe-branch {
+    position: absolute;
+    pointer-events: none;
+    z-index: 7;
+    will-change: transform;
+  }
+  #gabinete .esc-cafe-branch svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+  #gabinete .esc-cafe-branch-tl {
+    top: 38px;
+    left: -26px;
+    width: 280px;
+    max-width: 28vw;
+    opacity: 0.92;
+    filter: drop-shadow(0 6px 10px rgba(6, 12, 8, 0.44));
+  }
+  #gabinete .esc-cafe-branch-bl {
+    bottom: -16px;
+    left: -18px;
+    width: 204px;
+    max-width: 22vw;
+    opacity: 0.88;
+    filter: drop-shadow(0 4px 8px rgba(6, 12, 8, 0.44));
+  }
+  #gabinete .esc-branch-sway {
+    transform-origin: 0% 12%;
+    animation: esc-branch-breeze 9.5s ease-in-out infinite;
+  }
+  #gabinete .esc-branch-sway-alt {
+    transform-origin: 0% 90%;
+    animation: esc-branch-breeze-alt 11s ease-in-out infinite;
   }
 
-  /* Coluna principal de Cadernos e Gavetas sobre o palco panorâmico */
+  /* Legenda da Casa Velha da Ponte: tipografia limpa sem borda nem caixa */
+  #gabinete .esc-cafe-caption {
+    position: absolute !important;
+    right: 24px !important;
+    bottom: 12px !important;
+    z-index: 8 !important;
+    padding: 0 !important;
+    border-radius: 0 !important;
+    background-color: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    color: rgba(244, 238, 222, 0.92) !important;
+    font-size: 11.5px !important;
+    text-shadow: 0 1px 3px rgba(5, 10, 7, 0.96), 0 2px 10px rgba(5, 10, 7, 0.86) !important;
+  }
+  #gabinete .esc-cafe-caption strong {
+    color: #f4da96 !important;
+    text-shadow: 0 1px 3px rgba(5, 10, 7, 0.98), 0 2px 10px rgba(5, 10, 7, 0.88) !important;
+  }
+
+  /* Coluna principal de Cadernos e Gavetas: topo fixo (plaquinhas com cordinhas) + rolagem só nos cadernos */
   #gabinete #notebook-area {
-    top: 16px !important;
-    left: 18px !important;
-    right: 274px !important;
-    bottom: 44px !important;
-    padding: 6px 20px 28px 16px !important;
+    position: absolute !important;
+    top: 50px !important;
+    left: 0 !important;
+    right: 272px !important;
+    bottom: 0 !important;
+    padding: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    overflow: hidden !important;
+    z-index: 5 !important;
+  }
+  #gabinete #original-header {
+    flex: 0 0 auto !important;
+    margin: 14px 24px 6px 46px !important;
+    z-index: 9 !important;
   }
   #gabinete #desktop-primary-actions {
-    margin: 0 0 8px !important;
-    gap: 8px !important;
+    flex: 0 0 auto !important;
+    position: relative !important;
+    z-index: 9 !important;
+    margin: 0 !important;
+    padding: 18px 24px 6px 46px !important;
+    gap: 14px !important;
+    align-items: flex-start !important;
   }
+  #gabinete #volume-new {
+    flex: 0 0 auto !important;
+    align-self: flex-start !important;
+    margin: 18px 0 6px 46px !important;
+    z-index: 9 !important;
+  }
+  #gabinete #first-run {
+    flex: 0 0 auto !important;
+    margin: 12px 24px 12px 46px !important;
+    z-index: 8 !important;
+  }
+  /* Legenda de ajuda limpa, sem caixa/borda */
   #gabinete #notebook-hint {
-    display: inline-block !important;
-    margin: 2px 0 14px !important;
-    padding: 4px 11px !important;
-    border-radius: 4px !important;
-    background-color: rgba(16, 27, 20, 0.66) !important;
-    border: 1px solid rgba(212, 177, 104, 0.24) !important;
+    flex: 0 0 auto !important;
+    position: relative !important;
+    z-index: 8 !important;
+    display: block !important;
+    margin: 4px 24px 2px 48px !important;
+    padding: 0 !important;
+    border-radius: 0 !important;
+    background-color: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
     font-size: 12.5px !important;
-    color: #f0e7d2 !important;
+    color: rgba(246, 240, 224, 0.94) !important;
+    text-shadow: 0 1px 3px rgba(5, 10, 7, 0.96), 0 2px 10px rgba(5, 10, 7, 0.85) !important;
   }
+
+  /* Apenas a grade de cadernos rola — desaparecendo suavemente abaixo das plaquinhas fixas */
   #gabinete #notebook-list {
-    padding: 8px 12px 34px 6px !important;
+    flex: 1 1 auto !important;
+    position: relative !important;
+    z-index: 4 !important;
+    overflow-y: auto !important;
+    overflow-x: visible !important;
+    padding: 16px 24px 56px 46px !important;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(218, 185, 112, 0.42) transparent;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0px, #000 14px, #000 100%);
+    mask-image: linear-gradient(to bottom, transparent 0px, #000 14px, #000 100%);
   }
 
   /* Caderno na Estante: proporção clássica, lombada sem linha branca e abertura aveludada */
@@ -16250,80 +16365,149 @@ body[data-theme="escuro"] #ptbr-dashboard .ptbr-syntax-term[aria-pressed="true"]
     font-size: 7px !important;
   }
 
-  /* Coluna de Lembretes: placa translúcida musgo no canto superior direito, deixando a Casa Velha da Ponte livre */
-  #gabinete #desktop-reminders {
-    top: 18px !important;
-    right: 18px !important;
-    bottom: auto !important;
-    max-height: calc(100% - 80px) !important;
-    width: 232px !important;
-    left: auto !important;
-    padding: 12px 14px !important;
-    border: 1px solid rgba(212, 177, 104, 0.22) !important;
-    border-radius: 6px !important;
-    background-color: rgba(16, 27, 20, 0.72) !important;
-    box-shadow: 0 6px 20px rgba(8, 16, 11, 0.32) !important;
-  }
-  #gabinete #desktop-reminders::before {
-    content: "LEMBRETES";
-    display: block;
-    margin: 0 0 8px;
-    font: 700 10px/1.2 Arial, Helvetica, sans-serif;
-    letter-spacing: 0.14em;
-    color: #e8c982;
-  }
-  #gabinete #reminder-status {
-    color: rgba(238, 230, 210, 0.88) !important;
-  }
-  #gabinete #reminder-new {
-    width: 100% !important;
-    text-align: center !important;
-    background-color: rgba(24, 40, 30, 0.88) !important;
-    border: 1px solid rgba(212, 177, 104, 0.56) !important;
-    color: #f3ecda !important;
-  }
-  #gabinete #reminder-new:hover {
-    background-color: #294433 !important;
-    border-color: #f0d38d !important;
-    color: #faf4e6 !important;
-  }
-  #gabinete .desktop-reminder {
-    background-color: #dfd5b0 !important;
-    border: 1px solid rgba(154, 118, 52, 0.58) !important;
-    border-radius: 4px !important;
-    color: #1c241b !important;
-  }
-
-  /* Botões principais sobre o cenário com contraste nítido */
+  /* Plaquinhas penduradas por cordinhas de linho e ilhoses de latão saindo do beiral .os-bar */
   #gabinete #project-new,
-  #gabinete #volume-new {
-    background-color: #16261c !important;
-    border: 1px solid #cfa95c !important;
-    color: #f4eedd !important;
-    border-radius: 5px !important;
-    box-shadow: 0 3px 10px rgba(8, 16, 11, 0.36) !important;
+  #gabinete #desktop-organize,
+  #gabinete #volume-new,
+  #gabinete #reminder-new {
+    position: relative !important;
+    overflow: visible !important;
+    padding: 9px 18px 8px !important;
+    border-radius: 4px !important;
+    background-color: #17271d !important;
+    border: 1px solid rgba(218, 185, 112, 0.68) !important;
+    color: #f5eedc !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.01em !important;
+    box-shadow:
+      inset 0 0 0 2px rgba(218, 185, 112, 0.14),
+      0 6px 14px rgba(5, 10, 7, 0.44) !important;
+    transform-origin: 50% -18px !important;
+    transition: transform 340ms cubic-bezier(0.22, 1, 0.36, 1), background-color 200ms ease, border-color 200ms ease, box-shadow 240ms ease !important;
+  }
+  #gabinete #desktop-organize {
+    background-color: rgba(23, 39, 29, 0.9) !important;
+    border-color: rgba(218, 185, 112, 0.52) !important;
+  }
+  /* Duas cordinhas + argolinhas/ilhoses de latão prendendo cada plaquinha ao beiral */
+  #gabinete #project-new::before,
+  #gabinete #project-new::after,
+  #gabinete #desktop-organize::before,
+  #gabinete #desktop-organize::after,
+  #gabinete #volume-new::before,
+  #gabinete #volume-new::after,
+  #gabinete #reminder-new::before,
+  #gabinete #reminder-new::after {
+    content: "";
+    position: absolute;
+    top: -19px;
+    width: 8px;
+    height: 24px;
+    pointer-events: none;
+    background-repeat: no-repeat;
+    background-size: 8px 24px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='24' viewBox='0 0 8 24'%3E%3Cline x1='4' y1='0' x2='4' y2='18' stroke='%23d8b872' stroke-width='1.4' stroke-dasharray='2 1.2'/%3E%3Cline x1='4' y1='0' x2='4' y2='18' stroke='%23997b3b' stroke-width='0.7'/%3E%3Ccircle cx='4' cy='20' r='2.5' fill='%2316261c' stroke='%23ecd089' stroke-width='1.3'/%3E%3C/svg%3E");
+  }
+  #gabinete #project-new::before,
+  #gabinete #desktop-organize::before,
+  #gabinete #volume-new::before,
+  #gabinete #reminder-new::before {
+    left: 14px;
+  }
+  #gabinete #project-new::after,
+  #gabinete #desktop-organize::after,
+  #gabinete #volume-new::after,
+  #gabinete #reminder-new::after {
+    right: 14px;
   }
   #gabinete #project-new:hover,
-  #gabinete #volume-new:hover {
-    background-color: #243d2d !important;
-    border-color: #f0d38d !important;
-    color: #faf4e6 !important;
+  #gabinete #desktop-organize:hover,
+  #gabinete #volume-new:hover,
+  #gabinete #reminder-new:hover {
+    background-color: #233c2c !important;
+    border-color: #f2d792 !important;
+    color: #fcf7eb !important;
+    transform: rotate(-1.15deg) !important;
+    box-shadow:
+      inset 0 0 0 2px rgba(242, 215, 146, 0.24),
+      0 9px 18px rgba(5, 10, 7, 0.5) !important;
   }
-  #gabinete #desktop-organize,
+  #gabinete #desktop-organize:hover {
+    transform: rotate(1.15deg) !important;
+  }
+
+  /* Botões internos de gaveta aberta */
   #gabinete #original-back,
   #gabinete #original-more {
-    background-color: rgba(22, 38, 28, 0.84) !important;
-    border: 1px solid rgba(212, 177, 104, 0.52) !important;
+    background-color: rgba(22, 38, 28, 0.88) !important;
+    border: 1px solid rgba(218, 185, 112, 0.54) !important;
     color: #f2ebd9 !important;
-    border-radius: 5px !important;
-    box-shadow: 0 3px 10px rgba(8, 16, 11, 0.3) !important;
+    border-radius: 4px !important;
+    box-shadow: 0 3px 10px rgba(6, 12, 8, 0.34) !important;
   }
-  #gabinete #desktop-organize:hover,
   #gabinete #original-back:hover,
   #gabinete #original-more:hover {
     background-color: #243d2d !important;
     border-color: #f0d38d !important;
     color: #faf4e6 !important;
+  }
+
+  /* Coluna direita de Post-its: sem moldura ou caixa externa; plaquinha + Post-it fixa no topo */
+  #gabinete #desktop-reminders {
+    position: absolute !important;
+    top: 50px !important;
+    right: 24px !important;
+    bottom: 36px !important;
+    max-height: none !important;
+    width: 232px !important;
+    left: auto !important;
+    padding: 18px 0 0 !important;
+    border: none !important;
+    border-radius: 0 !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-end !important;
+    overflow: hidden !important;
+    z-index: 6 !important;
+  }
+  #gabinete #desktop-reminders::before {
+    content: none !important;
+    display: none !important;
+  }
+  #gabinete #reminder-new {
+    flex: 0 0 auto !important;
+    width: auto !important;
+    min-width: 132px !important;
+    text-align: center !important;
+    margin-right: 4px !important;
+  }
+  #gabinete #reminder-status {
+    flex: 0 0 auto !important;
+    margin: 6px 4px 2px !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    color: rgba(244, 238, 222, 0.92) !important;
+    font-size: 11.5px !important;
+    text-align: right !important;
+    text-shadow: 0 1px 3px rgba(5, 10, 7, 0.96), 0 2px 8px rgba(5, 10, 7, 0.84) !important;
+  }
+  #gabinete #reminder-list {
+    flex: 1 1 auto !important;
+    width: 100% !important;
+    overflow-y: auto !important;
+    padding: 10px 4px 16px !important;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(218, 185, 112, 0.42) transparent;
+  }
+  #gabinete .desktop-reminder {
+    background-color: #e2d8b4 !important;
+    border: 1px solid rgba(154, 118, 52, 0.56) !important;
+    border-radius: 3px !important;
+    color: #1c241b !important;
+    box-shadow: 0 8px 18px rgba(5, 10, 7, 0.36) !important;
   }
 
   /* Rodapé do Gabinete (#system-bar): coeso em Musgo + Latão e sem "Voltar à escrita" duplicado */
@@ -16359,76 +16543,112 @@ body[data-theme="escuro"] #ptbr-dashboard .ptbr-syntax-term[aria-pressed="true"]
   /* Responsividade da Estante em telas médias e móveis */
   @media (max-width: 1020px) and (min-width: 761px) {
     #gabinete #notebook-area {
-      right: 236px !important;
+      right: 224px !important;
     }
     #gabinete #desktop-reminders {
       width: 204px !important;
       right: 16px !important;
     }
+    #gabinete .esc-cafe-branch-tl {
+      width: 210px;
+    }
   }
   @media (max-width: 760px) {
     #gabinete .os-bar {
-      left: 12px !important;
-      right: 12px !important;
       height: 46px !important;
+      padding: 0 12px !important;
       display: flex !important;
       align-items: center !important;
     }
-    #gabinete #desktop-surface {
-      top: 50px !important;
-      left: 10px !important;
-      right: 10px !important;
+    #gabinete .esc-cafe-stage-bg {
+      object-position: 62% 54%;
+    }
+    #gabinete .esc-cafe-branch-tl {
+      width: 155px;
+      top: 38px;
+      left: -20px;
+    }
+    #gabinete .esc-cafe-branch-bl {
+      display: none !important;
     }
     #gabinete #notebook-area {
-      top: 12px !important;
-      left: 10px !important;
-      right: 10px !important;
-      bottom: 132px !important;
-      padding: 6px 8px 16px !important;
+      top: 46px !important;
+      left: 0 !important;
+      right: 0 !important;
+      bottom: 120px !important;
+    }
+    #gabinete #desktop-primary-actions {
+      padding: 16px 14px 4px 16px !important;
+      gap: 10px !important;
+    }
+    #gabinete #notebook-hint {
+      margin: 2px 14px 2px 16px !important;
+    }
+    #gabinete #notebook-list {
+      padding: 12px 14px 24px 16px !important;
     }
     #gabinete #desktop-reminders {
       top: auto !important;
-      left: 10px !important;
-      right: 10px !important;
-      bottom: 10px !important;
+      left: 12px !important;
+      right: 12px !important;
+      bottom: 8px !important;
       width: auto !important;
       height: 112px !important;
-      max-height: 112px !important;
-      padding: 8px 10px !important;
+      padding: 4px 0 0 !important;
+      align-items: flex-start !important;
+    }
+    #gabinete #reminder-new::before,
+    #gabinete #reminder-new::after {
+      display: none !important;
     }
   }
 
   /* Modo Noturno da Estante (#gabinete) — Crepúsculo em Casa Velha da Ponte + Ouro */
   body[data-theme="escuro"] #gabinete {
-    background-color: #132018 !important;
-    background-image: var(--esc-of-grain-dark) !important;
+    background-color: #0e1812 !important;
     color: #dce4da !important;
   }
   body[data-theme="escuro"] #gabinete .os-bar {
-    background-color: transparent !important;
-    border-bottom-color: rgba(204, 166, 94, 0.24) !important;
+    background-color: rgba(8, 14, 10, 0.56) !important;
+    border-bottom-color: rgba(204, 166, 94, 0.28) !important;
   }
   body[data-theme="escuro"] #gabinete .os-bar #cabinet-search {
-    background-color: #1b2b20 !important;
-    border-color: rgba(204, 166, 94, 0.32) !important;
+    background-color: rgba(16, 26, 20, 0.72) !important;
+    border-color: rgba(204, 166, 94, 0.34) !important;
     color: #dce4da !important;
   }
   body[data-theme="escuro"] #gabinete .esc-cafe-stage-bg {
     filter: brightness(0.72) contrast(1.06) saturate(0.86);
   }
-  body[data-theme="escuro"] #gabinete .esc-cafe-scrim {
-    background-color: rgba(8, 15, 11, 0.56);
-    box-shadow:
-      inset 0 80px 100px -20px rgba(5, 10, 7, 0.68),
-      inset 0 -64px 80px -18px rgba(5, 10, 7, 0.76);
+  body[data-theme="escuro"] #gabinete .esc-cafe-branch {
+    filter: brightness(0.78) drop-shadow(0 6px 10px rgba(3, 8, 5, 0.6));
   }
-  body[data-theme="escuro"] #gabinete .esc-cafe-diorama {
-    border-color: rgba(204, 166, 94, 0.34) !important;
+  body[data-theme="escuro"] #gabinete .esc-cafe-scrim {
+    background-color: rgba(8, 15, 11, 0.5);
+    box-shadow:
+      inset 0 92px 100px -20px rgba(5, 10, 7, 0.72),
+      inset 0 -72px 84px -16px rgba(5, 10, 7, 0.8);
   }
   body[data-theme="escuro"] #gabinete #notebook-list .notebook-cover {
     border-color: #111611 !important;
     background-color: #141b14 !important;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='146' height='208' viewBox='0 0 146 208'%3E%3Crect x='0' y='0' width='18' height='208' fill='%23141b14'/%3E%3Crect x='17' y='0' width='129' height='208' fill='%23363026'/%3E%3Cpath d='M124 8v192M128 8v192M132 8v192M136 8v192M140 8v192' stroke='%236c5d46' stroke-opacity='0.5' stroke-width='1'/%3E%3C/svg%3E") !important;
+  }
+  body[data-theme="escuro"] #gabinete #project-new,
+  body[data-theme="escuro"] #gabinete #desktop-organize,
+  body[data-theme="escuro"] #gabinete #volume-new,
+  body[data-theme="escuro"] #gabinete #reminder-new {
+    background-color: #14221a !important;
+    border-color: rgba(218, 185, 112, 0.56) !important;
+    color: #f2ead8 !important;
+  }
+  body[data-theme="escuro"] #gabinete #project-new:hover,
+  body[data-theme="escuro"] #gabinete #desktop-organize:hover,
+  body[data-theme="escuro"] #gabinete #volume-new:hover,
+  body[data-theme="escuro"] #gabinete #reminder-new:hover {
+    background-color: #21372a !important;
+    border-color: #f0d38d !important;
+    color: #fcf7eb !important;
   }
   body[data-theme="escuro"] #gabinete .os-bar #cabinet-settings,
   body[data-theme="escuro"][data-view="gabinete"] #system-bar #os-start,
@@ -16454,8 +16674,15 @@ body[data-theme="escuro"] #ptbr-dashboard .ptbr-syntax-term[aria-pressed="true"]
   /* Redução de movimento respeitada */
   @media (prefers-reduced-motion: reduce) {
     body[data-view="workspace"] #navigation .esc-nav-tool-btn,
-    body[data-view="workspace"] #navigation .esc-nav-tool-btn .esc-ui-ico {
+    body[data-view="workspace"] #navigation .esc-nav-tool-btn .esc-ui-ico,
+    #gabinete .esc-branch-sway,
+    #gabinete .esc-branch-sway-alt,
+    #gabinete #project-new,
+    #gabinete #desktop-organize,
+    #gabinete #volume-new,
+    #gabinete #reminder-new {
       transition: none !important;
+      animation: none !important;
       transform: none !important;
     }
     body[data-view="workspace"] #navigation .esc-nav-tool-btn:hover::after,
@@ -27523,11 +27750,115 @@ SOFTWARE.
     return wrap;
   }
 
+  /* Parallax leve do cartão postal da Estante (scroll de cadernos + micro-movimento de mouse).
+   * 100% ES5, respeita prefers-reduced-motion e hiberna o rAF quando está em repouso. */
+  function initEstanteParallax() {
+    if (typeof document === 'undefined' || !document.getElementById) { return; }
+    var gabinete = document.getElementById('gabinete');
+    if (!gabinete || gabinete.getAttribute('data-parallax-ready') === '1') { return; }
+    var bg = gabinete.querySelector('.esc-cafe-stage-bg');
+    var branchTl = gabinete.querySelector('.esc-cafe-branch-tl');
+    var branchBl = gabinete.querySelector('.esc-cafe-branch-bl');
+    var list = document.getElementById('notebook-list');
+    if (!bg && !branchTl && !branchBl) { return; }
+    if (typeof window !== 'undefined' && window.matchMedia) {
+      try {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { return; }
+      } catch (e) {}
+    }
+    gabinete.setAttribute('data-parallax-ready', '1');
+
+    var targetMx = 0, targetMy = 0, curMx = 0, curMy = 0;
+    var targetScroll = 0, curScroll = 0;
+    var rafId = 0;
+
+    function clamp(v, lo, hi) {
+      return v < lo ? lo : (v > hi ? hi : v);
+    }
+
+    function applyTransforms() {
+      var bgX = (-curMx * 6).toFixed(2);
+      var bgY = (-curMy * 4 - clamp(curScroll * 0.07, 0, 22)).toFixed(2);
+      if (bg) {
+        bg.style.transform = 'translate3d(' + bgX + 'px,' + bgY + 'px,0)';
+      }
+      var tlX = (curMx * 13).toFixed(2);
+      var tlY = (curMy * 8 - clamp(curScroll * 0.24, 0, 44)).toFixed(2);
+      if (branchTl) {
+        branchTl.style.transform = 'translate3d(' + tlX + 'px,' + tlY + 'px,0)';
+      }
+      var blX = (curMx * 10).toFixed(2);
+      var blY = (curMy * 6 - clamp(curScroll * 0.16, 0, 32)).toFixed(2);
+      if (branchBl) {
+        branchBl.style.transform = 'translate3d(' + blX + 'px,' + blY + 'px,0)';
+      }
+    }
+
+    function tick() {
+      rafId = 0;
+      curMx += (targetMx - curMx) * 0.1;
+      curMy += (targetMy - curMy) * 0.1;
+      curScroll += (targetScroll - curScroll) * 0.16;
+      applyTransforms();
+      if (
+        Math.abs(targetMx - curMx) > 0.002 ||
+        Math.abs(targetMy - curMy) > 0.002 ||
+        Math.abs(targetScroll - curScroll) > 0.2
+      ) {
+        rafId = root.requestAnimationFrame ? root.requestAnimationFrame(tick) : 0;
+      }
+    }
+
+    function wake() {
+      if (!rafId && root.requestAnimationFrame) {
+        rafId = root.requestAnimationFrame(tick);
+      } else if (!root.requestAnimationFrame) {
+        curMx = targetMx;
+        curMy = targetMy;
+        curScroll = targetScroll;
+        applyTransforms();
+      }
+    }
+
+    if (list && list.addEventListener) {
+      list.addEventListener('scroll', function () {
+        targetScroll = list.scrollTop || 0;
+        wake();
+      }, { passive: true });
+    }
+
+    if (gabinete.addEventListener) {
+      gabinete.addEventListener('mousemove', function (ev) {
+        if (document.body && document.body.getAttribute('data-view') !== 'gabinete') { return; }
+        var rect = gabinete.getBoundingClientRect();
+        if (!rect || !rect.width || !rect.height) { return; }
+        targetMx = clamp(((ev.clientX - rect.left) / rect.width) * 2 - 1, -1, 1);
+        targetMy = clamp(((ev.clientY - rect.top) / rect.height) * 2 - 1, -1, 1);
+        wake();
+      }, { passive: true });
+
+      gabinete.addEventListener('mouseleave', function () {
+        targetMx = 0;
+        targetMy = 0;
+        wake();
+      }, { passive: true });
+    }
+  }
+
+  if (typeof document !== 'undefined') {
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initEstanteParallax);
+    } else {
+      initEstanteParallax();
+    }
+  }
+
   root.Escr.ornaments = {
     attachCorners: attachCorners,
     createCorner: createCorner,
     createStairRod: createStairRod,
-    createColophon: createColophon
+    createColophon: createColophon,
+    initEstanteParallax: initEstanteParallax
   };
 }(typeof window !== 'undefined' ? window : this));
 
