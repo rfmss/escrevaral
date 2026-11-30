@@ -1,6 +1,6 @@
 /* Gerado: editar src/app/service-worker.template.js. */
-const CACHE_NAME = "scrvrl-offline-v6-65-4ccf6b35d7b2";
-const RUNTIME_CACHE = "scrvrl-runtime-4ccf6b35d7b2";
+const CACHE_NAME = "scrvrl-offline-v6-65-fbe95b9f2097";
+const RUNTIME_CACHE = "scrvrl-runtime-fbe95b9f2097";
 const ASSET_VERSION = "20261014-scrvrl-exame-v6-65";
 const REQUIRED_ASSETS = [
   {
@@ -12,8 +12,8 @@ const REQUIRED_ASSETS = [
     "sha256": "a032fd4505698b9e8f6eae3dae210ac76c9ecb8cedd5f6d19ac48883fed97b1f"
   },
   {
-    "url": "./assets/20261014-scrvrl-exame-v6-65/styles.b4a825b1473ef598.css",
-    "sha256": "b4a825b1473ef598dd74dcb70e32011cc65b4fd0682be45c78fe18e39bf83678"
+    "url": "./assets/20261014-scrvrl-exame-v6-65/styles.8deb8b729b87a768.css",
+    "sha256": "8deb8b729b87a7684b2094f180432774daf555fc1bf21e307ed6fe6a5d05eb88"
   }
 ];
 const BUNKER_ASSETS = [
@@ -101,7 +101,7 @@ async function checkedAsset(asset) {
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE_NAME);
-    const index = await checkedAsset({ url: './index.html', sha256: '869e36802e4e7690df485de475cef9340703877692659d08b4ca0374cca42961' });
+    const index = await checkedAsset({ url: './index.html', sha256: 'fc053520434078a84ccf10f3a2390f97ff5bd6b34f9bc6e48b31c7183840c7e3' });
     if (!index.ok || (await index.clone().text()).indexOf('content="' + ASSET_VERSION + '"') < 0) throw new Error('Documento de outra versão');
     await Promise.all(REQUIRED_ASSETS.map(async asset => cache.put(asset.url, await checkedAsset(asset))));
     await cache.put('./index.html', index.clone()); await cache.put('./', index);
