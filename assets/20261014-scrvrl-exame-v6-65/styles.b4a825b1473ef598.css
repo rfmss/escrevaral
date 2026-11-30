@@ -15999,6 +15999,358 @@ body[data-theme="escuro"] #ptbr-dashboard .ptbr-syntax-term[aria-pressed="true"]
     border-color: rgba(207, 169, 92, 0.36) !important;
   }
 
+  /* =========================================================================
+   * 7. ESTANTE DE CADERNOS (#gabinete) — REINO DA OFICINA VERDE MUSGO + MUCHA
+   *    Remove logo redundante da 2ª barra, elimina "Voltar à escrita" duplicado,
+   *    enquadra a mesa com a moldura Alphonse Mucha sussurrada, alinha Cadernos
+   *    e Post-its no mesmo eixo e livra os cadernos das ilustrações de canto.
+   * ========================================================================= */
+  #gabinete {
+    top: 44px !important;
+    bottom: 48px !important;
+    background-color: #9eb194 !important;
+    background-image: var(--esc-of-grain-light) !important;
+    background-repeat: repeat !important;
+    background-size: 84px 84px !important;
+    color: #132117 !important;
+  }
+
+  /* Barra superior da Estante: sem logo redundante, faixa única limpa (46px) com busca + Ajustes */
+  #gabinete .os-bar {
+    height: 46px !important;
+    left: 24px !important;
+    right: 24px !important;
+    padding: 0 4px !important;
+    gap: 12px !important;
+    background-color: transparent !important;
+    border-bottom: 1px solid rgba(122, 92, 34, 0.28) !important;
+  }
+  #gabinete .os-bar .os-signature {
+    display: none !important;
+  }
+  #gabinete .os-bar .cabinet-search {
+    position: relative;
+    flex: 1 1 320px !important;
+    max-width: 460px !important;
+    margin: 0 !important;
+  }
+  #gabinete .os-bar #cabinet-search {
+    width: 100% !important;
+    min-height: 32px !important;
+    padding: 5px 28px 5px 11px !important;
+    border: 1px solid rgba(122, 92, 34, 0.38) !important;
+    border-radius: 5px !important;
+    background-color: #b7c7ac !important;
+    color: #132117 !important;
+    font: 400 13px/1.3 var(--esc-font-ui, Arial, Helvetica, sans-serif) !important;
+  }
+  #gabinete .os-bar #cabinet-search:focus {
+    outline: none !important;
+    border-color: #8c6a2b !important;
+    background-color: #c3d1b9 !important;
+  }
+  #gabinete .os-bar #cabinet-settings {
+    margin-left: auto !important;
+    min-height: 32px !important;
+    padding: 5px 12px !important;
+    border: 1px solid rgba(122, 92, 34, 0.42) !important;
+    border-radius: 5px !important;
+    background-color: #acc0a0 !important;
+    color: #142419 !important;
+    font: 600 12.5px/1.2 var(--esc-font-ui, Arial, Helvetica, sans-serif) !important;
+  }
+  #gabinete .os-bar #cabinet-settings:hover {
+    background-color: #18281e !important;
+    color: #f2e8cf !important;
+    border-color: #c8a252 !important;
+  }
+
+  /* Superfície da mesa aproveitando toda a área liberada */
+  #gabinete #desktop-surface {
+    top: 52px !important;
+    bottom: 8px !important;
+    left: 24px !important;
+    right: 24px !important;
+  }
+
+  /* Moldura Alphonse Mucha sussurrada no lugar da borda bege + lambris cinzas */
+  #gabinete .esc-cafe-frame {
+    top: 2px !important;
+    right: 2px !important;
+    bottom: 2px !important;
+    left: 2px !important;
+    background-color: #b7c7ac !important;
+    border: 14px solid transparent !important;
+    border-image-source: var(--esc-uni-card-border) !important;
+    border-image-slice: 48 48 48 48 !important;
+    border-image-width: 24px !important;
+    border-image-outset: 0 !important;
+    border-image-repeat: round !important;
+    border-radius: 4px !important;
+    box-shadow: 0 6px 22px rgba(14, 26, 19, 0.12) !important;
+  }
+  #gabinete .esc-cafe-corner,
+  #gabinete .esc-cafe-rail,
+  #gabinete .esc-cafe-wainscot,
+  #gabinete .esc-cafe-paving {
+    display: none !important;
+  }
+
+  /* Ilustrações do diorama em escala respeitosa, longe da área nobre dos cadernos e botões */
+  #gabinete .esc-cafe-vine-tr {
+    top: 10px !important;
+    right: 12px !important;
+    width: clamp(62px, 5.8vw, 84px) !important;
+    opacity: 0.84 !important;
+  }
+  #gabinete .esc-cafe-scene-bl {
+    left: 22px !important;
+    bottom: 14px !important;
+    width: clamp(56px, 5.4vw, 76px) !important;
+    opacity: 0.78 !important;
+  }
+  #gabinete .esc-cafe-scene-br {
+    right: 24px !important;
+    bottom: 44px !important;
+    width: clamp(138px, min(16vw, 24vh), 204px) !important;
+    opacity: 0.9 !important;
+  }
+  #gabinete .esc-cafe-caption {
+    right: 22px !important;
+    bottom: 16px !important;
+    padding: 3px 12px !important;
+    background-color: rgba(195, 209, 185, 0.94) !important;
+    border: 1px solid rgba(122, 92, 34, 0.36) !important;
+    color: #223527 !important;
+  }
+  #gabinete .esc-cafe-caption strong {
+    color: #132117 !important;
+  }
+
+  /* Coluna principal de Cadernos e Gavetas: alinhada no topo e com folga acima das ilustrações */
+  #gabinete #notebook-area {
+    top: 22px !important;
+    left: 22px !important;
+    right: 282px !important;
+    bottom: 52px !important;
+    padding: 8px 20px 64px 20px !important;
+  }
+  #gabinete #desktop-primary-actions {
+    margin: 0 0 8px !important;
+    gap: 8px !important;
+  }
+  #gabinete #notebook-hint {
+    margin: 4px 0 18px !important;
+    font-size: 12.5px !important;
+    color: #364a3a !important;
+  }
+  #gabinete #notebook-list {
+    padding-bottom: 42px !important;
+  }
+
+  /* Coluna de Post-its / Lembretes: alinhada exatamente ao mesmo topo dos Cadernos, com divisória limpa */
+  #gabinete #desktop-reminders {
+    top: 22px !important;
+    right: 32px !important;
+    bottom: 196px !important;
+    width: 236px !important;
+    left: auto !important;
+    padding: 8px 18px 14px 20px !important;
+    border-left: 1px dashed rgba(122, 92, 34, 0.34) !important;
+  }
+  #gabinete #desktop-reminders::before {
+    content: "LEMBRETES";
+    display: block;
+    margin: 0 0 8px;
+    font: 700 10px/1.2 Arial, Helvetica, sans-serif;
+    letter-spacing: 0.14em;
+    color: #54411b;
+  }
+  #gabinete #reminder-new {
+    width: 100% !important;
+    text-align: center !important;
+  }
+  #gabinete .desktop-reminder {
+    background-color: #d6cfa9 !important;
+    border: 1px solid rgba(138, 104, 40, 0.45) !important;
+    border-radius: 4px !important;
+  }
+
+  /* Botões da Estante no idioma visual Musgo + Latão */
+  #gabinete #project-new,
+  #gabinete #volume-new {
+    background-color: #18281e !important;
+    border: 1px solid #b58c3e !important;
+    color: #f2ebd8 !important;
+    border-radius: 5px !important;
+  }
+  #gabinete #project-new:hover,
+  #gabinete #volume-new:hover {
+    background-color: #264030 !important;
+    border-color: #e8c678 !important;
+    color: #faf4e6 !important;
+  }
+  #gabinete #desktop-organize,
+  #gabinete #reminder-new,
+  #gabinete #original-back,
+  #gabinete #original-more {
+    background-color: #acc0a0 !important;
+    border: 1px solid rgba(122, 92, 34, 0.46) !important;
+    color: #142419 !important;
+    border-radius: 5px !important;
+  }
+  #gabinete #desktop-organize:hover,
+  #gabinete #reminder-new:hover,
+  #gabinete #original-back:hover,
+  #gabinete #original-more:hover {
+    background-color: #18281e !important;
+    border-color: #c8a252 !important;
+    color: #f2e8cf !important;
+  }
+
+  /* Rodapé do Gabinete (#system-bar): coeso em Musgo + Latão e sem "Voltar à escrita" duplicado */
+  body[data-view="gabinete"] #system-bar {
+    height: 48px !important;
+    min-height: 48px !important;
+    padding: 0 24px !important;
+    background-color: #96aa8c !important;
+    border-top: 1px solid rgba(122, 92, 34, 0.34) !important;
+    color: #17271c !important;
+  }
+  body[data-view="gabinete"] #system-bar #cabinet-return {
+    display: none !important;
+  }
+  body[data-view="gabinete"] #system-bar #os-start,
+  body[data-view="gabinete"] #system-bar #screen-lock {
+    background-color: #acc0a0 !important;
+    border: 1px solid rgba(122, 92, 34, 0.46) !important;
+    color: #142419 !important;
+    box-shadow: none !important;
+  }
+  body[data-view="gabinete"] #system-bar #os-start:hover,
+  body[data-view="gabinete"] #system-bar #screen-lock:hover {
+    background-color: #18281e !important;
+    border-color: #c8a252 !important;
+    color: #f2e8cf !important;
+  }
+  body[data-view="gabinete"] #location-path {
+    background-color: #96aa8c !important;
+    border-bottom: 1px solid rgba(122, 92, 34, 0.3) !important;
+  }
+
+  /* Responsividade da Estante em telas médias e móveis */
+  @media (max-width: 1020px) and (min-width: 761px) {
+    #gabinete #notebook-area {
+      right: 236px !important;
+    }
+    #gabinete #desktop-reminders {
+      width: 204px !important;
+      right: 20px !important;
+    }
+  }
+  @media (max-width: 760px) {
+    #gabinete .os-bar {
+      left: 12px !important;
+      right: 12px !important;
+      height: 46px !important;
+      display: flex !important;
+      align-items: center !important;
+    }
+    #gabinete #desktop-surface {
+      top: 50px !important;
+      left: 10px !important;
+      right: 10px !important;
+    }
+    #gabinete #notebook-area {
+      top: 14px !important;
+      left: 12px !important;
+      right: 12px !important;
+      bottom: 130px !important;
+      padding: 6px 8px 16px !important;
+    }
+    #gabinete #desktop-reminders {
+      top: auto !important;
+      left: 12px !important;
+      right: 12px !important;
+      bottom: 12px !important;
+      width: auto !important;
+      height: 112px !important;
+      padding: 8px 8px !important;
+      border-left: 0 !important;
+      border-top: 1px dashed rgba(122, 92, 34, 0.34) !important;
+    }
+  }
+
+  /* Modo Noturno da Estante (#gabinete) — Floresta Musgo Profundo + Ouro */
+  body[data-theme="escuro"] #gabinete {
+    background-color: #132018 !important;
+    background-image: var(--esc-of-grain-dark) !important;
+    color: #dce4da !important;
+  }
+  body[data-theme="escuro"] #gabinete .os-bar {
+    background-color: transparent !important;
+    border-bottom-color: rgba(204, 166, 94, 0.24) !important;
+  }
+  body[data-theme="escuro"] #gabinete .os-bar #cabinet-search {
+    background-color: #1b2b20 !important;
+    border-color: rgba(204, 166, 94, 0.32) !important;
+    color: #dce4da !important;
+  }
+  body[data-theme="escuro"] #gabinete .esc-cafe-frame {
+    background-color: #1b2b20 !important;
+    box-shadow: 0 8px 26px rgba(0, 0, 0, 0.36) !important;
+  }
+  body[data-theme="escuro"] #gabinete .esc-cafe-caption {
+    background-color: rgba(16, 27, 20, 0.92) !important;
+    border-color: rgba(204, 166, 94, 0.34) !important;
+    color: #b7c7b8 !important;
+  }
+  body[data-theme="escuro"] #gabinete .esc-cafe-caption strong {
+    color: #e4c680 !important;
+  }
+  body[data-theme="escuro"] #gabinete #notebook-hint {
+    color: #a9baa9 !important;
+  }
+  body[data-theme="escuro"] #gabinete #desktop-reminders {
+    border-left-color: rgba(204, 166, 94, 0.26) !important;
+  }
+  body[data-theme="escuro"] #gabinete #desktop-reminders::before {
+    color: #d4b672 !important;
+  }
+  body[data-theme="escuro"] #gabinete .os-bar #cabinet-settings,
+  body[data-theme="escuro"] #gabinete #desktop-organize,
+  body[data-theme="escuro"] #gabinete #reminder-new,
+  body[data-theme="escuro"] #gabinete #original-back,
+  body[data-theme="escuro"] #gabinete #original-more,
+  body[data-theme="escuro"][data-view="gabinete"] #system-bar #os-start,
+  body[data-theme="escuro"][data-view="gabinete"] #system-bar #screen-lock {
+    background-color: #1f3126 !important;
+    border-color: rgba(204, 166, 94, 0.34) !important;
+    color: #dce4da !important;
+  }
+  body[data-theme="escuro"] #gabinete .os-bar #cabinet-settings:hover,
+  body[data-theme="escuro"] #gabinete #desktop-organize:hover,
+  body[data-theme="escuro"] #gabinete #reminder-new:hover,
+  body[data-theme="escuro"] #gabinete #original-back:hover,
+  body[data-theme="escuro"] #gabinete #original-more:hover,
+  body[data-theme="escuro"][data-view="gabinete"] #system-bar #os-start:hover,
+  body[data-theme="escuro"][data-view="gabinete"] #system-bar #screen-lock:hover {
+    background-color: #2b4434 !important;
+    border-color: #e3c47d !important;
+    color: #f4ebd6 !important;
+  }
+  body[data-theme="escuro"] #gabinete #project-new,
+  body[data-theme="escuro"] #gabinete #volume-new {
+    background-color: #243b2d !important;
+    border-color: #cfa95c !important;
+    color: #f4ebd6 !important;
+  }
+  body[data-theme="escuro"][data-view="gabinete"] #system-bar,
+  body[data-theme="escuro"][data-view="gabinete"] #location-path {
+    background-color: #101b14 !important;
+    border-color: rgba(204, 166, 94, 0.24) !important;
+  }
+
   /* Redução de movimento respeitada */
   @media (prefers-reduced-motion: reduce) {
     body[data-view="workspace"] #navigation .esc-nav-tool-btn,
