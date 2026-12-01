@@ -10,15 +10,15 @@
     },
     {
       "id": "app",
-      "path": "assets/20261014-scrvrl-exame-v6-65/app.938724b7696a477c.js",
-      "sha256": "938724b7696a477c5fa5f12dc82b2f5816754e0c1039c548a5293ec88eb0813c",
-      "bytes": 1246637
+      "path": "assets/20261014-scrvrl-exame-v6-65/app.3c1e4fe315754dad.js",
+      "sha256": "3c1e4fe315754dad7c5a2fc8f810f664d0584072a466748f372df066d1cbeace",
+      "bytes": 1258908
     },
     {
       "id": "styles",
-      "path": "assets/20261014-scrvrl-exame-v6-65/styles.81d4239f62ff434d.css",
-      "sha256": "81d4239f62ff434d926a64edadd4241c63522a13defafa3725632e0f703c6fed",
-      "bytes": 902332
+      "path": "assets/20261014-scrvrl-exame-v6-65/styles.57317736e3b8eb22.css",
+      "sha256": "57317736e3b8eb220d657570ada57abd0c28ee423de943f86d0c6b92cacd52d9",
+      "bytes": 907907
     }
   ]
 }

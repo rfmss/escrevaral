@@ -26,11 +26,44 @@
     } catch (e) { message('O texto está guardado, mas não foi possível guardar a posição no caderno.'); return false; }
   }
   function isLightHex(hex) {
+    if (E.projectColors && typeof E.projectColors.isLightColor === 'function') {
+      return E.projectColors.isLightColor(hex);
+    }
     var m = /^#([0-9a-f]{6})$/i.exec(String(hex || ''));
     if (!m) { return false; }
     var n = parseInt(m[1], 16);
     var r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
-    return (0.299 * r + 0.587 * g + 0.114 * b) > 120;
+    return (0.299 * r + 0.587 * g + 0.114 * b) >= 152;
+  }
+  function inkForHex(hex) {
+    if (E.projectColors && typeof E.projectColors.inkFor === 'function') {
+      return E.projectColors.inkFor(hex);
+    }
+    return isLightHex(hex) ? '#1c231b' : '#f7f2e6';
+  }
+  var ESTANTE_TIPS = [
+    'Dois cliques em qualquer lugar cria um caderno.',
+    'Funciona 100% offline — seus textos ficam guardados neste aparelho.',
+    'Use Post-its à direita para anotar ideias soltas, nomes ou trechos.',
+    'Reúna vários cadernos de um mesmo livro criando uma gaveta em Organizar.',
+    'O Escrevaral nunca corrige nem apaga seu texto — a palavra final é sempre sua.',
+    'Exporte uma cópia em .scrvrl para guardar seus originais e conferir no Cartório.',
+    'Abra a Academia na mesa de escrita para consultar referências sem sair da oficina.',
+    'No modo Superfoco, a máquina de escrever acompanha cada toque do teclado.',
+    'Experimente o Modo de Leitura para revisar sua obra em papel marfim editorial.',
+    'Use a barra superior para buscar palavras em todos os seus cadernos de uma vez.',
+    'Alterne entre Papel Sálvia e Modo Noturno no canto superior direito.',
+    'Cada caderno nasce com uma tarja própria que acompanha o caminho lá no alto.'
+  ];
+  var lastEstanteTipIdx = -1;
+  function pickEstanteTip() {
+    if (!ESTANTE_TIPS.length) { return ''; }
+    var idx = Math.floor(Math.random() * ESTANTE_TIPS.length);
+    if (ESTANTE_TIPS.length > 1 && idx === lastEstanteTipIdx) {
+      idx = (idx + 1 + Math.floor(Math.random() * (ESTANTE_TIPS.length - 1))) % ESTANTE_TIPS.length;
+    }
+    lastEstanteTipIdx = idx;
+    return ESTANTE_TIPS[idx];
   }
   function pulseSpatialEnter(el) {
     if (!el || !el.classList) { return; }
@@ -110,15 +143,26 @@
         text(drawerSub, '');
       }
     }
-    byId('notebook-hint').innerHTML = current
-      ? '<span class="pointer-hint">Esta gaveta guarda os cadernos desta obra. Dê dois cliques aqui para criar um caderno dentro dela.</span><span class="touch-hint">Toque em + Novo caderno para guardar um caderno nesta gaveta.</span>'
-      : '<span class="pointer-hint">Dê dois cliques aqui para criar um caderno.</span><span class="touch-hint">Toque em + Novo caderno para começar.</span>';
+    var hintEl = byId('notebook-hint');
+    if (hintEl) {
+      var tipCopy = current
+        ? 'Dois cliques em qualquer lugar cria um caderno nesta gaveta.'
+        : pickEstanteTip();
+      hintEl.textContent = '';
+      var tipLead = document.createElement('strong');
+      tipLead.textContent = '✦ Dica';
+      hintEl.appendChild(tipLead);
+      hintEl.appendChild(document.createTextNode(' · ' + tipCopy));
+      hintEl.setAttribute('data-esc-tip', 'Manual de dicas da Estante · muda a cada visita');
+    }
     function cover(book) {
       var b = button(list, '', function () { openNotebook(book.id); });
-      b.className = 'notebook-cover'; b.setAttribute('title', book.name); b.setAttribute('data-notebook-id', book.id); b.setAttribute('aria-label', 'Abrir caderno ' + book.name);
+      var docTotal = counts[book.id] || 0;
+      var tipText = book.name + ' · ' + docTotal + (docTotal === 1 ? ' texto' : ' textos');
+      b.className = 'notebook-cover'; b.setAttribute('data-esc-tip', tipText); b.setAttribute('data-notebook-id', book.id); b.setAttribute('aria-label', 'Abrir caderno ' + book.name);
       b.setAttribute('aria-pressed', activeNotebookId === book.id ? 'true' : 'false');
       var face = document.createElement('span'); face.className = 'notebook-front'; face.setAttribute('aria-hidden', 'true'); b.appendChild(face);
-      var strap = document.createElement('span'); strap.className = 'notebook-strap'; strap.style.backgroundColor = book.color; strap.setAttribute('data-light-strap', isLightHex(book.color) ? 'true' : 'false'); text(strap, book.name); face.appendChild(strap);
+      var strap = document.createElement('span'); strap.className = 'notebook-strap'; strap.style.backgroundColor = book.color; strap.style.color = inkForHex(book.color); strap.setAttribute('data-light-strap', isLightHex(book.color) ? 'true' : 'false'); text(strap, book.name); face.appendChild(strap);
       var woven = document.createElement('span'); woven.className = 'woven-tab'; woven.setAttribute('aria-hidden', 'true'); woven.innerHTML = 'ESCREVA<b>RAL</b>'; face.appendChild(woven);
       var elastic = document.createElement('span'); elastic.className = 'notebook-elastic'; elastic.setAttribute('aria-hidden', 'true'); face.appendChild(elastic);
     }
@@ -525,7 +569,14 @@
       if (event.keyCode === 27) { event.preventDefault(); event.stopPropagation(); hideNotebookForm(); }
       if (event.keyCode === 9) { var first = byId('project-name'), last = byId('project-cancel'); if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); } else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); } event.stopPropagation(); }
     });
-    listen(byId('desktop-surface'), 'dblclick', function (event) { if (event.target === this || event.target === byId('notebook-list') || event.target === byId('notebook-area') || byId('notebook-hint').contains(event.target)) { showNotebookForm(); } });
+    listen(byId('desktop-surface'), 'dblclick', function (event) {
+      var t = event.target;
+      if (!t) { return; }
+      if (t.closest && t.closest('button, a, input, textarea, select, .desktop-reminder, #cabinet-window, .context-overflow, #first-run, #original-header')) {
+        return;
+      }
+      showNotebookForm();
+    });
     listen(byId('notebook-rename'), 'click', function () { showNotebookForm(activeNotebookId, 'volume'); });
     listen(byId('notebook-export'), 'click', function () { exportNotebook(false); });
     listen(byId('export-notebook'), 'click', function () { exportNotebook(false); });
@@ -958,7 +1009,7 @@
           catch (e) { text(byId('reminder-status'), 'Não foi possível guardar. Copie este post-it antes de sair.'); }
         });
         var discard = button(card, '', function () { E.dialog.ask({title:'Mover post-it para a lixeira?',message:'Você poderá restaurá-lo pelo menu Início.',accept:'Mover para a lixeira'},function(ok){ if(ok){ trashEntry(saved); byId('reminder-new').focus(); } }); });
-        discard.className = 'reminder-trash'; discard.setAttribute('aria-label', 'Mover post-it para a lixeira'); discard.setAttribute('title', 'Mover para a lixeira');
+        discard.className = 'reminder-trash'; discard.setAttribute('aria-label', 'Mover post-it para a lixeira'); discard.setAttribute('data-esc-tip', 'Mover para a lixeira');
         discard.innerHTML = '<svg class="reminder-trash-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 10v7M14 10v7"/></svg>'; list.appendChild(card);
       });
     } catch (e) { text(byId('reminder-status'), 'Não foi possível ler os post-its.'); }
@@ -1118,10 +1169,8 @@
     var locBar = byId('location-path');
     if (locBar && locBar.style && locBar.style.setProperty) {
       var crumbDot = crumbBook && crumbBook.color ? String(crumbBook.color).trim() : '';
-      if (!crumbDot || crumbDot.toLowerCase() === '#c4cfc2' || crumbDot.toLowerCase() === '#6f8e68') {
-        crumbDot = '#96702d';
-      }
-      locBar.style.setProperty('--esc-crumb-book-color', crumbDot);
+      locBar.style.setProperty('--esc-crumb-book-color', crumbDot || '#b7cab0');
+      locBar.style.setProperty('--esc-crumb-book-ink', crumbDot ? inkForHex(crumbDot) : '#1c231b');
     }
     byId('path-project').hidden = byId('path-project-separator').hidden = project === null;
     byId('path-project').setAttribute('data-has-book', crumbBook ? 'true' : 'false');

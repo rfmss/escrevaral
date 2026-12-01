@@ -1746,16 +1746,30 @@
     border-radius: 2px;
     background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 13' fill='none'%3E%3Crect x='0.8' y='1' width='16.4' height='11' rx='1.5' fill='%23b4beaa' stroke='%23352b20' stroke-width='1.2'/%3E%3Cpath d='M5.5 6.8C5.5 4.4 7 3.2 9 3.2s3.5 1.2 3.5 3.6H5.5Z' fill='%23c4974a' stroke='%232c2014' stroke-width='0.9'/%3E%3Crect x='4.2' y='8.2' width='9.6' height='2.2' rx='0.6' fill='%23ded7c5' stroke='%236b583e' stroke-width='0.7'/%3E%3C/svg%3E") center/contain no-repeat;
   }
+  /* Miniatura fiel do caderninho no breadcrumb com a tarja na cor exata do caderno */
   #location-path #path-project[data-has-book="true"]::before {
     content: "";
     display: inline-block;
-    width: 9px;
-    height: 9px;
+    width: 13px;
+    height: 16px;
     flex-shrink: 0;
-    border-radius: 50%;
-    border: 0;
-    background-color: var(--esc-crumb-book-color, #96702d);
-    box-shadow: inset 0 0 0 1px rgba(34, 24, 10, 0.16);
+    border-radius: 1.5px 2.5px 2.5px 1.5px;
+    border: 1px solid #141c15;
+    background-color: #1c291f;
+    background-image:
+      linear-gradient(to right, #111912 0px, #111912 2.5px, transparent 2.5px),
+      linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 4px,
+        var(--esc-crumb-book-color, #b7cab0) 4px,
+        var(--esc-crumb-book-color, #b7cab0) 9.5px,
+        transparent 9.5px
+      );
+    box-shadow:
+      inset 0 0 0 0.5px rgba(218, 185, 112, 0.36),
+      1.5px 0 0 #e6dec9,
+      2px 0 0 rgba(20, 28, 21, 0.45);
   }
   body[data-theme="escuro"] #location-path #path-original {
     background: rgba(207, 214, 203, 0.08) !important;

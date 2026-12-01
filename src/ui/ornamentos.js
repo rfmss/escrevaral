@@ -107,17 +107,15 @@
     return wrap;
   }
 
-  /* Parallax leve do cartão postal da Estante (scroll de cadernos + micro-movimento de mouse).
-   * 100% ES5, respeita prefers-reduced-motion e hiberna o rAF quando está em repouso. */
+  /* Parallax leve APENAS no arbusto da esquerda, vinculado somente à rolagem dos cadernos.
+   * Zero mousemove, zero getBoundingClientRect, zero rAF em repouso. */
   function initEstanteParallax() {
     if (typeof document === 'undefined' || !document.getElementById) { return; }
     var gabinete = document.getElementById('gabinete');
     if (!gabinete || gabinete.getAttribute('data-parallax-ready') === '1') { return; }
-    var bg = gabinete.querySelector('.esc-cafe-stage-bg');
-    var branchTl = gabinete.querySelector('.esc-cafe-branch-tl');
-    var branchBl = gabinete.querySelector('.esc-cafe-branch-bl');
+    var bush = gabinete.querySelector('.esc-cafe-bush');
     var list = document.getElementById('notebook-list');
-    if (!bg && !branchTl && !branchBl) { return; }
+    if (!bush || !list) { return; }
     if (typeof window !== 'undefined' && window.matchMedia) {
       try {
         if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { return; }
@@ -125,88 +123,236 @@
     }
     gabinete.setAttribute('data-parallax-ready', '1');
 
-    var targetMx = 0, targetMy = 0, curMx = 0, curMy = 0;
-    var targetScroll = 0, curScroll = 0;
-    var rafId = 0;
-
-    function clamp(v, lo, hi) {
-      return v < lo ? lo : (v > hi ? hi : v);
+    var scheduled = false;
+    function updateBush() {
+      scheduled = false;
+      var st = list.scrollTop || 0;
+      var shift = st * 0.14;
+      if (shift > 20) { shift = 20; }
+      if (shift < 0) { shift = 0; }
+      bush.style.transform = shift > 0.1 ? 'translate3d(0,' + (-shift).toFixed(1) + 'px,0)' : '';
     }
 
-    function applyTransforms() {
-      var bgX = (-curMx * 6).toFixed(2);
-      var bgY = (-curMy * 4 - clamp(curScroll * 0.07, 0, 22)).toFixed(2);
-      if (bg) {
-        bg.style.transform = 'translate3d(' + bgX + 'px,' + bgY + 'px,0)';
-      }
-      var tlX = (curMx * 13).toFixed(2);
-      var tlY = (curMy * 8 - clamp(curScroll * 0.24, 0, 44)).toFixed(2);
-      if (branchTl) {
-        branchTl.style.transform = 'translate3d(' + tlX + 'px,' + tlY + 'px,0)';
-      }
-      var blX = (curMx * 10).toFixed(2);
-      var blY = (curMy * 6 - clamp(curScroll * 0.16, 0, 32)).toFixed(2);
-      if (branchBl) {
-        branchBl.style.transform = 'translate3d(' + blX + 'px,' + blY + 'px,0)';
-      }
-    }
-
-    function tick() {
-      rafId = 0;
-      curMx += (targetMx - curMx) * 0.1;
-      curMy += (targetMy - curMy) * 0.1;
-      curScroll += (targetScroll - curScroll) * 0.16;
-      applyTransforms();
-      if (
-        Math.abs(targetMx - curMx) > 0.002 ||
-        Math.abs(targetMy - curMy) > 0.002 ||
-        Math.abs(targetScroll - curScroll) > 0.2
-      ) {
-        rafId = root.requestAnimationFrame ? root.requestAnimationFrame(tick) : 0;
-      }
-    }
-
-    function wake() {
-      if (!rafId && root.requestAnimationFrame) {
-        rafId = root.requestAnimationFrame(tick);
-      } else if (!root.requestAnimationFrame) {
-        curMx = targetMx;
-        curMy = targetMy;
-        curScroll = targetScroll;
-        applyTransforms();
-      }
-    }
-
-    if (list && list.addEventListener) {
+    if (list.addEventListener) {
       list.addEventListener('scroll', function () {
-        targetScroll = list.scrollTop || 0;
-        wake();
-      }, { passive: true });
-    }
-
-    if (gabinete.addEventListener) {
-      gabinete.addEventListener('mousemove', function (ev) {
-        if (document.body && document.body.getAttribute('data-view') !== 'gabinete') { return; }
-        var rect = gabinete.getBoundingClientRect();
-        if (!rect || !rect.width || !rect.height) { return; }
-        targetMx = clamp(((ev.clientX - rect.left) / rect.width) * 2 - 1, -1, 1);
-        targetMy = clamp(((ev.clientY - rect.top) / rect.height) * 2 - 1, -1, 1);
-        wake();
-      }, { passive: true });
-
-      gabinete.addEventListener('mouseleave', function () {
-        targetMx = 0;
-        targetMy = 0;
-        wake();
+        if (scheduled) { return; }
+        scheduled = true;
+        if (root.requestAnimationFrame) {
+          root.requestAnimationFrame(updateBush);
+        } else {
+          updateBush();
+        }
       }, { passive: true });
     }
   }
 
+  /* Adornos artesanais em SVG puro nas plaquinhas suspensas da Estante
+   * (referência: máquina de escrever do Escrevaral × Os Eternos × AFK Journey). */
+  function createPlaqueWing(side) {
+    var span = document.createElement('span');
+    span.className = 'esc-plaque-wing esc-plaque-wing-' + side;
+    span.setAttribute('aria-hidden', 'true');
+    var svg = svgEl('svg', { viewBox: '0 0 22 36', fill: 'none', 'aria-hidden': 'true', focusable: 'false' });
+    /* Moldura chanfrada externa + filete interno duplo */
+    svg.appendChild(svgEl('path', {
+      d: 'M21 2.5 H7.5 L2.5 7.5 V28.5 L7.5 33.5 H21',
+      stroke: '#e5c67e', 'stroke-width': '1.15', 'stroke-linecap': 'round', 'stroke-linejoin': 'round'
+    }));
+    svg.appendChild(svgEl('path', {
+      d: 'M21 5.5 H9 L5.5 9 V27 L9 30.5 H21',
+      stroke: '#caa252', 'stroke-width': '0.65', opacity: '0.75'
+    }));
+    /* Arco orbital fino dos Eternos + voluta botânica da máquina */
+    svg.appendChild(svgEl('path', {
+      d: 'M14 5.5 C7.5 10.5, 7.5 25.5, 14 30.5',
+      stroke: '#f0d693', 'stroke-width': '0.7', opacity: '0.72'
+    }));
+    svg.appendChild(svgEl('path', {
+      d: 'M18.5 7 C13 12, 13 24, 18.5 29',
+      stroke: '#b68d40', 'stroke-width': '0.55', opacity: '0.56'
+    }));
+    /* Estrela-losango de 4 pontas (Eternos) centralizada na aba */
+    svg.appendChild(svgEl('path', {
+      d: 'M9.5 13.5 L10.7 16.8 L14 18 L10.7 19.2 L9.5 22.5 L8.3 19.2 L5 18 L8.3 16.8 Z',
+      fill: '#f2d998', opacity: '0.92'
+    }));
+    /* Parafuso/rebite torneado de latão no canto superior (ref. máquina de escrever) */
+    svg.appendChild(svgEl('circle', { cx: '14.5', cy: '7.5', r: '1.8', fill: '#1b2b20', stroke: '#e8ca82', 'stroke-width': '0.85' }));
+    svg.appendChild(svgEl('line', { x1: '13.5', y1: '6.6', x2: '15.5', y2: '8.4', stroke: '#e8ca82', 'stroke-width': '0.65' }));
+    /* Micro-ponto inferior de equilíbrio */
+    svg.appendChild(svgEl('circle', { cx: '14.5', cy: '28.5', r: '1.1', fill: '#d8b468', opacity: '0.82' }));
+    span.appendChild(svg);
+    return span;
+  }
+
+  function initEstantePlaques() {
+    if (typeof document === 'undefined' || !document.getElementById) { return; }
+    var ids = ['project-new', 'desktop-organize', 'volume-new', 'reminder-new'], i, btn;
+    for (i = 0; i < ids.length; i += 1) {
+      btn = document.getElementById(ids[i]);
+      if (!btn || btn.getAttribute('data-plaque-ready') === '1') { continue; }
+      btn.setAttribute('data-plaque-ready', '1');
+      btn.appendChild(createPlaqueWing('l'));
+      btn.appendChild(createPlaqueWing('r'));
+    }
+  }
+
+  /* Intercepta tooltips nativos (title) na tela inicial da Estante e exibe balão no tema Escrevaral. */
+  function initEstanteTooltips() {
+    if (typeof document === 'undefined' || !document.body) { return; }
+    if (document.body.getAttribute('data-esc-tips-ready') === '1') { return; }
+    document.body.setAttribute('data-esc-tips-ready', '1');
+
+    var tip = document.createElement('div');
+    tip.id = 'esc-tip';
+    tip.className = 'esc-tip';
+    tip.setAttribute('role', 'tooltip');
+    tip.hidden = true;
+    document.body.appendChild(tip);
+
+    var activeTarget = null;
+    var showTimer = 0;
+
+    function isInEstanteScope(el) {
+      if (!document.body || document.body.getAttribute('data-view') !== 'gabinete') { return false; }
+      if (!el || el.nodeType !== 1) { return false; }
+      if (el.closest) {
+        return !!el.closest('#gabinete, #location-path, #system-bar');
+      }
+      return true;
+    }
+
+    function absorbTitle(el) {
+      if (!el || el.nodeType !== 1 || !el.getAttribute) { return ''; }
+      var nativeTitle = el.getAttribute('title');
+      if (nativeTitle) {
+        el.setAttribute('data-esc-tip', nativeTitle);
+        el.removeAttribute('title');
+      }
+      return el.getAttribute('data-esc-tip') || '';
+    }
+
+    function sweepInitialTitles() {
+      var nodes = document.querySelectorAll('#gabinete [title], #location-path [title], #system-bar [title]'), i;
+      for (i = 0; i < nodes.length; i += 1) {
+        absorbTitle(nodes[i]);
+      }
+    }
+
+    function findTipOwner(start) {
+      var cur = start;
+      while (cur && cur !== document.body && cur.nodeType === 1) {
+        if (cur.getAttribute('title') || cur.getAttribute('data-esc-tip')) {
+          return cur;
+        }
+        cur = cur.parentNode;
+      }
+      return null;
+    }
+
+    function clearTimer() {
+      if (showTimer) {
+        root.clearTimeout(showTimer);
+        showTimer = 0;
+      }
+    }
+
+    function hideTip() {
+      clearTimer();
+      activeTarget = null;
+      tip.hidden = true;
+      tip.removeAttribute('data-show');
+    }
+
+    function positionAndShow(el, copy) {
+      if (!el || !copy || !isInEstanteScope(el)) { hideTip(); return; }
+      tip.textContent = copy;
+      tip.hidden = false;
+      var rect = el.getBoundingClientRect();
+      var vw = root.innerWidth || document.documentElement.clientWidth || 1024;
+      var vh = root.innerHeight || document.documentElement.clientHeight || 768;
+      var tw = tip.offsetWidth || 160;
+      var th = tip.offsetHeight || 28;
+      var left = rect.left + (rect.width - tw) / 2;
+      if (left < 10) { left = 10; }
+      if (left + tw > vw - 10) { left = vw - tw - 10; }
+      var top = rect.top - th - 10;
+      if (top < 10) { top = rect.bottom + 10; }
+      if (top + th > vh - 10) { top = Math.max(10, vh - th - 10); }
+      tip.style.left = Math.round(left) + 'px';
+      tip.style.top = Math.round(top) + 'px';
+      tip.setAttribute('data-show', '1');
+    }
+
+    function scheduleShow(el, immediate) {
+      if (!isInEstanteScope(el)) { return; }
+      var copy = absorbTitle(el);
+      if (!copy) { return; }
+      activeTarget = el;
+      clearTimer();
+      if (immediate) {
+        positionAndShow(el, copy);
+      } else {
+        showTimer = root.setTimeout(function () {
+          showTimer = 0;
+          if (activeTarget === el) {
+            positionAndShow(el, copy);
+          }
+        }, 200);
+      }
+    }
+
+    sweepInitialTitles();
+
+    document.addEventListener('mouseover', function (ev) {
+      var t = ev.target;
+      if (!isInEstanteScope(t)) {
+        if (activeTarget) { hideTip(); }
+        return;
+      }
+      var owner = findTipOwner(t);
+      if (!owner) {
+        if (activeTarget) { hideTip(); }
+        return;
+      }
+      absorbTitle(owner);
+      if (owner === activeTarget) { return; }
+      scheduleShow(owner, false);
+    }, true);
+
+    document.addEventListener('mouseout', function (ev) {
+      if (!activeTarget) { return; }
+      var rel = ev.relatedTarget;
+      if (rel && activeTarget.contains && activeTarget.contains(rel)) { return; }
+      hideTip();
+    }, true);
+
+    document.addEventListener('focusin', function (ev) {
+      var owner = findTipOwner(ev.target);
+      if (owner && isInEstanteScope(owner)) {
+        scheduleShow(owner, true);
+      }
+    }, true);
+
+    document.addEventListener('focusout', hideTip, true);
+    document.addEventListener('mousedown', hideTip, true);
+    document.addEventListener('scroll', hideTip, true);
+    document.addEventListener('keydown', function (ev) {
+      if (ev.keyCode === 27) { hideTip(); }
+    }, true);
+  }
+
+  function initEstanteAll() {
+    initEstanteParallax();
+    initEstantePlaques();
+    initEstanteTooltips();
+  }
+
   if (typeof document !== 'undefined') {
     if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', initEstanteParallax);
+      document.addEventListener('DOMContentLoaded', initEstanteAll);
     } else {
-      initEstanteParallax();
+      initEstanteAll();
     }
   }
 
@@ -215,6 +361,8 @@
     createCorner: createCorner,
     createStairRod: createStairRod,
     createColophon: createColophon,
-    initEstanteParallax: initEstanteParallax
+    initEstanteParallax: initEstanteParallax,
+    initEstantePlaques: initEstantePlaques,
+    initEstanteTooltips: initEstanteTooltips
   };
 }(typeof window !== 'undefined' ? window : this));

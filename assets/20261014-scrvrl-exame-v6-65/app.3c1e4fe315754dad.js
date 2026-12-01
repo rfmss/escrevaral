@@ -1969,7 +1969,35 @@
     return o && typeof o.id === 'string' && /^orig-[a-z0-9-]+$/.test(o.id) && typeof o.name === 'string' && !!name(o.name) && o.name.length <= 120 && /^#[0-9a-f]{6}$/i.test(o.color) && (typeof o.trashed === 'undefined' || typeof o.trashed === 'boolean');
   }
   function create(storage) {
-    var originals = [], books = [], colors = ['#6f8e68', '#b86d54', '#5b7c8c', '#c29244', '#8e6173', '#997754'];
+    var originals = [], books = [], colors = [
+      '#b7cab0', '#d7c39d', '#e0ab90', '#d7adb4', '#c2b7d3', '#a8c6cd', '#dcd09b',
+      '#4d6c55', '#8f5848', '#4c6676', '#785364', '#7e6642', '#5b5675', '#3f645d'
+    ];
+    function pickBookAppearance() {
+      if (E.projectColors && typeof E.projectColors.pickRandom === 'function') {
+        var picked = E.projectColors.pickRandom(books);
+        if (picked && picked.color) {
+          return { color: picked.color, palette: picked.id || '' };
+        }
+      }
+      var used = Object.create(null), i, pool = [], last = '';
+      for (i = 0; i < books.length; i += 1) {
+        if (books[i] && !books[i].trashed && books[i].color) {
+          last = String(books[i].color).toLowerCase();
+          used[last] = true;
+        }
+      }
+      for (i = 0; i < colors.length; i += 1) {
+        if (!used[colors[i].toLowerCase()]) { pool.push(colors[i]); }
+      }
+      if (!pool.length) {
+        for (i = 0; i < colors.length; i += 1) {
+          if (colors[i].toLowerCase() !== last) { pool.push(colors[i]); }
+        }
+      }
+      if (!pool.length) { pool = colors; }
+      return { color: pool[Math.floor(Math.random() * pool.length)], palette: '' };
+    }
     function recover() {
       var raw = storage.getItem(journalKey); if (!raw) { return; }
       var journal = JSON.parse(raw);
@@ -2034,7 +2062,11 @@
       });
       if (changed) { transaction([[originalKey, JSON.stringify(os)], [key, JSON.stringify(next)]]); }
     }
-    function make(title, origId) { return { id: id(), name: name(title), originalId: origId || null, aliases: [], color: colors[books.length % colors.length], data: {}, created: new Date().toISOString() }; }
+    function make(title, origId) {
+      var app = pickBookAppearance(), bookData = {};
+      if (app.palette) { bookData.palette = app.palette; }
+      return { id: id(), name: name(title), originalId: origId || null, aliases: [], color: app.color, data: bookData, created: new Date().toISOString() };
+    }
     function find(bookId) { for (var i = 0; i < books.length; i += 1) { if (books[i].id === bookId) { return books[i]; } } return null; }
     function resolve(doc) {
       if (doc.projectId) { return find(doc.projectId); }
@@ -3743,19 +3775,40 @@
   'use strict';
   root.Escr = root.Escr || {};
 
-  var PALETTES = [
-    { id: 'salvia', name: 'Sálvia', color: '#7f9e76', paper: '#edf2ea', edge: '#30432a' },
-    { id: 'areia', name: 'Areia', color: '#b59f7a', paper: '#f4f0e6', edge: '#4e3f27' },
-    { id: 'pessego', name: 'Pêssego', color: '#c28468', paper: '#f6ede6', edge: '#5c3422' },
-    { id: 'rosa', name: 'Rosa', color: '#b37c82', paper: '#f5ebeb', edge: '#572f34' },
-    { id: 'lavanda', name: 'Lavanda', color: '#b2a8be', paper: '#f3f1f6', edge: '#4e435b' },
-    { id: 'nevoa', name: 'Névoa', color: '#6f919a', paper: '#e9f0f2', edge: '#2b444b' }
+  /* Duas tintas de texto para máximo contraste editorial (pastéis foscos claros × escuros) */
+  var INK_DARK = '#1c231b';
+  var INK_LIGHT = '#f7f2e6';
+
+  /* Paleta curada de pastéis foscos fortes — separada explicitamente em claras (fonte escura)
+   * e escuras (fonte clara), mantendo os IDs legados para projetos já salvos. */
+  var LIGHT_PALETTES = [
+    { id: 'salvia', name: 'Sálvia Claro', tone: 'light', color: '#b7cab0', ink: INK_DARK, paper: '#edf2ea', edge: '#30432a' },
+    { id: 'areia', name: 'Areia Dourada', tone: 'light', color: '#d7c39d', ink: INK_DARK, paper: '#f4f0e6', edge: '#4e3f27' },
+    { id: 'pessego', name: 'Pêssego Fosco', tone: 'light', color: '#e0ab90', ink: INK_DARK, paper: '#f6ede6', edge: '#5c3422' },
+    { id: 'rosa', name: 'Rosa Antigo', tone: 'light', color: '#d7adb4', ink: INK_DARK, paper: '#f5ebeb', edge: '#572f34' },
+    { id: 'lavanda', name: 'Lavanda Fosca', tone: 'light', color: '#c2b7d3', ink: INK_DARK, paper: '#f3f1f6', edge: '#4e435b' },
+    { id: 'nevoa', name: 'Névoa Celeste', tone: 'light', color: '#a8c6cd', ink: INK_DARK, paper: '#e9f0f2', edge: '#2b444b' },
+    { id: 'palha', name: 'Ocre Palha', tone: 'light', color: '#dcd09b', ink: INK_DARK, paper: '#f5f2e4', edge: '#52471f' }
   ];
+
+  var DARK_PALETTES = [
+    { id: 'musgo', name: 'Musgo Profundo', tone: 'dark', color: '#4d6c55', ink: INK_LIGHT, paper: '#eaf0eb', edge: '#233829' },
+    { id: 'terracota', name: 'Terracota Fosca', tone: 'dark', color: '#8f5848', ink: INK_LIGHT, paper: '#f5ece9', edge: '#4b281e' },
+    { id: 'ardosia', name: 'Ardósia Marinha', tone: 'dark', color: '#4c6676', ink: INK_LIGHT, paper: '#eaeff2', edge: '#223642' },
+    { id: 'ameixa', name: 'Ameixa Velada', tone: 'dark', color: '#785364', ink: INK_LIGHT, paper: '#f3ecf0', edge: '#3f2431' },
+    { id: 'bronze', name: 'Bronze Ocre', tone: 'dark', color: '#7e6642', ink: INK_LIGHT, paper: '#f3efe7', edge: '#44341c' },
+    { id: 'indigo', name: 'Índigo Fosco', tone: 'dark', color: '#5b5675', ink: INK_LIGHT, paper: '#eeedf4', edge: '#2c2842' },
+    { id: 'eucalipto', name: 'Eucalipto Fosco', tone: 'dark', color: '#3f645d', ink: INK_LIGHT, paper: '#e8f0ee', edge: '#1b3833' }
+  ];
+
+  var PALETTES = LIGHT_PALETTES.concat(DARK_PALETTES);
 
   var DEFAULT_PALETTE = {
     id: 'padrao',
     name: 'Sálvia padrão',
+    tone: 'light',
     color: '#c4cfc2',
+    ink: INK_DARK,
     paper: '#ccd5c7',
     edge: '#354231'
   };
@@ -3768,6 +3821,57 @@
     return null;
   }
 
+  function byColor(hex) {
+    var norm = String(hex || '').toLowerCase(), i;
+    for (i = 0; i < PALETTES.length; i += 1) {
+      if (PALETTES[i].color.toLowerCase() === norm) { return PALETTES[i]; }
+    }
+    return null;
+  }
+
+  function isLightColor(hex) {
+    var found = byColor(hex);
+    if (found) { return found.tone === 'light'; }
+    var m = /^#([0-9a-f]{6})$/i.exec(String(hex || ''));
+    if (!m) { return false; }
+    var n = parseInt(m[1], 16);
+    var r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
+    return (0.299 * r + 0.587 * g + 0.114 * b) >= 152;
+  }
+
+  function inkFor(hex) {
+    return isLightColor(hex) ? INK_DARK : INK_LIGHT;
+  }
+
+  function pickRandom(existingBooks) {
+    var active = [], used = Object.create(null), lastColor = '', i, b, pool = [], c;
+    if (existingBooks && existingBooks.length) {
+      for (i = 0; i < existingBooks.length; i += 1) {
+        b = existingBooks[i];
+        if (b && !b.trashed && b.color) {
+          c = String(b.color).toLowerCase();
+          used[c] = true;
+          active.push(b);
+          lastColor = c;
+        }
+      }
+    }
+    for (i = 0; i < PALETTES.length; i += 1) {
+      if (!used[PALETTES[i].color.toLowerCase()]) {
+        pool.push(PALETTES[i]);
+      }
+    }
+    if (!pool.length) {
+      for (i = 0; i < PALETTES.length; i += 1) {
+        if (PALETTES[i].color.toLowerCase() !== lastColor) {
+          pool.push(PALETTES[i]);
+        }
+      }
+    }
+    if (!pool.length) { pool = PALETTES; }
+    return pool[Math.floor(Math.random() * pool.length)];
+  }
+
   function resolveBookPalette(book) {
     if (!book) { return DEFAULT_PALETTE; }
     var key = book.data && typeof book.data.palette === 'string' ? book.data.palette : '';
@@ -3775,13 +3879,17 @@
     var found = key ? byId(key) : null;
     if (found) { return found; }
     if (book.color) {
-      var i;
-      for (i = 0; i < PALETTES.length; i += 1) {
-        if (PALETTES[i].color.toLowerCase() === String(book.color).toLowerCase()) {
-          return PALETTES[i];
-        }
-      }
-      return { id: 'custom', name: book.name || 'Projeto', color: book.color, paper: '#e6ece3', edge: '#354231' };
+      var matched = byColor(book.color);
+      if (matched) { return matched; }
+      return {
+        id: 'custom',
+        name: book.name || 'Projeto',
+        tone: isLightColor(book.color) ? 'light' : 'dark',
+        color: book.color,
+        ink: inkFor(book.color),
+        paper: '#e6ece3',
+        edge: '#354231'
+      };
     }
     return PALETTES[0];
   }
@@ -3791,6 +3899,7 @@
     var p = resolveBookPalette(book);
     if (docEl.style.setProperty) {
       docEl.style.setProperty('--esc-project-color', p.color);
+      docEl.style.setProperty('--esc-project-ink', p.ink || inkFor(p.color));
       docEl.style.setProperty('--esc-project-paper', p.paper);
       docEl.style.setProperty('--esc-project-edge', p.edge);
     }
@@ -3810,8 +3919,16 @@
   }
 
   root.Escr.projectColors = {
+    INK_DARK: INK_DARK,
+    INK_LIGHT: INK_LIGHT,
+    lightList: function () { return LIGHT_PALETTES.slice(); },
+    darkList: function () { return DARK_PALETTES.slice(); },
     list: function () { return PALETTES.slice(); },
     byId: byId,
+    byColor: byColor,
+    isLightColor: isLightColor,
+    inkFor: inkFor,
+    pickRandom: pickRandom,
     resolve: resolveBookPalette,
     apply: applyToDocument,
     assign: assignPalette
@@ -6830,17 +6947,15 @@
     return wrap;
   }
 
-  /* Parallax leve do cartão postal da Estante (scroll de cadernos + micro-movimento de mouse).
-   * 100% ES5, respeita prefers-reduced-motion e hiberna o rAF quando está em repouso. */
+  /* Parallax leve APENAS no arbusto da esquerda, vinculado somente à rolagem dos cadernos.
+   * Zero mousemove, zero getBoundingClientRect, zero rAF em repouso. */
   function initEstanteParallax() {
     if (typeof document === 'undefined' || !document.getElementById) { return; }
     var gabinete = document.getElementById('gabinete');
     if (!gabinete || gabinete.getAttribute('data-parallax-ready') === '1') { return; }
-    var bg = gabinete.querySelector('.esc-cafe-stage-bg');
-    var branchTl = gabinete.querySelector('.esc-cafe-branch-tl');
-    var branchBl = gabinete.querySelector('.esc-cafe-branch-bl');
+    var bush = gabinete.querySelector('.esc-cafe-bush');
     var list = document.getElementById('notebook-list');
-    if (!bg && !branchTl && !branchBl) { return; }
+    if (!bush || !list) { return; }
     if (typeof window !== 'undefined' && window.matchMedia) {
       try {
         if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { return; }
@@ -6848,88 +6963,236 @@
     }
     gabinete.setAttribute('data-parallax-ready', '1');
 
-    var targetMx = 0, targetMy = 0, curMx = 0, curMy = 0;
-    var targetScroll = 0, curScroll = 0;
-    var rafId = 0;
-
-    function clamp(v, lo, hi) {
-      return v < lo ? lo : (v > hi ? hi : v);
+    var scheduled = false;
+    function updateBush() {
+      scheduled = false;
+      var st = list.scrollTop || 0;
+      var shift = st * 0.14;
+      if (shift > 20) { shift = 20; }
+      if (shift < 0) { shift = 0; }
+      bush.style.transform = shift > 0.1 ? 'translate3d(0,' + (-shift).toFixed(1) + 'px,0)' : '';
     }
 
-    function applyTransforms() {
-      var bgX = (-curMx * 6).toFixed(2);
-      var bgY = (-curMy * 4 - clamp(curScroll * 0.07, 0, 22)).toFixed(2);
-      if (bg) {
-        bg.style.transform = 'translate3d(' + bgX + 'px,' + bgY + 'px,0)';
-      }
-      var tlX = (curMx * 13).toFixed(2);
-      var tlY = (curMy * 8 - clamp(curScroll * 0.24, 0, 44)).toFixed(2);
-      if (branchTl) {
-        branchTl.style.transform = 'translate3d(' + tlX + 'px,' + tlY + 'px,0)';
-      }
-      var blX = (curMx * 10).toFixed(2);
-      var blY = (curMy * 6 - clamp(curScroll * 0.16, 0, 32)).toFixed(2);
-      if (branchBl) {
-        branchBl.style.transform = 'translate3d(' + blX + 'px,' + blY + 'px,0)';
-      }
-    }
-
-    function tick() {
-      rafId = 0;
-      curMx += (targetMx - curMx) * 0.1;
-      curMy += (targetMy - curMy) * 0.1;
-      curScroll += (targetScroll - curScroll) * 0.16;
-      applyTransforms();
-      if (
-        Math.abs(targetMx - curMx) > 0.002 ||
-        Math.abs(targetMy - curMy) > 0.002 ||
-        Math.abs(targetScroll - curScroll) > 0.2
-      ) {
-        rafId = root.requestAnimationFrame ? root.requestAnimationFrame(tick) : 0;
-      }
-    }
-
-    function wake() {
-      if (!rafId && root.requestAnimationFrame) {
-        rafId = root.requestAnimationFrame(tick);
-      } else if (!root.requestAnimationFrame) {
-        curMx = targetMx;
-        curMy = targetMy;
-        curScroll = targetScroll;
-        applyTransforms();
-      }
-    }
-
-    if (list && list.addEventListener) {
+    if (list.addEventListener) {
       list.addEventListener('scroll', function () {
-        targetScroll = list.scrollTop || 0;
-        wake();
-      }, { passive: true });
-    }
-
-    if (gabinete.addEventListener) {
-      gabinete.addEventListener('mousemove', function (ev) {
-        if (document.body && document.body.getAttribute('data-view') !== 'gabinete') { return; }
-        var rect = gabinete.getBoundingClientRect();
-        if (!rect || !rect.width || !rect.height) { return; }
-        targetMx = clamp(((ev.clientX - rect.left) / rect.width) * 2 - 1, -1, 1);
-        targetMy = clamp(((ev.clientY - rect.top) / rect.height) * 2 - 1, -1, 1);
-        wake();
-      }, { passive: true });
-
-      gabinete.addEventListener('mouseleave', function () {
-        targetMx = 0;
-        targetMy = 0;
-        wake();
+        if (scheduled) { return; }
+        scheduled = true;
+        if (root.requestAnimationFrame) {
+          root.requestAnimationFrame(updateBush);
+        } else {
+          updateBush();
+        }
       }, { passive: true });
     }
   }
 
+  /* Adornos artesanais em SVG puro nas plaquinhas suspensas da Estante
+   * (referência: máquina de escrever do Escrevaral × Os Eternos × AFK Journey). */
+  function createPlaqueWing(side) {
+    var span = document.createElement('span');
+    span.className = 'esc-plaque-wing esc-plaque-wing-' + side;
+    span.setAttribute('aria-hidden', 'true');
+    var svg = svgEl('svg', { viewBox: '0 0 22 36', fill: 'none', 'aria-hidden': 'true', focusable: 'false' });
+    /* Moldura chanfrada externa + filete interno duplo */
+    svg.appendChild(svgEl('path', {
+      d: 'M21 2.5 H7.5 L2.5 7.5 V28.5 L7.5 33.5 H21',
+      stroke: '#e5c67e', 'stroke-width': '1.15', 'stroke-linecap': 'round', 'stroke-linejoin': 'round'
+    }));
+    svg.appendChild(svgEl('path', {
+      d: 'M21 5.5 H9 L5.5 9 V27 L9 30.5 H21',
+      stroke: '#caa252', 'stroke-width': '0.65', opacity: '0.75'
+    }));
+    /* Arco orbital fino dos Eternos + voluta botânica da máquina */
+    svg.appendChild(svgEl('path', {
+      d: 'M14 5.5 C7.5 10.5, 7.5 25.5, 14 30.5',
+      stroke: '#f0d693', 'stroke-width': '0.7', opacity: '0.72'
+    }));
+    svg.appendChild(svgEl('path', {
+      d: 'M18.5 7 C13 12, 13 24, 18.5 29',
+      stroke: '#b68d40', 'stroke-width': '0.55', opacity: '0.56'
+    }));
+    /* Estrela-losango de 4 pontas (Eternos) centralizada na aba */
+    svg.appendChild(svgEl('path', {
+      d: 'M9.5 13.5 L10.7 16.8 L14 18 L10.7 19.2 L9.5 22.5 L8.3 19.2 L5 18 L8.3 16.8 Z',
+      fill: '#f2d998', opacity: '0.92'
+    }));
+    /* Parafuso/rebite torneado de latão no canto superior (ref. máquina de escrever) */
+    svg.appendChild(svgEl('circle', { cx: '14.5', cy: '7.5', r: '1.8', fill: '#1b2b20', stroke: '#e8ca82', 'stroke-width': '0.85' }));
+    svg.appendChild(svgEl('line', { x1: '13.5', y1: '6.6', x2: '15.5', y2: '8.4', stroke: '#e8ca82', 'stroke-width': '0.65' }));
+    /* Micro-ponto inferior de equilíbrio */
+    svg.appendChild(svgEl('circle', { cx: '14.5', cy: '28.5', r: '1.1', fill: '#d8b468', opacity: '0.82' }));
+    span.appendChild(svg);
+    return span;
+  }
+
+  function initEstantePlaques() {
+    if (typeof document === 'undefined' || !document.getElementById) { return; }
+    var ids = ['project-new', 'desktop-organize', 'volume-new', 'reminder-new'], i, btn;
+    for (i = 0; i < ids.length; i += 1) {
+      btn = document.getElementById(ids[i]);
+      if (!btn || btn.getAttribute('data-plaque-ready') === '1') { continue; }
+      btn.setAttribute('data-plaque-ready', '1');
+      btn.appendChild(createPlaqueWing('l'));
+      btn.appendChild(createPlaqueWing('r'));
+    }
+  }
+
+  /* Intercepta tooltips nativos (title) na tela inicial da Estante e exibe balão no tema Escrevaral. */
+  function initEstanteTooltips() {
+    if (typeof document === 'undefined' || !document.body) { return; }
+    if (document.body.getAttribute('data-esc-tips-ready') === '1') { return; }
+    document.body.setAttribute('data-esc-tips-ready', '1');
+
+    var tip = document.createElement('div');
+    tip.id = 'esc-tip';
+    tip.className = 'esc-tip';
+    tip.setAttribute('role', 'tooltip');
+    tip.hidden = true;
+    document.body.appendChild(tip);
+
+    var activeTarget = null;
+    var showTimer = 0;
+
+    function isInEstanteScope(el) {
+      if (!document.body || document.body.getAttribute('data-view') !== 'gabinete') { return false; }
+      if (!el || el.nodeType !== 1) { return false; }
+      if (el.closest) {
+        return !!el.closest('#gabinete, #location-path, #system-bar');
+      }
+      return true;
+    }
+
+    function absorbTitle(el) {
+      if (!el || el.nodeType !== 1 || !el.getAttribute) { return ''; }
+      var nativeTitle = el.getAttribute('title');
+      if (nativeTitle) {
+        el.setAttribute('data-esc-tip', nativeTitle);
+        el.removeAttribute('title');
+      }
+      return el.getAttribute('data-esc-tip') || '';
+    }
+
+    function sweepInitialTitles() {
+      var nodes = document.querySelectorAll('#gabinete [title], #location-path [title], #system-bar [title]'), i;
+      for (i = 0; i < nodes.length; i += 1) {
+        absorbTitle(nodes[i]);
+      }
+    }
+
+    function findTipOwner(start) {
+      var cur = start;
+      while (cur && cur !== document.body && cur.nodeType === 1) {
+        if (cur.getAttribute('title') || cur.getAttribute('data-esc-tip')) {
+          return cur;
+        }
+        cur = cur.parentNode;
+      }
+      return null;
+    }
+
+    function clearTimer() {
+      if (showTimer) {
+        root.clearTimeout(showTimer);
+        showTimer = 0;
+      }
+    }
+
+    function hideTip() {
+      clearTimer();
+      activeTarget = null;
+      tip.hidden = true;
+      tip.removeAttribute('data-show');
+    }
+
+    function positionAndShow(el, copy) {
+      if (!el || !copy || !isInEstanteScope(el)) { hideTip(); return; }
+      tip.textContent = copy;
+      tip.hidden = false;
+      var rect = el.getBoundingClientRect();
+      var vw = root.innerWidth || document.documentElement.clientWidth || 1024;
+      var vh = root.innerHeight || document.documentElement.clientHeight || 768;
+      var tw = tip.offsetWidth || 160;
+      var th = tip.offsetHeight || 28;
+      var left = rect.left + (rect.width - tw) / 2;
+      if (left < 10) { left = 10; }
+      if (left + tw > vw - 10) { left = vw - tw - 10; }
+      var top = rect.top - th - 10;
+      if (top < 10) { top = rect.bottom + 10; }
+      if (top + th > vh - 10) { top = Math.max(10, vh - th - 10); }
+      tip.style.left = Math.round(left) + 'px';
+      tip.style.top = Math.round(top) + 'px';
+      tip.setAttribute('data-show', '1');
+    }
+
+    function scheduleShow(el, immediate) {
+      if (!isInEstanteScope(el)) { return; }
+      var copy = absorbTitle(el);
+      if (!copy) { return; }
+      activeTarget = el;
+      clearTimer();
+      if (immediate) {
+        positionAndShow(el, copy);
+      } else {
+        showTimer = root.setTimeout(function () {
+          showTimer = 0;
+          if (activeTarget === el) {
+            positionAndShow(el, copy);
+          }
+        }, 200);
+      }
+    }
+
+    sweepInitialTitles();
+
+    document.addEventListener('mouseover', function (ev) {
+      var t = ev.target;
+      if (!isInEstanteScope(t)) {
+        if (activeTarget) { hideTip(); }
+        return;
+      }
+      var owner = findTipOwner(t);
+      if (!owner) {
+        if (activeTarget) { hideTip(); }
+        return;
+      }
+      absorbTitle(owner);
+      if (owner === activeTarget) { return; }
+      scheduleShow(owner, false);
+    }, true);
+
+    document.addEventListener('mouseout', function (ev) {
+      if (!activeTarget) { return; }
+      var rel = ev.relatedTarget;
+      if (rel && activeTarget.contains && activeTarget.contains(rel)) { return; }
+      hideTip();
+    }, true);
+
+    document.addEventListener('focusin', function (ev) {
+      var owner = findTipOwner(ev.target);
+      if (owner && isInEstanteScope(owner)) {
+        scheduleShow(owner, true);
+      }
+    }, true);
+
+    document.addEventListener('focusout', hideTip, true);
+    document.addEventListener('mousedown', hideTip, true);
+    document.addEventListener('scroll', hideTip, true);
+    document.addEventListener('keydown', function (ev) {
+      if (ev.keyCode === 27) { hideTip(); }
+    }, true);
+  }
+
+  function initEstanteAll() {
+    initEstanteParallax();
+    initEstantePlaques();
+    initEstanteTooltips();
+  }
+
   if (typeof document !== 'undefined') {
     if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', initEstanteParallax);
+      document.addEventListener('DOMContentLoaded', initEstanteAll);
     } else {
-      initEstanteParallax();
+      initEstanteAll();
     }
   }
 
@@ -6938,7 +7201,9 @@
     createCorner: createCorner,
     createStairRod: createStairRod,
     createColophon: createColophon,
-    initEstanteParallax: initEstanteParallax
+    initEstanteParallax: initEstanteParallax,
+    initEstantePlaques: initEstantePlaques,
+    initEstanteTooltips: initEstanteTooltips
   };
 }(typeof window !== 'undefined' ? window : this));
 
@@ -17656,11 +17921,44 @@
     } catch (e) { message('O texto está guardado, mas não foi possível guardar a posição no caderno.'); return false; }
   }
   function isLightHex(hex) {
+    if (E.projectColors && typeof E.projectColors.isLightColor === 'function') {
+      return E.projectColors.isLightColor(hex);
+    }
     var m = /^#([0-9a-f]{6})$/i.exec(String(hex || ''));
     if (!m) { return false; }
     var n = parseInt(m[1], 16);
     var r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
-    return (0.299 * r + 0.587 * g + 0.114 * b) > 120;
+    return (0.299 * r + 0.587 * g + 0.114 * b) >= 152;
+  }
+  function inkForHex(hex) {
+    if (E.projectColors && typeof E.projectColors.inkFor === 'function') {
+      return E.projectColors.inkFor(hex);
+    }
+    return isLightHex(hex) ? '#1c231b' : '#f7f2e6';
+  }
+  var ESTANTE_TIPS = [
+    'Dois cliques em qualquer lugar cria um caderno.',
+    'Funciona 100% offline — seus textos ficam guardados neste aparelho.',
+    'Use Post-its à direita para anotar ideias soltas, nomes ou trechos.',
+    'Reúna vários cadernos de um mesmo livro criando uma gaveta em Organizar.',
+    'O Escrevaral nunca corrige nem apaga seu texto — a palavra final é sempre sua.',
+    'Exporte uma cópia em .scrvrl para guardar seus originais e conferir no Cartório.',
+    'Abra a Academia na mesa de escrita para consultar referências sem sair da oficina.',
+    'No modo Superfoco, a máquina de escrever acompanha cada toque do teclado.',
+    'Experimente o Modo de Leitura para revisar sua obra em papel marfim editorial.',
+    'Use a barra superior para buscar palavras em todos os seus cadernos de uma vez.',
+    'Alterne entre Papel Sálvia e Modo Noturno no canto superior direito.',
+    'Cada caderno nasce com uma tarja própria que acompanha o caminho lá no alto.'
+  ];
+  var lastEstanteTipIdx = -1;
+  function pickEstanteTip() {
+    if (!ESTANTE_TIPS.length) { return ''; }
+    var idx = Math.floor(Math.random() * ESTANTE_TIPS.length);
+    if (ESTANTE_TIPS.length > 1 && idx === lastEstanteTipIdx) {
+      idx = (idx + 1 + Math.floor(Math.random() * (ESTANTE_TIPS.length - 1))) % ESTANTE_TIPS.length;
+    }
+    lastEstanteTipIdx = idx;
+    return ESTANTE_TIPS[idx];
   }
   function pulseSpatialEnter(el) {
     if (!el || !el.classList) { return; }
@@ -17740,15 +18038,26 @@
         text(drawerSub, '');
       }
     }
-    byId('notebook-hint').innerHTML = current
-      ? '<span class="pointer-hint">Esta gaveta guarda os cadernos desta obra. Dê dois cliques aqui para criar um caderno dentro dela.</span><span class="touch-hint">Toque em + Novo caderno para guardar um caderno nesta gaveta.</span>'
-      : '<span class="pointer-hint">Dê dois cliques aqui para criar um caderno.</span><span class="touch-hint">Toque em + Novo caderno para começar.</span>';
+    var hintEl = byId('notebook-hint');
+    if (hintEl) {
+      var tipCopy = current
+        ? 'Dois cliques em qualquer lugar cria um caderno nesta gaveta.'
+        : pickEstanteTip();
+      hintEl.textContent = '';
+      var tipLead = document.createElement('strong');
+      tipLead.textContent = '✦ Dica';
+      hintEl.appendChild(tipLead);
+      hintEl.appendChild(document.createTextNode(' · ' + tipCopy));
+      hintEl.setAttribute('data-esc-tip', 'Manual de dicas da Estante · muda a cada visita');
+    }
     function cover(book) {
       var b = button(list, '', function () { openNotebook(book.id); });
-      b.className = 'notebook-cover'; b.setAttribute('title', book.name); b.setAttribute('data-notebook-id', book.id); b.setAttribute('aria-label', 'Abrir caderno ' + book.name);
+      var docTotal = counts[book.id] || 0;
+      var tipText = book.name + ' · ' + docTotal + (docTotal === 1 ? ' texto' : ' textos');
+      b.className = 'notebook-cover'; b.setAttribute('data-esc-tip', tipText); b.setAttribute('data-notebook-id', book.id); b.setAttribute('aria-label', 'Abrir caderno ' + book.name);
       b.setAttribute('aria-pressed', activeNotebookId === book.id ? 'true' : 'false');
       var face = document.createElement('span'); face.className = 'notebook-front'; face.setAttribute('aria-hidden', 'true'); b.appendChild(face);
-      var strap = document.createElement('span'); strap.className = 'notebook-strap'; strap.style.backgroundColor = book.color; strap.setAttribute('data-light-strap', isLightHex(book.color) ? 'true' : 'false'); text(strap, book.name); face.appendChild(strap);
+      var strap = document.createElement('span'); strap.className = 'notebook-strap'; strap.style.backgroundColor = book.color; strap.style.color = inkForHex(book.color); strap.setAttribute('data-light-strap', isLightHex(book.color) ? 'true' : 'false'); text(strap, book.name); face.appendChild(strap);
       var woven = document.createElement('span'); woven.className = 'woven-tab'; woven.setAttribute('aria-hidden', 'true'); woven.innerHTML = 'ESCREVA<b>RAL</b>'; face.appendChild(woven);
       var elastic = document.createElement('span'); elastic.className = 'notebook-elastic'; elastic.setAttribute('aria-hidden', 'true'); face.appendChild(elastic);
     }
@@ -18155,7 +18464,14 @@
       if (event.keyCode === 27) { event.preventDefault(); event.stopPropagation(); hideNotebookForm(); }
       if (event.keyCode === 9) { var first = byId('project-name'), last = byId('project-cancel'); if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); } else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); } event.stopPropagation(); }
     });
-    listen(byId('desktop-surface'), 'dblclick', function (event) { if (event.target === this || event.target === byId('notebook-list') || event.target === byId('notebook-area') || byId('notebook-hint').contains(event.target)) { showNotebookForm(); } });
+    listen(byId('desktop-surface'), 'dblclick', function (event) {
+      var t = event.target;
+      if (!t) { return; }
+      if (t.closest && t.closest('button, a, input, textarea, select, .desktop-reminder, #cabinet-window, .context-overflow, #first-run, #original-header')) {
+        return;
+      }
+      showNotebookForm();
+    });
     listen(byId('notebook-rename'), 'click', function () { showNotebookForm(activeNotebookId, 'volume'); });
     listen(byId('notebook-export'), 'click', function () { exportNotebook(false); });
     listen(byId('export-notebook'), 'click', function () { exportNotebook(false); });
@@ -18588,7 +18904,7 @@
           catch (e) { text(byId('reminder-status'), 'Não foi possível guardar. Copie este post-it antes de sair.'); }
         });
         var discard = button(card, '', function () { E.dialog.ask({title:'Mover post-it para a lixeira?',message:'Você poderá restaurá-lo pelo menu Início.',accept:'Mover para a lixeira'},function(ok){ if(ok){ trashEntry(saved); byId('reminder-new').focus(); } }); });
-        discard.className = 'reminder-trash'; discard.setAttribute('aria-label', 'Mover post-it para a lixeira'); discard.setAttribute('title', 'Mover para a lixeira');
+        discard.className = 'reminder-trash'; discard.setAttribute('aria-label', 'Mover post-it para a lixeira'); discard.setAttribute('data-esc-tip', 'Mover para a lixeira');
         discard.innerHTML = '<svg class="reminder-trash-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 10v7M14 10v7"/></svg>'; list.appendChild(card);
       });
     } catch (e) { text(byId('reminder-status'), 'Não foi possível ler os post-its.'); }
@@ -18748,10 +19064,8 @@
     var locBar = byId('location-path');
     if (locBar && locBar.style && locBar.style.setProperty) {
       var crumbDot = crumbBook && crumbBook.color ? String(crumbBook.color).trim() : '';
-      if (!crumbDot || crumbDot.toLowerCase() === '#c4cfc2' || crumbDot.toLowerCase() === '#6f8e68') {
-        crumbDot = '#96702d';
-      }
-      locBar.style.setProperty('--esc-crumb-book-color', crumbDot);
+      locBar.style.setProperty('--esc-crumb-book-color', crumbDot || '#b7cab0');
+      locBar.style.setProperty('--esc-crumb-book-ink', crumbDot ? inkForHex(crumbDot) : '#1c231b');
     }
     byId('path-project').hidden = byId('path-project-separator').hidden = project === null;
     byId('path-project').setAttribute('data-has-book', crumbBook ? 'true' : 'false');

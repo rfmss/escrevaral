@@ -39,9 +39,42 @@ const template=read('src/index.template.html');
 const dioramaImgs = [
   '        <img class="esc-cafe-stage-bg" src="assets/library/estante-casa-cora-stage.webp" alt="" decoding="async">',
   '        <div class="esc-cafe-scrim" aria-hidden="true"></div>',
-  '        <div class="esc-cafe-branch esc-cafe-branch-tl" aria-hidden="true"><svg viewBox="0 0 360 220" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false"><g class="esc-branch-sway"><path d="M-12 22 C44 28, 96 42, 152 64 C202 84, 248 90, 294 84" stroke="#182219" stroke-width="6.5" stroke-linecap="round"/><path d="M-10 22 C44 28, 96 42, 152 64 C202 84, 248 90, 294 84" stroke="#473b2c" stroke-width="3.2" stroke-linecap="round"/><path d="M74 39 C104 18, 140 12, 182 22" stroke="#182219" stroke-width="3.6" stroke-linecap="round"/><path d="M74 39 C104 18, 140 12, 182 22" stroke="#534634" stroke-width="1.6" stroke-linecap="round"/><path d="M122 54 C96 86, 78 118, 62 154" stroke="#182219" stroke-width="3.4" stroke-linecap="round"/><path d="M122 54 C96 86, 78 118, 62 154" stroke="#4f4332" stroke-width="1.5" stroke-linecap="round"/><path d="M188 76 C214 58, 246 48, 282 50" stroke="#182219" stroke-width="2.6" stroke-linecap="round"/><path d="M22 30 C10 58, 22 92, 48 98 C64 78, 56 44, 22 30 Z" fill="#293d2c" stroke="#141e16" stroke-width="1.4"/><path d="M25 36 C36 58, 42 74, 46 93" stroke="#567252" stroke-width="0.9" opacity="0.65"/><path d="M56 34 C72 8, 108 4, 122 22 C102 42, 74 44, 56 34 Z" fill="#3a5338" stroke="#141e16" stroke-width="1.3"/><path d="M62 32 C82 24, 100 20, 117 22" stroke="#76936c" stroke-width="0.9" opacity="0.7"/><path d="M114 20 C138 0, 174 2, 188 22 C164 36, 134 34, 114 20 Z" fill="#4b6845" stroke="#141e16" stroke-width="1.25"/><path d="M120 20 C142 15, 162 16, 182 21" stroke="#8aa57c" stroke-width="0.85" opacity="0.72"/><path d="M168 18 C192 6, 222 14, 232 30 C210 38, 184 32, 168 18 Z" fill="#334b33" stroke="#141e16" stroke-width="1.2"/><path d="M98 48 C68 54, 48 76, 56 96 C78 96, 102 74, 98 48 Z" fill="#3e593b" stroke="#141e16" stroke-width="1.3"/><path d="M94 53 C80 68, 70 80, 59 92" stroke="#7a976f" stroke-width="0.85" opacity="0.68"/><path d="M84 96 C54 102, 34 126, 40 148 C64 146, 86 122, 84 96 Z" fill="#2d432f" stroke="#141e16" stroke-width="1.25"/><path d="M72 132 C88 148, 86 176, 66 188 C52 170, 56 146, 72 132 Z" fill="#466242" stroke="#141e16" stroke-width="1.2"/><path d="M48 118 C22 126, 4 150, 12 174 C36 168, 52 144, 48 118 Z" fill="#364f36" stroke="#141e16" stroke-width="1.2"/><path d="M138 60 C166 44, 202 48, 214 68 C190 80, 158 76, 138 60 Z" fill="#375137" stroke="#141e16" stroke-width="1.25"/><path d="M150 66 C136 92, 144 122, 168 128 C184 108, 178 80, 150 66 Z" fill="#2c412d" stroke="#141e16" stroke-width="1.25"/><path d="M154 71 C162 90, 165 106, 167 122" stroke="#627e5b" stroke-width="0.85" opacity="0.62"/><path d="M206 76 C228 56, 260 56, 274 72 C252 86, 224 86, 206 76 Z" fill="#4d6b46" stroke="#141e16" stroke-width="1.2"/><path d="M254 84 C276 70, 308 74, 320 90 C298 100, 270 96, 254 84 Z" fill="#3b5639" stroke="#141e16" stroke-width="1.15"/><path d="M214 82 C208 106, 224 128, 246 128 C254 106, 240 86, 214 82 Z" fill="#304831" stroke="#141e16" stroke-width="1.15"/><circle cx="192" cy="40" r="3.4" fill="#d9c698" stroke="#1c271d" stroke-width="0.9"/><circle cx="198" cy="45" r="2.7" fill="#c98e7a" stroke="#1c271d" stroke-width="0.85"/><circle cx="286" cy="64" r="3.1" fill="#dfd0a6" stroke="#1c271d" stroke-width="0.85"/><circle cx="88" cy="144" r="2.8" fill="#d6c292" stroke="#1c271d" stroke-width="0.85"/></g></svg></div>',
-  '        <div class="esc-cafe-branch esc-cafe-branch-bl" aria-hidden="true"><svg viewBox="0 0 240 160" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false"><g class="esc-branch-sway-alt"><path d="M-10 156 C38 134, 86 116, 146 106" stroke="#162017" stroke-width="5.2" stroke-linecap="round"/><path d="M-10 156 C38 134, 86 116, 146 106" stroke="#463a2c" stroke-width="2.4" stroke-linecap="round"/><path d="M52 130 C64 100, 86 78, 118 68" stroke="#162017" stroke-width="2.8" stroke-linecap="round"/><path d="M26 138 C8 112, 18 82, 42 78 C58 96, 52 124, 26 138 Z" fill="#283c2b" stroke="#141e16" stroke-width="1.25"/><path d="M64 114 C72 86, 102 72, 122 86 C108 108, 84 118, 64 114 Z" fill="#3c573a" stroke="#141e16" stroke-width="1.2"/><path d="M98 112 C124 94, 158 96, 174 112 C152 126, 120 124, 98 112 Z" fill="#4a6644" stroke="#141e16" stroke-width="1.15"/><path d="M78 88 C94 64, 126 56, 144 70 C128 88, 100 94, 78 88 Z" fill="#344e34" stroke="#141e16" stroke-width="1.15"/><path d="M138 114 C162 118, 188 134, 194 150 C170 152, 148 136, 138 114 Z" fill="#2c422e" stroke="#141e16" stroke-width="1.15"/><circle cx="132" cy="84" r="2.8" fill="#d9c698" stroke="#1c271d" stroke-width="0.85"/></g></svg></div>',
-  '        <div class="esc-cafe-caption" title="Casa Velha da Ponte (Cidade de Goiás, GO) — Onde nasceu Cora Coralina em 1889, às margens do Rio Vermelho, escrevendo poesia entre a ponte e a cozinha dos doces cristalizados."><strong>&#10022; Casa Velha da Ponte &middot; Cidade de Goi&aacute;s (GO)</strong><span>Casa natal de Cora Coralina (1889), &agrave;s margens do Rio Vermelho.</span></div>'
+  '        <div class="esc-cafe-caption" data-esc-tip="Casa Velha da Ponte (Cidade de Goiás, GO) — Onde nasceu Cora Coralina em 1889, às margens do Rio Vermelho, escrevendo poesia entre a ponte e a cozinha dos doces cristalizados."><strong>&#10022; Casa Velha da Ponte &middot; Cidade de Goi&aacute;s (GO)</strong><span>Casa natal de Cora Coralina (1889), &agrave;s margens do Rio Vermelho.</span></div>'
+].join('\n');
+const estanteBush = [
+  '        <div class="esc-cafe-bush" aria-hidden="true"><svg viewBox="0 0 480 154" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false">',
+  '          <g opacity="0.34"><path d="M-8 14 C64 22, 134 30, 210 38 C288 46, 364 42, 434 26 C404 54, 344 74, 272 78 C196 82, 132 96, 86 126 C46 144, 10 148, -8 134 Z" fill="#070e09"/></g>',
+  '          <path d="M-12 8 C54 14, 126 24, 206 34 C282 44, 354 38, 424 18" stroke="#141e15" stroke-width="6.5" stroke-linecap="round"/>',
+  '          <path d="M-10 8 C54 14, 126 24, 206 34 C282 44, 354 38, 424 18" stroke="#4c3e2c" stroke-width="3" stroke-linecap="round"/>',
+  '          <path d="M78 18 C62 52, 48 86, 26 124" stroke="#141e15" stroke-width="4.2" stroke-linecap="round"/>',
+  '          <path d="M78 18 C62 52, 48 86, 26 124" stroke="#4a3c2b" stroke-width="1.8" stroke-linecap="round"/>',
+  '          <path d="M188 32 C164 56, 134 74, 102 88" stroke="#141e15" stroke-width="3.2" stroke-linecap="round"/>',
+  '          <path d="M276 38 C306 24, 344 16, 384 18" stroke="#141e15" stroke-width="2.6" stroke-linecap="round"/>',
+  '          <path d="M-6 18 C16 4, 52 8, 66 28 C44 46, 12 44, -6 18 Z" fill="#253a28" stroke="#111a13" stroke-width="1.35"/>',
+  '          <path d="M36 16 C64 -4, 108 -2, 126 20 C100 38, 62 38, 36 16 Z" fill="#355034" stroke="#111a13" stroke-width="1.3"/>',
+  '          <path d="M44 16 C70 10, 96 10, 118 18" stroke="#6f8d65" stroke-width="0.9" opacity="0.68"/>',
+  '          <path d="M104 20 C134 2, 176 4, 194 26 C166 44, 128 42, 104 20 Z" fill="#446240" stroke="#111a13" stroke-width="1.25"/>',
+  '          <path d="M112 22 C138 16, 164 17, 186 24" stroke="#85a277" stroke-width="0.85" opacity="0.7"/>',
+  '          <path d="M174 28 C206 10, 248 12, 268 34 C238 50, 198 48, 174 28 Z" fill="#314a31" stroke="#111a13" stroke-width="1.25"/>',
+  '          <path d="M242 30 C272 10, 314 10, 336 28 C308 46, 268 46, 242 30 Z" fill="#466441" stroke="#111a13" stroke-width="1.2"/>',
+  '          <path d="M250 30 C276 23, 304 22, 328 27" stroke="#89a67b" stroke-width="0.85" opacity="0.68"/>',
+  '          <path d="M316 24 C346 6, 384 6, 404 22 C378 38, 342 38, 316 24 Z" fill="#385336" stroke="#111a13" stroke-width="1.15"/>',
+  '          <path d="M378 16 C404 2, 438 6, 452 20 C428 32, 398 30, 378 16 Z" fill="#4b6a45" stroke="#111a13" stroke-width="1.1"/>',
+  '          <path d="M18 36 C-2 60, 4 94, 30 104 C50 86, 46 54, 18 36 Z" fill="#2c432e" stroke="#111a13" stroke-width="1.3"/>',
+  '          <path d="M62 28 C38 46, 34 78, 56 96 C78 86, 86 56, 62 28 Z" fill="#3c5839" stroke="#111a13" stroke-width="1.25"/>',
+  '          <path d="M60 36 C56 56, 54 74, 56 90" stroke="#78966d" stroke-width="0.85" opacity="0.66"/>',
+  '          <path d="M108 32 C84 52, 82 82, 106 94 C130 82, 134 52, 108 32 Z" fill="#2a402c" stroke="#111a13" stroke-width="1.25"/>',
+  '          <path d="M148 36 C128 58, 134 86, 160 92 C180 76, 176 48, 148 36 Z" fill="#3e5b3b" stroke="#111a13" stroke-width="1.2"/>',
+  '          <path d="M204 40 C190 64, 202 88, 228 88 C244 70, 234 46, 204 40 Z" fill="#2e4630" stroke="#111a13" stroke-width="1.2"/>',
+  '          <path d="M262 42 C254 64, 272 82, 296 78 C306 60, 290 42, 262 42 Z" fill="#395537" stroke="#111a13" stroke-width="1.15"/>',
+  '          <path d="M326 36 C324 56, 342 68, 364 62 C368 46, 350 34, 326 36 Z" fill="#2d442e" stroke="#111a13" stroke-width="1.1"/>',
+  '          <path d="M14 96 C-4 114, 2 140, 24 146 C42 132, 38 108, 14 96 Z" fill="#354f34" stroke="#111a13" stroke-width="1.2"/>',
+  '          <path d="M48 92 C36 112, 46 136, 68 138 C82 120, 74 98, 48 92 Z" fill="#476642" stroke="#111a13" stroke-width="1.15"/>',
+  '          <circle cx="138" cy="48" r="3.1" fill="#e1cc94" stroke="#1b261c" stroke-width="0.85"/>',
+  '          <circle cx="145" cy="53" r="2.4" fill="#cc8f79" stroke="#1b261c" stroke-width="0.8"/>',
+  '          <circle cx="292" cy="46" r="2.9" fill="#e1cc94" stroke="#1b261c" stroke-width="0.85"/>',
+  '          <circle cx="48" cy="108" r="2.7" fill="#d9c38d" stroke="#1b261c" stroke-width="0.8"/>',
+  '        </svg></div>'
 ].join('\n');
 function render(portable){
  let s=template.replace('{{ASSET_VERSION}}',release.assetVersion)
@@ -49,6 +82,7 @@ function render(portable){
  .replace('{{SCRIPT_POLICY}}',portable?"'self' 'unsafe-inline'":"'self'")
  .replace('{{IMG_POLICY}}',portable?"'self' data:":"'self' data: https://escrevaral.goatcounter.com")
  .replace('{{ESTANTE_DIORAMA_IMGS}}',portable?'':dioramaImgs)
+ .replace('{{ESTANTE_BUSH}}',portable?'':estanteBush)
  .replace('{{STYLES}}',()=>portable?'<style>\n'+css+'\n</style>':'<link rel="stylesheet" href="'+assets[2].path+'">')
  .replace('{{SCRIPTS}}',()=>portable?'<script>\n'+cofre+'\n</script>\n<script>\n'+app+'\n</script>':assets.slice(0,2).map(a=>'<script src="'+a.path+'"></script>').join('\n'));
  if(/{{[A-Z_]+}}/.test(s))throw Error('Marcador de build não resolvido');

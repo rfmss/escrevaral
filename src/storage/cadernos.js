@@ -20,7 +20,35 @@
     return o && typeof o.id === 'string' && /^orig-[a-z0-9-]+$/.test(o.id) && typeof o.name === 'string' && !!name(o.name) && o.name.length <= 120 && /^#[0-9a-f]{6}$/i.test(o.color) && (typeof o.trashed === 'undefined' || typeof o.trashed === 'boolean');
   }
   function create(storage) {
-    var originals = [], books = [], colors = ['#6f8e68', '#b86d54', '#5b7c8c', '#c29244', '#8e6173', '#997754'];
+    var originals = [], books = [], colors = [
+      '#b7cab0', '#d7c39d', '#e0ab90', '#d7adb4', '#c2b7d3', '#a8c6cd', '#dcd09b',
+      '#4d6c55', '#8f5848', '#4c6676', '#785364', '#7e6642', '#5b5675', '#3f645d'
+    ];
+    function pickBookAppearance() {
+      if (E.projectColors && typeof E.projectColors.pickRandom === 'function') {
+        var picked = E.projectColors.pickRandom(books);
+        if (picked && picked.color) {
+          return { color: picked.color, palette: picked.id || '' };
+        }
+      }
+      var used = Object.create(null), i, pool = [], last = '';
+      for (i = 0; i < books.length; i += 1) {
+        if (books[i] && !books[i].trashed && books[i].color) {
+          last = String(books[i].color).toLowerCase();
+          used[last] = true;
+        }
+      }
+      for (i = 0; i < colors.length; i += 1) {
+        if (!used[colors[i].toLowerCase()]) { pool.push(colors[i]); }
+      }
+      if (!pool.length) {
+        for (i = 0; i < colors.length; i += 1) {
+          if (colors[i].toLowerCase() !== last) { pool.push(colors[i]); }
+        }
+      }
+      if (!pool.length) { pool = colors; }
+      return { color: pool[Math.floor(Math.random() * pool.length)], palette: '' };
+    }
     function recover() {
       var raw = storage.getItem(journalKey); if (!raw) { return; }
       var journal = JSON.parse(raw);
@@ -85,7 +113,11 @@
       });
       if (changed) { transaction([[originalKey, JSON.stringify(os)], [key, JSON.stringify(next)]]); }
     }
-    function make(title, origId) { return { id: id(), name: name(title), originalId: origId || null, aliases: [], color: colors[books.length % colors.length], data: {}, created: new Date().toISOString() }; }
+    function make(title, origId) {
+      var app = pickBookAppearance(), bookData = {};
+      if (app.palette) { bookData.palette = app.palette; }
+      return { id: id(), name: name(title), originalId: origId || null, aliases: [], color: app.color, data: bookData, created: new Date().toISOString() };
+    }
     function find(bookId) { for (var i = 0; i < books.length; i += 1) { if (books[i].id === bookId) { return books[i]; } } return null; }
     function resolve(doc) {
       if (doc.projectId) { return find(doc.projectId); }
