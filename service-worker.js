@@ -1,6 +1,6 @@
 /* Gerado: editar src/app/service-worker.template.js. */
-const CACHE_NAME = "scrvrl-offline-v6-65-a146852bc9f0";
-const RUNTIME_CACHE = "scrvrl-runtime-a146852bc9f0";
+const CACHE_NAME = "scrvrl-offline-v6-65-03a14748c471";
+const RUNTIME_CACHE = "scrvrl-runtime-03a14748c471";
 const ASSET_VERSION = "20261014-scrvrl-exame-v6-65";
 const REQUIRED_ASSETS = [
   {
@@ -8,12 +8,12 @@ const REQUIRED_ASSETS = [
     "sha256": "d6cd9da15371a34f5b69d5a91a907cf30116c3b496ca45907eed8c1422548e64"
   },
   {
-    "url": "./assets/20261014-scrvrl-exame-v6-65/app.3c1e4fe315754dad.js",
-    "sha256": "3c1e4fe315754dad7c5a2fc8f810f664d0584072a466748f372df066d1cbeace"
+    "url": "./assets/20261014-scrvrl-exame-v6-65/app.f700dd114c35a916.js",
+    "sha256": "f700dd114c35a916d0fc6610eacdccd2567e882a9437a3440a06283faced41be"
   },
   {
-    "url": "./assets/20261014-scrvrl-exame-v6-65/styles.57317736e3b8eb22.css",
-    "sha256": "57317736e3b8eb220d657570ada57abd0c28ee423de943f86d0c6b92cacd52d9"
+    "url": "./assets/20261014-scrvrl-exame-v6-65/styles.76315f8f374aeb2a.css",
+    "sha256": "76315f8f374aeb2a0201d9aaf2500c2e19f03da865a8cf6bb58633beee3c9359"
   }
 ];
 const BUNKER_ASSETS = [
@@ -53,6 +53,7 @@ const BUNKER_ASSETS = [
   "./assets/library/banner-rui-barbosa.webp",
   "./assets/library/banner-titulo.webp",
   "./assets/library/cartorio-mucha-crest.webp",
+  "./assets/library/estante-arbusto-topo.webp",
   "./assets/library/estante-cafe-bistro.webp",
   "./assets/library/estante-casa-cora-stage.webp",
   "./assets/library/estante-livros-outono.webp",
@@ -102,7 +103,7 @@ async function checkedAsset(asset) {
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE_NAME);
-    const index = await checkedAsset({ url: './index.html', sha256: '1f1dca2fcfc9a77c93bed13471eba6d2a7a7d1b353a8827c875dfe4a53b02838' });
+    const index = await checkedAsset({ url: './index.html', sha256: '66f8988680f5e3be11c6624981a6202df8e5d3f660ebba2d2c0b25bcb27ccab1' });
     if (!index.ok || (await index.clone().text()).indexOf('content="' + ASSET_VERSION + '"') < 0) throw new Error('Documento de outra versão');
     await Promise.all(REQUIRED_ASSETS.map(async asset => cache.put(asset.url, await checkedAsset(asset))));
     await cache.put('./index.html', index.clone()); await cache.put('./', index);

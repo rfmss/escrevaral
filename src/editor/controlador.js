@@ -121,6 +121,7 @@
     if (archive) { archive.list().documents.forEach(function (d) { if (d.kind !== 'reminder') { counts[d.projectId] = (counts[d.projectId] || 0) + 1; } }); }
     current = parents[activeOriginalId]; if (!current || current.trashed) { activeOriginalId = null; current = null; }
     byId('original-header').hidden = !current;
+    byId('desktop-primary-actions').hidden = !!current;
     byId('original-new').hidden = !!current;
     byId('project-new').hidden = !!current;
     byId('desktop-organize').hidden = !!current;

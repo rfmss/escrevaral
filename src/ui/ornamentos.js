@@ -127,8 +127,8 @@
     function updateBush() {
       scheduled = false;
       var st = list.scrollTop || 0;
-      var shift = st * 0.14;
-      if (shift > 20) { shift = 20; }
+      var shift = st * 0.12;
+      if (shift > 18) { shift = 18; }
       if (shift < 0) { shift = 0; }
       bush.style.transform = shift > 0.1 ? 'translate3d(0,' + (-shift).toFixed(1) + 'px,0)' : '';
     }
@@ -336,6 +336,7 @@
 
     document.addEventListener('focusout', hideTip, true);
     document.addEventListener('mousedown', hideTip, true);
+    document.addEventListener('click', hideTip, true);
     document.addEventListener('scroll', hideTip, true);
     document.addEventListener('keydown', function (ev) {
       if (ev.keyCode === 27) { hideTip(); }

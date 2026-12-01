@@ -16171,7 +16171,8 @@ body[data-theme="escuro"] #ptbr-dashboard .ptbr-syntax-term[aria-pressed="true"]
   }
 
   /* Coluna principal de Cadernos e Gavetas:
-   * Sanduíche real: Placas (z:10) > Arbusto único à esquerda (z:6) > Cadernos roláveis (z:4) */
+   * z-index: auto permite o arbusto panorâmico (z:6) atravessar a tela inteira
+   * ficando ABAIXO das placas (z:10) e dos Post-its (z:8), e ACIMA dos cadernos (z:4). */
   #gabinete #notebook-area {
     position: absolute !important;
     top: 50px !important;
@@ -16181,7 +16182,10 @@ body[data-theme="escuro"] #ptbr-dashboard .ptbr-syntax-term[aria-pressed="true"]
     padding: 0 !important;
     display: block !important;
     overflow: hidden !important;
-    z-index: 5 !important;
+    z-index: auto !important;
+  }
+  #gabinete #notebook-area[data-drawer-open="true"] {
+    z-index: 7 !important;
   }
   #gabinete #original-header {
     position: relative !important;
@@ -16197,16 +16201,23 @@ body[data-theme="escuro"] #ptbr-dashboard .ptbr-syntax-term[aria-pressed="true"]
     align-items: flex-start !important;
     pointer-events: none !important;
   }
+  #gabinete #desktop-primary-actions[hidden],
+  #gabinete #project-new[hidden],
+  #gabinete #desktop-organize[hidden],
+  #gabinete #volume-new[hidden] {
+    display: none !important;
+  }
   #gabinete #desktop-primary-actions > * {
     pointer-events: auto !important;
   }
   #gabinete #volume-new {
     position: relative !important;
     display: inline-flex !important;
-    margin: 16px 0 6px 42px !important;
+    margin: 10px 0 8px 0 !important;
     z-index: 10 !important;
   }
-  #gabinete #volume-new[hidden] {
+  #gabinete #volume-new::before,
+  #gabinete #volume-new::after {
     display: none !important;
   }
   #gabinete #first-run {
@@ -16215,22 +16226,31 @@ body[data-theme="escuro"] #ptbr-dashboard .ptbr-syntax-term[aria-pressed="true"]
     z-index: 10 !important;
   }
 
-  /* Arbusto único da esquerda: fica ABAIXO das placas (z:10) e ACIMA dos cadernos (z:4)
-   * cobrindo os cadernos quando eles sobem na rolagem; zero drop-shadow CSS e zero animação infinita. */
+  /* Copa botânica ilustrada panorâmica (de ponta a ponta sem corte vertical):
+   * Começa 18px escondida atrás da .os-bar (top: 32px) para o parallax de scroll nunca abrir fresta;
+   * fica abaixo das placas (z:10) e dos Post-its (z:8) e ACIMA dos cadernos (z:4). */
   #gabinete .esc-cafe-bush {
     position: absolute !important;
-    top: 2px !important;
-    left: -10px !important;
-    width: 420px !important;
-    max-width: 58vw !important;
+    top: 32px !important;
+    left: -12px !important;
+    right: -12px !important;
+    width: auto !important;
+    max-width: none !important;
     z-index: 6 !important;
     pointer-events: none !important;
   }
-  #gabinete .esc-cafe-bush svg {
+  #gabinete .esc-cafe-bush-img {
     display: block;
     width: 100%;
-    height: auto;
-    overflow: visible;
+    height: 196px;
+    object-fit: cover;
+    object-position: left top;
+    pointer-events: none;
+  }
+  /* Dentro da gaveta aberta, esconde arbusto externo e legenda do cartão-postal */
+  #gabinete #desktop-surface[data-drawer-open="true"] .esc-cafe-bush,
+  #gabinete #desktop-surface[data-drawer-open="true"] .esc-cafe-caption {
+    display: none !important;
   }
 
   /* Dicas aleatórias da Estante no canto inferior esquerdo (oposto à legenda Casa Velha da Ponte) */
@@ -16257,8 +16277,19 @@ body[data-theme="escuro"] #ptbr-dashboard .ptbr-syntax-term[aria-pressed="true"]
     font-weight: 700 !important;
     text-shadow: 0 1px 3px rgba(5, 10, 7, 0.98), 0 2px 10px rgba(5, 10, 7, 0.88) !important;
   }
+  /* Contraste nítido da dica quando estiver dentro de uma gaveta aberta (fundo claro) */
+  #gabinete #notebook-area[data-drawer-open="true"] #notebook-hint {
+    left: 16px !important;
+    bottom: 10px !important;
+    color: #243427 !important;
+    text-shadow: none !important;
+  }
+  #gabinete #notebook-area[data-drawer-open="true"] #notebook-hint strong {
+    color: #6b4b15 !important;
+    text-shadow: none !important;
+  }
 
-  /* Grade rolável de cadernos: ocupa toda a altura para deslizar fisicamente por baixo do arbusto e das placas */
+  /* Grade rolável de cadernos: desliza fisicamente por baixo da copa do arbusto e das placas */
   #gabinete #notebook-list {
     position: absolute !important;
     top: 0 !important;
@@ -16268,14 +16299,42 @@ body[data-theme="escuro"] #ptbr-dashboard .ptbr-syntax-term[aria-pressed="true"]
     z-index: 4 !important;
     overflow-y: auto !important;
     overflow-x: visible !important;
-    padding: 96px 24px 32px 42px !important;
+    padding: 158px 24px 32px 46px !important;
     scrollbar-width: thin;
     scrollbar-color: rgba(218, 185, 112, 0.42) transparent;
     -webkit-mask-image: none !important;
     mask-image: none !important;
   }
   #gabinete #notebook-area[data-drawer-open="true"] #notebook-list {
-    padding-top: 158px !important;
+    padding: 132px 18px 34px 18px !important;
+  }
+  #gabinete #notebook-area[data-drawer-open="true"] #notebook-list .notebook-cover {
+    width: 86px !important;
+    height: 116px !important;
+    margin: 4px 16px 20px 0 !important;
+  }
+
+  /* Gaveta na Estante: altura alinhada com os cadernos compactos (116px) */
+  #gabinete #notebook-list .original-box {
+    width: 172px !important;
+    min-height: 116px !important;
+    height: 116px !important;
+    margin: 4px 16px 20px 0 !important;
+  }
+  #gabinete .original-box .box-pull {
+    top: 8px !important;
+    width: 44px !important;
+    height: 16px !important;
+  }
+  #gabinete .original-box .box-label {
+    margin: 28px 10px 10px !important;
+    padding: 6px 8px !important;
+  }
+  #gabinete .original-box .box-title {
+    font-size: 13px !important;
+  }
+  #gabinete .original-box .box-meta {
+    font-size: 10px !important;
   }
 
   /* Caderno compacto (~metade do tamanho) com capa limpa, sofisticada e abertura 2D nítida (sem 3D/trapézio) */
@@ -16406,12 +16465,9 @@ body[data-theme="escuro"] #ptbr-dashboard .ptbr-syntax-term[aria-pressed="true"]
       inset 0 0 0 1px rgba(232, 198, 122, 0.2),
       0 6px 14px rgba(5, 10, 7, 0.48) !important;
     transform-origin: 50% -18px !important;
-    transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), background-color 180ms ease, box-shadow 220ms ease !important;
+    transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), color 180ms ease, box-shadow 200ms ease !important;
   }
-  #gabinete #desktop-organize {
-    background-color: #192a20 !important;
-  }
-  /* Asas ornamentais laterais em SVG (arcos orbitais + estrela 4 pontas + parafuso de latão) */
+  /* Asas ornamentais laterais em SVG: mesmo esmalte profundo da placa, sem jamais ficar verde no hover */
   #gabinete .esc-plaque-wing {
     position: absolute;
     top: 0;
@@ -16420,9 +16476,6 @@ body[data-theme="escuro"] #ptbr-dashboard .ptbr-syntax-term[aria-pressed="true"]
     pointer-events: none;
     display: block;
     background-color: #15241b;
-  }
-  #gabinete #desktop-organize .esc-plaque-wing {
-    background-color: #192a20;
   }
   #gabinete .esc-plaque-wing-l {
     left: 0;
@@ -16443,8 +16496,6 @@ body[data-theme="escuro"] #ptbr-dashboard .ptbr-syntax-term[aria-pressed="true"]
   #gabinete #project-new::after,
   #gabinete #desktop-organize::before,
   #gabinete #desktop-organize::after,
-  #gabinete #volume-new::before,
-  #gabinete #volume-new::after,
   #gabinete #reminder-new::before,
   #gabinete #reminder-new::after {
     content: "";
@@ -16459,32 +16510,55 @@ body[data-theme="escuro"] #ptbr-dashboard .ptbr-syntax-term[aria-pressed="true"]
   }
   #gabinete #project-new::before,
   #gabinete #desktop-organize::before,
-  #gabinete #volume-new::before,
   #gabinete #reminder-new::before {
     left: 10px;
   }
   #gabinete #project-new::after,
   #gabinete #desktop-organize::after,
-  #gabinete #volume-new::after,
   #gabinete #reminder-new::after {
     right: 10px;
   }
+  /* Destaque de hover/foco somente no brilho dourado do latão — preserva 100% o esmalte escuro da plaquinha */
   #gabinete #project-new:hover,
+  #gabinete #project-new:focus-visible,
   #gabinete #desktop-organize:hover,
+  #gabinete #desktop-organize:focus-visible,
+  #gabinete #desktop-organize[aria-expanded="true"],
   #gabinete #volume-new:hover,
-  #gabinete #reminder-new:hover {
-    background-color: #203729 !important;
-    color: #fdf8ec !important;
+  #gabinete #volume-new:focus-visible,
+  #gabinete #reminder-new:hover,
+  #gabinete #reminder-new:focus-visible {
+    background-color: #15241b !important;
+    color: #fff4d2 !important;
+    text-shadow: 0 0 10px rgba(242, 215, 146, 0.45), 0 1px 2px rgba(6, 11, 8, 0.85) !important;
     transform: translateY(-1px) !important;
     box-shadow:
-      inset 0 0 0 1px rgba(246, 222, 156, 0.42),
+      inset 0 0 0 1px rgba(246, 222, 156, 0.56),
+      0 0 14px rgba(232, 198, 118, 0.32),
       0 8px 18px rgba(5, 10, 7, 0.56) !important;
   }
-  #gabinete #project-new:hover .esc-plaque-wing,
-  #gabinete #desktop-organize:hover .esc-plaque-wing,
-  #gabinete #volume-new:hover .esc-plaque-wing,
-  #gabinete #reminder-new:hover .esc-plaque-wing {
-    background-color: #203729;
+  /* Menus suspensos da Estante (Organizar / Opções da gaveta) no mesmo tema esmalte + latão */
+  #gabinete #desktop-organize-menu,
+  #gabinete #original-more-menu {
+    background-color: #15241b !important;
+    border: 1px solid rgba(224, 192, 118, 0.62) !important;
+    border-radius: 4px !important;
+    padding: 4px !important;
+    box-shadow: inset 0 0 0 1px rgba(224, 192, 118, 0.14), 0 12px 26px rgba(4, 9, 6, 0.6) !important;
+    z-index: 30 !important;
+  }
+  #gabinete #desktop-organize-menu button,
+  #gabinete #original-more-menu button {
+    background-color: transparent !important;
+    color: #f5eedc !important;
+    border: 0 !important;
+    border-radius: 3px !important;
+    font-weight: 500 !important;
+  }
+  #gabinete #desktop-organize-menu button:hover,
+  #gabinete #original-more-menu button:hover {
+    background-color: rgba(232, 198, 118, 0.16) !important;
+    color: #fff4d2 !important;
   }
 
   /* Botões internos de gaveta aberta */
@@ -16521,7 +16595,7 @@ body[data-theme="escuro"] #ptbr-dashboard .ptbr-syntax-term[aria-pressed="true"]
     flex-direction: column !important;
     align-items: flex-end !important;
     overflow: hidden !important;
-    z-index: 6 !important;
+    z-index: 8 !important;
   }
   /* Janela interna do caderno sempre acima das placas, arbusto e post-its */
   #gabinete #cabinet-window {
@@ -16632,8 +16706,8 @@ body[data-theme="escuro"] #ptbr-dashboard .ptbr-syntax-term[aria-pressed="true"]
       width: 204px !important;
       right: 16px !important;
     }
-    #gabinete .esc-cafe-bush {
-      width: 320px !important;
+    #gabinete .esc-cafe-bush-img {
+      max-height: 230px;
     }
   }
   @media (max-width: 760px) {
@@ -16641,15 +16715,38 @@ body[data-theme="escuro"] #ptbr-dashboard .ptbr-syntax-term[aria-pressed="true"]
       height: 46px !important;
       padding: 0 12px !important;
       display: flex !important;
+      flex-wrap: nowrap !important;
       align-items: center !important;
+      gap: 8px !important;
+    }
+    #gabinete .os-bar .cabinet-search {
+      position: relative !important;
+      top: 0 !important;
+      left: auto !important;
+      right: auto !important;
+      flex: 1 1 0 !important;
+      width: auto !important;
+      min-width: 0 !important;
+      max-width: none !important;
+      margin: 0 !important;
+    }
+    #gabinete .os-bar #cabinet-settings {
+      position: static !important;
+      top: auto !important;
+      right: auto !important;
+      margin-left: 0 !important;
+      flex-shrink: 0 !important;
     }
     #gabinete .esc-cafe-stage-bg {
       object-position: 62% 54%;
     }
     #gabinete .esc-cafe-bush {
-      width: 240px !important;
-      top: 0 !important;
-      left: -14px !important;
+      top: 34px !important;
+      left: -8px !important;
+      right: -8px !important;
+    }
+    #gabinete .esc-cafe-bush-img {
+      height: 120px;
     }
     #gabinete #notebook-area {
       top: 46px !important;
@@ -16667,11 +16764,17 @@ body[data-theme="escuro"] #ptbr-dashboard .ptbr-syntax-term[aria-pressed="true"]
       font-size: 10.5px !important;
     }
     #gabinete #notebook-list {
-      padding: 86px 14px 24px 16px !important;
+      padding: 108px 14px 24px 16px !important;
       bottom: 30px !important;
     }
     #gabinete #notebook-list .notebook-cover {
       width: 76px !important;
+      height: 104px !important;
+      margin: 4px 12px 16px 0 !important;
+    }
+    #gabinete #notebook-list .original-box {
+      width: 156px !important;
+      min-height: 104px !important;
       height: 104px !important;
       margin: 4px 12px 16px 0 !important;
     }
@@ -16714,6 +16817,12 @@ body[data-theme="escuro"] #ptbr-dashboard .ptbr-syntax-term[aria-pressed="true"]
   body[data-theme="escuro"] #gabinete .esc-cafe-bush {
     opacity: 0.88;
   }
+  body[data-theme="escuro"] #gabinete #notebook-area[data-drawer-open="true"] #notebook-hint {
+    color: #dce4da !important;
+  }
+  body[data-theme="escuro"] #gabinete #notebook-area[data-drawer-open="true"] #notebook-hint strong {
+    color: #f0d590 !important;
+  }
   body[data-theme="escuro"] #gabinete #notebook-list .notebook-cover {
     border-color: #0e140e !important;
     background-color: #cfc5ae !important;
@@ -16729,17 +16838,20 @@ body[data-theme="escuro"] #ptbr-dashboard .ptbr-syntax-term[aria-pressed="true"]
     background-color: #111d16;
   }
   body[data-theme="escuro"] #gabinete #project-new:hover,
+  body[data-theme="escuro"] #gabinete #project-new:focus-visible,
   body[data-theme="escuro"] #gabinete #desktop-organize:hover,
+  body[data-theme="escuro"] #gabinete #desktop-organize:focus-visible,
+  body[data-theme="escuro"] #gabinete #desktop-organize[aria-expanded="true"],
   body[data-theme="escuro"] #gabinete #volume-new:hover,
-  body[data-theme="escuro"] #gabinete #reminder-new:hover {
-    background-color: #1c3125 !important;
-    color: #fcf7eb !important;
-  }
-  body[data-theme="escuro"] #gabinete #project-new:hover .esc-plaque-wing,
-  body[data-theme="escuro"] #gabinete #desktop-organize:hover .esc-plaque-wing,
-  body[data-theme="escuro"] #gabinete #volume-new:hover .esc-plaque-wing,
-  body[data-theme="escuro"] #gabinete #reminder-new:hover .esc-plaque-wing {
-    background-color: #1c3125;
+  body[data-theme="escuro"] #gabinete #volume-new:focus-visible,
+  body[data-theme="escuro"] #gabinete #reminder-new:hover,
+  body[data-theme="escuro"] #gabinete #reminder-new:focus-visible {
+    background-color: #111d16 !important;
+    color: #fff4d2 !important;
+    box-shadow:
+      inset 0 0 0 1px rgba(246, 222, 156, 0.56),
+      0 0 14px rgba(232, 198, 118, 0.34),
+      0 8px 18px rgba(4, 8, 5, 0.64) !important;
   }
   body[data-theme="escuro"] #gabinete .os-bar #cabinet-settings,
   body[data-theme="escuro"][data-view="gabinete"] #system-bar #os-start,
