@@ -16134,18 +16134,17 @@ body[data-theme="escuro"] #ptbr-dashboard .ptbr-syntax-term[aria-pressed="true"]
     display: block;
     pointer-events: none;
   }
-  /* Véu atmosférico fosco: garante leitura confortável das legendas e cadernos */
+  /* Véu leve só nas extremidades superior/inferior: deixa a luz dourada do cenário brilhar */
   #gabinete .esc-cafe-scrim {
     position: absolute;
     top: 0;
     right: 0;
     bottom: 0;
     left: 0;
-    background-color: rgba(16, 28, 20, 0.22);
+    background-color: transparent;
     box-shadow:
-      inset 0 84px 88px -22px rgba(10, 18, 13, 0.54),
-      inset 0 -64px 74px -14px rgba(8, 15, 11, 0.68),
-      inset 140px 0 120px -60px rgba(10, 18, 13, 0.34);
+      inset 0 64px 72px -28px rgba(10, 18, 13, 0.36),
+      inset 0 -58px 68px -18px rgba(8, 15, 11, 0.56);
     pointer-events: none;
   }
 
@@ -16226,25 +16225,23 @@ body[data-theme="escuro"] #ptbr-dashboard .ptbr-syntax-term[aria-pressed="true"]
     z-index: 10 !important;
   }
 
-  /* Copa botânica ilustrada panorâmica (de ponta a ponta sem corte vertical):
-   * Começa 18px escondida atrás da .os-bar (top: 32px) para o parallax de scroll nunca abrir fresta;
-   * fica abaixo das placas (z:10) e dos Post-its (z:8) e ACIMA dos cadernos (z:4). */
+  /* Arbusto ilustrado em proporção natural 1:1 (ZERO achatamento) no canto superior esquerdo,
+   * afinando organicamente para cima até sumir antes da metade da tela. */
   #gabinete .esc-cafe-bush {
     position: absolute !important;
-    top: 32px !important;
-    left: -12px !important;
-    right: -12px !important;
-    width: auto !important;
-    max-width: none !important;
+    top: 24px !important;
+    left: -18px !important;
+    right: auto !important;
+    width: 315px !important;
+    max-width: 36vw !important;
     z-index: 6 !important;
     pointer-events: none !important;
   }
   #gabinete .esc-cafe-bush-img {
     display: block;
     width: 100%;
-    height: 196px;
-    object-fit: cover;
-    object-position: left top;
+    height: auto !important;
+    max-height: none !important;
     pointer-events: none;
   }
   /* Dentro da gaveta aberta, esconde arbusto externo e legenda do cartão-postal */
@@ -16299,7 +16296,7 @@ body[data-theme="escuro"] #ptbr-dashboard .ptbr-syntax-term[aria-pressed="true"]
     z-index: 4 !important;
     overflow-y: auto !important;
     overflow-x: visible !important;
-    padding: 158px 24px 32px 46px !important;
+    padding: 112px 24px 32px 74px !important;
     scrollbar-width: thin;
     scrollbar-color: rgba(218, 185, 112, 0.42) transparent;
     -webkit-mask-image: none !important;
@@ -16464,10 +16461,10 @@ body[data-theme="escuro"] #ptbr-dashboard .ptbr-syntax-term[aria-pressed="true"]
     box-shadow:
       inset 0 0 0 1px rgba(232, 198, 122, 0.2),
       0 6px 14px rgba(5, 10, 7, 0.48) !important;
-    transform-origin: 50% -18px !important;
-    transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), color 180ms ease, box-shadow 200ms ease !important;
+    transform: none !important;
+    transition: color 180ms ease, text-shadow 180ms ease !important;
   }
-  /* Asas ornamentais laterais em SVG: mesmo esmalte profundo da placa, sem jamais ficar verde no hover */
+  /* Asas ornamentais laterais em SVG: mesmo esmalte profundo da placa, imóveis */
   #gabinete .esc-plaque-wing {
     position: absolute;
     top: 0;
@@ -16518,7 +16515,7 @@ body[data-theme="escuro"] #ptbr-dashboard .ptbr-syntax-term[aria-pressed="true"]
   #gabinete #reminder-new::after {
     right: 10px;
   }
-  /* Destaque de hover/foco somente no brilho dourado do latão — preserva 100% o esmalte escuro da plaquinha */
+  /* Plaquinha imóvel: no hover/foco ilumina apenas o texto com um glow âmbar suave */
   #gabinete #project-new:hover,
   #gabinete #project-new:focus-visible,
   #gabinete #desktop-organize:hover,
@@ -16529,13 +16526,12 @@ body[data-theme="escuro"] #ptbr-dashboard .ptbr-syntax-term[aria-pressed="true"]
   #gabinete #reminder-new:hover,
   #gabinete #reminder-new:focus-visible {
     background-color: #15241b !important;
-    color: #fff4d2 !important;
-    text-shadow: 0 0 10px rgba(242, 215, 146, 0.45), 0 1px 2px rgba(6, 11, 8, 0.85) !important;
-    transform: translateY(-1px) !important;
+    color: #ffd77a !important;
+    text-shadow: 0 0 10px rgba(245, 184, 65, 0.78), 0 0 22px rgba(235, 162, 42, 0.36), 0 1px 2px rgba(6, 11, 8, 0.85) !important;
+    transform: none !important;
     box-shadow:
-      inset 0 0 0 1px rgba(246, 222, 156, 0.56),
-      0 0 14px rgba(232, 198, 118, 0.32),
-      0 8px 18px rgba(5, 10, 7, 0.56) !important;
+      inset 0 0 0 1px rgba(232, 198, 122, 0.2),
+      0 6px 14px rgba(5, 10, 7, 0.48) !important;
   }
   /* Menus suspensos da Estante (Organizar / Opções da gaveta) no mesmo tema esmalte + latão */
   #gabinete #desktop-organize-menu,
@@ -16697,6 +16693,53 @@ body[data-theme="escuro"] #ptbr-dashboard .ptbr-syntax-term[aria-pressed="true"]
     border-bottom: 1px solid rgba(122, 92, 34, 0.3) !important;
   }
 
+  /* Assinatura nobre ESCREVARAL no topo esquerdo na home da Estante (sem "Início / Estante de cadernos" redundante) */
+  .esc-brand-masthead {
+    display: none;
+    align-items: center;
+    gap: 8px;
+    padding: 0 6px 0 2px;
+    color: #16261c;
+    user-select: none;
+    pointer-events: none;
+  }
+  #location-path[data-estante-home="true"] .esc-brand-masthead {
+    display: inline-flex;
+  }
+  .esc-masthead-mark {
+    width: 17px;
+    height: 14px;
+    color: #16261c;
+    flex-shrink: 0;
+  }
+  .esc-masthead-word {
+    font: 700 13.5px/1 var(--esc-font-serif, 'Noto Serif', Georgia, serif);
+    letter-spacing: 0.16em;
+    color: #16261c;
+  }
+  .esc-masthead-word b {
+    font-weight: 700;
+    color: #5b4112;
+  }
+  #location-path[data-estante-home="true"] #path-projects {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: hidden !important;
+    opacity: 0.01 !important;
+    pointer-events: none !important;
+  }
+  body[data-theme="escuro"] .esc-brand-masthead,
+  body[data-theme="escuro"] .esc-masthead-mark,
+  body[data-theme="escuro"] .esc-masthead-word {
+    color: #ebe2cb;
+  }
+  body[data-theme="escuro"] .esc-masthead-word b {
+    color: #e8c778;
+  }
+
   /* Responsividade da Estante em telas médias e móveis */
   @media (max-width: 1020px) and (min-width: 761px) {
     #gabinete #notebook-area {
@@ -16706,8 +16749,9 @@ body[data-theme="escuro"] #ptbr-dashboard .ptbr-syntax-term[aria-pressed="true"]
       width: 204px !important;
       right: 16px !important;
     }
-    #gabinete .esc-cafe-bush-img {
-      max-height: 230px;
+    #gabinete .esc-cafe-bush {
+      width: 310px !important;
+      max-width: 40vw !important;
     }
   }
   @media (max-width: 760px) {
@@ -16742,11 +16786,13 @@ body[data-theme="escuro"] #ptbr-dashboard .ptbr-syntax-term[aria-pressed="true"]
     }
     #gabinete .esc-cafe-bush {
       top: 34px !important;
-      left: -8px !important;
-      right: -8px !important;
+      left: -12px !important;
+      right: auto !important;
+      width: 220px !important;
+      max-width: 60vw !important;
     }
     #gabinete .esc-cafe-bush-img {
-      height: 120px;
+      height: auto !important;
     }
     #gabinete #notebook-area {
       top: 46px !important;
@@ -16847,11 +16893,12 @@ body[data-theme="escuro"] #ptbr-dashboard .ptbr-syntax-term[aria-pressed="true"]
   body[data-theme="escuro"] #gabinete #reminder-new:hover,
   body[data-theme="escuro"] #gabinete #reminder-new:focus-visible {
     background-color: #111d16 !important;
-    color: #fff4d2 !important;
+    color: #ffd77a !important;
+    text-shadow: 0 0 10px rgba(245, 184, 65, 0.8), 0 0 22px rgba(235, 162, 42, 0.38), 0 1px 2px rgba(4, 8, 5, 0.9) !important;
+    transform: none !important;
     box-shadow:
-      inset 0 0 0 1px rgba(246, 222, 156, 0.56),
-      0 0 14px rgba(232, 198, 118, 0.34),
-      0 8px 18px rgba(4, 8, 5, 0.64) !important;
+      inset 0 0 0 1px rgba(232, 198, 122, 0.2),
+      0 6px 14px rgba(4, 8, 5, 0.56) !important;
   }
   body[data-theme="escuro"] #gabinete .os-bar #cabinet-settings,
   body[data-theme="escuro"][data-view="gabinete"] #system-bar #os-start,

@@ -1181,9 +1181,12 @@
     byId('path-document').hidden = byId('path-document-separator').hidden = cabinetOpen;
     text(byId('path-document'), title.value || 'Sem título');
     byId('path-document').setAttribute('title', title.value || 'Sem título');
-    var showEstanteCrumb = cabinetOpen && !activePanel && project === null && !activeOriginalId && (!byId('cabinet-window') || byId('cabinet-window').hidden);
-    byId('path-panel').hidden = byId('path-panel-separator').hidden = !activePanel && !showEstanteCrumb;
-    text(byId('path-panel'), activePanel ? (activePanel === 'utilidades' ? byId('utility-heading').textContent : activePanel === 'focus-pause' ? 'Pausa' : names[activePanel] || '') : showEstanteCrumb ? 'Estante de cadernos' : '');
+    var showEstanteHome = cabinetOpen && !activePanel && project === null && !activeOriginalId && (!byId('cabinet-window') || byId('cabinet-window').hidden);
+    if (locBar) {
+      locBar.setAttribute('data-estante-home', showEstanteHome ? 'true' : 'false');
+    }
+    byId('path-panel').hidden = byId('path-panel-separator').hidden = !activePanel;
+    text(byId('path-panel'), activePanel ? (activePanel === 'utilidades' ? byId('utility-heading').textContent : activePanel === 'focus-pause' ? 'Pausa' : names[activePanel] || '') : '');
     var pathRet = byId('esc-path-return');
     if (pathRet) {
       var showReturn = !!(cabinetOpen || activePanel);
@@ -1192,7 +1195,7 @@
         text(pathRet, activePanel ? '← Fechar painel' : '← Voltar à escrita');
       }
     }
-    currentId = activePanel || showEstanteCrumb ? 'path-panel' : !cabinetOpen ? 'path-document' : project !== null ? 'path-project' : activeOriginalId ? 'path-original' : 'path-projects';
+    currentId = activePanel ? 'path-panel' : !cabinetOpen ? 'path-document' : project !== null ? 'path-project' : activeOriginalId ? 'path-original' : 'path-projects';
     ['path-home', 'path-projects', 'path-original', 'path-project', 'path-document', 'path-panel'].forEach(function (id) {
       var el = byId(id);
       if (el) { el.removeAttribute('aria-current'); if (id === currentId) { el.setAttribute('aria-current', 'location'); } }
