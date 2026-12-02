@@ -1,12 +1,11 @@
 {
-  "version": 61,
+  "version": 62,
   "updated": "02/12/2026",
-  "baseline": "14d6d3a5297a3a32bb70b04609e8907273715627",
+  "baseline": "f9e93e19f6dac98c3d0ab23857e1b89b09f355da",
   "purpose": "Escrever com liberdade. Examinar com clareza. Preservar cada palavra.",
   "bookCount": 17,
-  "current": "Fase 7 (Tier 2 · Item 7) concluída em 02/12/2026 (Plano ES5 Fases 0–10 100% fechadas; plano v4 mantido em 18/25 marcos DONE): Papel paginado por lauda (30 linhas × 60 toques) integrado ao Superfoco com a Máquina (src/ui/superfoco.js, src/ui/styles/maquina-superfoco.css, tests/superfoco-papel-paginado.cjs), com carimbo discreto de fólio, marca visual de quebra de lauda, pulso breve de virada de folha e alternância Lauda/Papel contínuo preservando scrollTop e offsets UTF-16. Próximo no Tier 2: M03 (fechar Relações da oração P05 com corpus fechado).",
+  "current": "M03 concluído em 02/12/2026 (19/25 marcos DONE no plano v4): Relações da oração da primeira versão (P05) consolidadas em ptbr/SINTAXE-V1.md com 16 IDs de regra, exclusões explícitas e corpus fechado ptbr/corpus/m03-consolidacao.json validado em tests/consolidacao-m03.cjs (40 alvos: 20 úteis, 20 abstenções obrigatórias, 0 erradas; 84 verificações essenciais). Último item do Tier 2: A03 (preparação incremental por regiões).",
   "next": [
-    "Tier 2 — M03: consolidar exclusões/casos de borda pós-Pack Fase 2 e fechar Relações da oração (P05) com corpus fechado.",
     "Tier 2 — A03: estender preparação incremental por regiões (proteções abertas fora do início da folha).",
     "Tier 3: M05 (convenções amplas P07 com corpus de contrastes), M04 (subordinação completa P06) e A02 (instalação persistente de pacotes grandes sob demanda).",
     "Tier 4: M06 (recorte local de sentido/coesão P08 ou pós-v1) e Q02 (avaliação reservada blindada + 15 dias de Beta Fechado)."
@@ -164,7 +163,7 @@
     {
       "id": "P05",
       "title": "Construir as relações da oração",
-      "status": "Sintaxe literária e Pack Fase 2 publicados; consolidação de exclusões e corpus fechado pendentes",
+      "status": "Primeira versão concluída (M03 DONE); avaliação linguística reservada em Q02",
       "depends": [
         "P04"
       ],
@@ -174,22 +173,17 @@
         "Tratar locuções verbais, elipse, sujeito não expresso, coordenação e encaixamento.",
         "Separar hipóteses de análise das relações confirmadas."
       ],
-      "done": "Testes verificam constituintes, vínculos, sujeito oculto/composto, coordenadas, passiva analítica, adjunto deslocado, perífrases aspectuais, clíticos e ponte P01; fechamento formal de exclusões em corpus fechado pendente (M03).",
+      "done": "M03 concluído: 16 IDs de regra e exclusões explícitas consolidados em ptbr/SINTAXE-V1.md e validados em ptbr/corpus/m03-consolidacao.json / tests/consolidacao-m03.cjs (20 úteis, 20 abstenções obrigatórias, 0 erradas), somados às suítes de sintaxe (78), locuções (65), sintaxe literária (53+26) e Pack Fase 2.",
       "evidence": [
-        "docs/jornada/ESTUDO-SINTAXE-1.md",
-        "docs/jornada/regras-sintaxe-1.json",
+        "ptbr/SINTAXE-V1.md",
+        "ptbr/corpus/m03-consolidacao.json",
+        "tests/consolidacao-m03.cjs",
         "ptbr/relacoes-sintaticas.js",
-        "tests/ptbr-sintaxe.cjs",
-        "ptbr/SINTAXE-1.md",
-        "docs/jornada/ESTUDO-LOCUCOES-1.md",
-        "docs/jornada/regras-locucoes-1.json",
         "ptbr/grupos-verbais.js",
-        "ptbr/LOCUCOES-1.md",
-        "tests/ptbr-locucoes.cjs",
         "ptbr/lexico-sintatico.js",
-        "ptbr/REGENCIA-1.md",
+        "tests/ptbr-sintaxe.cjs",
+        "tests/ptbr-locucoes.cjs",
         "tests/sintaxe-literaria.cjs",
-        "tests/pack-linguagem-fase1.cjs",
         "tests/pack-linguagem-fase2.cjs"
       ]
     },
@@ -295,7 +289,7 @@
     {
       "id": "P10",
       "title": "Integrar e comprovar cada módulo",
-      "status": "Q01 concluído (83 verificações essenciais + E2E em navegador); corpus reservado Q02 pendente",
+      "status": "Q01 concluído (84 verificações essenciais + E2E em navegador); corpus reservado Q02 pendente",
       "depends": [
         "P02",
         "P09"
@@ -715,9 +709,9 @@
   "primarySource": "B09 — Cunha e Cintra, Nova gramática do português contemporâneo, 7ª ed., 2ª impressão, 2017.",
   "focusDecision": {
     "date": "02/12/2026",
-    "request": "Rafael aprovou seguir a fila do Tier 2 começando pela Fase 7 (papel paginado no Superfoco com a Máquina).",
-    "decision": "Fase 7 concluída em 02/12/2026 (Fases 0–10 do Plano ES5 100% fechadas; plano v4 em 18/25 marcos DONE). Próximo no Tier 2: M03 (Relações da oração P05).",
-    "nextDeliverable": "M03 (Tier 2): consolidar exclusões/casos de borda pós-Pack Fase 2 e validar Relações da oração (P05) com corpus fechado."
+    "request": "Rafael aprovou seguir a fila do Tier 2 (Fase 7 -> M03 -> A03).",
+    "decision": "M03 concluído em 02/12/2026 (19/25 marcos DONE no plano v4; Motores linguísticos 6/9). Último item do Tier 2: A03 (preparação incremental por regiões).",
+    "nextDeliverable": "A03 (Tier 2): estender a prova cancelável de proteções abertas (aspas/código) fora do início da folha para ativar sinais em qualquer trecho."
   },
   "publicationDecision": {
     "authorizedBy": "Rafael",
@@ -725,13 +719,13 @@
     "scope": "Publicar incrementos úteis na main, com integridade essencial; avaliar cobertura e acabamento amplo posteriormente.",
     "validationPolicy": "Verificações essenciais de integridade em cada incremento; sem testes KitKat/iPad e sem teste visual obrigatório. Publicar e ajustar pelo retorno do autor.",
     "pending": [
-      "Tier 2: M03 (P05) e A03 (regiões)",
+      "Tier 2: A03 (preparação incremental por regiões)",
       "Avaliação linguística reservada e Beta Fechado (Q02)"
     ],
     "status": "CI e publicação: consultar as execuções vinculadas ao commit desta entrega; sem segundo commit apenas para confirmar deploy.",
     "commit": null,
     "deployment": "https://github.com/rfmss/escrevaral/actions?query=branch%3Amain",
-    "verification": "Fase 7 entregue em src/ui/superfoco.js e src/ui/styles/maquina-superfoco.css, validada em tests/superfoco-papel-paginado.cjs, tests/superfoco-automatico-e-temas.cjs, tests/superfoco-maquina.cjs, tests/controles-static.cjs e tests/q01-simplicidade-acessibilidade.cjs; npm run build && npm run build:check aprovados. Base anterior 14d6d3a5 confirmada com CI 46796990489 e Pages 46796989613 success.",
+    "verification": "M03 encerrado com ptbr/SINTAXE-V1.md, ptbr/corpus/m03-consolidacao.json e tests/consolidacao-m03.cjs (40 alvos: 20 úteis, 20 abstenções obrigatórias, 0 erradas) + suítes ptbr-sintaxe (78), ptbr-locucoes (65), sintaxe-literaria (53+26) e pack-linguagem-fase2; npm run build:check aprovado. Base anterior f9e93e19 confirmada com CI 46798130126 e Pages 46798127970 success.",
     "evidencePolicy": "O baseline é a última referência confirmada antes desta entrega. O estado remoto por commit está em Actions; este documento não infere sucesso a partir de implementação."
   },
   "continuityGuide": "docs/PLANO-MESTRE.md",

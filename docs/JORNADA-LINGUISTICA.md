@@ -2,11 +2,11 @@
 
 Página permanente: https://escrevaral.com/jornada/
 
-Atualizado em 02/12/2026. Base do produto auditada: `14d6d3a5297a3a32bb70b04609e8907273715627`.
+Atualizado em 02/12/2026. Base do produto auditada: `f9e93e19f6dac98c3d0ab23857e1b89b09f355da`.
 
 **Propósito:** Escrever com liberdade. Examinar com clareza. Preservar cada palavra.
 
-**Estado:** Fase 7 (Tier 2 · Item 7) concluída em 02/12/2026 (Plano ES5 Fases 0–10 100% fechadas; plano v4 mantido em 18/25 marcos DONE): Papel paginado por lauda (30 linhas × 60 toques) integrado ao Superfoco com a Máquina (src/ui/superfoco.js, src/ui/styles/maquina-superfoco.css, tests/superfoco-papel-paginado.cjs), com carimbo discreto de fólio, marca visual de quebra de lauda, pulso breve de virada de folha e alternância Lauda/Papel contínuo preservando scrollTop e offsets UTF-16. Próximo no Tier 2: M03 (fechar Relações da oração P05 com corpus fechado).
+**Estado:** M03 concluído em 02/12/2026 (19/25 marcos DONE no plano v4): Relações da oração da primeira versão (P05) consolidadas em ptbr/SINTAXE-V1.md com 16 IDs de regra, exclusões explícitas e corpus fechado ptbr/corpus/m03-consolidacao.json validado em tests/consolidacao-m03.cjs (40 alvos: 20 úteis, 20 abstenções obrigatórias, 0 erradas; 84 verificações essenciais). Último item do Tier 2: A03 (preparação incremental por regiões).
 
 Fonte desta página e do mapa: `docs/jornada/estado.json`. Gerar com `python3 ferramentas/gerar-jornada.py`. Não editar as cópias geradas.
 
@@ -16,7 +16,6 @@ O autor escreve; liga Escrevaral; escolhe uma única lente; recebe trechos exato
 
 ## Fila atual
 
-- Tier 2 — M03: consolidar exclusões/casos de borda pós-Pack Fase 2 e fechar Relações da oração (P05) com corpus fechado.
 - Tier 2 — A03: estender preparação incremental por regiões (proteções abertas fora do início da folha).
 - Tier 3: M05 (convenções amplas P07 com corpus de contrastes), M04 (subordinação completa P06) e A02 (instalação persistente de pacotes grandes sob demanda).
 - Tier 4: M06 (recorte local de sentido/coesão P08 ou pós-v1) e Q02 (avaliação reservada blindada + 15 dias de Beta Fechado).
@@ -95,7 +94,7 @@ Evidências: `ptbr/morfologia-contextual.js`, `tests/ptbr-contexto.cjs`, `ptbr/C
 
 ### P05 — Construir as relações da oração
 
-Estado: **Sintaxe literária e Pack Fase 2 publicados; consolidação de exclusões e corpus fechado pendentes**. Depende de: P04.
+Estado: **Primeira versão concluída (M03 DONE); avaliação linguística reservada em Q02**. Depende de: P04.
 
 Reconhecer núcleos, dependências e fronteiras.
 
@@ -103,9 +102,9 @@ Reconhecer núcleos, dependências e fronteiras.
 - Tratar locuções verbais, elipse, sujeito não expresso, coordenação e encaixamento.
 - Separar hipóteses de análise das relações confirmadas.
 
-**Condição de conclusão:** Testes verificam constituintes, vínculos, sujeito oculto/composto, coordenadas, passiva analítica, adjunto deslocado, perífrases aspectuais, clíticos e ponte P01; fechamento formal de exclusões em corpus fechado pendente (M03).
+**Condição de conclusão:** M03 concluído: 16 IDs de regra e exclusões explícitas consolidados em ptbr/SINTAXE-V1.md e validados em ptbr/corpus/m03-consolidacao.json / tests/consolidacao-m03.cjs (20 úteis, 20 abstenções obrigatórias, 0 erradas), somados às suítes de sintaxe (78), locuções (65), sintaxe literária (53+26) e Pack Fase 2.
 
-Evidências: `docs/jornada/ESTUDO-SINTAXE-1.md`, `docs/jornada/regras-sintaxe-1.json`, `ptbr/relacoes-sintaticas.js`, `tests/ptbr-sintaxe.cjs`, `ptbr/SINTAXE-1.md`, `docs/jornada/ESTUDO-LOCUCOES-1.md`, `docs/jornada/regras-locucoes-1.json`, `ptbr/grupos-verbais.js`, `ptbr/LOCUCOES-1.md`, `tests/ptbr-locucoes.cjs`, `ptbr/lexico-sintatico.js`, `ptbr/REGENCIA-1.md`, `tests/sintaxe-literaria.cjs`, `tests/pack-linguagem-fase1.cjs`, `tests/pack-linguagem-fase2.cjs`.
+Evidências: `ptbr/SINTAXE-V1.md`, `ptbr/corpus/m03-consolidacao.json`, `tests/consolidacao-m03.cjs`, `ptbr/relacoes-sintaticas.js`, `ptbr/grupos-verbais.js`, `ptbr/lexico-sintatico.js`, `tests/ptbr-sintaxe.cjs`, `tests/ptbr-locucoes.cjs`, `tests/sintaxe-literaria.cjs`, `tests/pack-linguagem-fase2.cjs`.
 
 ### P06 — Entregar orações subordinadas
 
@@ -165,7 +164,7 @@ Evidências: `docs/jornada/CONTRATO-ANALISE.md`, `ptbr/painel.js`, `ptbr/teste-p
 
 ### P10 — Integrar e comprovar cada módulo
 
-Estado: **Q01 concluído (83 verificações essenciais + E2E em navegador); corpus reservado Q02 pendente**. Depende de: P02, P09.
+Estado: **Q01 concluído (84 verificações essenciais + E2E em navegador); corpus reservado Q02 pendente**. Depende de: P02, P09.
 
 Transformar conhecimento em comportamento confiável no produto.
 

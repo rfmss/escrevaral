@@ -1,10 +1,10 @@
 # Ranking de Prioridades em Tiers — Escrevaral
 
 - **Palavra-chave de retomada:** `tier`
-- **Fotografia atualizada em:** 02/12/2026 · **Base de referência:** `14d6d3a5`
-- **Estado no registro:** 16 lentes síncronas no Cofre + P01 (92.148 chaves / 7.661 verbetes) + Cartório SHA-256 + Exportação `.docx`/`.epub` + Estúdio de Impressão (3 escopos: folha/pasta/caderno) + Superfoco com **Papel Paginado por Lauda (30×60)** + Estante Diorama + **Galeria de Dioramas (I–V em 3D + retroatividade VI–XV + `docs/BIBLIA-DO-DIORAMA.md`)** + Academia (15 guias) · 83 verificações essenciais (`npm test`) + 11 suítes E2E de navegador.
+- **Fotografia atualizada em:** 02/12/2026 · **Base de referência:** `f9e93e19`
+- **Estado no registro:** 16 lentes síncronas no Cofre + P01 (92.148 chaves / 7.661 verbetes) + Cartório SHA-256 + Exportação `.docx`/`.epub` + Estúdio de Impressão (3 escopos: folha/pasta/caderno) + Superfoco com **Papel Paginado por Lauda (30×60)** + Estante Diorama + **Galeria de Dioramas (I–V em 3D + retroatividade VI–XV + `docs/BIBLIA-DO-DIORAMA.md`)** + Academia (15 guias) · 84 verificações essenciais (`npm test`) + 11 suítes E2E de navegador.
 - **Planos reconciliados neste ranking:**
-  - `docs/jornada/plano-voo.json` / `docs/PLANO-MESTRE.md` / `docs/jornada/estado.json` / `/jornada/` (sincronizados em 02/12/2026, **18/25 `DONE`**, Tier 0 e Tier 1 100% fechados).
+  - `docs/jornada/plano-voo.json` / `docs/PLANO-MESTRE.md` / `docs/jornada/estado.json` / `/jornada/` (sincronizados em 02/12/2026, **19/25 `DONE`**, Tier 0 + Tier 1 + Fase 7 + `M03` fechados).
   - `docs/PLANO-VOO-TRANSPLANTE-ES5.md` (**Fases 0–10 100% concluídas**).
   - `docs/PLANO-LANCAMENTO-BETA.md` (3 pré-requisitos técnicos prontos; faltam os 15 dias de Beta Fechado).
 
@@ -36,8 +36,8 @@
 
 - [x] **7. Fase 7 — Papel paginado por lauda no Superfoco com a Máquina** (`src/ui/superfoco.js`, `src/ui/styles/maquina-superfoco.css`, `tests/superfoco-papel-paginado.cjs`)
   - Concluído em 02/12/2026 (Fases 0–10 do Plano ES5 100% fechadas): folha física de lauda (30×60), marca de dobra por lauda, carimbo de fólio, pulso tátil de troca de página e botão *Lauda / Papel contínuo* sem tocar em `scrollTop` nem offsets UTF-16.
-- [ ] **8. `M03` — Fechar Relações da oração (`P05`)** (`ptbr/relacoes-sintaticas.js`, `ptbr/grupos-verbais.js`)
-  - Consolidar exclusões/casos de borda pós-Pack Fase 2 e validar com corpus fechado.
+- [x] **8. `M03` — Fechar Relações da oração (`P05`)** (`ptbr/SINTAXE-V1.md`, `ptbr/corpus/m03-consolidacao.json`, `tests/consolidacao-m03.cjs`, `ptbr/relacoes-sintaticas.js`, `ptbr/grupos-verbais.js`)
+  - Concluído em 02/12/2026 (`19/25 DONE`): 16 IDs de regra e exclusões obrigatórias consolidados e validados no corpus fechado (`20 úteis / 20 abstenções / 0 erradas`).
 - [ ] **9. `A03` — Preparação incremental por regiões** (`ptbr/preparacao.js`, `packages/cofre/src/incremental.js`)
   - Estender a prova cancelável de proteções abertas (aspas/código) fora do início da folha para ativar sinais em qualquer trecho.
 

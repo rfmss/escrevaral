@@ -1,0 +1,187 @@
+{
+  "schemaVersion": 1,
+  "milestone": "M03",
+  "stage": "P05",
+  "date": "2026-12-02",
+  "scope": "Corpus fechado de consolidação M03 (Relações da oração da primeira versão): 20 construções combinadas/positivas e 20 exclusões/abstenções obrigatórias.",
+  "positives": [
+    {
+      "id": "M03-P01",
+      "family": "sujeito-simples-od",
+      "text": "Minha mãe escreveu esta carta.",
+      "constructions": 1,
+      "roles": { "Sujeito": "Minha mãe", "Núcleo verbal": "escreveu", "Objeto direto": "esta carta" },
+      "heads": { "Sujeito": "mãe", "Objeto direto": "carta" }
+    },
+    {
+      "id": "M03-P02",
+      "family": "ligacao-predicativo",
+      "text": "A luz das estrelas permaneceu serena.",
+      "constructions": 1,
+      "roles": { "Sujeito": "A luz das estrelas", "Verbo de ligação": "permaneceu", "Predicativo do sujeito": "serena" },
+      "heads": { "Sujeito": "luz" }
+    },
+    {
+      "id": "M03-P03",
+      "family": "bitransitivo-oi",
+      "text": "A escritora dedicou o romance à mãe.",
+      "constructions": 1,
+      "roles": { "Sujeito": "A escritora", "Núcleo verbal": "dedicou", "Objeto direto": "o romance", "Objeto indireto": "à mãe" },
+      "heads": { "Objeto indireto": "mãe" }
+    },
+    {
+      "id": "M03-P04",
+      "family": "transitivo-indireto",
+      "text": "O menino sonhou com o mar.",
+      "constructions": 1,
+      "roles": { "Sujeito": "O menino", "Núcleo verbal": "sonhou", "Objeto indireto": "com o mar" },
+      "heads": { "Objeto indireto": "mar" }
+    },
+    {
+      "id": "M03-P05",
+      "family": "adjunto-pos-verbal",
+      "text": "A escritora escreveu o poema na janela.",
+      "constructions": 1,
+      "roles": { "Sujeito": "A escritora", "Núcleo verbal": "escreveu", "Objeto direto": "o poema", "Adjunto adverbial": "na janela" },
+      "heads": { "Adjunto adverbial": "janela" }
+    },
+    {
+      "id": "M03-P06",
+      "family": "adjunto-deslocado",
+      "text": "Na janela, a escritora escreveu o poema.",
+      "constructions": 1,
+      "roles": { "Adjunto adverbial": "Na janela", "Sujeito": "a escritora", "Núcleo verbal": "escreveu", "Objeto direto": "o poema" },
+      "heads": { "Adjunto adverbial": "janela" }
+    },
+    {
+      "id": "M03-P07",
+      "family": "sujeito-composto",
+      "text": "A menina e o menino cantaram na praça.",
+      "constructions": 1,
+      "roles": { "Sujeito composto": "A menina e o menino", "Núcleo verbal": "cantaram", "Adjunto adverbial": "na praça" }
+    },
+    {
+      "id": "M03-P08",
+      "family": "sujeito-oculto-vocativo",
+      "text": "Querida amiga, escrevemos o poema na janela.",
+      "constructions": 1,
+      "implicitPronoun": "nós",
+      "roles": { "Vocativo": "Querida amiga", "Núcleo verbal": "escrevemos", "Objeto direto": "o poema", "Adjunto adverbial": "na janela" },
+      "heads": { "Vocativo": "amiga" }
+    },
+    {
+      "id": "M03-P09",
+      "family": "aposto-perifrase-aspectual",
+      "text": "Maria, a escritora, começou a revisar o romance.",
+      "constructions": 1,
+      "verbGroups": 1,
+      "roles": { "Sujeito": "Maria", "Aposto explicativo": "a escritora", "Locução verbal": "começou a revisar", "Objeto direto": "o romance" },
+      "heads": { "Aposto explicativo": "escritora", "Locução verbal": "revisar" }
+    },
+    {
+      "id": "M03-P10",
+      "family": "locucao-progressiva",
+      "text": "A escritora estava revisando o rascunho na janela.",
+      "constructions": 1,
+      "verbGroups": 1,
+      "roles": { "Sujeito": "A escritora", "Locução verbal": "estava revisando", "Objeto direto": "o rascunho", "Adjunto adverbial": "na janela" }
+    },
+    {
+      "id": "M03-P11",
+      "family": "locucao-tempo-composto",
+      "text": "O sol havia brilhado sobre o mar.",
+      "constructions": 1,
+      "verbGroups": 1,
+      "roles": { "Sujeito": "O sol", "Locução verbal": "havia brilhado", "Adjunto adverbial": "sobre o mar" }
+    },
+    {
+      "id": "M03-P12",
+      "family": "locucao-aspectual-cessativa",
+      "text": "A chuva parou de cair.",
+      "constructions": 1,
+      "verbGroups": 1,
+      "roles": { "Sujeito": "A chuva", "Locução verbal": "parou de cair" },
+      "heads": { "Locução verbal": "cair" }
+    },
+    {
+      "id": "M03-P13",
+      "family": "passiva-analitica-agente-adjunto",
+      "text": "A carta foi escrita pela escritora ontem.",
+      "constructions": 1,
+      "roles": { "Sujeito paciente": "A carta", "Locução passiva": "foi escrita", "Agente da passiva": "pela escritora", "Adjunto adverbial": "ontem" }
+    },
+    {
+      "id": "M03-P14",
+      "family": "clitico-proclise-negacao",
+      "text": "Eu não lhe entreguei a carta.",
+      "constructions": 1,
+      "roles": { "Sujeito": "Eu", "Negação": "não", "Objeto indireto": "lhe", "Núcleo verbal": "entreguei", "Objeto direto": "a carta" }
+    },
+    {
+      "id": "M03-P15",
+      "family": "clitico-oculto",
+      "text": "Não te esqueci.",
+      "constructions": 1,
+      "implicitPronoun": "eu",
+      "roles": { "Negação": "Não", "Objeto direto": "te", "Núcleo verbal": "esqueci" }
+    },
+    {
+      "id": "M03-P16",
+      "family": "coordenacao-adversativa-perifrase",
+      "text": "Caminhamos pela praia, mas a chuva começou a cair.",
+      "constructions": 2,
+      "verbGroups": 1,
+      "roles": { "Núcleo verbal": "Caminhamos", "Conjunção coordenativa": "mas", "Sujeito": "a chuva", "Locução verbal": "começou a cair" }
+    },
+    {
+      "id": "M03-P17",
+      "family": "reduzida-gerundio-oculto",
+      "text": "Abrindo a janela, observamos o horizonte.",
+      "constructions": 2,
+      "roles": { "Verbo (gerúndio)": "Abrindo", "Núcleo verbal": "observamos" }
+    },
+    {
+      "id": "M03-P18",
+      "family": "reduzida-infinitivo-clitico",
+      "text": "Ao ler a carta, ela me contou o segredo.",
+      "constructions": 2,
+      "roles": { "Verbo (infinitivo)": "Ao ler", "Sujeito": "ela", "Objeto indireto": "me", "Núcleo verbal": "contou" }
+    },
+    {
+      "id": "M03-P19",
+      "family": "integrante-simples",
+      "text": "A escritora disse que o livro chegou.",
+      "constructions": 2,
+      "roles": { "Sujeito": "A escritora", "Conjunção integrante": "que" }
+    },
+    {
+      "id": "M03-P20",
+      "family": "unicode-nfd-diacriticos",
+      "text": "Minha ma\u0303e enviou a carta ao amigo.",
+      "constructions": 1,
+      "roles": { "Sujeito": "Minha ma\u0303e", "Núcleo verbal": "enviou", "Objeto direto": "a carta", "Objeto indireto": "ao amigo" }
+    }
+  ],
+  "abstentions": [
+    { "id": "M03-A01", "reason": "oração impessoal meteorológica (sem sujeito)", "text": "Choveu ontem." },
+    { "id": "M03-A02", "reason": "oração impessoal com haver existencial", "text": "Havia problemas na cidade." },
+    { "id": "M03-A03", "reason": "oração impessoal temporal com fazer", "text": "Faz dois anos." },
+    { "id": "M03-A04", "reason": "passiva sintética com partícula se", "text": "Vende-se a casa." },
+    { "id": "M03-A05", "reason": "índice de indeterminação com se", "text": "Precisa-se de silêncio." },
+    { "id": "M03-A06", "reason": "ordem inversa verbo-sujeito (inacusativo)", "text": "Chegou o inverno." },
+    { "id": "M03-A07", "reason": "ordem inversa verbo-sujeito", "text": "Dormiu a menina." },
+    { "id": "M03-A08", "reason": "alternância ergativa / sujeito ambíguo", "text": "Quebrou a janela." },
+    { "id": "M03-A09", "reason": "passiva analítica sem agente expresso", "text": "A carta foi escrita." },
+    { "id": "M03-A10", "reason": "passiva com concordância quebrada", "text": "O livro foi escrita pela escritora." },
+    { "id": "M03-A11", "reason": "estado resultativo com estar + por", "text": "A carta está escrita pela escritora." },
+    { "id": "M03-A12", "reason": "posse de partido vs tempo composto", "text": "Ela tem partido antigo." },
+    { "id": "M03-A13", "reason": "clítico ambíguo/reflexivo", "text": "Eu me observo." },
+    { "id": "M03-A14", "reason": "clítico de 3ª pessoa o/a (homógrafo de artigo)", "text": "Eu o leio." },
+    { "id": "M03-A15", "reason": "sincretismo 1ª/3ª sg sem sujeito expresso", "text": "Escrevia a carta." },
+    { "id": "M03-A16", "reason": "homógrafo isolado sem contexto", "text": "Canto." },
+    { "id": "M03-A17", "reason": "discordância de número no sujeito composto", "text": "A menina e o menino canta." },
+    { "id": "M03-A18", "reason": "enumeração ternária/assindética fora do recorte", "text": "O livro, a carta e o caderno caíram." },
+    { "id": "M03-A19", "reason": "trecho protegido por aspas", "text": "A escritora \"abriu a janela\" cedo." },
+    { "id": "M03-A20", "reason": "trecho protegido por código inline", "text": "A escritora `abriu a janela` cedo." }
+  ]
+}

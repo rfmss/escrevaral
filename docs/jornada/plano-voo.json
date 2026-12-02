@@ -258,16 +258,20 @@
         {
           "id": "M03",
           "title": "Relações da oração da primeira versão",
-          "state": "TODO",
+          "state": "DONE",
           "acceptance": "Fechar construções, núcleos, locuções e exclusões; avaliar relações/limites e integrar. P05.",
           "evidence": [
+            "ptbr/SINTAXE-V1.md",
+            "ptbr/corpus/m03-consolidacao.json",
+            "tests/consolidacao-m03.cjs",
             "ptbr/SINTAXE-1.md",
             "ptbr/LOCUCOES-1.md",
+            "tests/ptbr-sintaxe.cjs",
+            "tests/ptbr-locucoes.cjs",
             "tests/sintaxe-literaria.cjs",
-            "tests/pack-linguagem-fase1.cjs",
             "tests/pack-linguagem-fase2.cjs"
           ],
-          "progress": "Construções literárias, sujeito oculto/composto, coordenadas, voz passiva analítica, adjunto deslocado, perífrases aspectuais, clíticos e ponte P01 implementados e testados; falta consolidar exclusões e validar com corpus fechado."
+          "progress": "M03 DONE (02/12/2026): 16 IDs de regra consolidados em ptbr/SINTAXE-V1.md e validados no corpus fechado ptbr/corpus/m03-consolidacao.json (40 alvos: 20 úteis, 20 abstenções obrigatórias, 0 erradas; invariantes estruturais e UTF-16/NFD verificados em tests/consolidacao-m03.cjs), somados às suítes de sintaxe (78), locuções (65), sintaxe literária (53+26) e Pack Fase 2. Subordinação ampla fica em M04 e avaliação de campo em Q02."
         },
         {
           "id": "M04",
@@ -403,15 +407,15 @@
       ]
     }
   ],
-  "next": "M03",
+  "next": "A03",
   "lastDelivery": {
     "version": "6.65.0",
     "completed": [
-      "Q01"
+      "M03"
     ],
-    "baselineDone": 17,
-    "publication": "Q01 concluído em 02/12/2026 (bloco rápido Tier 0 -> Tier 1 fechado: 18/25 DONE). Auditoria estática registrada em docs/jornada/AUDITORIA-Q01-CODIGO.md e travada no CI em tests/q01-simplicidade-acessibilidade.cjs. Consultar CI/Pages pelo SHA em Actions.",
-    "evidence": "docs/jornada/AUDITORIA-Q01-CODIGO.md",
+    "baselineDone": 18,
+    "publication": "M03 concluído em 02/12/2026 (Relações da oração da v1 consolidadas em ptbr/SINTAXE-V1.md e validadas no corpus fechado ptbr/corpus/m03-consolidacao.json: 20 úteis, 20 abstenções, 0 erradas; 19/25 DONE). Consultar CI/Pages pelo SHA em Actions.",
+    "evidence": "ptbr/SINTAXE-V1.md",
     "record": "docs/jornada/entregas/v6-65.json"
   },
   "scopeChanges": [
