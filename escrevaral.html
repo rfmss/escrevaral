@@ -17040,6 +17040,746 @@ body[data-theme="escuro"] #ptbr-dashboard .ptbr-syntax-term[aria-pressed="true"]
   }
 }
 
+/* Fonte: src/ui/styles/galeria.css */
+/* Galeria Literária — Salão Nobre de Saquinhos (Eternos × AFK Journey) + Palco 3D Tilt-Shift. ZERO degradês. */
+.gal-screen {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  z-index: 1400;
+  font-family: Georgia, "Times New Roman", serif;
+  overflow: hidden;
+}
+.gal-screen[hidden] { display: none !important; }
+
+/* ---------- AMBIENTE 1: SALÃO NOBRE / ÁLBUM DE FIGURINHAS ---------- */
+.gal-screen[data-gal-view="album"] {
+  background: #1d2620;
+  color: #ece4d2;
+}
+.gal-album-wrap {
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  padding: 20px 26px 40px;
+}
+.gal-album-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 22px 28px 30px;
+  background: #232d26;
+  border: 2px solid #8a7343;
+  box-shadow: inset 0 0 0 5px #232d26, inset 0 0 0 6px #574b31;
+}
+.gal-album-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+/* Pórtico Solene */
+.gal-salao-hero {
+  text-align: center;
+  padding: 4px 12px 22px;
+  margin-bottom: 22px;
+  border-bottom: 1px solid #4e4532;
+}
+.gal-crest-svg {
+  display: block;
+  width: 190px;
+  height: 28px;
+  margin: 0 auto 8px;
+  color: #d2b267;
+}
+.gal-salao-title {
+  font-size: 30px;
+  font-weight: normal;
+  letter-spacing: 0.9px;
+  color: #f6eedb;
+  margin: 0 0 6px;
+}
+.gal-salao-sub {
+  font-size: 13.5px;
+  font-style: italic;
+  color: #c2b89f;
+  max-width: 560px;
+  margin: 0 auto 18px;
+  line-height: 1.45;
+}
+.gal-salao-metrics {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.gal-medallion {
+  padding: 8px 18px;
+  background: #1b231e;
+  border: 1.5px solid #a88a49;
+  text-align: center;
+}
+.gal-med-num {
+  display: block;
+  font-size: 20px;
+  color: #e9ce89;
+  font-weight: normal;
+  letter-spacing: 1px;
+}
+.gal-med-lbl {
+  display: block;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 9.5px;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  color: #a99f88;
+}
+.gal-salao-prog {
+  width: 310px;
+  max-width: 100%;
+  text-align: left;
+}
+.gal-salao-time {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 12px;
+  color: #e6ddc8;
+  margin-bottom: 2px;
+}
+.gal-salao-next {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 11px;
+  color: #d4b771;
+  margin-bottom: 6px;
+}
+.gal-salao-track {
+  height: 6px;
+  background: #171e19;
+  border: 1px solid #6b5b39;
+  overflow: hidden;
+}
+.gal-salao-fill {
+  height: 100%;
+  width: 0%;
+  background: #cfa956;
+}
+.gal-salao-backup-note {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 11.8px;
+  line-height: 1.48;
+  color: #bab19a;
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+/* Grade de Saquinhos e Placas */
+.gal-album-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(194px, 1fr));
+  gap: 18px;
+  align-items: stretch;
+}
+
+/* SAQUINHO DE FIGURINHA SELADO (Eternos × AFK Journey) */
+.gal-pack {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  color: #d9cfa9;
+  font-family: inherit;
+  text-align: center;
+}
+.gal-pack-teeth {
+  display: block;
+  width: 100%;
+  height: 9px;
+  flex: 0 0 9px;
+  color: #2b382f;
+}
+.gal-pack.is-ready .gal-pack-teeth { color: #3c452d; }
+.gal-pack:hover .gal-pack-teeth { color: #334238; }
+.gal-pack.is-ready:hover .gal-pack-teeth { color: #485334; }
+
+.gal-pack-body {
+  position: relative;
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px 14px;
+  min-height: 234px;
+  background: #2b382f;
+  border-left: 1px solid #6d5f3e;
+  border-right: 1px solid #6d5f3e;
+  overflow: hidden;
+}
+.gal-pack:hover .gal-pack-body {
+  background: #334238;
+  border-left-color: #9e844c;
+  border-right-color: #9e844c;
+}
+.gal-pack.is-ready .gal-pack-body {
+  background: #3c452d;
+  border-left: 1.5px solid #d5b260;
+  border-right: 1.5px solid #d5b260;
+}
+.gal-pack.is-ready:hover .gal-pack-body { background: #485334; }
+
+.gal-pack-filigree {
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  color: #b79c5c;
+  pointer-events: none;
+}
+.gal-pack.is-ready .gal-pack-filigree { color: #e5c676; }
+
+.gal-pack-crimp {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  padding-bottom: 7px;
+  border-bottom: 1px solid rgba(196, 170, 108, 0.25);
+}
+.gal-pack-series {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 8.5px;
+  letter-spacing: 2.6px;
+  color: #b5a375;
+}
+.gal-pack-sil-wrap {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 112px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 6px 0;
+}
+.gal-pack-sil {
+  width: 92%;
+  max-width: 156px;
+  height: 102px;
+  color: #161d18;
+  display: block;
+}
+.gal-pack.is-ready .gal-pack-sil { color: #202819; }
+
+/* Lacre de cera dourado */
+.gal-pack-seal {
+  position: relative;
+  z-index: 1;
+  width: 34px;
+  height: 34px;
+  line-height: 30px;
+  border-radius: 50%;
+  background: #3a3222;
+  border: 2px solid #9d8247;
+  margin: 0 auto 6px;
+}
+.gal-pack.is-ready .gal-pack-seal {
+  background: #cfa64c;
+  border-color: #f4df9f;
+}
+.gal-pack-roman {
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 0.6px;
+  color: #dfd0a2;
+}
+.gal-pack.is-ready .gal-pack-roman { color: #2a200d; }
+
+.gal-pack-foot {
+  position: relative;
+  z-index: 1;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.8px;
+  color: #c2b591;
+}
+.gal-pack.is-ready .gal-pack-foot {
+  color: #f6e1a4;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+@keyframes galShake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-3px); }
+  75% { transform: translateX(3px); }
+}
+.gal-pack.is-shake { animation: galShake 0.24s ease; }
+
+/* PLACA / FIGURINHA REVELADA (colada no Álbum) */
+.gal-plate {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  padding: 16px 15px 14px;
+  min-height: 252px;
+  background: #f6efe0;
+  border: 2px solid #c5a152;
+  color: #2f271e;
+  cursor: pointer;
+  font-family: inherit;
+}
+.gal-plate:hover {
+  background: #fbf6ea;
+  border-color: #dfbc6a;
+}
+.gal-plate-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+.gal-plate-roman {
+  font-size: 12px;
+  font-weight: bold;
+  color: #8c6e2f;
+  letter-spacing: 1px;
+}
+.gal-plate-badge {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 9.5px;
+  letter-spacing: 0.9px;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  background: #27332b;
+  color: #ebd59c;
+}
+.gal-plate-thumb {
+  height: 102px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 4px 0 8px;
+  background: #ede4cf;
+  border: 1px solid #d5c5a2;
+}
+.gal-plate-sil {
+  width: 92%;
+  max-width: 156px;
+  height: 92px;
+  color: #5b4830;
+  display: block;
+}
+.gal-plate-title {
+  font-size: 15px;
+  font-weight: normal;
+  color: #261f17;
+  margin: 0 0 2px;
+  line-height: 1.22;
+}
+.gal-plate-city {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 11px;
+  color: #746650;
+  margin: 0 0 6px;
+}
+.gal-plate-birth {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 10px;
+  color: #846934;
+  margin-bottom: 8px;
+}
+.gal-plate-cta {
+  margin-top: auto;
+  padding-top: 7px;
+  border-top: 1px solid #dacca9;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  color: #6b501d;
+}
+
+/* Cantoneiras Eternos SVG */
+.gal-ec {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  color: #b79447;
+  pointer-events: none;
+}
+.gal-ec svg { display: block; width: 100%; height: 100%; }
+.gal-ec-tl { top: 4px; left: 4px; }
+.gal-ec-tr { top: 4px; right: 4px; transform: scaleX(-1); }
+.gal-ec-bl { bottom: 4px; left: 4px; transform: scaleY(-1); }
+.gal-ec-br { bottom: 4px; right: 4px; transform: scale(-1); }
+
+/* Aviso sereno quando clica num saquinho selado */
+.gal-seal-notice {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 9px 18px;
+  background: #171f1a;
+  border: 1px solid #b99448;
+  color: #f1e6cd;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 12px;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 1500;
+}
+.gal-seal-notice.is-on { opacity: 1; }
+
+/* ---------- AMBIENTE 2: PALCO 3D (TILT-SHIFT EDITORIAL — ZERO SCROLLBAR) ---------- */
+.gal-screen[data-gal-view="stage"] {
+  background: #efe9db;
+  color: #352e25;
+}
+.gal-stage-wrap {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.gal-stage-bar {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 22px;
+  background: #e6decd;
+  border-bottom: 1px solid #cbb994;
+}
+.gal-stage-bar-mid {
+  text-align: center;
+  flex: 1 1 auto;
+}
+.gal-stage-bar-kicker {
+  display: block;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 9.5px;
+  letter-spacing: 2.3px;
+  color: #7d6d53;
+}
+.gal-stage-bar-birth {
+  display: block;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 11.5px;
+  color: #5b4d38;
+  margin-top: 1px;
+}
+.gal-stage-bar-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.gal-stage-layout {
+  flex: 1 1 auto;
+  min-height: 0;
+  max-width: 1260px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 14px 24px 18px;
+  display: flex;
+  align-items: stretch;
+  gap: 24px;
+  overflow: hidden;
+}
+.gal-stage-main {
+  flex: 1 1 64%;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.gal-canvas-host {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.gal-diorama-cv {
+  display: block;
+  cursor: grab;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.gal-diorama-cv.is-dragging { cursor: grabbing; }
+
+.gal-sil-stage-box {
+  text-align: center;
+  max-width: 440px;
+  padding: 16px;
+}
+.gal-sil-stage-svg {
+  width: 100%;
+  max-width: 360px;
+  height: auto;
+  color: #5b665d;
+  display: block;
+  margin: 0 auto 14px;
+}
+.gal-sil-stage-cap {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 12.5px;
+  color: #5e5445;
+  line-height: 1.45;
+}
+
+/* Astrolábio de Latão Eternos × AFK Journey */
+.gal-astro {
+  flex: 0 0 auto;
+  text-align: center;
+  padding: 6px 0 2px;
+}
+.gal-astro-msg {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #9e6d1f;
+  height: 14px;
+  line-height: 14px;
+  margin-bottom: 2px;
+  opacity: 0;
+}
+.gal-astro-msg.is-on { opacity: 1; }
+.gal-astro-track {
+  max-width: 340px;
+  margin: 0 auto;
+}
+.gal-astro-svg {
+  display: block;
+  width: 100%;
+  height: 32px;
+}
+.gal-astro-wire { stroke: #b8964e; stroke-width: 1.8; }
+.gal-astro-wire-sub { stroke: #d4c39c; stroke-width: 0.9; }
+.gal-astro-tick { stroke: #bfa56e; stroke-width: 1.1; }
+.gal-astro-stop { fill: #bca473; }
+.gal-astro-stop.is-hit { fill: #c68524; }
+.gal-astro-outer { fill: #f5eedf; stroke: #a88339; stroke-width: 1.8; }
+.gal-astro-inner { fill: #d7b66b; stroke: #8a6927; stroke-width: 1; }
+.gal-astro-core { fill: #3f3119; }
+.gal-astro-knob.is-hit .gal-astro-outer { fill: #fcecc6; stroke: #c68524; }
+.gal-astro-knob.is-hit .gal-astro-inner { fill: #c68524; }
+
+.gal-stage-hint {
+  flex: 0 0 auto;
+  text-align: center;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 11.5px;
+  color: #776a55;
+  padding-top: 4px;
+}
+
+/* FICHINHA EDITORIAL DE 3 FATOS (nobreza + ar + data de nascimento) */
+.gal-facts-card {
+  position: relative;
+  flex: 0 0 365px;
+  min-height: 0;
+  padding: 24px 24px 18px;
+  background: #f8f3e6;
+  border: 1.5px solid #c3aa78;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.gal-facts-kicker {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 10px;
+  letter-spacing: 2.1px;
+  color: #84704f;
+  margin-bottom: 5px;
+}
+.gal-facts-title {
+  font-size: 22px;
+  font-weight: normal;
+  color: #282118;
+  margin: 0 0 3px;
+  line-height: 1.18;
+}
+.gal-facts-sub {
+  font-size: 13.5px;
+  font-style: italic;
+  color: #6d5f4a;
+  margin: 0 0 8px;
+}
+.gal-facts-birth {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 11px;
+  color: #84672b;
+  letter-spacing: 0.4px;
+}
+.gal-facts-rule {
+  position: relative;
+  height: 16px;
+  margin: 12px 0 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.gal-facts-rule:before {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; top: 50%;
+  height: 1px;
+  background: #d3c29e;
+}
+.gal-facts-diamond {
+  position: relative;
+  padding: 0 9px;
+  background: #f8f3e6;
+  color: #b58f41;
+  font-size: 11px;
+}
+.gal-facts-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  overflow: hidden;
+}
+.gal-fact-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+}
+.gal-fact-roman {
+  flex: 0 0 26px;
+  height: 26px;
+  line-height: 24px;
+  text-align: center;
+  font-size: 11px;
+  font-weight: bold;
+  color: #7c5e24;
+  background: #efe3c4;
+  border: 1px solid #cfb67f;
+}
+.gal-fact-body { flex: 1 1 auto; min-width: 0; }
+.gal-fact-label {
+  display: block;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 12.5px;
+  color: #2b2319;
+  margin-bottom: 3px;
+}
+.gal-fact-text {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 12px;
+  line-height: 1.46;
+  color: #514637;
+  margin: 0;
+}
+.gal-facts-foot {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid #dcd0b5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.gal-facts-backup-hint {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 10.5px;
+  line-height: 1.35;
+  color: #6f614c;
+}
+
+/* Botões */
+.gal-btn {
+  padding: 6px 13px;
+  border: 1px solid #bfb093;
+  border-radius: 3px;
+  background: #f6f0e3;
+  color: #3f3629;
+  font: 12px/1.2 system-ui, -apple-system, "Segoe UI", sans-serif;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.gal-btn:hover { background: #ebe2ce; border-color: #9e8a66; }
+.gal-btn.is-active { background: #3f4e43; color: #f5f0e5; border-color: #3f4e43; }
+.gal-btn-salao {
+  background: #1b231e;
+  border-color: #78663d;
+  color: #ebe2cc;
+}
+.gal-btn-salao:hover { background: #2a352e; border-color: #b5944c; }
+.gal-btn-gold {
+  background: #dfc78e;
+  border-color: #b4924c;
+  color: #2d200b;
+  font-weight: 600;
+}
+.gal-btn-gold:hover { background: #d5b874; border-color: #9a7937; }
+
+/* Badge lateral na Oficina */
+.esc-gal-badge {
+  margin-left: auto;
+  font-size: 10px;
+  padding: 1px 5px;
+  border-radius: 2px;
+  background: rgba(185, 147, 69, 0.22);
+  color: inherit;
+  font-weight: 600;
+}
+.esc-gal-badge.has-new {
+  background: #b99345;
+  color: #faf6eb;
+}
+
+/* ---------- MODO NOTURNO OPACO (Palco 3D; o Salão já é noturno-nobre!) ---------- */
+body[data-theme="escuro"] .gal-screen[data-gal-view="stage"] { background: #1b211e; color: #e2ddd0; }
+body[data-theme="escuro"] .gal-stage-bar { background: #232a26; border-bottom-color: #3d4740; }
+body[data-theme="escuro"] .gal-stage-bar-kicker,
+body[data-theme="escuro"] .gal-stage-bar-birth,
+body[data-theme="escuro"] .gal-stage-hint { color: #b9b19e; }
+body[data-theme="escuro"] .gal-btn { background: #2c342f; border-color: #4c5850; color: #e6e0d2; }
+body[data-theme="escuro"] .gal-btn:hover { background: #36403a; border-color: #6e7d73; }
+body[data-theme="escuro"] .gal-btn-gold { background: #64512a; border-color: #b99448; color: #f8eed4; }
+body[data-theme="escuro"] .gal-facts-card { background: #232a26; border-color: #5b4f35; }
+body[data-theme="escuro"] .gal-facts-title,
+body[data-theme="escuro"] .gal-fact-label { color: #f2ecde; }
+body[data-theme="escuro"] .gal-facts-kicker,
+body[data-theme="escuro"] .gal-facts-sub,
+body[data-theme="escuro"] .gal-facts-backup-hint { color: #b5ac9a; }
+body[data-theme="escuro"] .gal-facts-birth { color: #d8b76a; }
+body[data-theme="escuro"] .gal-fact-text { color: #cfc7b6; }
+body[data-theme="escuro"] .gal-facts-diamond { background: #232a26; color: #d1ad5f; }
+body[data-theme="escuro"] .gal-facts-rule:before { background: #465049; }
+body[data-theme="escuro"] .gal-fact-roman { background: #373123; border-color: #7d6535; color: #e2c580; }
+body[data-theme="escuro"] .gal-facts-foot { border-top-color: #3e4741; }
+body[data-theme="escuro"] .gal-astro-outer { fill: #262e29; stroke: #c4a054; }
+body[data-theme="escuro"] .gal-astro-core { fill: #f5ecd6; }
+
+@media (max-width: 920px) {
+  .gal-album-wrap { padding: 12px; }
+  .gal-album-inner { padding: 14px; }
+  .gal-salao-title { font-size: 24px; }
+  .gal-stage-bar { padding: 8px 12px; }
+  .gal-stage-layout { flex-direction: column; gap: 10px; padding: 10px 12px 12px; }
+  .gal-stage-main { flex: 1 1 54%; }
+  .gal-facts-card { flex: 0 0 auto; padding: 14px 16px 12px; }
+  .gal-facts-title { font-size: 17px; }
+  .gal-facts-rule { margin: 8px 0; }
+  .gal-facts-list { gap: 8px; }
+  .gal-fact-text { font-size: 11px; line-height: 1.34; }
+}
+
 </style>
 
 <!-- Ícones Phosphor, SVGs oficiais Light, https://github.com/phosphor-icons/core
@@ -17313,6 +18053,7 @@ SOFTWARE.
         <button id="esc-open-universe" type="button" class="esc-nav-tool-btn" title="Capítulos, cenas, personagens e cenários"><svg class="esc-ui-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg><span>Universo</span></button>
         <button id="esc-open-lineage" type="button" class="esc-nav-tool-btn" title="Histórico e versões salvas deste texto"><svg class="esc-ui-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg><span>Versões</span></button>
         <button id="esc-open-cartorio" type="button" class="esc-nav-tool-btn" title="Cartório: selo de criação, colagem restrita e verificação de arquivos .scrvrl"><svg class="esc-ui-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg><span>Cartório</span></button>
+        <button id="esc-open-galeria" type="button" class="esc-nav-tool-btn" title="Galeria de Dioramas: monumentos da literatura brasileira revelados pelo seu tempo de trabalho na oficina"><svg class="esc-ui-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V10l7-6 7 6v11"/><path d="M9 21v-6h6v6"/><path d="M12 4V2"/></svg><span>Galeria</span><span id="esc-galeria-badge" class="esc-gal-badge">0/15</span></button>
         <button id="esc-open-usos" type="button" class="esc-nav-tool-btn" aria-expanded="false" title="Usos da língua: dicionário acolhedor de dificuldades do português brasileiro"><svg class="esc-ui-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/><path d="M9 10h6"/><path d="M12 7v6"/></svg><span>Usos da língua</span></button>
         <button id="esc-open-calculator" type="button" class="esc-nav-tool-btn" title="Calculadora editorial de laudas, tempo e orçamento"><svg class="esc-ui-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8"/><path d="M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 19h.01M12 19h.01M16 19h.01"/></svg><span>Calculadora</span></button>
         <button id="esc-open-calendar" type="button" class="esc-nav-tool-btn" title="Agenda e planejamento diário de escrita"><svg class="esc-ui-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span>Calendário</span></button>
@@ -23222,7 +23963,7 @@ SOFTWARE.
   var E = root.Escr, key = 'escrevaral.astra.notebooks.v1', prefix = 'escrevaral.astra.v1.doc.';
   var originalKey = 'escrevaral.astra.originais.v1';
   var journalKey = 'escrevaral.astra.notebooks.transaction.v1';
-  var globals = ['vrda-planner', 'escrevaral.astra.theme', 'escrevaral.astra.focus', 'escrevaral.astra.letter', 'escrevaral.astra.font-size', 'escrevaral.astra.restricted-paste', 'escrevaral.astra.pomodoro.v1', 'escrevaral.astra.session.v1', 'escrevaral.astra.current'];
+  var globals = ['vrda-planner', 'escrevaral.astra.theme', 'escrevaral.astra.focus', 'escrevaral.astra.letter', 'escrevaral.astra.font-size', 'escrevaral.astra.restricted-paste', 'escrevaral.astra.pomodoro.v1', 'escrevaral.astra.session.v1', 'escrevaral.astra.current', 'escrevaral.galeria.v1'];
   function clone(value) { return JSON.parse(JSON.stringify(value)); }
   function array(value) { return Object.prototype.toString.call(value) === '[object Array]'; }
   function name(value) { return String(value || '').replace(/^\s+|\s+$/g, '').slice(0, 120); }
@@ -23442,6 +24183,9 @@ SOFTWARE.
         var value = payload.globals[k];
         if (k === 'escrevaral.astra.current') { value = recordIds[value] || value; }
         if (k === 'escrevaral.astra.session.v1') { return; } /* A mesa mostra os cadernos importados. */
+        if (k === 'escrevaral.galeria.v1' && E.galeriaData && E.galeriaData.mergeSerialized) {
+          value = E.galeriaData.mergeSerialized(storage.getItem(k), value);
+        }
         writes.push([k, value]);
       });
       transaction(writes); return { notebooks: payload.notebooks.length, documents: payload.documents.length, copies: copied };
@@ -25035,6 +25779,2512 @@ SOFTWARE.
     recordExport: recordExport,
     evaluateHealth: evaluateHealth,
     createFolderBridge: createFolderBridge
+  };
+}(typeof window !== 'undefined' ? window : this));
+
+;
+/* Fonte: src/storage/galeria.js */
+/* Galeria Literária: curva engajante a partir de 5 min, 15 lugares, data de nascimento do desbloqueio e mesclagem .scrvrl. ES5 estrito. */
+(function (root) {
+  'use strict';
+  root.Escr = root.Escr || {};
+  var E = root.Escr;
+
+  var STORAGE_KEY = 'escrevaral.galeria.v1';
+  var IDLE_LIMIT_MS = 60000; /* 60 s sem atividade real pausa o relógio (não conta aba largada aberta) */
+  var SAVE_EVERY_SEC = 15;
+
+  /* Curva engajante: 5 min, 1h, 2h, 4h, 7h, 10h, 15h, 20h, 28h, 38h, 50h, 65h, 85h, 110h, 150h */
+  var PLACES = [
+    {
+      id: 'museu-lingua-portuguesa',
+      order: 1,
+      roman: 'I',
+      targetSeconds: 5 * 60,
+      name: 'Museu da Língua Portuguesa',
+      subtitle: 'Estação da Luz',
+      city: 'São Paulo, SP',
+      year: '1901',
+      ready: true,
+      facts: [
+        {
+          label: 'Portal de 1901',
+          text: 'Projetada pelo britânico Charles Henry Driver para a São Paulo Railway, a Estação da Luz recebeu por décadas viajantes, imigrantes e livros vindos do porto de Santos.'
+        },
+        {
+          label: 'Primeira casa-museu do idioma',
+          text: 'Inaugurado em 2006 (intervenção de Paulo e Pedro Mendes da Rocha), foi o primeiro museu do mundo dedicado à língua portuguesa e às suas raízes indígenas, africanas e lusitanas.'
+        },
+        {
+          label: 'Renascida em 2021',
+          text: 'Após o incêndio de dezembro de 2015, o edifício foi restaurado com rigor e reaberto em 2021, devolvendo ao Brasil a torre do relógio, as mansardas e o terraço para o Parque da Luz.'
+        }
+      ]
+    },
+    {
+      id: 'casa-cora-coralina',
+      order: 2,
+      roman: 'II',
+      targetSeconds: 1 * 3600,
+      name: 'Casa Velha da Ponte',
+      subtitle: 'Museu Casa de Cora Coralina',
+      city: 'Cidade de Goiás, GO',
+      year: 'Séc. XVIII',
+      ready: false,
+      facts: [
+        {
+          label: 'Sobre o Rio Vermelho',
+          text: 'Construída no século XVIII junto à ponte sobre o Rio Vermelho, foi o lar onde Ana Lins dos Guimarães Peixoto Bretas viveu, fez doces cristalizados e escreveu seus poemas.'
+        },
+        {
+          label: 'Estreia aos 75 anos',
+          text: 'Foi desta casa caiada de branco que Cora publicou seu primeiro livro, Poemas dos Becos de Goiás e Estórias Mais (1965), provando que nunca é tarde para nascer como escritora.'
+        },
+        {
+          label: 'Poesia do cotidiano',
+          text: 'Os tachos de cobre, o quintal de jabuticabeiras e o som da água sob a ponte moldaram uma das vozes mais queridas e acessíveis da poesia brasileira.'
+        }
+      ]
+    },
+    {
+      id: 'sobrado-clarice',
+      order: 3,
+      roman: 'III',
+      targetSeconds: 2 * 3600,
+      name: 'Sobrado de Clarice Lispector',
+      subtitle: 'Praça Maciel Pinheiro',
+      city: 'Recife, PE',
+      year: 'Séc. XIX',
+      ready: false,
+      facts: [
+        {
+          label: 'Infância no Recife',
+          text: 'No sobrado amarelo da Praça Maciel Pinheiro, na Boa Vista, Clarice passou parte decisiva da infância entre 1925 e 1935, aprendendo a ler o mundo e o silêncio.'
+        },
+        {
+          label: 'Onde nasceu o desejo de escrever',
+          text: 'Ali a menina criava pequenas histórias e as enviava ao suplemento infantil do Diário de Pernambuco — recusadas por “não terem enredo”, já anunciando sua marca literária.'
+        },
+        {
+          label: 'Memória em crônica',
+          text: 'O sobrado, os banhos de mar em Olinda e a praça em frente retornaram décadas depois em Felicidade Clandestina e em suas crônicas de maturidade.'
+        }
+      ]
+    },
+    {
+      id: 'real-gabinete',
+      order: 4,
+      roman: 'IV',
+      targetSeconds: 4 * 3600,
+      name: 'Real Gabinete Português de Leitura',
+      subtitle: 'Rua Luís de Camões',
+      city: 'Rio de Janeiro, RJ',
+      year: '1887',
+      ready: false,
+      facts: [
+        {
+          label: 'Catedral dos livros',
+          text: 'Fundado em 1837 e instalado no edifício neomanuelino inaugurado em 1887, guarda mais de 350 mil volumes — o maior acervo de obras portuguesas fora de Portugal.'
+        },
+        {
+          label: 'Berço da Academia Brasileira de Letras',
+          text: 'Antes de ter sede própria, a Academia Brasileira de Letras realizou aqui, sob a presidência de Machado de Assis, suas primeiras sessões solenes.'
+        },
+        {
+          label: 'Luz sobre as estantes',
+          text: 'A claraboia de ferro e vidro sobre o salão de três andares de madeira entalhada fez do prédio um dos espaços de leitura mais celebrados do mundo.'
+        }
+      ]
+    },
+    {
+      id: 'casa-rio-vermelho',
+      order: 5,
+      roman: 'V',
+      targetSeconds: 7 * 3600,
+      name: 'Casa do Rio Vermelho',
+      subtitle: 'Jorge Amado e Zélia Gattai',
+      city: 'Salvador, BA',
+      year: '1963',
+      ready: false,
+      facts: [
+        {
+          label: 'A casa de portas abertas',
+          text: 'Comprada com os direitos de Gabriela, Cravo e Canela, tornou-se em 1963 o lar de Jorge Amado e Zélia Gattai e ponto de encontro de artistas do Brasil e do mundo.'
+        },
+        {
+          label: 'Oficina de grandes romances',
+          text: 'Nos escritórios voltados para o jardim tropical nasceram Dona Flor e Seus Dois Maridos, Tenda dos Milagres, Tieta do Agreste e as memórias de Zélia.'
+        },
+        {
+          label: 'Jardim de memória',
+          text: 'Sob a mangueira do quintal descansam as cinzas do casal, cercadas por azulejos de Carybé e peças que misturam literatura, fé e cultura popular baiana.'
+        }
+      ]
+    },
+    {
+      id: 'casa-mario-andrade',
+      order: 6,
+      roman: 'VI',
+      targetSeconds: 10 * 3600,
+      name: 'Casa de Mário de Andrade',
+      subtitle: 'Rua Lopes Chaves, 546',
+      city: 'São Paulo, SP',
+      year: '1921',
+      ready: false,
+      facts: [
+        {
+          label: 'Quartel-general do Modernismo',
+          text: 'Mário mudou-se para a Barra Funda em 1921, às vésperas da Semana de Arte Moderna de 1922, e viveu ali até sua morte em 1945.'
+        },
+        {
+          label: 'Fábrica de cartas e obras',
+          text: 'No sobradinho de fachada discreta escreveu Pauliceia Desvairada, Amar, Verbo Intransitivo, parte de Macunaíma e milhares de cartas orientando jovens escritores pelo país.'
+        },
+        {
+          label: 'Estudo da fala brasileira',
+          text: 'Entre partituras, discos e fichários de pesquisa folclórica, Mário trabalhou para aproximar a língua literária da fala viva do Brasil.'
+        }
+      ]
+    },
+    {
+      id: 'casa-guimaraes-rosa',
+      order: 7,
+      roman: 'VII',
+      targetSeconds: 15 * 3600,
+      name: 'Museu Casa Guimarães Rosa',
+      subtitle: 'Antiga venda da esquina',
+      city: 'Cordisburgo, MG',
+      year: 'Séc. XX',
+      ready: false,
+      facts: [
+        {
+          label: 'Onde nasceu o sertão-mundo',
+          text: 'Nesta casa de esquina no interior de Minas nasceu João Guimarães Rosa em 1908; no térreo funcionava a venda do pai, onde o menino ouvia causos de vaqueiros e tropeiros.'
+        },
+        {
+          label: 'Cadernetas de campo',
+          text: 'Anos mais tarde, Rosa voltou à região para cavalgar pelos gerais anotando nomes de bichos, plantas e giros sintáticos que floresceriam em Grande Sertão: Veredas.'
+        },
+        {
+          label: 'Invenção da língua',
+          text: 'O lugar lembra que a língua portuguesa pode ser reinventada sem perder o chão — unindo erudição, oralidade mineira e música.'
+        }
+      ]
+    },
+    {
+      id: 'biblioteca-nacional',
+      order: 8,
+      roman: 'VIII',
+      targetSeconds: 20 * 3600,
+      name: 'Biblioteca Nacional do Brasil',
+      subtitle: 'Avenida Rio Branco',
+      city: 'Rio de Janeiro, RJ',
+      year: '1910',
+      ready: false,
+      facts: [
+        {
+          label: 'Maior acervo da América Latina',
+          text: 'Nascida dos cerca de 60 mil itens trazidos pela Família Real em 1808, ocupa desde 1910 o palácio eclético da Cinelândia e reúne hoje milhões de obras.'
+        },
+        {
+          label: 'Guardiã do Depósito Legal',
+          text: 'Por lei, exemplares de obras publicadas no país integram sua coleção, preservando a memória editorial e tipográfica brasileira geração após geração.'
+        },
+        {
+          label: 'Registro autoral histórico',
+          text: 'Seu Escritório de Direitos Autorais é referência nacional para o registro de obras literárias — horizonte institucional que dialoga com a honestidade do Cartório do Escrevaral.'
+        }
+      ]
+    },
+    {
+      id: 'pedra-moreninha',
+      order: 9,
+      roman: 'IX',
+      targetSeconds: 28 * 3600,
+      name: 'Mirante da Moreninha',
+      subtitle: 'Ilha de Paquetá',
+      city: 'Rio de Janeiro, RJ',
+      year: '1844',
+      ready: false,
+      facts: [
+        {
+          label: 'Cenário do primeiro best-seller brasileiro',
+          text: 'Publicado em 1844 por Joaquim Manuel de Macedo, A Moreninha ambientou na Ilha de Paquetá a paixão juvenil que inaugurou o romance urbano brasileiro.'
+        },
+        {
+          label: 'A gruta e a pedra',
+          text: 'O mirante sobre as pedras voltadas para a Baía de Guanabara eternizou a geografia romântica do livro no imaginário de leitores e adaptações.'
+        },
+        {
+          label: 'O livro que formou público',
+          text: 'Com linguagem leve e diálogos vivos, a obra provou no século XIX que havia um público brasileiro ávido por histórias passadas em sua própria paisagem.'
+        }
+      ]
+    },
+    {
+      id: 'casa-graciliano',
+      order: 10,
+      roman: 'X',
+      targetSeconds: 38 * 3600,
+      name: 'Casa de Graciliano Ramos',
+      subtitle: 'Museu Casa Graciliano Ramos',
+      city: 'Palmeira dos Índios, AL',
+      year: '1910',
+      ready: false,
+      facts: [
+        {
+          label: 'Onde escreveu Caetés e São Bernardo',
+          text: 'Nesta casa de fachada serena no Agreste alagoano, Graciliano viveu de 1910 a 1930, conciliando o balcão da loja, a prefeitura e o ofício rigoroso da escrita.'
+        },
+        {
+          label: 'Relatórios que viraram literatura',
+          text: 'Foi dali que redigiu seus célebres relatórios de prefeito ao governador — tão secos, precisos e irônicos que chamaram a atenção do editor Augusto Frederico Schmidt no Rio.'
+        },
+        {
+          label: 'Economia de palavras',
+          text: 'A mesa de trabalho conservada na casa simboliza o lema de Graciliano: cortar o excesso até que cada palavra pese exatamente o que deve pesar.'
+        }
+      ]
+    },
+    {
+      id: 'casa-jose-alencar',
+      order: 11,
+      roman: 'XI',
+      targetSeconds: 50 * 3600,
+      name: 'Casa de José de Alencar',
+      subtitle: 'Sítio Alagadiço Novo',
+      city: 'Fortaleza, CE',
+      year: 'Séc. XIX',
+      ready: false,
+      facts: [
+        {
+          label: 'Berço de Iracema',
+          text: 'Na pequena casa-grande de alpendre sombreado em Messejana nasceu, em 1829, o autor que desenhou um projeto literário para contar o Brasil em todas as suas regiões.'
+        },
+        {
+          label: 'Defesa da língua brasileira',
+          text: 'Alencar enfrentou críticas puristas ao defender que o português falado e escrito no Brasil tinha ritmo, vocabulário e cadência próprios.'
+        },
+        {
+          label: 'Engenho e memória',
+          text: 'Ao lado da casa, as ruínas do antigo engenho a vapor lembram a paisagem cearense evocada em suas páginas de Como e Por Que Sou Romancista.'
+        }
+      ]
+    },
+    {
+      id: 'petit-trianon-abl',
+      order: 12,
+      roman: 'XII',
+      targetSeconds: 65 * 3600,
+      name: 'Petit Trianon',
+      subtitle: 'Academia Brasileira de Letras',
+      city: 'Rio de Janeiro, RJ',
+      year: '1923',
+      ready: false,
+      facts: [
+        {
+          label: 'A Casa de Machado de Assis',
+          text: 'Doado pelo governo francês em 1923 (réplica do pavilhão de Versalhes construída para o Centenário da Independência), abriga a Academia fundada em 1897 por Machado e 39 pares.'
+        },
+        {
+          label: 'Quarenta cadeiras da língua',
+          text: 'Entre seus salões neoclássicos passaram vozes decisivas das letras nacionais — de Euclides da Cunha e Rachel de Queiroz a Guimarães Rosa, Lygia Fagundes Telles e Ailton Krenak.'
+        },
+        {
+          label: 'Vocabulário e permanência',
+          text: 'Sede do Vocabulário Ortográfico da Língua Portuguesa (VOLP), simboliza a continuidade histórica entre tradição, dicionário e renovação literária.'
+        }
+      ]
+    },
+    {
+      id: 'casa-erico-verissimo',
+      order: 13,
+      roman: 'XIII',
+      targetSeconds: 85 * 3600,
+      name: 'Casa de Érico Veríssimo',
+      subtitle: 'Museu Fundação Érico Veríssimo',
+      city: 'Cruz Alta, RS',
+      year: '1883',
+      ready: false,
+      facts: [
+        {
+          label: 'Semente de Santa Fé',
+          text: 'No casarão de esquina em Cruz Alta nasceu Érico Veríssimo em 1905; as histórias de fronteira ouvidas ali inspiraram a cidade ficcional de Santa Fé em O Tempo e o Vento.'
+        },
+        {
+          label: 'Contador de sagas',
+          text: 'Érico aproximou o romance brasileiro do grande público com personagens memoráveis como Ana Terra, Capitão Rodrigo e o olhar humano de Olhai os Lírios do Campo.'
+        },
+        {
+          label: 'Literatura e ofício editorial',
+          text: 'Além de romancista, atuou como editor e tradutor na Livraria do Globo, ajudando a formar gerações inteiras de leitores no Sul e no Brasil.'
+        }
+      ]
+    },
+    {
+      id: 'teatro-amazonas',
+      order: 14,
+      roman: 'XIV',
+      targetSeconds: 110 * 3600,
+      name: 'Teatro Amazonas',
+      subtitle: 'Largo de São Sebastião',
+      city: 'Manaus, AM',
+      year: '1896',
+      ready: false,
+      facts: [
+        {
+          label: 'Palco no coração da floresta',
+          text: 'Inaugurado em 1896 com sua célebre cúpula revestida por 36 mil peças cerâmicas nas cores do Brasil, tornou-se o maior ícone arquitetônico da Amazônia.'
+        },
+        {
+          label: 'Literatura da Amazônia',
+          text: 'Seu entorno inspirou e acolheu narrativas de autores amazônicos como Milton Hatoum, Márcio Souza e Thiago de Mello, cruzando memória urbana, rio e floresta.'
+        },
+        {
+          label: 'Encontro de artes da palavra',
+          text: 'Do teatro clássico à ópera e às leituras dramáticas, lembra que a literatura brasileira também nasce para ser dita em voz alta.'
+        }
+      ]
+    },
+    {
+      id: 'casa-castro-alves',
+      order: 15,
+      roman: 'XV',
+      targetSeconds: 150 * 3600,
+      name: 'Parque Castro Alves',
+      subtitle: 'Fazenda Cabaceiras',
+      city: 'Cabaceiras do Paraguaçu, BA',
+      year: 'Séc. XIX',
+      ready: false,
+      facts: [
+        {
+          label: 'Onde nasceu o Poeta dos Escravos',
+          text: 'No casarão sertanejo às margens do Paraguaçu nasceu Antônio Frederico de Castro Alves em 1847 — uma das vozes mais corajosas do século XIX brasileiro.'
+        },
+        {
+          label: 'Poesia como consciência',
+          text: 'Com versos de força arrebatadora em O Navio Negreiro e Espumas Flutuantes, Castro Alves colocou a poesia diretamente a serviço da liberdade e da dignidade humana.'
+        },
+        {
+          label: 'Marco final da jornada',
+          text: 'Alcançar 150 horas de oficina é celebrar uma obra inteira amadurecida com persistência, autonomia e voz própria no Escrevaral.'
+        }
+      ]
+    }
+  ];
+
+  function clone(v) { return JSON.parse(JSON.stringify(v)); }
+
+  function emptyState() {
+    return {
+      version: 2,
+      activeSeconds: 0,
+      unlocked: {},
+      opened: {},
+      lastSeenCount: 0,
+      updatedAt: new Date().toISOString()
+    };
+  }
+
+  function sanitizeState(raw) {
+    var base = emptyState();
+    if (!raw || typeof raw !== 'object') { return base; }
+    var sec = Number(raw.activeSeconds);
+    if (!isNaN(sec) && sec >= 0 && sec < 360000000) {
+      base.activeSeconds = Math.floor(sec);
+    }
+    var un = {}, op = {}, i, p, nowIso = new Date().toISOString();
+    for (i = 0; i < PLACES.length; i += 1) {
+      p = PLACES[i];
+      if (raw.unlocked && typeof raw.unlocked[p.id] === 'string') {
+        un[p.id] = raw.unlocked[p.id];
+      }
+      if (base.activeSeconds >= p.targetSeconds && !un[p.id]) {
+        un[p.id] = nowIso;
+      }
+      if (raw.opened && typeof raw.opened[p.id] === 'string' && un[p.id]) {
+        op[p.id] = raw.opened[p.id];
+      }
+    }
+    base.unlocked = un;
+    base.opened = op;
+    var seen = Number(raw.lastSeenCount);
+    base.lastSeenCount = (!isNaN(seen) && seen >= 0) ? Math.floor(seen) : Object.keys(un).length;
+    if (typeof raw.updatedAt === 'string') { base.updatedAt = raw.updatedAt; }
+    return base;
+  }
+
+  function parseRaw(str) {
+    if (!str || typeof str !== 'string') { return null; }
+    try { return JSON.parse(str); } catch (e) { return null; }
+  }
+
+  function mergeSerialized(localStr, incomingStr) {
+    var a = sanitizeState(parseRaw(localStr));
+    var b = sanitizeState(parseRaw(incomingStr));
+    var out = {
+      version: 2,
+      activeSeconds: Math.max(a.activeSeconds, b.activeSeconds),
+      unlocked: {},
+      opened: {},
+      lastSeenCount: Math.max(a.lastSeenCount, b.lastSeenCount),
+      updatedAt: new Date().toISOString()
+    };
+    var i, id;
+    for (i = 0; i < PLACES.length; i += 1) {
+      id = PLACES[i].id;
+      if (a.unlocked[id] && b.unlocked[id]) {
+        out.unlocked[id] = a.unlocked[id] < b.unlocked[id] ? a.unlocked[id] : b.unlocked[id];
+      } else if (a.unlocked[id]) {
+        out.unlocked[id] = a.unlocked[id];
+      } else if (b.unlocked[id]) {
+        out.unlocked[id] = b.unlocked[id];
+      } else if (out.activeSeconds >= PLACES[i].targetSeconds) {
+        out.unlocked[id] = out.updatedAt;
+      }
+      if (out.unlocked[id]) {
+        if (a.opened[id] && b.opened[id]) {
+          out.opened[id] = a.opened[id] < b.opened[id] ? a.opened[id] : b.opened[id];
+        } else if (a.opened[id]) {
+          out.opened[id] = a.opened[id];
+        } else if (b.opened[id]) {
+          out.opened[id] = b.opened[id];
+        }
+      }
+    }
+    return JSON.stringify(out);
+  }
+
+  function formatDuration(sec) {
+    var s = Math.max(0, Math.floor(sec || 0));
+    var h = Math.floor(s / 3600);
+    var m = Math.floor((s % 3600) / 60);
+    if (h === 0) {
+      if (m === 0) { return s > 0 ? (s + ' s') : '0 min'; }
+      return m + ' min';
+    }
+    return m ? (h + 'h ' + m + 'min') : (h + 'h');
+  }
+
+  function formatBirthDate(iso) {
+    if (!iso || typeof iso !== 'string') { return ''; }
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) { return ''; }
+    var dd = d.getDate();
+    var mm = d.getMonth() + 1;
+    var yyyy = d.getFullYear();
+    return (dd < 10 ? '0' : '') + dd + '/' + (mm < 10 ? '0' : '') + mm + '/' + yyyy;
+  }
+
+  function createTracker(storage, onChange) {
+    var state = sanitizeState(parseRaw(storage ? storage.getItem(STORAGE_KEY) : null));
+    var lastActivity = 0;
+    var windowFocused = (typeof document !== 'undefined' && document.hasFocus) ? document.hasFocus() : true;
+    var unsavedSec = 0;
+    var timer = null;
+    var listeners = [];
+
+    if (typeof onChange === 'function') { listeners.push(onChange); }
+
+    function notify() {
+      var snap = getSnapshot();
+      for (var i = 0; i < listeners.length; i += 1) {
+        try { listeners[i](snap); } catch (ignore) {}
+      }
+    }
+
+    function save() {
+      state.updatedAt = new Date().toISOString();
+      if (storage && storage.setItem) {
+        try { storage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (ignore) {}
+      }
+    }
+
+    function syncUnlocks() {
+      var changed = false, i, p, nowIso = new Date().toISOString();
+      for (i = 0; i < PLACES.length; i += 1) {
+        p = PLACES[i];
+        if (!state.unlocked[p.id] && state.activeSeconds >= p.targetSeconds) {
+          state.unlocked[p.id] = nowIso;
+          changed = true;
+        }
+      }
+      return changed;
+    }
+
+    function getSnapshot() {
+      syncUnlocks();
+      var count = 0, nextPlace = null, prevTarget = 0, i, p, isUn, unopenedCount = 0;
+      for (i = 0; i < PLACES.length; i += 1) {
+        p = PLACES[i];
+        isUn = !!state.unlocked[p.id];
+        if (isUn) {
+          count += 1;
+          prevTarget = p.targetSeconds;
+          if (!state.opened[p.id]) { unopenedCount += 1; }
+        } else if (!nextPlace) {
+          nextPlace = p;
+        }
+      }
+      var nextRem = nextPlace ? Math.max(0, nextPlace.targetSeconds - state.activeSeconds) : 0;
+      var stepSpan = nextPlace ? Math.max(1, nextPlace.targetSeconds - prevTarget) : 1;
+      var stepDone = nextPlace ? Math.max(0, state.activeSeconds - prevTarget) : stepSpan;
+      var stepPct = Math.min(100, Math.round((stepDone / stepSpan) * 100));
+      return {
+        activeSeconds: state.activeSeconds,
+        formattedTime: formatDuration(state.activeSeconds),
+        unlockedCount: count,
+        unopenedCount: unopenedCount,
+        totalCount: PLACES.length,
+        hasNew: unopenedCount > 0 || count > (state.lastSeenCount || 0),
+        unlocked: clone(state.unlocked),
+        opened: clone(state.opened),
+        nextOrder: nextPlace ? nextPlace.order : null,
+        nextTargetSeconds: nextPlace ? nextPlace.targetSeconds : null,
+        nextRemainingSeconds: nextRem,
+        stepPercent: stepPct
+      };
+    }
+
+    function touch() { lastActivity = new Date().getTime(); }
+
+    function tickOneSecond() {
+      if (typeof document !== 'undefined' && document.hidden) { return; }
+      if (!windowFocused || !lastActivity) { return; }
+      var now = new Date().getTime();
+      if (now - lastActivity > IDLE_LIMIT_MS) { return; }
+      state.activeSeconds += 1;
+      unsavedSec += 1;
+      var unlockedNew = syncUnlocks();
+      if (unlockedNew || unsavedSec >= SAVE_EVERY_SEC) {
+        unsavedSec = 0;
+        save();
+        notify();
+      }
+    }
+
+    function start() {
+      if (timer || typeof window === 'undefined') { return; }
+      save();
+      var evs = ['keydown', 'mousedown', 'pointerdown', 'touchstart', 'input', 'wheel', 'scroll'];
+      window.addEventListener('focus', function () { windowFocused = true; }, false);
+      window.addEventListener('blur', function () { windowFocused = false; save(); }, false);
+      var i;
+      for (i = 0; i < evs.length; i += 1) { window.addEventListener(evs[i], touch, true); }
+      if (typeof document !== 'undefined') {
+        document.addEventListener('visibilitychange', function () {
+          if (document.hidden) { save(); } else { touch(); }
+        }, false);
+      }
+      window.addEventListener('pagehide', save, false);
+      timer = window.setInterval(tickOneSecond, 1000);
+    }
+
+    function markSeen() {
+      var snap = getSnapshot();
+      if (state.lastSeenCount !== snap.unlockedCount) {
+        state.lastSeenCount = snap.unlockedCount;
+        save();
+        notify();
+      }
+    }
+
+    function markOpened(placeId) {
+      if (!state.unlocked[placeId]) { return getSnapshot(); }
+      if (!state.opened[placeId]) {
+        state.opened[placeId] = new Date().toISOString();
+        save();
+        notify();
+      }
+      return getSnapshot();
+    }
+
+    function addSeconds(delta) {
+      var d = Math.floor(Number(delta) || 0);
+      if (d <= 0) { return getSnapshot(); }
+      state.activeSeconds += d;
+      syncUnlocks();
+      save();
+      notify();
+      return getSnapshot();
+    }
+
+    function reload() {
+      state = sanitizeState(parseRaw(storage ? storage.getItem(STORAGE_KEY) : null));
+      syncUnlocks();
+      notify();
+      return getSnapshot();
+    }
+
+    function subscribe(fn) {
+      if (typeof fn === 'function') { listeners.push(fn); }
+    }
+
+    return {
+      start: start,
+      save: save,
+      touch: touch,
+      reload: reload,
+      markSeen: markSeen,
+      markOpened: markOpened,
+      addSeconds: addSeconds,
+      subscribe: subscribe,
+      getSnapshot: getSnapshot
+    };
+  }
+
+  E.galeriaData = {
+    STORAGE_KEY: STORAGE_KEY,
+    PLACES: PLACES,
+    sanitizeState: sanitizeState,
+    mergeSerialized: mergeSerialized,
+    formatDuration: formatDuration,
+    formatBirthDate: formatBirthDate,
+    createTracker: createTracker
+  };
+}(typeof window !== 'undefined' ? window : this));
+
+;
+/* Fonte: src/ui/galeria-silhuetas.js */
+/* Silhuetas arquitetônicas fiéis em cor chapada pura (SVG leve) para os 15 lugares da Galeria Literária. ES5 estrito. */
+(function (root) {
+  'use strict';
+  root.Escr = root.Escr || {};
+  var E = root.Escr;
+
+  /* Cada silhueta usa viewBox 0 0 220 144, pousada num plinto reto geométrico (y=124..132) com sombra geométrica chapada. */
+  var SHAPES = {
+    /* 1. Museu da Língua Portuguesa (Estação da Luz): torre escalonada + 4 pináculos + mansardas gêmeas + mansarda central */
+    'museu-lingua-portuguesa':
+      'M18,124 L202,124 L202,130 L18,130 Z ' +
+      'M26,124 L26,112 L34,112 L34,115 L44,115 L44,74 L48,74 L48,66 L54,66 L54,52 L60,44 L61,32 L63,32 L64,44 L70,52 L73,52 L79,44 L80,35 L82,35 L83,44 L89,52 L92,72 L106,72 L113,56 L128,56 L135,72 L144,72 L144,44 L141,44 L141,41 L145,41 L145,35 L147,35 L147,41 L150,41 L150,28 L153,28 L153,22 L159,16 L160,6 L162,6 L163,16 L169,22 L169,28 L172,28 L172,41 L175,41 L175,35 L177,35 L177,41 L181,41 L181,44 L178,44 L178,86 L184,86 L192,94 L192,124 Z',
+
+    /* 2. Casa Velha da Ponte (Cora Coralina): casa baixa comprida + telhado em degraus + ponte sobre rio + torre de igreja ao fundo */
+    'casa-cora-coralina':
+      'M18,124 L202,124 L202,130 L18,130 Z ' +
+      'M28,124 L28,104 L42,104 L42,88 L50,80 L114,80 L122,88 L122,92 L138,92 L144,98 L144,114 L154,114 L154,104 L188,104 L188,112 L196,112 L196,124 Z ' +
+      'M158,104 L158,52 L168,36 L169,28 L171,28 L172,36 L182,52 L182,104 Z',
+
+    /* 3. Sobrado de Clarice Lispector (Recife): sobrado estreito alto de 3 pisos + platibanda recortada + balcão + casario vizinho */
+    'sobrado-clarice':
+      'M24,124 L196,124 L196,130 L24,130 Z ' +
+      'M34,124 L34,88 L68,88 L68,124 Z ' +
+      'M70,124 L70,48 L76,48 L82,38 L94,38 L100,30 L110,24 L120,30 L126,38 L138,38 L144,48 L150,48 L150,124 Z ' +
+      'M64,74 L156,74 L156,79 L64,79 Z ' +
+      'M152,124 L152,82 L186,82 L186,124 Z',
+
+    /* 4. Real Gabinete Português de Leitura: fachada neomanuelina com pináculos rendilhados, torreões laterais e claraboia */
+    'real-gabinete':
+      'M20,124 L200,124 L200,130 L20,130 Z ' +
+      'M36,124 L36,48 L41,34 L43,22 L45,34 L50,48 L58,48 L62,40 L66,48 L78,48 L84,36 L94,28 Q110,18 126,28 L136,36 L142,48 L154,48 L158,40 L162,48 L170,48 L175,34 L177,22 L179,34 L184,48 L184,124 Z',
+
+    /* 5. Casa do Rio Vermelho (Jorge Amado): casarão baiano largo com telhado colonial em águas, varanda e escada lateral */
+    'casa-rio-vermelho':
+      'M18,124 L202,124 L202,130 L18,130 Z ' +
+      'M30,124 L30,114 L40,108 L40,86 L34,86 L56,64 L164,64 L186,86 L178,86 L178,124 Z ' +
+      'M66,64 L78,50 L142,50 L154,64 Z',
+
+    /* 6. Casa de Mário de Andrade (Lopes Chaves): sobradinho modernista paulistano dos anos 1920 com frontão triangular e sacada */
+    'casa-mario-andrade':
+      'M24,124 L196,124 L196,130 L24,130 Z ' +
+      'M54,124 L54,54 L66,54 L110,30 L154,54 L166,54 L166,124 Z ' +
+      'M84,82 L136,82 L136,88 L84,88 Z ' +
+      'M34,124 L34,104 L54,104 L54,124 Z ' +
+      'M166,124 L166,104 L186,104 L186,124 Z',
+
+    /* 7. Museu Casa Guimarães Rosa (Cordisburgo): casarão mineiro de esquina com grande beiral de 4 águas e chaminé */
+    'casa-guimaraes-rosa':
+      'M18,124 L202,124 L202,130 L18,130 Z ' +
+      'M32,124 L32,84 L24,84 L52,58 L166,58 L194,84 L186,84 L186,124 Z ' +
+      'M142,58 L142,42 L152,42 L152,58 Z',
+
+    /* 8. Biblioteca Nacional do Brasil: palácio monumental com escadaria larga, pórtico de colunas, frontão e cúpula central */
+    'biblioteca-nacional':
+      'M16,124 L204,124 L204,130 L16,130 Z ' +
+      'M24,124 L24,116 L32,110 L32,68 L42,68 L42,60 L66,60 L66,66 L76,66 L110,48 L144,66 L154,66 L154,60 L178,60 L178,68 L188,68 L188,110 L196,116 L196,124 Z ' +
+      'M86,56 Q110,18 134,56 Z ' +
+      'M107,26 L113,26 L111,16 L109,16 Z',
+
+    /* 9. Mirante da Moreninha (Paquetá): penhasco/rochedo sobre a baía coroado pelo mirante-pavilhonete romântico */
+    'pedra-moreninha':
+      'M18,124 L202,124 L202,130 L18,130 Z ' +
+      'M28,124 L42,96 L64,84 L74,72 L142,72 L158,88 L178,100 L192,124 Z ' +
+      'M86,72 L86,44 L80,44 L110,24 L140,44 L134,44 L134,72 Z ' +
+      'M108,24 L110,14 L112,24 Z',
+
+    /* 10. Casa de Graciliano Ramos (Palmeira dos Índios): fachada nordestina de platibanda geométrica escalonada */
+    'casa-graciliano':
+      'M20,124 L200,124 L200,130 L20,130 Z ' +
+      'M34,124 L34,70 L56,70 L56,62 L84,62 L96,48 L124,48 L136,62 L164,62 L164,70 L186,70 L186,124 Z',
+
+    /* 11. Casa de José de Alencar (Messejana): casa-grande baixa de alpendre comprido + alta chaminé de engenho ao lado */
+    'casa-jose-alencar':
+      'M18,124 L202,124 L202,130 L18,130 Z ' +
+      'M26,124 L26,92 L20,92 L48,70 L132,70 L154,92 L148,92 L148,124 Z ' +
+      'M162,124 L165,30 L179,30 L182,124 Z ' +
+      'M163,28 L181,28 L181,33 L163,33 Z',
+
+    /* 12. Petit Trianon (ABL): palacete neoclássico simétrico com balaustrada no topo e escadaria frontal dupla */
+    'petit-trianon-abl':
+      'M18,124 L202,124 L202,130 L18,130 Z ' +
+      'M32,124 L32,114 L42,108 L42,60 L48,60 L48,52 L172,52 L172,60 L178,60 L178,108 L188,114 L188,124 Z ' +
+      'M66,52 L66,44 L154,44 L154,52 Z',
+
+    /* 13. Casa de Érico Veríssimo (Cruz Alta): casarão gaúcho de esquina com platibanda neoclássica e frontão central */
+    'casa-erico-verissimo':
+      'M18,124 L202,124 L202,130 L18,130 Z ' +
+      'M30,124 L30,68 L44,68 L44,62 L92,62 L110,46 L128,62 L176,62 L176,68 L190,68 L190,124 Z ' +
+      'M46,62 L62,48 L158,48 L174,62 Z',
+
+    /* 14. Teatro Amazonas (Manaus): fachada neoclássica com frontão triangular + imensa cúpula renascentista escamada */
+    'teatro-amazonas':
+      'M18,124 L202,124 L202,130 L18,130 Z ' +
+      'M30,124 L30,74 L56,74 L56,66 L80,66 L110,50 L140,66 L164,66 L164,74 L190,74 L190,124 Z ' +
+      'M74,64 C74,26 146,26 146,64 Z ' +
+      'M102,32 L102,22 L110,14 L118,22 L118,32 Z ' +
+      'M109,14 L111,6 L111,14 Z',
+
+    /* 15. Parque Castro Alves (Fazenda Cabaceiras): casarão sertanejo de beiral longo sobre platô + cruzeiro lateral */
+    'casa-castro-alves':
+      'M18,124 L202,124 L202,130 L18,130 Z ' +
+      'M28,124 L28,112 L40,104 L40,84 L32,84 L58,62 L148,62 L172,84 L164,84 L164,104 L176,112 L176,124 Z ' +
+      'M184,124 L184,56 L176,56 L176,52 L184,52 L184,42 L188,42 L188,52 L196,52 L196,56 L188,56 L188,124 Z'
+  };
+
+  function createSvg(placeId, cls) {
+    var ns = 'http://www.w3.org/2000/svg';
+    var svg = document.createElementNS(ns, 'svg');
+    svg.setAttribute('viewBox', '0 0 220 144');
+    svg.setAttribute('aria-hidden', 'true');
+    svg.setAttribute('focusable', 'false');
+    if (cls) { svg.setAttribute('class', cls); }
+
+    /* Sombra geométrica chapada rente ao plinto (pousada firme, sem elipse!) */
+    var sh = document.createElementNS(ns, 'polygon');
+    sh.setAttribute('points', '14,132 198,132 206,136 22,136');
+    sh.setAttribute('fill', 'currentColor');
+    sh.setAttribute('opacity', '0.18');
+    svg.appendChild(sh);
+
+    var path = document.createElementNS(ns, 'path');
+    path.setAttribute('d', SHAPES[placeId] || SHAPES['museu-lingua-portuguesa']);
+    path.setAttribute('fill', 'currentColor');
+    svg.appendChild(path);
+    return svg;
+  }
+
+  E.galeriaSilhuetas = {
+    SHAPES: SHAPES,
+    createSvg: createSvg
+  };
+}(typeof window !== 'undefined' ? window : this));
+
+;
+/* Fonte: src/ui/diorama-luz.js */
+/* Diorama #1: Museu da Língua Portuguesa (Estação da Luz) — Canvas 2D ES5 puro, zero degradês, pousada geométrica real. */
+(function (root) {
+  'use strict';
+  root.Escr = root.Escr || {};
+  var E = root.Escr;
+
+  var RAF = root.requestAnimationFrame ||
+    root.webkitRequestAnimationFrame ||
+    root.mozRequestAnimationFrame ||
+    function (fn) { return root.setTimeout(function () { fn(new Date().getTime()); }, 16); };
+
+  var CAF = root.cancelAnimationFrame ||
+    root.webkitCancelAnimationFrame ||
+    root.mozCancelAnimationFrame ||
+    function (id) { root.clearTimeout(id); };
+
+  var cachedTextures = null;
+
+  /* ---------- Utilitários determinísticos (tons pastel chapados, ZERO degradê) ---------- */
+  var seed = 1901;
+  function resetSeed() { seed = 1901; }
+  function rnd() {
+    seed = (seed * 1664525 + 1013904223) % 4294967296;
+    return seed / 4294967296;
+  }
+
+  function mk(w, h) {
+    var c = document.createElement('canvas');
+    c.width = w;
+    c.height = h;
+    return c;
+  }
+
+  function paperGrain(g, w, h, alpha, count) {
+    var i, x, y, s;
+    for (i = 0; i < count; i += 1) {
+      x = Math.floor(rnd() * w);
+      y = Math.floor(rnd() * h);
+      s = 1 + Math.floor(rnd() * 2);
+      g.fillStyle = rnd() > 0.5 ? 'rgba(255,250,238,' + alpha + ')' : 'rgba(68,52,36,' + alpha + ')';
+      g.fillRect(x, y, s, s);
+    }
+  }
+
+  function brickPanel(g, x, y, w, h, bw, bh) {
+    g.save();
+    g.beginPath();
+    g.rect(x, y, w, h);
+    g.clip();
+    g.fillStyle = '#c5806c';
+    g.fillRect(x, y, w, h);
+    var tones = ['#be7561', '#c77f6a', '#b56c58', '#cd8873', '#bc7460'];
+    var row = 0, yy, xx, off;
+    for (yy = y; yy < y + h; yy += bh) {
+      off = (row % 2) ? -bw * 0.5 : 0;
+      for (xx = x + off; xx < x + w; xx += bw) {
+        g.fillStyle = tones[Math.floor(rnd() * tones.length)];
+        g.fillRect(xx + 0.7, yy + 0.7, bw - 1.4, bh - 1.4);
+      }
+      row += 1;
+    }
+    g.fillStyle = 'rgba(66,38,30,0.18)';
+    g.fillRect(x, y, w, 4);
+    g.restore();
+  }
+
+  function rusticatedPilaster(g, x, y, w, h, step) {
+    g.fillStyle = '#ebdab0';
+    g.fillRect(x, y, w, h);
+    g.fillStyle = '#f5ead0';
+    g.fillRect(x, y, Math.max(2, w * 0.24), h);
+    g.fillStyle = '#d7c18f';
+    g.fillRect(x + w - Math.max(2, w * 0.18), y, Math.max(2, w * 0.18), h);
+    var yy;
+    for (yy = y + step; yy < y + h; yy += step) {
+      g.fillStyle = 'rgba(130,104,64,0.28)';
+      g.fillRect(x, yy, w, 1.3);
+      g.fillStyle = 'rgba(255,250,235,0.45)';
+      g.fillRect(x, yy + 1.3, w, 1);
+    }
+  }
+
+  function corniceBand(g, x, y, w, h) {
+    g.fillStyle = '#f7eed6';
+    g.fillRect(x, y, w, h * 0.34);
+    g.fillStyle = '#e7d3a0';
+    g.fillRect(x, y + h * 0.34, w, h * 0.44);
+    g.fillStyle = '#c4ab75';
+    g.fillRect(x, y + h * 0.78, w, h * 0.22);
+    g.fillStyle = 'rgba(72,54,36,0.18)';
+    g.fillRect(x, y + h, w, Math.max(3, h * 0.35));
+  }
+
+  function archWindow(g, x, y, w, h, style) {
+    var r = w * 0.5, ay = y + r, bh = h - r;
+    var pad = style === 'grand' ? 5.5 : (style === 'trif' ? 2.8 : 4);
+    g.save();
+    g.fillStyle = '#f5ebd1';
+    g.beginPath();
+    g.arc(x + r, ay, r + pad, Math.PI, 0, false);
+    g.lineTo(x + w + pad, y + h);
+    g.lineTo(x - pad, y + h);
+    g.closePath();
+    g.fill();
+    g.strokeStyle = 'rgba(136,108,66,0.42)';
+    g.lineWidth = 1.2;
+    g.stroke();
+
+    if (style === 'grand') {
+      g.fillStyle = '#f8f0dc';
+      g.fillRect(x + r - 3.5, y - pad - 2, 7, pad + 5);
+      g.strokeStyle = 'rgba(136,108,66,0.40)';
+      g.strokeRect(x + r - 3.5, y - pad - 2, 7, pad + 5);
+    }
+
+    g.beginPath();
+    g.arc(x + r, ay, r, Math.PI, 0, false);
+    g.lineTo(x + w, y + h);
+    g.lineTo(x, y + h);
+    g.closePath();
+    g.clip();
+
+    g.fillStyle = style === 'ground' ? '#4a3d34' : '#4a5c6b';
+    g.fillRect(x, y, w, h);
+    g.fillStyle = style === 'ground' ? '#362c25' : '#3a4956';
+    g.fillRect(x, y, w, Math.max(6, h * 0.20));
+
+    if (style !== 'ground') {
+      g.fillStyle = 'rgba(225,238,246,0.22)';
+      g.beginPath();
+      g.moveTo(x - 2, y + h * 0.56);
+      g.lineTo(x + w * 0.62, y);
+      g.lineTo(x + w * 0.92, y);
+      g.lineTo(x + w * 0.14, y + h * 0.72);
+      g.closePath();
+      g.fill();
+    }
+
+    g.strokeStyle = style === 'ground' ? '#8b7358' : '#e5d8b7';
+    g.lineWidth = style === 'trif' ? 1.1 : 1.5;
+    g.beginPath();
+    g.moveTo(x, ay); g.lineTo(x + w, ay);
+    g.moveTo(x + r, ay); g.lineTo(x + r, y + h);
+    if (style === 'grand') {
+      g.moveTo(x, ay + bh * 0.45); g.lineTo(x + w, ay + bh * 0.45);
+      g.moveTo(x + r, ay); g.lineTo(x + r, y);
+      g.moveTo(x + r, ay); g.lineTo(x + r - r * 0.7, ay - r * 0.7);
+      g.moveTo(x + r, ay); g.lineTo(x + r + r * 0.7, ay - r * 0.7);
+    } else if (style === 'ground') {
+      g.arc(x + r, ay, r * 0.55, Math.PI, 0, false);
+    }
+    g.stroke();
+    g.restore();
+
+    if (style !== 'ground') {
+      g.fillStyle = '#f6edd5';
+      g.fillRect(x - pad - 1, y + h, w + pad * 2 + 2, 4);
+      g.fillStyle = 'rgba(84,64,42,0.24)';
+      g.fillRect(x - pad, y + h + 4, w + pad * 2, 3);
+    }
+  }
+
+  function makeMainFacadeTex(cols, w) {
+    var h = 440, c = mk(w, h), g = c.getContext('2d');
+    g.fillStyle = '#ead8ae';
+    g.fillRect(0, 0, w, h);
+    var cw = w / cols, i, x0, tw;
+    for (i = 0; i < cols; i += 1) {
+      x0 = i * cw;
+      rusticatedPilaster(g, x0, 16, 12, 120, 12);
+      brickPanel(g, x0 + 13, 30, cw - 15, 92, 9, 5);
+      tw = (cw - 28) / 3;
+      archWindow(g, x0 + 16, 40, tw - 4, 72, 'trif');
+      archWindow(g, x0 + 16 + tw, 40, tw - 4, 72, 'trif');
+      archWindow(g, x0 + 16 + tw * 2, 40, tw - 4, 72, 'trif');
+    }
+    rusticatedPilaster(g, w - 12, 16, 12, 120, 12);
+    corniceBand(g, 0, 0, w, 18);
+    corniceBand(g, 0, 134, w, 16);
+
+    for (i = 0; i < cols; i += 1) {
+      x0 = i * cw;
+      rusticatedPilaster(g, x0, 150, 15, 144, 13);
+      brickPanel(g, x0 + 16, 160, cw - 18, 126, 11, 5.5);
+      g.fillStyle = '#f4e7c6';
+      g.beginPath(); g.arc(x0 + 25, 173, 4.5, 0, Math.PI * 2); g.fill();
+      g.beginPath(); g.arc(x0 + cw - 12, 173, 4.5, 0, Math.PI * 2); g.fill();
+      archWindow(g, x0 + 24, 168, cw - 36, 110, 'grand');
+    }
+    rusticatedPilaster(g, w - 15, 150, 15, 144, 13);
+    corniceBand(g, 0, 290, w, 14);
+
+    g.fillStyle = '#d3be90';
+    g.fillRect(0, 304, w, h - 304);
+    for (i = 0; i < cols; i += 1) {
+      x0 = i * cw;
+      rusticatedPilaster(g, x0, 304, 16, h - 304, 14);
+      archWindow(g, x0 + 22, 322, cw - 34, h - 322, 'ground');
+    }
+    rusticatedPilaster(g, w - 16, 304, 16, h - 304, 14);
+    g.fillStyle = 'rgba(56,42,30,0.26)';
+    g.fillRect(0, 304, w, 18);
+    g.fillStyle = 'rgba(56,42,30,0.14)';
+    g.fillRect(0, h - 10, w, 10);
+    paperGrain(g, w, h, 0.04, Math.round(w * 1.4));
+    return c;
+  }
+
+  function makePavilionTex(isSide) {
+    var w = 420, h = 460, c = mk(w, h), g = c.getContext('2d');
+    g.fillStyle = '#ecdcb4';
+    g.fillRect(0, 0, w, h);
+    var bays = isSide ? 3 : 2, bw = (w - 40) / bays, i, x0, tw;
+    rusticatedPilaster(g, 0, 18, 22, h - 18, 13);
+    rusticatedPilaster(g, w - 22, 18, 22, h - 18, 13);
+    for (i = 0; i < bays; i += 1) {
+      x0 = 20 + i * bw;
+      if (i > 0) { rusticatedPilaster(g, x0 - 7, 18, 14, 126, 12); }
+      brickPanel(g, x0 + 8, 30, bw - 16, 98, 9, 5);
+      tw = (bw - 26) / 3;
+      archWindow(g, x0 + 14, 42, tw - 4, 76, 'trif');
+      archWindow(g, x0 + 14 + tw, 42, tw - 4, 76, 'trif');
+      archWindow(g, x0 + 14 + tw * 2, 42, tw - 4, 76, 'trif');
+    }
+    corniceBand(g, 0, 0, w, 19);
+    corniceBand(g, 0, 140, w, 16);
+    for (i = 0; i < bays; i += 1) {
+      x0 = 20 + i * bw;
+      if (i > 0) { rusticatedPilaster(g, x0 - 8, 156, 16, 146, 13); }
+      brickPanel(g, x0 + 10, 168, bw - 20, 124, 11, 5.5);
+      g.fillStyle = '#f5ead0';
+      g.beginPath(); g.arc(x0 + 21, 181, 5, 0, Math.PI * 2); g.fill();
+      g.beginPath(); g.arc(x0 + bw - 21, 181, 5, 0, Math.PI * 2); g.fill();
+      archWindow(g, x0 + 24, 176, bw - 48, 110, 'grand');
+    }
+    corniceBand(g, 0, 300, w, 15);
+    g.fillStyle = '#d3be90';
+    g.fillRect(22, 315, w - 44, h - 315);
+    for (i = 0; i < bays; i += 1) {
+      x0 = 20 + i * bw;
+      if (i > 0) { rusticatedPilaster(g, x0 - 8, 315, 16, h - 315, 14); }
+      archWindow(g, x0 + 22, 330, bw - 44, h - 330, 'ground');
+    }
+    g.fillStyle = 'rgba(56,42,30,0.26)';
+    g.fillRect(0, 315, w, 18);
+    g.fillStyle = 'rgba(56,42,30,0.14)';
+    g.fillRect(0, h - 10, w, 10);
+    paperGrain(g, w, h, 0.04, 700);
+    return c;
+  }
+
+  function makePedimentTex() {
+    var w = 128, h = 136, c = mk(w, h), g = c.getContext('2d');
+    g.fillStyle = '#ebdab0';
+    g.fillRect(0, 0, w, h);
+    rusticatedPilaster(g, 0, 26, 20, h - 26, 12);
+    rusticatedPilaster(g, w - 20, 26, 20, h - 26, 12);
+    brickPanel(g, 20, 32, w - 40, h - 36, 9, 5);
+    corniceBand(g, 0, 22, w, 12);
+    g.fillStyle = '#f6edd5';
+    g.beginPath(); g.arc(w * 0.5, 14, 10, 0, Math.PI * 2); g.fill();
+    g.fillStyle = '#4a5c6b';
+    g.beginPath(); g.arc(w * 0.5, 14, 5.5, 0, Math.PI * 2); g.fill();
+    archWindow(g, 34, 46, w - 68, 76, 'grand');
+    paperGrain(g, w, h, 0.04, 150);
+    return c;
+  }
+
+  function makeTowerShaftTex() {
+    var w = 240, h = 560, c = mk(w, h), g = c.getContext('2d');
+    g.fillStyle = '#ead8ae';
+    g.fillRect(0, 0, w, h);
+    rusticatedPilaster(g, 0, 0, 44, h, 14);
+    rusticatedPilaster(g, w - 44, 0, 44, h, 14);
+    brickPanel(g, 44, 18, w - 88, h - 18, 12, 6);
+    var tx = 52, ty = 44, tw = (w - 104) / 3;
+    archWindow(g, tx + 2, ty, tw - 4, 86, 'trif');
+    archWindow(g, tx + tw + 2, ty, tw - 4, 86, 'trif');
+    archWindow(g, tx + tw * 2 + 2, ty, tw - 4, 86, 'trif');
+    g.fillStyle = '#efe0ba';
+    g.fillRect(tx + tw - 3, ty + 84, 6, 170);
+    g.fillRect(tx + tw * 2 - 3, ty + 84, 6, 170);
+    archWindow(g, w * 0.5 - 16, 200, 32, 62, 'trif');
+    corniceBand(g, 0, 310, w, 16);
+    archWindow(g, w * 0.5 - 32, 344, 64, 96, 'grand');
+    corniceBand(g, 0, 456, w, 14);
+    archWindow(g, w * 0.5 - 34, 480, 68, 80, 'ground');
+    corniceBand(g, 0, 0, w, 18);
+    paperGrain(g, w, h, 0.04, 550);
+    return c;
+  }
+
+  function makeClockBoxTex() {
+    var w = 240, h = 240, c = mk(w, h), g = c.getContext('2d');
+    g.fillStyle = '#ead8ae';
+    g.fillRect(0, 0, w, h);
+    rusticatedPilaster(g, 0, 14, 28, h - 14, 15);
+    rusticatedPilaster(g, w - 28, 14, 28, h - 14, 15);
+    brickPanel(g, 28, 18, w - 56, h - 32, 11, 5.5);
+    corniceBand(g, 0, 0, w, 16);
+    corniceBand(g, 0, h - 22, w, 10);
+    g.fillStyle = '#3f3834';
+    g.fillRect(w * 0.5 - 10, h - 24, 20, 20);
+    g.strokeStyle = '#f3e7c8';
+    g.lineWidth = 2;
+    g.strokeRect(w * 0.5 - 10, h - 24, 20, 20);
+
+    var cx = w * 0.5, cy = 112, R = 68;
+    g.strokeStyle = '#f4e8ca';
+    g.lineWidth = 4;
+    g.strokeRect(cx - R - 8, cy - R - 8, (R + 8) * 2, (R + 8) * 2);
+    var cs = [[-1, -1], [1, -1], [-1, 1], [1, 1]], ci;
+    g.fillStyle = '#f4e6be';
+    for (ci = 0; ci < 4; ci += 1) {
+      g.beginPath(); g.arc(cx + cs[ci][0] * (R - 2), cy + cs[ci][1] * (R - 2), 6, 0, Math.PI * 2); g.fill();
+    }
+    g.fillStyle = '#f8f0dc';
+    g.beginPath(); g.arc(cx, cy, R + 4, 0, Math.PI * 2); g.fill();
+    g.strokeStyle = '#9c7e4a'; g.lineWidth = 2.5; g.stroke();
+    g.fillStyle = '#dfe8ec';
+    g.beginPath(); g.arc(cx, cy, R - 3, 0, Math.PI * 2); g.fill();
+    g.fillStyle = '#eef4f6';
+    g.beginPath(); g.arc(cx, cy, R * 0.66, 0, Math.PI * 2); g.fill();
+    g.strokeStyle = '#363d44'; g.lineWidth = 2;
+    g.beginPath(); g.arc(cx, cy, R - 4, 0, Math.PI * 2); g.stroke();
+    g.lineWidth = 1.4;
+    g.beginPath(); g.arc(cx, cy, R * 0.66, 0, Math.PI * 2); g.stroke();
+    g.beginPath(); g.arc(cx, cy, R * 0.28, 0, Math.PI * 2); g.stroke();
+
+    var m, a, r1, r2;
+    for (m = 0; m < 60; m += 1) {
+      a = (m / 60) * Math.PI * 2 - Math.PI * 0.5;
+      r1 = (m % 5 === 0) ? R - 11 : R - 8;
+      r2 = R - 4;
+      g.strokeStyle = '#32383e';
+      g.lineWidth = (m % 5 === 0) ? 2 : 1;
+      g.beginPath();
+      g.moveTo(cx + Math.cos(a) * r1, cy + Math.sin(a) * r1);
+      g.lineTo(cx + Math.cos(a) * r2, cy + Math.sin(a) * r2);
+      g.stroke();
+    }
+    var nums = ['XII', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI'];
+    g.fillStyle = '#2a3036';
+    g.font = 'bold 11px Georgia,serif';
+    g.textAlign = 'center';
+    g.textBaseline = 'middle';
+    for (m = 0; m < 12; m += 1) {
+      a = (m / 12) * Math.PI * 2 - Math.PI * 0.5;
+      g.save();
+      g.translate(cx + Math.cos(a) * (R * 0.78), cy + Math.sin(a) * (R * 0.78));
+      g.rotate(a + Math.PI * 0.5);
+      g.fillText(nums[m], 0, 0);
+      g.restore();
+    }
+    function hand(angleRad, len, wid) {
+      g.save(); g.translate(cx, cy); g.rotate(angleRad);
+      g.fillStyle = '#262b30';
+      g.beginPath(); g.moveTo(-wid, 9); g.lineTo(0, -len); g.lineTo(wid, 9); g.closePath(); g.fill();
+      g.restore();
+    }
+    hand((-60) * Math.PI / 180, R * 0.56, 4.2);
+    hand((60) * Math.PI / 180, R * 0.78, 3.0);
+    g.fillStyle = '#cfa95c';
+    g.beginPath(); g.arc(cx, cy, 4.5, 0, Math.PI * 2); g.fill();
+    g.strokeStyle = '#32383e'; g.lineWidth = 1.2; g.stroke();
+    paperGrain(g, w, h, 0.036, 300);
+    return c;
+  }
+
+  function makeBelfryTex() {
+    var w = 180, h = 180, c = mk(w, h), g = c.getContext('2d');
+    g.fillStyle = '#ead8ae';
+    g.fillRect(0, 0, w, h);
+    rusticatedPilaster(g, 0, 12, 26, h - 12, 14);
+    rusticatedPilaster(g, w - 26, 12, 26, h - 12, 14);
+    brickPanel(g, 26, 16, w - 52, h - 16, 10, 5);
+    corniceBand(g, 0, 0, w, 15);
+    archWindow(g, 46, 36, w - 92, 118, 'grand');
+    var yy;
+    g.strokeStyle = '#343c44'; g.lineWidth = 2;
+    for (yy = 78; yy < 148; yy += 9) { g.beginPath(); g.moveTo(50, yy); g.lineTo(w - 50, yy); g.stroke(); }
+    g.fillStyle = '#efe0b8'; g.fillRect(26, 152, w - 52, 28);
+    g.fillStyle = '#ad8c54';
+    for (yy = 34; yy < w - 34; yy += 12) { g.fillRect(yy, 158, 5, 16); }
+    paperGrain(g, w, h, 0.036, 180);
+    return c;
+  }
+
+  function makeZincTex() {
+    var w = 256, h = 256, c = mk(w, h), g = c.getContext('2d');
+    g.fillStyle = '#758592'; g.fillRect(0, 0, w, h);
+    g.fillStyle = '#8596a3'; g.fillRect(0, 0, w, 34);
+    g.fillStyle = '#657582'; g.fillRect(0, h - 28, w, 28);
+    var x, y;
+    for (x = 12; x < w; x += 20) {
+      g.fillStyle = 'rgba(225,236,244,0.28)'; g.fillRect(x, 0, 1.6, h);
+      g.fillStyle = 'rgba(38,48,58,0.28)'; g.fillRect(x + 1.6, 0, 1.8, h);
+    }
+    for (y = 36; y < h; y += 40) {
+      g.fillStyle = 'rgba(38,48,58,0.14)'; g.fillRect(0, y, w, 1.4);
+    }
+    paperGrain(g, w, h, 0.036, 360);
+    return c;
+  }
+
+  function makeNaveSideTex() {
+    var w = 256, h = 280, c = mk(w, h), g = c.getContext('2d');
+    g.clearRect(0, 0, w, h);
+    g.fillStyle = '#48413c'; g.fillRect(0, 140, w, 140);
+    var x;
+    g.fillStyle = '#685c53';
+    for (x = 0; x <= w; x += 64) { g.fillRect(x - 6, 140, 12, 140); }
+    g.fillStyle = '#4e433c'; g.fillRect(0, 128, w, 26);
+    g.strokeStyle = '#927f6f'; g.lineWidth = 2.2;
+    for (x = 0; x < w; x += 22) {
+      g.beginPath(); g.moveTo(x, 128); g.lineTo(x + 22, 154); g.moveTo(x + 22, 128); g.lineTo(x, 154); g.stroke();
+    }
+    g.save();
+    g.beginPath(); g.moveTo(0, 128); g.quadraticCurveTo(w * 0.5, -108, w, 128); g.closePath(); g.clip();
+    g.fillStyle = '#606d78'; g.fillRect(0, 0, w, 128);
+    g.fillStyle = '#4d5862'; g.fillRect(0, 86, w, 42);
+    g.strokeStyle = 'rgba(205,216,224,0.42)'; g.lineWidth = 1.6;
+    for (x = 12; x < w; x += 14) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, 128); g.stroke(); }
+    g.restore();
+    g.strokeStyle = '#745c4d'; g.lineWidth = 6;
+    g.beginPath(); g.moveTo(2, 128); g.quadraticCurveTo(w * 0.5, -104, w - 2, 128); g.stroke();
+    return c;
+  }
+
+  function makeBrickWallTex() {
+    var w = 220, h = 96, c = mk(w, h), g = c.getContext('2d');
+    brickPanel(g, 0, 10, w, h - 22, 11, 5.5);
+    corniceBand(g, 0, 0, w, 12);
+    g.fillStyle = '#bfb6a6'; g.fillRect(0, h - 14, w, 14);
+    var n = 4, aw = (w - 24) / n, i, ax;
+    for (i = 0; i < n; i += 1) {
+      ax = 12 + i * aw + 5;
+      g.fillStyle = 'rgba(72,38,28,0.26)';
+      g.beginPath();
+      g.arc(ax + (aw - 10) * 0.5, 36, (aw - 10) * 0.5, Math.PI, 0, false);
+      g.lineTo(ax + aw - 10, h - 18); g.lineTo(ax, h - 18); g.closePath(); g.fill();
+    }
+    paperGrain(g, w, h, 0.036, 160);
+    return c;
+  }
+
+  function makeLambrequimTex() {
+    var w = 320, h = 36, c = mk(w, h), g = c.getContext('2d');
+    g.clearRect(0, 0, w, h);
+    g.fillStyle = '#f6edd5'; g.fillRect(0, 0, w, 12);
+    g.fillStyle = '#6d7c6d'; g.fillRect(0, 12, w, 3);
+    var x;
+    g.fillStyle = '#f4ebd2';
+    for (x = 0; x < w; x += 8) {
+      g.beginPath();
+      g.moveTo(x + 0.5, 15); g.lineTo(x + 7.5, 15); g.lineTo(x + 6.5, 29); g.lineTo(x + 4, 34); g.lineTo(x + 1.5, 29);
+      g.closePath(); g.fill();
+      g.fillStyle = '#d3c097'; g.fillRect(x + 3.4, 18, 1.2, 6);
+      g.fillStyle = '#f4ebd2';
+    }
+    return c;
+  }
+
+  function makePlazaGroundTex() {
+    var w = 720, h = 460, c = mk(w, h), g = c.getContext('2d');
+    g.fillStyle = '#ddd5c4'; g.fillRect(0, 0, w, h);
+    var x, y;
+    g.strokeStyle = 'rgba(136,122,100,0.18)'; g.lineWidth = 1;
+    for (x = 0; x < w; x += 24) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, h * 0.78); g.stroke(); }
+    for (y = 0; y < h * 0.78; y += 24) { g.beginPath(); g.moveTo(0, y); g.lineTo(w, y); g.stroke(); }
+    g.fillStyle = '#efe8d9'; g.fillRect(0, h * 0.78, w, 10);
+    g.fillStyle = '#b9af9b'; g.fillRect(0, h * 0.78 + 10, w, 4);
+    g.fillStyle = '#7c7a76'; g.fillRect(0, h * 0.81, w, h * 0.19);
+    g.fillStyle = 'rgba(240,232,212,0.38)';
+    for (x = 24; x < w - 24; x += 68) { g.fillRect(x, h * 0.90, 32, 3.5); }
+    g.fillStyle = '#5d5752'; g.fillRect(52, 30, 445, 112);
+    g.strokeStyle = 'rgba(182,176,164,0.36)'; g.lineWidth = 2;
+    for (y = 50; y <= 118; y += 22) { g.beginPath(); g.moveTo(52, y); g.lineTo(497, y); g.stroke(); }
+    g.fillStyle = 'rgba(72,58,52,0.16)'; g.fillRect(96, 134, 574, 224);
+    g.fillStyle = 'rgba(72,58,52,0.13)'; g.fillRect(100, 322, 560, 22);
+    g.strokeStyle = 'rgba(116,94,68,0.28)'; g.lineWidth = 4; g.strokeRect(2, 2, w - 4, h - 4);
+    paperGrain(g, w, h, 0.04, 1000);
+    return c;
+  }
+
+  function makePlinthTex(withPlaque) {
+    var w = 800, h = 50, c = mk(w, h), g = c.getContext('2d');
+    g.fillStyle = '#7e6248'; g.fillRect(0, 0, w, h);
+    g.fillStyle = '#8d7054'; g.fillRect(0, 0, w, 12);
+    g.fillStyle = '#6c523b'; g.fillRect(0, h - 10, w, 10);
+    var y;
+    for (y = 14; y < h - 10; y += 6) {
+      g.fillStyle = y % 12 === 0 ? 'rgba(255,236,205,0.06)' : 'rgba(42,26,14,0.09)';
+      g.fillRect(0, y, w, 1.5);
+    }
+    g.fillStyle = '#dcc07a'; g.fillRect(0, 3, w, 2);
+    if (withPlaque) {
+      var pw = 218, ph = 26, px = (w - pw) * 0.5, py = 13;
+      g.fillStyle = '#e5cb89'; g.fillRect(px, py, pw, ph);
+      g.fillStyle = '#f2dfa8'; g.fillRect(px, py, pw, 5);
+      g.fillStyle = '#cca95e'; g.fillRect(px, py + ph - 5, pw, 5);
+      g.strokeStyle = '#7b5f2b'; g.lineWidth = 1.6; g.strokeRect(px + 0.5, py + 0.5, pw - 1, ph - 1);
+      g.fillStyle = '#7b5f2b';
+      g.beginPath(); g.arc(px + 9, py + ph * 0.5, 2, 0, Math.PI * 2); g.fill();
+      g.beginPath(); g.arc(px + pw - 9, py + ph * 0.5, 2, 0, Math.PI * 2); g.fill();
+      g.fillStyle = '#3d2c14';
+      g.font = 'bold 12px Georgia,serif';
+      g.textAlign = 'center';
+      g.textBaseline = 'middle';
+      g.fillText('ESTAÇÃO DA LUZ · 1901', w * 0.5, py + ph * 0.5 + 0.5);
+    }
+    paperGrain(g, w, h, 0.03, 200);
+    return c;
+  }
+
+  function makeLampSprite(lit) {
+    var w = 52, h = 148, c = mk(w, h), g = c.getContext('2d');
+    var cx = w * 0.5;
+    if (lit) {
+      g.fillStyle = 'rgba(248,218,136,0.22)';
+      g.beginPath(); g.arc(cx, 27, 21, 0, Math.PI * 2); g.fill();
+      g.fillStyle = 'rgba(255,232,162,0.34)';
+      g.beginPath(); g.arc(cx, 27, 14, 0, Math.PI * 2); g.fill();
+    }
+    g.fillStyle = '#3d4447';
+    g.fillRect(cx - 2.2, 36, 4.4, 104);
+    g.fillRect(cx - 5.5, 118, 11, 22);
+    g.fillRect(cx - 8, 138, 16, 7);
+    g.fillRect(cx - 6, 38, 12, 3.5);
+    g.fillStyle = lit ? '#fdf0be' : '#b7bec0';
+    g.beginPath(); g.arc(cx, 27, 9, 0, Math.PI * 2); g.fill();
+    if (lit) {
+      g.fillStyle = '#fffbe8';
+      g.beginPath(); g.arc(cx - 2, 24, 3.5, 0, Math.PI * 2); g.fill();
+    }
+    g.strokeStyle = '#3d4447'; g.lineWidth = 1.6; g.stroke();
+    g.fillStyle = '#33393c';
+    g.beginPath(); g.moveTo(cx - 10, 20); g.lineTo(cx, 10); g.lineTo(cx + 10, 20); g.closePath(); g.fill();
+    return c;
+  }
+
+  function getTextures() {
+    if (cachedTextures) { return cachedTextures; }
+    resetSeed();
+    cachedTextures = {
+      main: makeMainFacadeTex(6, 640),
+      avant: makeMainFacadeTex(2, 240),
+      pavF: makePavilionTex(false),
+      pavS: makePavilionTex(true),
+      ped: makePedimentTex(),
+      shaft: makeTowerShaftTex(),
+      clock: makeClockBoxTex(),
+      belfry: makeBelfryTex(),
+      zinc: makeZincTex(),
+      naveSide: makeNaveSideTex(),
+      brickWall: makeBrickWallTex(),
+      lamb: makeLambrequimTex(),
+      ground: makePlazaGroundTex(),
+      plinthF: makePlinthTex(true),
+      plinthS: makePlinthTex(false),
+      lampOn: makeLampSprite(true),
+      lampOff: makeLampSprite(false)
+    };
+    return cachedTextures;
+  }
+
+  /* Monta instância interativa do Diorama #1 dentro de um <canvas> */
+  function mount(cv, opts) {
+    opts = opts || {};
+    if (!cv || !cv.getContext) { return null; }
+    var ctx = cv.getContext('2d');
+    var T = getTextures();
+
+    var BASE_W = 680, BASE_H = 460;
+    var DPR = Math.min(root.devicePixelRatio || 1, 2);
+    var silCv = document.createElement('canvas');
+    var silCtx = silCv.getContext('2d');
+
+    var EL = 20.5 * Math.PI / 180;
+    var CE = Math.cos(EL), SE = Math.sin(EL);
+    var S = 30.2 * DPR, CX = 342 * DPR, CY = 344 * DPR;
+
+    var A0 = -0.30, AMP = 0.45;
+    var ang = A0, overPull = 0, hitSide = 0, hitFlash = 0;
+    var dragging = false, lastX = 0, vel = 0;
+    var need = true, silMode = !!opts.silhouette;
+    var clockT = 0, lampFlickerOn = true, lampForce = null;
+    var rafId = null, alive = true;
+
+    var LX = 0.56, LY = 0.64, LZ = 0.52;
+    var LL = Math.sqrt(LX * LX + LY * LY + LZ * LZ);
+    LX /= LL; LY /= LL; LZ /= LL;
+    var ca = 1, sa = 0, qx = 0, qy = 0;
+
+    function clampAng(a) {
+      if (a < A0 - AMP) { return A0 - AMP; }
+      if (a > A0 + AMP) { return A0 + AMP; }
+      return a;
+    }
+
+    function pt(x, y, z) {
+      var xr = x * ca + z * sa;
+      var zr = -x * sa + z * ca;
+      qx = CX + S * xr;
+      qy = CY - S * (y * CE - zr * SE);
+    }
+
+    function normShade(nx, ny, nz) {
+      var rx = nx * ca + nz * sa;
+      var rz = -nx * sa + nz * ca;
+      return rx * LX + ny * LY + rz * LZ;
+    }
+
+    function resize(dispW, dispH) {
+      DPR = Math.min(root.devicePixelRatio || 1, 2);
+      var cw = Math.round(BASE_W * DPR);
+      var ch = Math.round(BASE_H * DPR);
+      if (cv.width !== cw || cv.height !== ch) {
+        cv.width = cw;
+        cv.height = ch;
+        silCv.width = cw;
+        silCv.height = ch;
+      }
+      if (dispW && dispH) {
+        cv.style.width = Math.floor(dispW) + 'px';
+        cv.style.height = Math.floor(dispH) + 'px';
+      }
+      S = 30.2 * DPR;
+      CX = 342 * DPR;
+      CY = 344 * DPR;
+      need = true;
+    }
+
+    function shadeOverlay(target, d, w, h) {
+      if (d > 0.28) {
+        var warm = Math.min(0.09, (d - 0.28) * 0.13);
+        target.fillStyle = 'rgba(255,240,196,' + warm.toFixed(3) + ')';
+        target.fillRect(-0.7, -0.7, w + 1.4, h + 1.4);
+      } else {
+        var dark = Math.min(0.32, (0.28 - d) * 0.30);
+        target.fillStyle = 'rgba(54,44,68,' + dark.toFixed(3) + ')';
+        target.fillRect(-0.7, -0.7, w + 1.4, h + 1.4);
+      }
+    }
+
+    function quadTex(target, p0, u, v, n, tex, noCull) {
+      pt(p0[0], p0[1], p0[2]);
+      var ax = qx, ay = qy;
+      pt(p0[0] + u[0], p0[1] + u[1], p0[2] + u[2]);
+      var ux = qx - ax, uy = qy - ay;
+      pt(p0[0] + v[0], p0[1] + v[1], p0[2] + v[2]);
+      var vx = qx - ax, vy = qy - ay;
+      if (!noCull && (ux * vy - uy * vx <= 0)) { return; }
+      var w = tex.width, h = tex.height;
+      target.setTransform(ux / w, uy / w, vx / h, vy / h, ax, ay);
+      target.drawImage(tex, -0.7, -0.7, w + 1.4, h + 1.4);
+      shadeOverlay(target, normShade(n[0], n[1], n[2]), w, h);
+      target.setTransform(1, 0, 0, 1, 0, 0);
+    }
+
+    function polyColor(target, pts, n, rgb, strokeCol) {
+      var spts = [], i;
+      for (i = 0; i < pts.length; i += 1) {
+        pt(pts[i][0], pts[i][1], pts[i][2]);
+        spts.push([qx, qy]);
+      }
+      var ax = spts[1][0] - spts[0][0], ay = spts[1][1] - spts[0][1];
+      var bx = spts[2][0] - spts[0][0], by = spts[2][1] - spts[0][1];
+      if (ax * by - ay * bx <= 0) { return; }
+      var d = normShade(n[0], n[1], n[2]);
+      var mul = 0.72 + 0.30 * Math.max(0, d);
+      var r = Math.min(255, Math.round(rgb[0] * mul));
+      var gr = Math.min(255, Math.round(rgb[1] * mul));
+      var b = Math.min(255, Math.round(rgb[2] * mul + (d < 0 ? 8 : 0)));
+      target.beginPath();
+      target.moveTo(spts[0][0], spts[0][1]);
+      for (i = 1; i < spts.length; i += 1) { target.lineTo(spts[i][0], spts[i][1]); }
+      target.closePath();
+      target.fillStyle = 'rgb(' + r + ',' + gr + ',' + b + ')';
+      target.fill();
+      if (strokeCol) {
+        target.strokeStyle = strokeCol;
+        target.lineWidth = 0.8 * DPR;
+        target.stroke();
+      }
+    }
+
+    function polyTexTrap(target, pTL, pTR, pBR, pBL, n, tex) {
+      var pts = [pTL, pTR, pBR, pBL], s = [], i;
+      for (i = 0; i < 4; i += 1) {
+        pt(pts[i][0], pts[i][1], pts[i][2]);
+        s.push([qx, qy]);
+      }
+      var ax = s[1][0] - s[0][0], ay = s[1][1] - s[0][1];
+      var bx = s[3][0] - s[0][0], by = s[3][1] - s[0][1];
+      if (ax * by - ay * bx <= 0) { return; }
+      target.save();
+      target.beginPath();
+      target.moveTo(s[0][0], s[0][1]);
+      target.lineTo(s[1][0], s[1][1]);
+      target.lineTo(s[2][0], s[2][1]);
+      target.lineTo(s[3][0], s[3][1]);
+      target.closePath();
+      target.clip();
+      var ux = s[2][0] - s[3][0], uy = s[2][1] - s[3][1];
+      var vx = s[3][0] - s[0][0], vy = s[3][1] - s[0][1];
+      var w = tex.width, h = tex.height;
+      var ox = s[3][0] - vx, oy = s[3][1] - vy;
+      target.setTransform(ux / w, uy / w, vx / h, vy / h, ox, oy);
+      target.drawImage(tex, -2, -2, w + 4, h + 4);
+      shadeOverlay(target, normShade(n[0], n[1], n[2]), w, h);
+      target.setTransform(1, 0, 0, 1, 0, 0);
+      target.restore();
+      target.strokeStyle = 'rgba(218,228,236,0.34)';
+      target.lineWidth = 1.0 * DPR;
+      target.beginPath();
+      target.moveTo(s[0][0], s[0][1]); target.lineTo(s[1][0], s[1][1]); target.lineTo(s[2][0], s[2][1]);
+      target.moveTo(s[3][0], s[3][1]); target.lineTo(s[0][0], s[0][1]);
+      target.stroke();
+    }
+
+    function drawBox(target, x0, x1, y0, y1, z0, z1, spec) {
+      var w = x1 - x0, h = y1 - y0, d = z1 - z0;
+      var defTop = spec.topCol || [220, 206, 170];
+      var defWall = spec.wallCol || [234, 214, 166];
+      if (spec.front) { quadTex(target, [x0, y1, z1], [w, 0, 0], [0, -h, 0], [0, 0, 1], spec.front); }
+      else if (spec.front !== false) { polyColor(target, [[x0, y1, z1], [x1, y1, z1], [x1, y0, z1], [x0, y0, z1]], [0, 0, 1], defWall); }
+      if (spec.right) { quadTex(target, [x1, y1, z1], [0, 0, -d], [0, -h, 0], [1, 0, 0], spec.right); }
+      else if (spec.right !== false) { polyColor(target, [[x1, y1, z1], [x1, y1, z0], [x1, y0, z0], [x1, y0, z1]], [1, 0, 0], defWall); }
+      if (spec.back) { quadTex(target, [x1, y1, z0], [-w, 0, 0], [0, -h, 0], [0, 0, -1], spec.back); }
+      else if (spec.back !== false) { polyColor(target, [[x1, y1, z0], [x0, y1, z0], [x0, y0, z0], [x1, y0, z0]], [0, 0, -1], defWall); }
+      if (spec.left) { quadTex(target, [x0, y1, z0], [0, 0, d], [0, -h, 0], [-1, 0, 0], spec.left); }
+      else if (spec.left !== false) { polyColor(target, [[x0, y1, z0], [x0, y1, z1], [x0, y0, z1], [x0, y0, z0]], [-1, 0, 0], defWall); }
+      if (spec.top) { quadTex(target, [x0, y1, z0], [w, 0, 0], [0, 0, d], [0, 1, 0], spec.top); }
+      else if (spec.top !== false) { polyColor(target, [[x0, y1, z0], [x1, y1, z0], [x1, y1, z1], [x0, y1, z1]], [0, 1, 0], defTop); }
+    }
+
+    function drawMansard(target, x0, x1, z0, z1, y0, y1, insetX, insetZ, tex, hasSpire, spireH) {
+      var tx0 = x0 + insetX, tx1 = x1 - insetX, tz0 = z0 + insetZ, tz1 = z1 - insetZ;
+      var hy = y1 - y0, nx = hy, ny = Math.max(0.4, (insetX + insetZ) * 0.5);
+      var nl = Math.sqrt(nx * nx + ny * ny);
+      nx /= nl; ny /= nl;
+      polyTexTrap(target, [tx0, y1, tz1], [tx1, y1, tz1], [x1, y0, z1], [x0, y0, z1], [0, ny, nx], tex);
+      polyTexTrap(target, [tx1, y1, tz1], [tx1, y1, tz0], [x1, y0, z0], [x1, y0, z1], [nx, ny, 0], tex);
+      polyTexTrap(target, [tx1, y1, tz0], [tx0, y1, tz0], [x0, y0, z0], [x1, y0, z0], [0, ny, -nx], tex);
+      polyTexTrap(target, [tx0, y1, tz0], [tx0, y1, tz1], [x0, y0, z1], [x0, y0, z0], [-nx, ny, 0], tex);
+      polyColor(target, [[tx0, y1, tz0], [tx1, y1, tz0], [tx1, y1, tz1], [tx0, y1, tz1]], [0, 1, 0], [132, 146, 158], 'rgba(224,234,242,0.48)');
+      if (hasSpire) {
+        var mx = (x0 + x1) * 0.5, mz = (z0 + z1) * 0.5;
+        pt(mx, y1, mz); var bx = qx, by = qy;
+        pt(mx, y1 + spireH, mz); var ex = qx, ey = qy;
+        target.strokeStyle = '#4a545d'; target.lineWidth = 2.0 * DPR;
+        target.beginPath(); target.moveTo(bx, by); target.lineTo(ex, ey); target.stroke();
+        target.fillStyle = '#dec074';
+        target.beginPath(); target.arc(bx, by - 2 * DPR, 2.8 * DPR, 0, Math.PI * 2); target.fill();
+        target.beginPath(); target.arc(ex, ey, 1.9 * DPR, 0, Math.PI * 2); target.fill();
+      }
+    }
+
+    function drawPediment(target, cx, y0, z, w, h, alongZ) {
+      var hw = w * 0.5, d = 0.24;
+      if (!alongZ) {
+        drawBox(target, cx - hw, cx + hw, y0, y0 + h, z - d, z, { front: T.ped, wallCol: [236, 218, 170], topCol: [248, 236, 198] });
+        drawBox(target, cx - hw * 0.65, cx + hw * 0.65, y0 + h, y0 + h + 0.16, z - d * 0.9, z + 0.02, { wallCol: [246, 232, 190], topCol: [250, 240, 206] });
+        pt(cx, y0 + h + 0.16, z - d * 0.45); var px = qx, py = qy;
+        pt(cx, y0 + h + 0.48, z - d * 0.45);
+        target.strokeStyle = '#7e6844'; target.lineWidth = 1.4 * DPR;
+        target.beginPath(); target.moveTo(px, py); target.lineTo(qx, qy); target.stroke();
+      } else {
+        drawBox(target, cx, cx + d, y0, y0 + h, z - hw, z + hw, { left: T.ped, wallCol: [236, 218, 170], topCol: [248, 236, 198] });
+        drawBox(target, cx - 0.02, cx + d * 0.9, y0 + h, y0 + h + 0.16, z - hw * 0.65, z + hw * 0.65, { wallCol: [246, 232, 190], topCol: [250, 240, 206] });
+        pt(cx + d * 0.45, y0 + h + 0.16, z); var px2 = qx, py2 = qy;
+        pt(cx + d * 0.45, y0 + h + 0.48, z);
+        target.strokeStyle = '#7e6844'; target.lineWidth = 1.4 * DPR;
+        target.beginPath(); target.moveTo(px2, py2); target.lineTo(qx, qy); target.stroke();
+      }
+    }
+
+    function drawPinnacle(target, cx, y0, cz) {
+      drawBox(target, cx - 0.13, cx + 0.13, y0, y0 + 0.44, cz - 0.13, cz + 0.13, { wallCol: [238, 220, 172], topCol: [248, 236, 196] });
+      drawMansard(target, cx - 0.12, cx + 0.12, cz - 0.12, cz + 0.12, y0 + 0.44, y0 + 0.78, 0.10, 0.10, T.zinc, true, 0.24);
+    }
+
+    /* POUSADA GEOMÉTRICA REAL: sombra projetada exata do plinto acompanhando o giro (ZERO elipse artificial!) */
+    function drawGroundedShadow(target) {
+      function projQuad(x0, x1, z0, z1, y, fill) {
+        var pts = [[x0, y, z0], [x1, y, z0], [x1, y, z1], [x0, y, z1]], i;
+        target.beginPath();
+        for (i = 0; i < 4; i += 1) {
+          pt(pts[i][0], pts[i][1], pts[i][2]);
+          if (i === 0) { target.moveTo(qx, qy); } else { target.lineTo(qx, qy); }
+        }
+        target.closePath();
+        target.fillStyle = fill;
+        target.fill();
+      }
+      /* Camada 1: sombra projetada longa na direção oposta à luz solar (chapada e fiel ao ângulo do plinto) */
+      projQuad(-8.05, 6.85, -5.08, 4.25, -1.12, 'rgba(54,44,34,0.10)');
+      /* Camada 2: sombra de contato rente ao rodapé recuado (peso físico de maquete assentada na mesa) */
+      projQuad(-7.58, 7.22, -4.74, 4.52, -1.12, 'rgba(42,32,24,0.18)');
+    }
+
+    function drawPlinth(target) {
+      /* Rodapé/socalco recuado escuro de museu (ancora o plinto com peso físico real!) */
+      drawBox(target, -7.12, 7.12, -1.10, -0.92, -4.32, 4.32, {
+        wallCol: [74, 56, 40],
+        top: false
+      });
+      /* Plinto principal em nogueira pastel com plaquinha 1:1 */
+      drawBox(target, -7.35, 7.35, -0.92, 0, -4.55, 4.55, {
+        front: T.plinthF, left: T.plinthS, right: T.plinthS, back: T.plinthS, top: T.ground
+      });
+    }
+
+    function drawTrainShed(target) {
+      var x0 = -6.10, x1 = 3.25, z0 = -4.00, z1 = -1.68;
+      drawBox(target, x0, x1, 0, 2.02, z0, z1, { wallCol: [86, 78, 72], top: false });
+      var segs = 6, i, cz = (z0 + z1) * 0.5, rad = (z1 - z0) * 0.5;
+      var a1, a2, za, ya, zb, yb, nmz, nmy;
+      for (i = 0; i < segs; i += 1) {
+        a1 = Math.PI - (i / segs) * Math.PI;
+        a2 = Math.PI - ((i + 1) / segs) * Math.PI;
+        za = cz + Math.cos(a1) * rad; ya = 2.02 + Math.sin(a1) * 1.88;
+        zb = cz + Math.cos(a2) * rad; yb = 2.02 + Math.sin(a2) * 1.88;
+        nmz = Math.cos((a1 + a2) * 0.5); nmy = Math.sin((a1 + a2) * 0.5);
+        quadTex(target, [x0, ya, za], [x1 - x0, 0, 0], [0, yb - ya, zb - za], [0, nmy, nmz], T.zinc);
+      }
+      drawBox(target, x0 + 0.15, x1 - 0.15, 3.84, 4.10, cz - 0.30, cz + 0.30, { wallCol: [142, 154, 164], topCol: [160, 172, 182] });
+      quadTex(target, [x0 - 0.02, 3.92, z0], [0, 0, z1 - z0], [0, -3.92, 0], [-1, 0, 0], T.naveSide);
+    }
+
+    function drawRightWing(target) {
+      drawBox(target, 5.75, 6.95, 0, 3.05, -1.25, 1.55, { front: T.pavF, right: T.pavS, wallCol: [232, 214, 168], topCol: [128, 138, 148] });
+      drawBox(target, 5.75, 7.05, 3.05, 3.22, -1.32, 1.64, { wallCol: [246, 232, 192], topCol: [138, 148, 158] });
+      drawMansard(target, 5.82, 6.90, -1.18, 1.48, 3.22, 3.95, 0.25, 0.55, T.zinc, false, 0);
+    }
+
+    function drawClockTower(target) {
+      var x0 = 3.65, x1 = 5.78, z0 = -0.35, z1 = 1.82;
+      var cx = (x0 + x1) * 0.5, cz = (z0 + z1) * 0.5;
+      drawBox(target, x0, x1, 0, 6.35, z0, z1, { front: T.shaft, left: T.shaft, right: T.shaft, back: T.shaft, topCol: [234, 218, 176] });
+      drawBox(target, x0 - 0.20, x1 + 0.20, 6.35, 6.62, z0 - 0.20, z1 + 0.20, { wallCol: [246, 232, 188], topCol: [238, 222, 182] });
+      drawBox(target, x0 + 0.08, x1 - 0.08, 6.62, 8.45, z0 + 0.08, z1 - 0.08, { front: T.clock, left: T.clock, right: T.clock, back: T.clock, topCol: [232, 216, 174] });
+      drawBox(target, x0 - 0.14, x1 + 0.14, 8.45, 8.70, z0 - 0.14, z1 + 0.14, { wallCol: [248, 234, 194], topCol: [224, 210, 174] });
+
+      var pins = [{ x: x0 + 0.02, z: z0 + 0.02 }, { x: x1 - 0.02, z: z0 + 0.02 }, { x: x0 + 0.02, z: z1 - 0.02 }, { x: x1 - 0.02, z: z1 - 0.02 }];
+      var topItems = [{
+        k: -cx * sa + cz * ca,
+        fn: function () { drawBox(target, cx - 0.68, cx + 0.68, 8.70, 9.95, cz - 0.68, cz + 0.68, { front: T.belfry, left: T.belfry, right: T.belfry, back: T.belfry, topCol: [234, 218, 176] }); }
+      }];
+      var pi;
+      for (pi = 0; pi < 4; pi += 1) {
+        (function (p) {
+          topItems.push({ k: -p.x * sa + p.z * ca, fn: function () { drawPinnacle(target, p.x, 8.70, p.z); } });
+        }(pins[pi]));
+      }
+      topItems.sort(function (a, b) { return a.k - b.k; });
+      for (pi = 0; pi < topItems.length; pi += 1) { topItems[pi].fn(); }
+
+      drawBox(target, cx - 0.80, cx + 0.80, 9.95, 10.16, cz - 0.80, cz + 0.80, { wallCol: [248, 234, 194], topCol: [224, 210, 172] });
+      drawBox(target, cx - 0.44, cx + 0.44, 10.16, 10.82, cz - 0.44, cz + 0.44, { front: T.belfry, left: T.belfry, right: T.belfry, back: T.belfry, topCol: [152, 162, 172] });
+      drawMansard(target, cx - 0.48, cx + 0.48, cz - 0.48, cz + 0.48, 10.82, 11.24, 0.12, 0.12, T.zinc, false, 0);
+      drawMansard(target, cx - 0.36, cx + 0.36, cz - 0.36, cz + 0.36, 11.24, 11.58, 0.24, 0.24, T.zinc, true, 1.38);
+    }
+
+    function drawMainBody(target) {
+      var x0 = -1.55, x1 = 3.65, z0 = -1.65, z1 = 1.65;
+      drawBox(target, x0, x1, 0, 3.88, z0, z1, { front: T.main, wallCol: [232, 212, 164], topCol: [182, 172, 148] });
+      drawBox(target, 0.18, 1.92, 0, 3.88, 1.63, 1.82, { front: T.avant, wallCol: [238, 220, 172], topCol: [234, 218, 176] });
+      drawBox(target, x0 - 0.08, x1 + 0.06, 3.88, 4.06, z0 - 0.08, z1 + 0.24, { wallCol: [248, 234, 194], topCol: [214, 204, 174] });
+      drawMansard(target, x0 + 0.08, 0.12, z0 + 0.25, z1 - 0.12, 4.06, 4.72, 0.15, 0.55, T.zinc, false, 0);
+      drawMansard(target, 1.98, x1 - 0.06, z0 + 0.25, z1 - 0.12, 4.06, 4.72, 0.15, 0.55, T.zinc, false, 0);
+      drawMansard(target, 0.02, 2.08, z0 + 0.18, z1 + 0.08, 4.06, 5.72, 0.52, 0.80, T.zinc, false, 0);
+      drawPediment(target, 1.05, 4.06, 1.82, 0.94, 1.06, false);
+      drawPinnacle(target, 0.12, 4.06, 1.74);
+      drawPinnacle(target, 1.98, 4.06, 1.74);
+    }
+
+    function drawPavilion(target, effAng) {
+      var x0 = -5.02, x1 = -1.52, z0 = -1.72, z1 = 2.08;
+      drawBox(target, x0, x1, 0, 4.12, z0, z1, { front: T.pavF, left: T.pavS, right: T.pavS, wallCol: [236, 218, 170], topCol: [200, 190, 166] });
+      drawBox(target, x0 - 0.18, x1 + 0.16, 4.12, 4.34, z0 - 0.16, z1 + 0.18, { wallCol: [248, 236, 198], topCol: [220, 208, 178] });
+      if (effAng < 0) {
+        drawPediment(target, x0 - 0.06, 4.34, -0.78, 0.92, 0.98, true);
+        drawPediment(target, x0 - 0.06, 4.34, 1.12, 0.92, 0.98, true);
+      }
+      drawMansard(target, x0 + 0.18, x1 - 0.24, z0 + 0.16, 0.08, 4.34, 6.22, 0.85, 0.48, T.zinc, true, 1.35);
+      drawMansard(target, x0 + 0.18, x1 - 0.24, 0.26, z1 - 0.16, 4.34, 6.22, 0.85, 0.48, T.zinc, true, 1.35);
+      if (effAng >= 0) {
+        drawPediment(target, x0 - 0.06, 4.34, -0.78, 0.92, 0.98, true);
+        drawPediment(target, x0 - 0.06, 4.34, 1.12, 0.92, 0.98, true);
+      }
+      drawPediment(target, -4.08, 4.34, z1 + 0.08, 0.92, 0.96, false);
+      drawPediment(target, -2.42, 4.34, z1 + 0.08, 0.92, 0.96, false);
+      drawPinnacle(target, x0 + 0.02, 4.34, z1 - 0.02);
+      drawPinnacle(target, x1 - 0.04, 4.34, z1 - 0.02);
+    }
+
+    function drawLeftMarquee(target) {
+      quadTex(target, [-5.66, 1.44, -1.52], [0.66, 0.16, 0], [0, 0, 4.26], [-0.24, 0.97, 0], T.zinc);
+      quadTex(target, [-5.66, 1.44, -1.52], [0, 0, 4.26], [0, -0.34, 0], [-1, 0, 0], T.lamb, true);
+    }
+
+    function drawFrontMarquee(target) {
+      quadTex(target, [-5.66, 1.60, 2.08], [4.16, 0, 0], [0, -0.16, 0.66], [0, 0.97, 0.24], T.zinc);
+      quadTex(target, [-5.66, 1.44, 2.74], [4.16, 0, 0], [0, -0.34, 0], [0, 0, 1], T.lamb, true);
+      quadTex(target, [-1.52, 1.60, 1.65], [8.50, 0, 0], [0, -0.18, 0.78], [0, 0.97, 0.24], T.zinc);
+      quadTex(target, [-1.52, 1.42, 2.43], [8.50, 0, 0], [0, -0.34, 0], [0, 0, 1], T.lamb, true);
+    }
+
+    function drawEntryWall(target) {
+      drawBox(target, -6.68, -5.02, 0, 0.96, 1.56, 1.94, { front: T.brickWall, left: T.brickWall, topCol: [238, 224, 186], wallCol: [190, 118, 98] });
+      drawBox(target, -6.96, -6.54, 0, 1.24, 1.48, 2.02, { wallCol: [242, 226, 182], topCol: [250, 240, 206] });
+      drawBox(target, -7.02, -6.48, 1.24, 1.36, 1.42, 2.08, { wallCol: [248, 236, 198], topCol: [252, 244, 214] });
+    }
+
+    function drawLampPost(target, x, z, isLit) {
+      pt(x, 0, z);
+      var sx = qx, sy = qy;
+      target.save();
+      target.fillStyle = 'rgba(66,54,48,0.18)';
+      target.beginPath();
+      target.ellipse(sx - 9 * DPR, sy - 2 * DPR, 12 * DPR, 2.6 * DPR, -0.18, 0, Math.PI * 2);
+      target.fill();
+      if (isLit) {
+        target.fillStyle = 'rgba(248,224,148,0.16)';
+        target.beginPath();
+        target.ellipse(sx, sy + 1 * DPR, 15 * DPR, 4.6 * DPR, 0, 0, Math.PI * 2);
+        target.fill();
+      }
+      target.restore();
+      var spr = isLit ? T.lampOn : T.lampOff;
+      var sw = 0.78 * S;
+      var sh = sw * (spr.height / spr.width);
+      target.drawImage(spr, sx - sw * 0.5, sy - sh + 2 * DPR, sw, sh);
+    }
+
+    function drawScene(target, includeShadow) {
+      var effAng = ang + overPull;
+      ca = Math.cos(effAng);
+      sa = Math.sin(effAng);
+      if (includeShadow) { drawGroundedShadow(target); }
+      drawPlinth(target);
+      drawTrainShed(target);
+      if (effAng < 0) {
+        drawLeftMarquee(target);
+        drawEntryWall(target);
+      }
+      var blocks = [
+        { k: -6.35 * sa + 0.15 * ca, fn: function () { drawRightWing(target); } },
+        { k: -4.72 * sa + 0.74 * ca, fn: function () { drawClockTower(target); } },
+        { k: -1.05 * sa + 0.00 * ca, fn: function () { drawMainBody(target); } },
+        { k:  3.27 * sa + 0.18 * ca, fn: function () { drawPavilion(target, effAng); } }
+      ];
+      blocks.sort(function (a, b) { return a.k - b.k; });
+      var i;
+      for (i = 0; i < blocks.length; i += 1) { blocks[i].fn(); }
+      if (effAng >= 0) {
+        drawLeftMarquee(target);
+        drawEntryWall(target);
+      }
+      drawFrontMarquee(target);
+      var firstLit = lampForce !== null ? lampForce : lampFlickerOn;
+      var lamps = [
+        { x: -4.3, z: 3.45, lit: firstLit },
+        { x:  0.6, z: 3.45, lit: true },
+        { x:  5.1, z: 3.45, lit: true }
+      ];
+      for (i = 0; i < lamps.length; i += 1) { lamps[i].k = -lamps[i].x * sa + lamps[i].z * ca; }
+      lamps.sort(function (a, b) { return a.k - b.k; });
+      for (i = 0; i < lamps.length; i += 1) { drawLampPost(target, lamps[i].x, lamps[i].z, lamps[i].lit); }
+    }
+
+    function notifyRail() {
+      if (typeof opts.onRail === 'function') {
+        var norm = (ang - (A0 - AMP)) / (AMP * 2);
+        if (norm < 0) { norm = 0; }
+        if (norm > 1) { norm = 1; }
+        opts.onRail(norm, hitSide, hitFlash);
+      }
+    }
+
+    function render() {
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.clearRect(0, 0, cv.width, cv.height);
+      if (!silMode) {
+        drawScene(ctx, true);
+        notifyRail();
+        return;
+      }
+      var effAng = ang + overPull;
+      ca = Math.cos(effAng);
+      sa = Math.sin(effAng);
+      drawGroundedShadow(ctx);
+      silCtx.setTransform(1, 0, 0, 1, 0, 0);
+      silCtx.clearRect(0, 0, silCv.width, silCv.height);
+      drawScene(silCtx, false);
+      silCtx.save();
+      silCtx.globalCompositeOperation = 'source-in';
+      silCtx.fillStyle = opts.silhouetteColor || '#4e5b52';
+      silCtx.fillRect(0, 0, silCv.width, silCv.height);
+      silCtx.restore();
+      ctx.drawImage(silCv, 0, 0);
+      notifyRail();
+    }
+
+    function down(x) {
+      dragging = true; lastX = x; vel = 0;
+      if (cv.classList) { cv.classList.add('is-dragging'); }
+    }
+    function move(x) {
+      if (!dragging) { return; }
+      var dx = x - lastX; lastX = x;
+      var raw = ang + dx * 0.0085;
+      var minA = A0 - AMP, maxA = A0 + AMP;
+      if (raw < minA) {
+        ang = minA; overPull = Math.max(-0.042, overPull + dx * 0.0018); hitSide = -1; hitFlash = 1; vel = 0;
+      } else if (raw > maxA) {
+        ang = maxA; overPull = Math.min(0.042, overPull + dx * 0.0018); hitSide = 1; hitFlash = 1; vel = 0;
+      } else {
+        vel = (raw - ang) * 26; ang = raw; overPull = 0; hitSide = 0;
+      }
+      need = true;
+    }
+    function up() {
+      if (!dragging) { return; }
+      dragging = false;
+      if (cv.classList) { cv.classList.remove('is-dragging'); }
+    }
+
+    function onMouseDown(e) { down(e.clientX); }
+    function onMouseMove(e) { move(e.clientX); }
+    function onMouseUp() { up(); }
+    function onTouchStart(e) { if (e.touches && e.touches.length) { e.preventDefault(); down(e.touches[0].clientX); } }
+    function onTouchMove(e) { if (dragging && e.touches && e.touches.length) { e.preventDefault(); move(e.touches[0].clientX); } }
+    function onTouchEnd() { up(); }
+
+    cv.addEventListener('mousedown', onMouseDown, false);
+    root.addEventListener('mousemove', onMouseMove, false);
+    root.addEventListener('mouseup', onMouseUp, false);
+    cv.addEventListener('touchstart', onTouchStart, false);
+    root.addEventListener('touchmove', onTouchMove, false);
+    root.addEventListener('touchend', onTouchEnd, false);
+    root.addEventListener('touchcancel', onTouchEnd, false);
+
+    function evalLampFlicker(t) {
+      var c = t % 5.6;
+      if ((c > 3.60 && c < 3.74) || (c > 3.86 && c < 3.98) || (c > 4.22 && c < 4.30)) { return false; }
+      return true;
+    }
+
+    var lastT = new Date().getTime();
+    function tick(now) {
+      if (!alive) { return; }
+      var t = typeof now === 'number' && now > 1e11 ? now : new Date().getTime();
+      var dt = Math.min(0.05, Math.max(0.001, (t - lastT) / 1000));
+      lastT = t;
+      clockT += dt;
+
+      var nextLit = evalLampFlicker(clockT);
+      if (nextLit !== lampFlickerOn) {
+        lampFlickerOn = nextLit;
+        if (!silMode) { need = true; }
+      }
+      if (!dragging) {
+        if (Math.abs(overPull) > 0.0006) { overPull *= Math.pow(0.002, dt); need = true; }
+        else { overPull = 0; }
+        if (hitFlash > 0) { hitFlash = Math.max(0, hitFlash - dt * 1.15); notifyRail(); }
+        if (Math.abs(vel) > 0.003) {
+          var nextA = ang + vel * dt;
+          var minA = A0 - AMP, maxA = A0 + AMP;
+          if (nextA <= minA) { ang = minA; vel = 0; hitSide = -1; hitFlash = 1; }
+          else if (nextA >= maxA) { ang = maxA; vel = 0; hitSide = 1; hitFlash = 1; }
+          else { ang = nextA; vel *= Math.pow(0.035, dt); }
+          need = true;
+        }
+      }
+      if (need) { render(); need = false; }
+      rafId = RAF.call(root, tick);
+    }
+
+    resize(opts.width || 680, opts.height || 460);
+    render();
+    rafId = RAF.call(root, tick);
+
+    return {
+      resize: resize,
+      setAngle: function (a, hit) { ang = clampAng(a); hitSide = hit || 0; hitFlash = hit ? 1 : 0; overPull = 0; render(); },
+      setSilhouette: function (on) { silMode = !!on; render(); },
+      setLamp: function (on) { lampForce = on; render(); },
+      destroy: function () {
+        alive = false;
+        if (rafId) { CAF.call(root, rafId); rafId = null; }
+        cv.removeEventListener('mousedown', onMouseDown, false);
+        root.removeEventListener('mousemove', onMouseMove, false);
+        root.removeEventListener('mouseup', onMouseUp, false);
+        cv.removeEventListener('touchstart', onTouchStart, false);
+        root.removeEventListener('touchmove', onTouchMove, false);
+        root.removeEventListener('touchend', onTouchEnd, false);
+        root.removeEventListener('touchcancel', onTouchEnd, false);
+      }
+    };
+  }
+
+  E.dioramaLuz = {
+    BASE_W: 680,
+    BASE_H: 460,
+    mount: mount
+  };
+}(typeof window !== 'undefined' ? window : this));
+
+;
+/* Fonte: src/ui/galeria.js */
+/* Galeria Literária — Salão Nobre (Álbum de Saquinhos Eternos × AFK Journey) → Palco 3D (efeito tilt-shift). ES5 estrito. */
+(function (root) {
+  'use strict';
+  root.Escr = root.Escr || {};
+  var E = root.Escr;
+
+  var ROMAN = ['I', 'II', 'III'];
+
+  function mk(tag, cls, txt) {
+    var el = document.createElement(tag);
+    if (cls) { el.className = cls; }
+    if (typeof txt !== 'undefined' && txt !== null) { el.textContent = String(txt); }
+    return el;
+  }
+
+  function svgEl(tag, attrs) {
+    var ns = 'http://www.w3.org/2000/svg';
+    var el = document.createElementNS(ns, tag);
+    var k;
+    if (attrs) {
+      for (k in attrs) {
+        if (Object.prototype.hasOwnProperty.call(attrs, k)) {
+          el.setAttribute(k, String(attrs[k]));
+        }
+      }
+    }
+    return el;
+  }
+
+  /* Emblema astrolábio geométrico Eternos para o topo solene do Salão */
+  function buildCrestSvg() {
+    var s = svgEl('svg', { 'class': 'gal-crest-svg', viewBox: '0 0 180 28', 'aria-hidden': 'true' });
+    s.appendChild(svgEl('line', { x1: '4', y1: '14', x2: '68', y2: '14', stroke: 'currentColor', 'stroke-width': '1' }));
+    s.appendChild(svgEl('line', { x1: '112', y1: '14', x2: '176', y2: '14', stroke: 'currentColor', 'stroke-width': '1' }));
+    s.appendChild(svgEl('polygon', { points: '90,3 102,14 90,25 78,14', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.3' }));
+    s.appendChild(svgEl('polygon', { points: '90,7 97,14 90,21 83,14', fill: 'currentColor', opacity: '0.28' }));
+    s.appendChild(svgEl('circle', { cx: '90', cy: '14', r: '2.2', fill: 'currentColor' }));
+    s.appendChild(svgEl('polygon', { points: '66,14 70,11 74,14 70,17', fill: 'currentColor' }));
+    s.appendChild(svgEl('polygon', { points: '106,14 110,11 114,14 110,17', fill: 'currentColor' }));
+    return s;
+  }
+
+  /* Borda serrilhada de saquinho de figurinhas (topo ou base) */
+  function buildZigzagSvg(flip) {
+    var s = svgEl('svg', { 'class': 'gal-pack-teeth' + (flip ? ' is-bottom' : ' is-top'), viewBox: '0 0 200 10', preserveAspectRatio: 'none', 'aria-hidden': 'true' });
+    var pts = [], x;
+    if (!flip) {
+      pts.push('0,10');
+      for (x = 0; x < 200; x += 10) {
+        pts.push((x + 5) + ',0');
+        pts.push((x + 10) + ',10');
+      }
+      pts.push('200,10');
+    } else {
+      pts.push('0,0');
+      for (x = 0; x < 200; x += 10) {
+        pts.push((x + 5) + ',10');
+        pts.push((x + 10) + ',0');
+      }
+      pts.push('200,0');
+    }
+    s.appendChild(svgEl('polygon', { points: pts.join(' '), fill: 'currentColor' }));
+    return s;
+  }
+
+  /* Filigrana geométrica Eternos sutil gravada no saquinho */
+  function buildPackFiligreeSvg() {
+    var s = svgEl('svg', { 'class': 'gal-pack-filigree', viewBox: '0 0 200 260', preserveAspectRatio: 'none', 'aria-hidden': 'true' });
+    s.appendChild(svgEl('rect', { x: '10', y: '10', width: '180', height: '240', fill: 'none', stroke: 'currentColor', 'stroke-width': '1', opacity: '0.45' }));
+    s.appendChild(svgEl('rect', { x: '15', y: '15', width: '170', height: '230', fill: 'none', stroke: 'currentColor', 'stroke-width': '0.6', opacity: '0.28' }));
+    /* Arco geométrico Eternos atrás da silhueta */
+    s.appendChild(svgEl('path', { d: 'M30,174 L30,78 Q100,26 170,78 L170,174', fill: 'none', stroke: 'currentColor', 'stroke-width': '1', opacity: '0.35' }));
+    s.appendChild(svgEl('polygon', { points: '100,28 106,34 100,40 94,34', fill: 'currentColor', opacity: '0.5' }));
+    /* Cantos gravados */
+    s.appendChild(svgEl('path', { d: 'M10,28 L28,10 M190,28 L172,10 M10,232 L28,250 M190,232 L172,250', stroke: 'currentColor', 'stroke-width': '1', opacity: '0.45' }));
+    return s;
+  }
+
+  /* Cantoneiras ornamentais Eternos em SVG para placas desbloqueadas e fichinha */
+  function addNobleCorners(box) {
+    var pos = ['tl', 'tr', 'bl', 'br'], i, c, s;
+    for (i = 0; i < pos.length; i += 1) {
+      c = mk('span', 'gal-ec gal-ec-' + pos[i]);
+      s = svgEl('svg', { viewBox: '0 0 20 20', 'aria-hidden': 'true' });
+      s.appendChild(svgEl('path', { d: 'M1,19 L1,1 L19,1 M5,14 L5,5 L14,5', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.4' }));
+      s.appendChild(svgEl('polygon', { points: '5,5 8,5 5,8', fill: 'currentColor' }));
+      c.appendChild(s);
+      box.appendChild(c);
+    }
+  }
+
+  /* Astrolábio de Latão Eternos × AFK Journey para limite visual da rotação */
+  function buildAstrolabeRail() {
+    var wrap = mk('div', 'gal-astro');
+    var msg = mk('div', 'gal-astro-msg', '✦ Limite da rotação ✦');
+    wrap.appendChild(msg);
+
+    var track = mk('div', 'gal-astro-track');
+    var svg = svgEl('svg', { 'class': 'gal-astro-svg', viewBox: '0 0 340 36', 'aria-hidden': 'true' });
+
+    svg.appendChild(svgEl('line', { x1: '28', y1: '18', x2: '312', y2: '18', 'class': 'gal-astro-wire' }));
+    svg.appendChild(svgEl('line', { x1: '46', y1: '14', x2: '294', y2: '14', 'class': 'gal-astro-wire-sub' }));
+    svg.appendChild(svgEl('line', { x1: '46', y1: '22', x2: '294', y2: '22', 'class': 'gal-astro-wire-sub' }));
+
+    var ticks = [78, 124, 170, 216, 262], ti;
+    for (ti = 0; ti < ticks.length; ti += 1) {
+      var h = ticks[ti] === 170 ? 6.5 : 3.5;
+      svg.appendChild(svgEl('line', { x1: ticks[ti], y1: 18 - h, x2: ticks[ti], y2: 18 + h, 'class': 'gal-astro-tick' }));
+    }
+
+    var stopL = svgEl('g', { 'class': 'gal-astro-stop' });
+    stopL.appendChild(svgEl('path', { d: 'M26,6 L15,18 L26,30 L29,27 L20,18 L29,9 Z' }));
+    stopL.appendChild(svgEl('polygon', { points: '8,18 13.5,12.5 19,18 13.5,23.5' }));
+    svg.appendChild(stopL);
+
+    var stopR = svgEl('g', { 'class': 'gal-astro-stop' });
+    stopR.appendChild(svgEl('path', { d: 'M314,6 L325,18 L314,30 L311,27 L320,18 L311,9 Z' }));
+    stopR.appendChild(svgEl('polygon', { points: '332,18 326.5,12.5 321,18 326.5,23.5' }));
+    svg.appendChild(stopR);
+
+    var knob = svgEl('g', { 'class': 'gal-astro-knob', transform: 'translate(170,18)' });
+    knob.appendChild(svgEl('polygon', { points: '0,-12 12,0 0,12 -12,0', 'class': 'gal-astro-outer' }));
+    knob.appendChild(svgEl('polygon', { points: '0,-6.5 6.5,0 0,6.5 -6.5,0', 'class': 'gal-astro-inner' }));
+    knob.appendChild(svgEl('circle', { cx: '0', cy: '0', r: '2.3', 'class': 'gal-astro-core' }));
+    svg.appendChild(knob);
+
+    track.appendChild(svg);
+    wrap.appendChild(track);
+
+    return {
+      el: wrap,
+      update: function (norm, hitSide, hitFlash) {
+        var x = 34 + norm * 272;
+        knob.setAttribute('transform', 'translate(' + x.toFixed(1) + ',18)');
+        var atL = hitSide === -1 && hitFlash > 0.02;
+        var atR = hitSide === 1 && hitFlash > 0.02;
+        stopL.setAttribute('class', atL ? 'gal-astro-stop is-hit' : 'gal-astro-stop');
+        stopR.setAttribute('class', atR ? 'gal-astro-stop is-hit' : 'gal-astro-stop');
+        knob.setAttribute('class', (atL || atR) ? 'gal-astro-knob is-hit' : 'gal-astro-knob');
+        msg.className = (atL || atR) ? 'gal-astro-msg is-on' : 'gal-astro-msg';
+      }
+    };
+  }
+
+  E.mountGaleria = function (opts) {
+    opts = opts || {};
+    var data = E.galeriaData;
+    var sil = E.galeriaSilhuetas;
+    if (!data || !sil) { return null; }
+
+    var tracker = opts.tracker;
+    var overlay = null;
+    var viewMode = 'album'; /* 'album' | 'stage' */
+    var dioramaInst = null;
+    var albumWrap = null;
+    var stageWrap = null;
+    var toastEl = null;
+    var toastTimer = null;
+    var countEl = null;
+    var timeEl = null;
+    var progressBar = null;
+    var progressLabel = null;
+    var resizeBound = null;
+    var keyBound = null;
+    var prevFocus = null;
+
+    function isOpen() { return !!(overlay && !overlay.hidden); }
+
+    function destroyDiorama() {
+      if (dioramaInst) {
+        try { dioramaInst.destroy(); } catch (ignore) {}
+        dioramaInst = null;
+      }
+    }
+
+    function showSealNotice(msg) {
+      if (!toastEl) { return; }
+      toastEl.textContent = msg;
+      toastEl.className = 'gal-seal-notice is-on';
+      if (toastTimer) { root.clearTimeout(toastTimer); }
+      toastTimer = root.setTimeout(function () {
+        if (toastEl) { toastEl.className = 'gal-seal-notice'; }
+      }, 3200);
+    }
+
+    function updateAlbumStats(snap) {
+      if (!snap) { return; }
+      if (countEl) { countEl.textContent = snap.unlockedCount + ' / ' + snap.totalCount; }
+      if (timeEl) { timeEl.textContent = snap.formattedTime + ' trabalhando na oficina'; }
+      if (progressBar && progressLabel) {
+        if (!snap.nextOrder) {
+          progressBar.style.width = '100%';
+          progressLabel.textContent = 'Todos os 15 lacres revelados';
+        } else {
+          progressBar.style.width = snap.stepPercent + '%';
+          progressLabel.textContent = 'Próximo lacre em ' + data.formatDuration(snap.nextRemainingSeconds);
+        }
+      }
+    }
+
+    /* ---------- VISTA 1: SALÃO NOBRE / ÁLBUM DE FIGURINHAS ---------- */
+    function renderAlbum() {
+      destroyDiorama();
+      viewMode = 'album';
+      if (!overlay) { return; }
+      overlay.setAttribute('data-gal-view', 'album');
+      stageWrap.hidden = true;
+      stageWrap.innerHTML = '';
+      albumWrap.hidden = false;
+      albumWrap.innerHTML = '';
+
+      var snap = tracker ? tracker.getSnapshot() : null;
+      var inner = mk('div', 'gal-album-inner');
+
+      /* Cabeçalho solene do Salão */
+      var topBar = mk('div', 'gal-album-top');
+      var backBtn = mk('button', 'gal-btn gal-btn-salao', '← Voltar à oficina');
+      backBtn.type = 'button';
+      backBtn.addEventListener('click', close, false);
+      topBar.appendChild(backBtn);
+
+      var backupBtn = mk('button', 'gal-btn gal-btn-gold', 'Guardar cópia (.scrvrl)');
+      backupBtn.type = 'button';
+      backupBtn.addEventListener('click', function () {
+        if (typeof opts.onExportBackup === 'function') { opts.onExportBackup(); }
+      }, false);
+      topBar.appendChild(backupBtn);
+      inner.appendChild(topBar);
+
+      /* Pórtico nobre de exposição */
+      var hero = mk('header', 'gal-salao-hero');
+      hero.appendChild(buildCrestSvg());
+      hero.appendChild(mk('h1', 'gal-salao-title', 'Galeria de Dioramas'));
+      hero.appendChild(mk('p', 'gal-salao-sub', 'Cada tempo de trabalho real na oficina rompe um lacre e revela um monumento da nossa literatura.'));
+
+      var metrics = mk('div', 'gal-salao-metrics');
+      var med = mk('div', 'gal-medallion');
+      countEl = mk('strong', 'gal-med-num', '0 / 15');
+      med.appendChild(countEl);
+      med.appendChild(mk('span', 'gal-med-lbl', 'revelados'));
+      metrics.appendChild(med);
+
+      var progBox = mk('div', 'gal-salao-prog');
+      timeEl = mk('div', 'gal-salao-time', '');
+      progressLabel = mk('div', 'gal-salao-next', '');
+      var track = mk('div', 'gal-salao-track');
+      progressBar = mk('div', 'gal-salao-fill');
+      track.appendChild(progressBar);
+      progBox.appendChild(timeEl);
+      progBox.appendChild(progressLabel);
+      progBox.appendChild(track);
+      metrics.appendChild(progBox);
+
+      var backupNote = mk('p', 'gal-salao-backup-note', 'Sua mesa de trabalho reúne tudo o que você cria aqui: gavetas, cadernos soltos, quadro de giz, universo e esta galeria de dioramas. Guarde uma cópia (.scrvrl) para levar a mesa inteira com você.');
+      hero.appendChild(metrics);
+      hero.appendChild(backupNote);
+      inner.appendChild(hero);
+
+      updateAlbumStats(snap);
+
+      /* Grade nobre: placas abertas + saquinhos de figurinhas selados (ZERO informação nos bloqueados!) */
+      var grid = mk('div', 'gal-album-grid');
+      var i, place, unlockedIso, isUnlocked, isOpened, card, leftSec;
+      for (i = 0; i < data.PLACES.length; i += 1) {
+        place = data.PLACES[i];
+        unlockedIso = snap && snap.unlocked ? snap.unlocked[place.id] : null;
+        isUnlocked = !!unlockedIso;
+        isOpened = !!(isUnlocked && snap && snap.opened && snap.opened[place.id]);
+
+        if (isOpened) {
+          /* FIGURINHA / PLACA REVELADA E COLADA NO ÁLBUM */
+          card = mk('button', 'gal-plate');
+          card.type = 'button';
+          card.setAttribute('data-place-id', place.id);
+          addNobleCorners(card);
+
+          var pTop = mk('div', 'gal-plate-top');
+          pTop.appendChild(mk('span', 'gal-plate-roman', place.roman));
+          pTop.appendChild(mk('span', 'gal-plate-badge', place.ready ? 'Diorama 3D' : 'Revelado'));
+          card.appendChild(pTop);
+
+          var pThumb = mk('div', 'gal-plate-thumb');
+          pThumb.appendChild(sil.createSvg(place.id, 'gal-plate-sil'));
+          card.appendChild(pThumb);
+
+          card.appendChild(mk('h3', 'gal-plate-title', place.name));
+          card.appendChild(mk('p', 'gal-plate-city', place.city));
+          card.appendChild(mk('div', 'gal-plate-birth', 'Desbloqueado em ' + data.formatBirthDate(unlockedIso)));
+          card.appendChild(mk('div', 'gal-plate-cta', place.ready ? 'Abrir diorama ›' : 'Ver registro e 3 fatos ›'));
+
+          (function (p) {
+            card.addEventListener('click', function () { renderStage(p); }, false);
+          }(place));
+          grid.appendChild(card);
+        } else {
+          /* Lacre fechado (ou pronto para revelar) — ZERO nome, ZERO cidade, ZERO pista */
+          var canOpen = isUnlocked;
+          card = mk('button', 'gal-pack' + (canOpen ? ' is-ready' : ' is-sealed'));
+          card.type = 'button';
+          card.setAttribute('data-place-id', place.id);
+          card.setAttribute('aria-label', canOpen
+            ? 'Lacre ' + place.roman + ' pronto para revelar'
+            : 'Lacre ' + place.roman + ' fechado');
+
+          card.appendChild(buildZigzagSvg(false));
+          var body = mk('div', 'gal-pack-body');
+          body.appendChild(buildPackFiligreeSvg());
+
+          var crimpTop = mk('div', 'gal-pack-crimp');
+          crimpTop.appendChild(mk('span', 'gal-pack-series', 'ESCREVARAL'));
+          body.appendChild(crimpTop);
+
+          var silWrap = mk('div', 'gal-pack-sil-wrap');
+          silWrap.appendChild(sil.createSvg(place.id, 'gal-pack-sil'));
+          body.appendChild(silWrap);
+
+          var seal = mk('div', 'gal-pack-seal');
+          seal.appendChild(mk('span', 'gal-pack-roman', place.roman));
+          body.appendChild(seal);
+
+          var packFoot = mk('div', 'gal-pack-foot');
+          if (canOpen) {
+            packFoot.textContent = '✦ Romper lacre';
+          } else {
+            leftSec = Math.max(0, place.targetSeconds - (snap ? snap.activeSeconds : 0));
+            packFoot.textContent = data.formatDuration(leftSec);
+          }
+          body.appendChild(packFoot);
+
+          card.appendChild(body);
+          card.appendChild(buildZigzagSvg(true));
+
+          (function (p, readyToOpen, remSec, packEl) {
+            card.addEventListener('click', function () {
+              if (readyToOpen) {
+                if (tracker && tracker.markOpened) { tracker.markOpened(p.id); }
+                renderStage(p);
+              } else {
+                packEl.classList.remove('is-shake');
+                void packEl.offsetWidth;
+                packEl.classList.add('is-shake');
+                showSealNotice('Lacre ' + p.roman + ' fechado · trabalhe mais ' + data.formatDuration(remSec) + ' na oficina para revelar.');
+              }
+            }, false);
+          }(place, canOpen, leftSec, card));
+
+          grid.appendChild(card);
+        }
+      }
+
+      inner.appendChild(grid);
+      albumWrap.appendChild(inner);
+    }
+
+    function fitStageCanvas(cv, host) {
+      if (!cv || !host || !dioramaInst) { return; }
+      var availW = Math.max(240, host.clientWidth - 24);
+      var availH = Math.max(190, host.clientHeight - 16);
+      var ratio = E.dioramaLuz.BASE_W / E.dioramaLuz.BASE_H;
+      var w = availW;
+      var h = w / ratio;
+      if (h > availH) {
+        h = availH;
+        w = h * ratio;
+      }
+      dioramaInst.resize(w, h);
+    }
+
+    /* ---------- VISTA 2: PALCO 3D (TROCA DE AMBIENTE TILT-SHIFT — ZERO SCROLLBAR) ---------- */
+    function renderStage(place) {
+      destroyDiorama();
+      viewMode = 'stage';
+      if (!overlay) { return; }
+
+      var snap = tracker ? tracker.getSnapshot() : null;
+      var birthIso = snap && snap.unlocked ? snap.unlocked[place.id] : null;
+      if (!birthIso) {
+        renderAlbum();
+        return;
+      }
+      if (tracker && tracker.markOpened) { tracker.markOpened(place.id); }
+
+      overlay.setAttribute('data-gal-view', 'stage');
+      albumWrap.hidden = true;
+      stageWrap.hidden = false;
+      stageWrap.innerHTML = '';
+
+      /* Cabeçalho limpo do Palco (áreas nobres livres — 1 linha) */
+      var stageBar = mk('header', 'gal-stage-bar');
+      var backAlbum = mk('button', 'gal-btn', '← Voltar à galeria');
+      backAlbum.type = 'button';
+      backAlbum.addEventListener('click', renderAlbum, false);
+      stageBar.appendChild(backAlbum);
+
+      var barMid = mk('div', 'gal-stage-bar-mid');
+      barMid.appendChild(mk('span', 'gal-stage-bar-kicker', 'GALERIA DE DIORAMAS · PEÇA ' + place.roman));
+      barMid.appendChild(mk('span', 'gal-stage-bar-birth', 'Desbloqueado em ' + data.formatBirthDate(birthIso)));
+      stageBar.appendChild(barMid);
+
+      var silToggleBtn = null;
+      var silOn = false;
+      var barRight = mk('div', 'gal-stage-bar-right');
+      if (place.ready && place.id === 'museu-lingua-portuguesa' && E.dioramaLuz) {
+        silToggleBtn = mk('button', 'gal-btn', 'Ver silhueta');
+        silToggleBtn.type = 'button';
+        barRight.appendChild(silToggleBtn);
+      }
+      var closeAllBtn = mk('button', 'gal-btn', 'Oficina');
+      closeAllBtn.type = 'button';
+      closeAllBtn.addEventListener('click', close, false);
+      barRight.appendChild(closeAllBtn);
+      stageBar.appendChild(barRight);
+
+      stageWrap.appendChild(stageBar);
+
+      /* Corpo do Palco em 2 colunas nobres (ZERO barra de rolagem) */
+      var layout = mk('div', 'gal-stage-layout');
+
+      /* ESQUERDA: Diorama 3D + Astrolábio Eternos × AFK */
+      var left = mk('div', 'gal-stage-main');
+      var canvasHost = mk('div', 'gal-canvas-host');
+      left.appendChild(canvasHost);
+
+      if (place.ready && place.id === 'museu-lingua-portuguesa' && E.dioramaLuz) {
+        var cv = document.createElement('canvas');
+        cv.className = 'gal-diorama-cv';
+        canvasHost.appendChild(cv);
+
+        var astro = buildAstrolabeRail();
+        left.appendChild(astro.el);
+
+        var hint = mk('div', 'gal-stage-hint', 'Arraste o diorama para girar');
+        left.appendChild(hint);
+
+        dioramaInst = E.dioramaLuz.mount(cv, {
+          silhouette: false,
+          onRail: function (norm, hitSide, hitFlash) {
+            astro.update(norm, hitSide, hitFlash);
+          }
+        });
+
+        if (silToggleBtn) {
+          silToggleBtn.addEventListener('click', function () {
+            silOn = !silOn;
+            if (dioramaInst) { dioramaInst.setSilhouette(silOn); }
+            silToggleBtn.className = silOn ? 'gal-btn is-active' : 'gal-btn';
+            silToggleBtn.textContent = silOn ? 'Ver diorama' : 'Ver silhueta';
+          }, false);
+        }
+
+        root.setTimeout(function () { fitStageCanvas(cv, canvasHost); }, 0);
+        resizeBound = function () { fitStageCanvas(cv, canvasHost); };
+      } else {
+        var silBox = mk('div', 'gal-sil-stage-box');
+        silBox.appendChild(sil.createSvg(place.id, 'gal-sil-stage-svg'));
+        silBox.appendChild(mk('p', 'gal-sil-stage-cap', 'Conquista revelada em ' + data.formatBirthDate(birthIso) + ' · diorama interativo em preparo na oficina.'));
+        canvasHost.appendChild(silBox);
+        resizeBound = null;
+      }
+
+      layout.appendChild(left);
+
+      /* DIREITA: Fichinha Editorial Nobre com 3 Fatos + Data de Nascimento */
+      var card = mk('aside', 'gal-facts-card');
+      addNobleCorners(card);
+
+      card.appendChild(mk('div', 'gal-facts-kicker', place.roman + ' · ' + place.city.toUpperCase() + ' · ' + place.year));
+      card.appendChild(mk('h2', 'gal-facts-title', place.name));
+      card.appendChild(mk('p', 'gal-facts-sub', place.subtitle));
+
+      var birthTag = mk('div', 'gal-facts-birth', '✦ Desbloqueado em ' + data.formatBirthDate(birthIso));
+      card.appendChild(birthTag);
+
+      var divider = mk('div', 'gal-facts-rule');
+      divider.appendChild(mk('span', 'gal-facts-diamond', '✦'));
+      card.appendChild(divider);
+
+      var factsList = mk('ol', 'gal-facts-list');
+      var f, li, numSpan, bodyDiv;
+      for (f = 0; f < place.facts.length && f < 3; f += 1) {
+        li = mk('li', 'gal-fact-item');
+        numSpan = mk('span', 'gal-fact-roman', ROMAN[f]);
+        bodyDiv = mk('div', 'gal-fact-body');
+        bodyDiv.appendChild(mk('strong', 'gal-fact-label', place.facts[f].label));
+        bodyDiv.appendChild(mk('p', 'gal-fact-text', place.facts[f].text));
+        li.appendChild(numSpan);
+        li.appendChild(bodyDiv);
+        factsList.appendChild(li);
+      }
+      card.appendChild(factsList);
+
+      var cardFoot = mk('div', 'gal-facts-foot');
+      cardFoot.appendChild(mk('span', 'gal-facts-backup-hint', 'Uma cópia .scrvrl guarda toda a sua mesa: gavetas, cadernos, quadro de giz, universo e dioramas.'));
+      var cardBackupBtn = mk('button', 'gal-btn gal-btn-gold', 'Guardar .scrvrl');
+      cardBackupBtn.type = 'button';
+      cardBackupBtn.addEventListener('click', function () {
+        if (typeof opts.onExportBackup === 'function') { opts.onExportBackup(); }
+      }, false);
+      cardFoot.appendChild(cardBackupBtn);
+      card.appendChild(cardFoot);
+
+      layout.appendChild(card);
+      stageWrap.appendChild(layout);
+    }
+
+    function ensureOverlay() {
+      if (overlay) { return; }
+      overlay = mk('section', 'gal-screen');
+      overlay.id = 'esc-galeria-screen';
+      overlay.setAttribute('role', 'dialog');
+      overlay.setAttribute('aria-modal', 'true');
+      overlay.setAttribute('aria-label', 'Galeria Literária do Escrevaral');
+      overlay.hidden = true;
+
+      albumWrap = mk('div', 'gal-album-wrap');
+      stageWrap = mk('div', 'gal-stage-wrap');
+      stageWrap.hidden = true;
+      toastEl = mk('div', 'gal-seal-notice');
+      toastEl.setAttribute('role', 'status');
+      toastEl.setAttribute('aria-live', 'polite');
+
+      overlay.appendChild(albumWrap);
+      overlay.appendChild(stageWrap);
+      overlay.appendChild(toastEl);
+      document.body.appendChild(overlay);
+
+      root.addEventListener('resize', function () {
+        if (isOpen() && resizeBound) { resizeBound(); }
+      }, false);
+    }
+
+    function onKeyDown(e) {
+      if (!isOpen()) { return; }
+      if (e.key === 'Escape' || e.keyCode === 27) {
+        e.preventDefault();
+        if (viewMode === 'stage') { renderAlbum(); }
+        else { close(); }
+      }
+    }
+
+    function open(placeId) {
+      ensureOverlay();
+      prevFocus = document.activeElement;
+      if (tracker) { tracker.markSeen(); }
+      overlay.hidden = false;
+      document.body.setAttribute('data-galeria', 'open');
+      if (!keyBound) {
+        keyBound = onKeyDown;
+        document.addEventListener('keydown', keyBound, false);
+      }
+      if (placeId) {
+        var i, target = null;
+        for (i = 0; i < data.PLACES.length; i += 1) {
+          if (data.PLACES[i].id === placeId) { target = data.PLACES[i]; break; }
+        }
+        var snap = tracker ? tracker.getSnapshot() : null;
+        if (target && snap && snap.unlocked && snap.unlocked[target.id]) {
+          renderStage(target);
+          return;
+        }
+      }
+      renderAlbum();
+    }
+
+    function close() {
+      if (!overlay) { return; }
+      destroyDiorama();
+      overlay.hidden = true;
+      document.body.removeAttribute('data-galeria');
+      if (keyBound) {
+        document.removeEventListener('keydown', keyBound, false);
+        keyBound = null;
+      }
+      if (prevFocus && prevFocus.focus) {
+        try { prevFocus.focus(); } catch (ignore) {}
+      }
+    }
+
+    if (tracker && tracker.subscribe) {
+      tracker.subscribe(function (snap) {
+        if (isOpen() && viewMode === 'album') { updateAlbumStats(snap); }
+      });
+    }
+
+    return {
+      open: open,
+      close: close,
+      isOpen: isOpen,
+      getDiorama: function () { return dioramaInst; },
+      openStage: function (placeId) { open(placeId || 'museu-lingua-portuguesa'); }
+    };
   };
 }(typeof window !== 'undefined' ? window : this));
 
@@ -42423,6 +45673,29 @@ SOFTWARE.
     if (byId('start-cartorio')) {
       listen(byId('start-cartorio'), 'click', function () { toggleStart(false); cartorioUI.open('desk'); });
     }
+  }
+
+  var galeriaTracker = null, galeriaUI = null;
+  if (E.galeriaData && E.mountGaleria) {
+    var galBadge = byId('esc-galeria-badge');
+    function syncGalBadge(snap) {
+      if (!galBadge || !snap) { return; }
+      galBadge.textContent = snap.unlockedCount + '/' + snap.totalCount;
+      galBadge.className = snap.hasNew ? 'esc-gal-badge has-new' : 'esc-gal-badge';
+    }
+    galeriaTracker = E.galeriaData.createTracker(storage, syncGalBadge);
+    galeriaTracker.start();
+    syncGalBadge(galeriaTracker.getSnapshot());
+    galeriaUI = E.mountGaleria({
+      tracker: galeriaTracker,
+      onExportBackup: function () { exportNotebook(true); }
+    });
+    if (byId('esc-open-galeria')) {
+      listen(byId('esc-open-galeria'), 'click', function () {
+        if (galeriaUI) { galeriaUI.open(); }
+      });
+    }
+    E.galeria = { tracker: galeriaTracker, ui: galeriaUI };
   }
 
   ['window-close','window-minimize','window-maximize','mesa-close','acervo-close','utility-close','desk-counts-close'].forEach(function(id){byId(id).classList.add('material-key');});

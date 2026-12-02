@@ -1,0 +1,69 @@
+# Ranking de Prioridades em Tiers — Escrevaral
+
+- **Palavra-chave de retomada:** `tier`
+- **Fotografia registrada em:** 01/12/2026 · **HEAD de referência:** `af2c081f`
+- **Estado no registro:** 16 lentes síncronas no Cofre + P01 (92.148 chaves / 7.661 verbetes) + Cartório SHA-256 + Exportação `.docx`/`.epub` + Estúdio de Impressão + Estante Diorama + Academia (15 guias) · 77 verificações essenciais (`npm test`) + 11 suítes E2E de navegador.
+- **Planos reconciliados neste ranking:**
+  - `docs/jornada/plano-voo.json` / `docs/PLANO-MESTRE.md` (congelado em 14/10/2026, 12/25 `DONE`).
+  - `docs/PLANO-VOO-TRANSPLANTE-ES5.md` (Fases 0–6 fechadas; Fases 8–10 amplamente entregues mas não marcadas; Fase 7 aberta).
+  - `docs/PLANO-LANCAMENTO-BETA.md` (3 pré-requisitos técnicos prontos; faltam os 15 dias de Beta Fechado).
+
+---
+
+## Tier 0 — Quase zero código (destravam o painel hoje)
+
+- [ ] **1. Sincronizar documentos do plano** (`docs/jornada/plano-voo.json`, `docs/jornada/estado.json`, `/jornada/` e `docs/PLANO-VOO-TRANSPLANTE-ES5.md`)
+  - Refletir os 103 commits de nov–dez/2026 (P01, Cartório, Exportação/Impressão, Sintaxe Fase 2, Estante, Fases 8–10) sem inflar conclusões.
+- [ ] **2. `M00` — Fechar decisão sobre Portparser.v2** (`packages/connectors/portparser/README.md`)
+  - Decisão de arquitetura: deliberar formalmente fora do núcleo v1 pelo custo (~1,53 GB Python/LatinPipe) frente ao bunker offline ES5, preservando o adaptador CoNLL-U como conector opcional.
+
+---
+
+## Tier 1 — Mais fáceis (80–90% pronto no código; falta arremate + fechamento)
+
+- [ ] **3. `M07` — Estilo e poesia da v1** (`repeticao`, `expressoes`, `ritmo`, `metrica`, `rima`, Soneto Ao Vivo, Oficina de Canção)
+  - Documentar limites dos algoritmos de escansão/rima e rodar validação dirigida para encerrar o marco.
+- [ ] **4. `M01` — Léxico e flexões da v1** (`src/storage/lexico-p01.js`, PortiLexicon, OWN-PT)
+  - Fechar escopo oficial da v1 com o P01 (92 mil chaves), conferir lacunas críticas de flexão/acentuação e registrar critérios/limites.
+- [ ] **5. `U01` + `U02` — Controle Escrevaral, Oficina e escopo "só esta pasta"**
+  - Conferência final de foco/teclado/cancelamento no *Examinar* e checagem do escopo intermediário *"só esta pasta"* em exportação/impressão (Fases 8–9).
+- [ ] **6. `Q01` — Revisão de simplicidade e acessibilidade no código**
+  - Auditoria estática de dependências, custo evitável, marcação semântica, foco/teclado e caminhos de falha (sem gate de aparelhos).
+
+---
+
+## Tier 2 — Esforço médio (implementação limpa e bem delimitada)
+
+- [ ] **7. Fase 7 — Papel paginado por lauda no Superfoco com a Máquina** (`src/ui/superfoco.js`, `src/ui/styles/maquina-superfoco.css`)
+  - Folha física padrão Word/laudas avançando por trás do rolo da máquina sem quebrar rolagem nem offsets UTF-16.
+- [ ] **8. `M03` — Fechar Relações da oração (`P05`)** (`ptbr/relacoes-sintaticas.js`, `ptbr/grupos-verbais.js`)
+  - Consolidar exclusões/casos de borda pós-Pack Fase 2 e validar com corpus fechado.
+- [ ] **9. `A03` — Preparação incremental por regiões** (`ptbr/preparacao.js`, `packages/cofre/src/incremental.js`)
+  - Estender a prova cancelável de proteções abertas (aspas/código) fora do início da folha para ativar sinais em qualquer trecho.
+
+---
+
+## Tier 3 — Esforço alto (curadoria linguística densa ou infra pesada)
+
+- [ ] **10. `M05` — Convenções completas da v1 (`P07`)**
+  - Ampliar regência verbal/nominal, colocação pronominal e pontuação sintática com baixíssimo falso positivo e corpus de contrastes.
+- [ ] **11. `M04` — Subordinação completa (`P06`)** (`ptbr/relativas.js`)
+  - Expandir de relativas/reduzidas para substantivas, adverbiais e contrastes gerais de `que` com abstenção segura.
+- [ ] **12. `A02` — Instalação persistente de pacotes grandes (IndexedDB/addressed-store)** (`src/storage/pacotes.js`)
+  - Catálogo em arquivo + coordenador sequencial + UI. *Observação:* o P01 (11 MB) já roda bem no Service Worker; só priorizar se a v1 precisar de pacotes de centenas de MB.
+
+---
+
+## Tier 4 — Mais difíceis / fronteira ou dependentes de campo real
+
+- [ ] **13. `M06` — Sentido, coesão e texto (`P08`)**
+  - Cadeias referenciais, conectores, progressão temática e ambiguidade textual em ES5 offline sem LLM — preferir recorte modesto (conectores e sinais locais) ou mover ambição maior para pós-v1.
+- [ ] **14. `Q02` — Avaliação reservada + Beta Fechado (15 dias)** (`docs/PLANO-LANCAMENTO-BETA.md`)
+  - Corpus inédito blindado + 15 dias com 15–25 beta testers validando `.docx`, `.epub`, `.scrvrl` e *Examinar*.
+
+---
+
+## Ordem sugerida ao retomar
+
+1. **Bloco rápido:** Tier 0 (`plano-voo` + `M00`) → Tier 1 (`M07`, `M01`, `U01/U02`, `Q01`) — leva o plano de 12/25 para ~18/25 `DONE`.
+2. **Escolha de produto:** abrir o **Beta Fechado (`Q02`)** para guiar `M04`/`M05`/`M06` com uso real, ou entregar antes a **Fase 7** + **`M03`/`A03`**.

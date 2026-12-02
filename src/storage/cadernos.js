@@ -4,7 +4,7 @@
   var E = root.Escr, key = 'escrevaral.astra.notebooks.v1', prefix = 'escrevaral.astra.v1.doc.';
   var originalKey = 'escrevaral.astra.originais.v1';
   var journalKey = 'escrevaral.astra.notebooks.transaction.v1';
-  var globals = ['vrda-planner', 'escrevaral.astra.theme', 'escrevaral.astra.focus', 'escrevaral.astra.letter', 'escrevaral.astra.font-size', 'escrevaral.astra.restricted-paste', 'escrevaral.astra.pomodoro.v1', 'escrevaral.astra.session.v1', 'escrevaral.astra.current'];
+  var globals = ['vrda-planner', 'escrevaral.astra.theme', 'escrevaral.astra.focus', 'escrevaral.astra.letter', 'escrevaral.astra.font-size', 'escrevaral.astra.restricted-paste', 'escrevaral.astra.pomodoro.v1', 'escrevaral.astra.session.v1', 'escrevaral.astra.current', 'escrevaral.galeria.v1'];
   function clone(value) { return JSON.parse(JSON.stringify(value)); }
   function array(value) { return Object.prototype.toString.call(value) === '[object Array]'; }
   function name(value) { return String(value || '').replace(/^\s+|\s+$/g, '').slice(0, 120); }
@@ -224,6 +224,9 @@
         var value = payload.globals[k];
         if (k === 'escrevaral.astra.current') { value = recordIds[value] || value; }
         if (k === 'escrevaral.astra.session.v1') { return; } /* A mesa mostra os cadernos importados. */
+        if (k === 'escrevaral.galeria.v1' && E.galeriaData && E.galeriaData.mergeSerialized) {
+          value = E.galeriaData.mergeSerialized(storage.getItem(k), value);
+        }
         writes.push([k, value]);
       });
       transaction(writes); return { notebooks: payload.notebooks.length, documents: payload.documents.length, copies: copied };

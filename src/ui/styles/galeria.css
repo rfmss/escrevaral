@@ -1,0 +1,738 @@
+/* Galeria Literária — Salão Nobre de Saquinhos (Eternos × AFK Journey) + Palco 3D Tilt-Shift. ZERO degradês. */
+.gal-screen {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  z-index: 1400;
+  font-family: Georgia, "Times New Roman", serif;
+  overflow: hidden;
+}
+.gal-screen[hidden] { display: none !important; }
+
+/* ---------- AMBIENTE 1: SALÃO NOBRE / ÁLBUM DE FIGURINHAS ---------- */
+.gal-screen[data-gal-view="album"] {
+  background: #1d2620;
+  color: #ece4d2;
+}
+.gal-album-wrap {
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  padding: 20px 26px 40px;
+}
+.gal-album-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 22px 28px 30px;
+  background: #232d26;
+  border: 2px solid #8a7343;
+  box-shadow: inset 0 0 0 5px #232d26, inset 0 0 0 6px #574b31;
+}
+.gal-album-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+/* Pórtico Solene */
+.gal-salao-hero {
+  text-align: center;
+  padding: 4px 12px 22px;
+  margin-bottom: 22px;
+  border-bottom: 1px solid #4e4532;
+}
+.gal-crest-svg {
+  display: block;
+  width: 190px;
+  height: 28px;
+  margin: 0 auto 8px;
+  color: #d2b267;
+}
+.gal-salao-title {
+  font-size: 30px;
+  font-weight: normal;
+  letter-spacing: 0.9px;
+  color: #f6eedb;
+  margin: 0 0 6px;
+}
+.gal-salao-sub {
+  font-size: 13.5px;
+  font-style: italic;
+  color: #c2b89f;
+  max-width: 560px;
+  margin: 0 auto 18px;
+  line-height: 1.45;
+}
+.gal-salao-metrics {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.gal-medallion {
+  padding: 8px 18px;
+  background: #1b231e;
+  border: 1.5px solid #a88a49;
+  text-align: center;
+}
+.gal-med-num {
+  display: block;
+  font-size: 20px;
+  color: #e9ce89;
+  font-weight: normal;
+  letter-spacing: 1px;
+}
+.gal-med-lbl {
+  display: block;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 9.5px;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  color: #a99f88;
+}
+.gal-salao-prog {
+  width: 310px;
+  max-width: 100%;
+  text-align: left;
+}
+.gal-salao-time {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 12px;
+  color: #e6ddc8;
+  margin-bottom: 2px;
+}
+.gal-salao-next {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 11px;
+  color: #d4b771;
+  margin-bottom: 6px;
+}
+.gal-salao-track {
+  height: 6px;
+  background: #171e19;
+  border: 1px solid #6b5b39;
+  overflow: hidden;
+}
+.gal-salao-fill {
+  height: 100%;
+  width: 0%;
+  background: #cfa956;
+}
+.gal-salao-backup-note {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 11.8px;
+  line-height: 1.48;
+  color: #bab19a;
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+/* Grade de Saquinhos e Placas */
+.gal-album-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(194px, 1fr));
+  gap: 18px;
+  align-items: stretch;
+}
+
+/* SAQUINHO DE FIGURINHA SELADO (Eternos × AFK Journey) */
+.gal-pack {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  color: #d9cfa9;
+  font-family: inherit;
+  text-align: center;
+}
+.gal-pack-teeth {
+  display: block;
+  width: 100%;
+  height: 9px;
+  flex: 0 0 9px;
+  color: #2b382f;
+}
+.gal-pack.is-ready .gal-pack-teeth { color: #3c452d; }
+.gal-pack:hover .gal-pack-teeth { color: #334238; }
+.gal-pack.is-ready:hover .gal-pack-teeth { color: #485334; }
+
+.gal-pack-body {
+  position: relative;
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px 14px;
+  min-height: 234px;
+  background: #2b382f;
+  border-left: 1px solid #6d5f3e;
+  border-right: 1px solid #6d5f3e;
+  overflow: hidden;
+}
+.gal-pack:hover .gal-pack-body {
+  background: #334238;
+  border-left-color: #9e844c;
+  border-right-color: #9e844c;
+}
+.gal-pack.is-ready .gal-pack-body {
+  background: #3c452d;
+  border-left: 1.5px solid #d5b260;
+  border-right: 1.5px solid #d5b260;
+}
+.gal-pack.is-ready:hover .gal-pack-body { background: #485334; }
+
+.gal-pack-filigree {
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  color: #b79c5c;
+  pointer-events: none;
+}
+.gal-pack.is-ready .gal-pack-filigree { color: #e5c676; }
+
+.gal-pack-crimp {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  padding-bottom: 7px;
+  border-bottom: 1px solid rgba(196, 170, 108, 0.25);
+}
+.gal-pack-series {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 8.5px;
+  letter-spacing: 2.6px;
+  color: #b5a375;
+}
+.gal-pack-sil-wrap {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 112px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 6px 0;
+}
+.gal-pack-sil {
+  width: 92%;
+  max-width: 156px;
+  height: 102px;
+  color: #161d18;
+  display: block;
+}
+.gal-pack.is-ready .gal-pack-sil { color: #202819; }
+
+/* Lacre de cera dourado */
+.gal-pack-seal {
+  position: relative;
+  z-index: 1;
+  width: 34px;
+  height: 34px;
+  line-height: 30px;
+  border-radius: 50%;
+  background: #3a3222;
+  border: 2px solid #9d8247;
+  margin: 0 auto 6px;
+}
+.gal-pack.is-ready .gal-pack-seal {
+  background: #cfa64c;
+  border-color: #f4df9f;
+}
+.gal-pack-roman {
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 0.6px;
+  color: #dfd0a2;
+}
+.gal-pack.is-ready .gal-pack-roman { color: #2a200d; }
+
+.gal-pack-foot {
+  position: relative;
+  z-index: 1;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.8px;
+  color: #c2b591;
+}
+.gal-pack.is-ready .gal-pack-foot {
+  color: #f6e1a4;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+@keyframes galShake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-3px); }
+  75% { transform: translateX(3px); }
+}
+.gal-pack.is-shake { animation: galShake 0.24s ease; }
+
+/* PLACA / FIGURINHA REVELADA (colada no Álbum) */
+.gal-plate {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  padding: 16px 15px 14px;
+  min-height: 252px;
+  background: #f6efe0;
+  border: 2px solid #c5a152;
+  color: #2f271e;
+  cursor: pointer;
+  font-family: inherit;
+}
+.gal-plate:hover {
+  background: #fbf6ea;
+  border-color: #dfbc6a;
+}
+.gal-plate-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+.gal-plate-roman {
+  font-size: 12px;
+  font-weight: bold;
+  color: #8c6e2f;
+  letter-spacing: 1px;
+}
+.gal-plate-badge {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 9.5px;
+  letter-spacing: 0.9px;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  background: #27332b;
+  color: #ebd59c;
+}
+.gal-plate-thumb {
+  height: 102px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 4px 0 8px;
+  background: #ede4cf;
+  border: 1px solid #d5c5a2;
+}
+.gal-plate-sil {
+  width: 92%;
+  max-width: 156px;
+  height: 92px;
+  color: #5b4830;
+  display: block;
+}
+.gal-plate-title {
+  font-size: 15px;
+  font-weight: normal;
+  color: #261f17;
+  margin: 0 0 2px;
+  line-height: 1.22;
+}
+.gal-plate-city {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 11px;
+  color: #746650;
+  margin: 0 0 6px;
+}
+.gal-plate-birth {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 10px;
+  color: #846934;
+  margin-bottom: 8px;
+}
+.gal-plate-cta {
+  margin-top: auto;
+  padding-top: 7px;
+  border-top: 1px solid #dacca9;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  color: #6b501d;
+}
+
+/* Cantoneiras Eternos SVG */
+.gal-ec {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  color: #b79447;
+  pointer-events: none;
+}
+.gal-ec svg { display: block; width: 100%; height: 100%; }
+.gal-ec-tl { top: 4px; left: 4px; }
+.gal-ec-tr { top: 4px; right: 4px; transform: scaleX(-1); }
+.gal-ec-bl { bottom: 4px; left: 4px; transform: scaleY(-1); }
+.gal-ec-br { bottom: 4px; right: 4px; transform: scale(-1); }
+
+/* Aviso sereno quando clica num saquinho selado */
+.gal-seal-notice {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 9px 18px;
+  background: #171f1a;
+  border: 1px solid #b99448;
+  color: #f1e6cd;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 12px;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 1500;
+}
+.gal-seal-notice.is-on { opacity: 1; }
+
+/* ---------- AMBIENTE 2: PALCO 3D (TILT-SHIFT EDITORIAL — ZERO SCROLLBAR) ---------- */
+.gal-screen[data-gal-view="stage"] {
+  background: #efe9db;
+  color: #352e25;
+}
+.gal-stage-wrap {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.gal-stage-bar {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 22px;
+  background: #e6decd;
+  border-bottom: 1px solid #cbb994;
+}
+.gal-stage-bar-mid {
+  text-align: center;
+  flex: 1 1 auto;
+}
+.gal-stage-bar-kicker {
+  display: block;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 9.5px;
+  letter-spacing: 2.3px;
+  color: #7d6d53;
+}
+.gal-stage-bar-birth {
+  display: block;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 11.5px;
+  color: #5b4d38;
+  margin-top: 1px;
+}
+.gal-stage-bar-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.gal-stage-layout {
+  flex: 1 1 auto;
+  min-height: 0;
+  max-width: 1260px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 14px 24px 18px;
+  display: flex;
+  align-items: stretch;
+  gap: 24px;
+  overflow: hidden;
+}
+.gal-stage-main {
+  flex: 1 1 64%;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.gal-canvas-host {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.gal-diorama-cv {
+  display: block;
+  cursor: grab;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.gal-diorama-cv.is-dragging { cursor: grabbing; }
+
+.gal-sil-stage-box {
+  text-align: center;
+  max-width: 440px;
+  padding: 16px;
+}
+.gal-sil-stage-svg {
+  width: 100%;
+  max-width: 360px;
+  height: auto;
+  color: #5b665d;
+  display: block;
+  margin: 0 auto 14px;
+}
+.gal-sil-stage-cap {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 12.5px;
+  color: #5e5445;
+  line-height: 1.45;
+}
+
+/* Astrolábio de Latão Eternos × AFK Journey */
+.gal-astro {
+  flex: 0 0 auto;
+  text-align: center;
+  padding: 6px 0 2px;
+}
+.gal-astro-msg {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #9e6d1f;
+  height: 14px;
+  line-height: 14px;
+  margin-bottom: 2px;
+  opacity: 0;
+}
+.gal-astro-msg.is-on { opacity: 1; }
+.gal-astro-track {
+  max-width: 340px;
+  margin: 0 auto;
+}
+.gal-astro-svg {
+  display: block;
+  width: 100%;
+  height: 32px;
+}
+.gal-astro-wire { stroke: #b8964e; stroke-width: 1.8; }
+.gal-astro-wire-sub { stroke: #d4c39c; stroke-width: 0.9; }
+.gal-astro-tick { stroke: #bfa56e; stroke-width: 1.1; }
+.gal-astro-stop { fill: #bca473; }
+.gal-astro-stop.is-hit { fill: #c68524; }
+.gal-astro-outer { fill: #f5eedf; stroke: #a88339; stroke-width: 1.8; }
+.gal-astro-inner { fill: #d7b66b; stroke: #8a6927; stroke-width: 1; }
+.gal-astro-core { fill: #3f3119; }
+.gal-astro-knob.is-hit .gal-astro-outer { fill: #fcecc6; stroke: #c68524; }
+.gal-astro-knob.is-hit .gal-astro-inner { fill: #c68524; }
+
+.gal-stage-hint {
+  flex: 0 0 auto;
+  text-align: center;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 11.5px;
+  color: #776a55;
+  padding-top: 4px;
+}
+
+/* FICHINHA EDITORIAL DE 3 FATOS (nobreza + ar + data de nascimento) */
+.gal-facts-card {
+  position: relative;
+  flex: 0 0 365px;
+  min-height: 0;
+  padding: 24px 24px 18px;
+  background: #f8f3e6;
+  border: 1.5px solid #c3aa78;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.gal-facts-kicker {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 10px;
+  letter-spacing: 2.1px;
+  color: #84704f;
+  margin-bottom: 5px;
+}
+.gal-facts-title {
+  font-size: 22px;
+  font-weight: normal;
+  color: #282118;
+  margin: 0 0 3px;
+  line-height: 1.18;
+}
+.gal-facts-sub {
+  font-size: 13.5px;
+  font-style: italic;
+  color: #6d5f4a;
+  margin: 0 0 8px;
+}
+.gal-facts-birth {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 11px;
+  color: #84672b;
+  letter-spacing: 0.4px;
+}
+.gal-facts-rule {
+  position: relative;
+  height: 16px;
+  margin: 12px 0 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.gal-facts-rule:before {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; top: 50%;
+  height: 1px;
+  background: #d3c29e;
+}
+.gal-facts-diamond {
+  position: relative;
+  padding: 0 9px;
+  background: #f8f3e6;
+  color: #b58f41;
+  font-size: 11px;
+}
+.gal-facts-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  overflow: hidden;
+}
+.gal-fact-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+}
+.gal-fact-roman {
+  flex: 0 0 26px;
+  height: 26px;
+  line-height: 24px;
+  text-align: center;
+  font-size: 11px;
+  font-weight: bold;
+  color: #7c5e24;
+  background: #efe3c4;
+  border: 1px solid #cfb67f;
+}
+.gal-fact-body { flex: 1 1 auto; min-width: 0; }
+.gal-fact-label {
+  display: block;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 12.5px;
+  color: #2b2319;
+  margin-bottom: 3px;
+}
+.gal-fact-text {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 12px;
+  line-height: 1.46;
+  color: #514637;
+  margin: 0;
+}
+.gal-facts-foot {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid #dcd0b5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.gal-facts-backup-hint {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 10.5px;
+  line-height: 1.35;
+  color: #6f614c;
+}
+
+/* Botões */
+.gal-btn {
+  padding: 6px 13px;
+  border: 1px solid #bfb093;
+  border-radius: 3px;
+  background: #f6f0e3;
+  color: #3f3629;
+  font: 12px/1.2 system-ui, -apple-system, "Segoe UI", sans-serif;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.gal-btn:hover { background: #ebe2ce; border-color: #9e8a66; }
+.gal-btn.is-active { background: #3f4e43; color: #f5f0e5; border-color: #3f4e43; }
+.gal-btn-salao {
+  background: #1b231e;
+  border-color: #78663d;
+  color: #ebe2cc;
+}
+.gal-btn-salao:hover { background: #2a352e; border-color: #b5944c; }
+.gal-btn-gold {
+  background: #dfc78e;
+  border-color: #b4924c;
+  color: #2d200b;
+  font-weight: 600;
+}
+.gal-btn-gold:hover { background: #d5b874; border-color: #9a7937; }
+
+/* Badge lateral na Oficina */
+.esc-gal-badge {
+  margin-left: auto;
+  font-size: 10px;
+  padding: 1px 5px;
+  border-radius: 2px;
+  background: rgba(185, 147, 69, 0.22);
+  color: inherit;
+  font-weight: 600;
+}
+.esc-gal-badge.has-new {
+  background: #b99345;
+  color: #faf6eb;
+}
+
+/* ---------- MODO NOTURNO OPACO (Palco 3D; o Salão já é noturno-nobre!) ---------- */
+body[data-theme="escuro"] .gal-screen[data-gal-view="stage"] { background: #1b211e; color: #e2ddd0; }
+body[data-theme="escuro"] .gal-stage-bar { background: #232a26; border-bottom-color: #3d4740; }
+body[data-theme="escuro"] .gal-stage-bar-kicker,
+body[data-theme="escuro"] .gal-stage-bar-birth,
+body[data-theme="escuro"] .gal-stage-hint { color: #b9b19e; }
+body[data-theme="escuro"] .gal-btn { background: #2c342f; border-color: #4c5850; color: #e6e0d2; }
+body[data-theme="escuro"] .gal-btn:hover { background: #36403a; border-color: #6e7d73; }
+body[data-theme="escuro"] .gal-btn-gold { background: #64512a; border-color: #b99448; color: #f8eed4; }
+body[data-theme="escuro"] .gal-facts-card { background: #232a26; border-color: #5b4f35; }
+body[data-theme="escuro"] .gal-facts-title,
+body[data-theme="escuro"] .gal-fact-label { color: #f2ecde; }
+body[data-theme="escuro"] .gal-facts-kicker,
+body[data-theme="escuro"] .gal-facts-sub,
+body[data-theme="escuro"] .gal-facts-backup-hint { color: #b5ac9a; }
+body[data-theme="escuro"] .gal-facts-birth { color: #d8b76a; }
+body[data-theme="escuro"] .gal-fact-text { color: #cfc7b6; }
+body[data-theme="escuro"] .gal-facts-diamond { background: #232a26; color: #d1ad5f; }
+body[data-theme="escuro"] .gal-facts-rule:before { background: #465049; }
+body[data-theme="escuro"] .gal-fact-roman { background: #373123; border-color: #7d6535; color: #e2c580; }
+body[data-theme="escuro"] .gal-facts-foot { border-top-color: #3e4741; }
+body[data-theme="escuro"] .gal-astro-outer { fill: #262e29; stroke: #c4a054; }
+body[data-theme="escuro"] .gal-astro-core { fill: #f5ecd6; }
+
+@media (max-width: 920px) {
+  .gal-album-wrap { padding: 12px; }
+  .gal-album-inner { padding: 14px; }
+  .gal-salao-title { font-size: 24px; }
+  .gal-stage-bar { padding: 8px 12px; }
+  .gal-stage-layout { flex-direction: column; gap: 10px; padding: 10px 12px 12px; }
+  .gal-stage-main { flex: 1 1 54%; }
+  .gal-facts-card { flex: 0 0 auto; padding: 14px 16px 12px; }
+  .gal-facts-title { font-size: 17px; }
+  .gal-facts-rule { margin: 8px 0; }
+  .gal-facts-list { gap: 8px; }
+  .gal-fact-text { font-size: 11px; line-height: 1.34; }
+}

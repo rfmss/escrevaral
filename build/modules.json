@@ -57,6 +57,10 @@
     "src/storage/lexico-p01.js",
     "src/ui/transferencia.js",
     "src/storage/backup-local.js",
+    "src/storage/galeria.js",
+    "src/ui/galeria-silhuetas.js",
+    "src/ui/diorama-luz.js",
+    "src/ui/galeria.js",
     "src/ui/cores-projeto.js",
     "src/ui/modelos.js",
     "src/ui/verso-core.js",
@@ -149,6 +153,10 @@
     "src/storage/lexico-p01.js",
     "src/ui/transferencia.js",
     "src/storage/backup-local.js",
+    "src/storage/galeria.js",
+    "src/ui/galeria-silhuetas.js",
+    "src/ui/diorama-luz.js",
+    "src/ui/galeria.js",
     "src/ui/cores-projeto.js",
     "src/ui/modelos.js",
     "src/ui/verso-core.js",
@@ -210,6 +218,7 @@
     "src/ui/styles/cartorio.css",
     "src/ui/styles/ornamentos.css",
     "src/ui/styles/real-gabinete.css",
-    "src/ui/styles/oficina-musgo.css"
+    "src/ui/styles/oficina-musgo.css",
+    "src/ui/styles/galeria.css"
   ]
 }

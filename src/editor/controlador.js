@@ -3260,6 +3260,29 @@
     }
   }
 
+  var galeriaTracker = null, galeriaUI = null;
+  if (E.galeriaData && E.mountGaleria) {
+    var galBadge = byId('esc-galeria-badge');
+    function syncGalBadge(snap) {
+      if (!galBadge || !snap) { return; }
+      galBadge.textContent = snap.unlockedCount + '/' + snap.totalCount;
+      galBadge.className = snap.hasNew ? 'esc-gal-badge has-new' : 'esc-gal-badge';
+    }
+    galeriaTracker = E.galeriaData.createTracker(storage, syncGalBadge);
+    galeriaTracker.start();
+    syncGalBadge(galeriaTracker.getSnapshot());
+    galeriaUI = E.mountGaleria({
+      tracker: galeriaTracker,
+      onExportBackup: function () { exportNotebook(true); }
+    });
+    if (byId('esc-open-galeria')) {
+      listen(byId('esc-open-galeria'), 'click', function () {
+        if (galeriaUI) { galeriaUI.open(); }
+      });
+    }
+    E.galeria = { tracker: galeriaTracker, ui: galeriaUI };
+  }
+
   ['window-close','window-minimize','window-maximize','mesa-close','acervo-close','utility-close','desk-counts-close'].forEach(function(id){byId(id).classList.add('material-key');});
   E.mountFinish({
     book: activeNotebook, checkpoint: checkpoint, message: message,

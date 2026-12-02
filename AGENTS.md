@@ -17,6 +17,7 @@ Antes de propor qualquer recurso, lente, fluxo ou mudança de interface, respeit
 
 - **Concluído e publicado em `main`:** máquina mecânica de 10 quadros + 5 sons MP3 com suporte a tablet/IME; Examinar redesenhado com nota ativa, Classes em pílulas coloridas, Sintaxe com setas curvas e visuais próprios para todas as lentes; Modo de Leitura editorial marfim; menu único de seleção; **Cartório do Escrevaral** (`b801bfe2`) com SHA-256 ES5, selo ao vivo e conferência de `.scrvrl`; ponte offline **P01 (92 mil formas)** ↔ *Classes de palavras* e *Léxico* + sintaxe literária ampliada; ornamentos das Belas Letras no Modo de Leitura, Academia e Cartório.
 - **Próximos passos naturais ao retomar:** ampliar a ponte *Academia ↔ Oficina*, aprofundar novas construções sintáticas ou refinar detalhes visuais das Belas Letras conforme retorno de uso real.
+- **Palavra-chave `tier` (01/12/2026):** quando o autor escrever `tier`, recuperar e continuar a partir do ranking salvo em `docs/jornada/TIER-PRIORIDADES.md`.
 
 ## Leia antes de alterar
 
