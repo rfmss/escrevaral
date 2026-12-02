@@ -1,7 +1,7 @@
 # Ranking de Prioridades em Tiers — Escrevaral
 
 - **Palavra-chave de retomada:** `tier`
-- **Fotografia atualizada em:** 02/12/2026 · **Base de referência:** `ed09023c`
+- **Fotografia atualizada em:** 02/12/2026 · **Base de referência:** `badbb750`
 - **Estado no registro:** 16 lentes síncronas no Cofre + P01 (92.148 chaves / 7.661 verbetes) + Cartório SHA-256 + Exportação `.docx`/`.epub` + Estúdio de Impressão (3 escopos: folha/pasta/caderno) + Superfoco com **Papel Paginado por Lauda (30×60)** + Estante Diorama + **Galeria de Dioramas (I–V em 3D + retroatividade VI–XV + `docs/BIBLIA-DO-DIORAMA.md`)** + Academia (15 guias) · 85 verificações essenciais (`npm test`) + 11 suítes E2E de navegador.
 - **Planos reconciliados neste ranking:**
   - `docs/jornada/plano-voo.json` / `docs/PLANO-MESTRE.md` / `docs/jornada/estado.json` / `/jornada/` (sincronizados em 02/12/2026, **20/25 `DONE`**, **Tier 0, Tier 1 e Tier 2 100% fechados**).
@@ -39,7 +39,7 @@
 - [x] **8. `M03` — Fechar Relações da oração (`P05`)** (`ptbr/SINTAXE-V1.md`, `ptbr/corpus/m03-consolidacao.json`, `tests/consolidacao-m03.cjs`, `ptbr/relacoes-sintaticas.js`, `ptbr/grupos-verbais.js`)
   - Concluído em 02/12/2026 (`19/25 DONE`): 16 IDs de regra e exclusões obrigatórias consolidados e validados no corpus fechado (`20 úteis / 20 abstenções / 0 erradas`).
 - [x] **9. `A03` — Preparação incremental por regiões** (`ptbr/preparacao.js`, `ptbr/painel.js`, `src/editor/contrato-analise.js`, `tests/preparacao-regioes-a03.cjs`)
-  - Concluído em 02/12/2026 (`20/25 DONE`): prova cancelável de proteções fora do início da folha (`<= 8.000 chars` / `<= 4 fatias`), bloqueio em citações/código abertos e cancelamento entre fatias.
+  - Concluído em 02/12/2026 (`20/25 DONE`, publicado em `badbb750`): prova cancelável de proteções fora do início da folha (`<= 8.000 chars` / `<= 4 fatias`), bloqueio em citações/código abertos e cancelamento entre fatias.
 
 ---
 
@@ -65,5 +65,5 @@
 
 ## Ordem sugerida ao retomar
 
-1. **Bloco rápido:** Tier 0 (`plano-voo` + `M00`) → Tier 1 (`M07`, `M01`, `U01/U02`, `Q01`) — leva o plano de 12/25 para ~18/25 `DONE`.
-2. **Escolha de produto:** abrir o **Beta Fechado (`Q02`)** para guiar `M04`/`M05`/`M06` com uso real, ou entregar antes a **Fase 7** + **`M03`/`A03`**.
+1. **Sequência direta (Tier 3):** iniciar pelo **Item 10 (`M05` — Convenções da v1 `P07`)**, depois **Item 11 (`M04` — Subordinação `P06`)** e avaliar se **Item 12 (`A02` — IndexedDB)** entra agora ou fica condicionado a pacotes maiores.
+2. **Alternativa guiada por campo real:** abrir já o **Beta Fechado (`Q02`, 15 dias)** — os 3 pré-requisitos técnicos já estão prontos — e usar o retorno real dos escritores para priorizar `M05`/`M04`/`M06`.

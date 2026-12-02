@@ -17,12 +17,25 @@ Antes de propor qualquer recurso, lente, fluxo ou mudança de interface, respeit
 
 Quando o autor escrever **`tier`** (mesmo sozinha, sem contexto extra, num chat novo):
 1. Leia imediatamente `docs/jornada/TIER-PRIORIDADES.md`.
-2. Mostre o panorama curto dos itens pendentes por Tier (destacando o próximo passo natural no **Tier 0** e o bloco rápido **Tier 0 → Tier 1**) e pergunte se pode começar pelo item 1 — ou execute direto se o autor já indicar o item/tier.
+2. Mostre o panorama curto dos itens pendentes por Tier (destacando o próximo passo natural no primeiro Tier aberto) e pergunte se pode começar por ele — ou execute direto se o autor já indicar o item/tier.
 
 ## Estado da pausa registrada (02/12/2026)
 
-- **Concluído e publicado em `main` (`aec2be95`):** máquina mecânica de 10 quadros + 5 sons MP3 com suporte a tablet/IME; Examinar redesenhado com nota ativa, Classes em pílulas coloridas, Sintaxe com setas curvas e visuais próprios para todas as lentes; Modo de Leitura editorial marfim; menu único de seleção; **Cartório do Escrevaral** (`b801bfe2`) com SHA-256 ES5, selo ao vivo e conferência de `.scrvrl`; ponte offline **P01 (92 mil formas)** ↔ *Classes de palavras* e *Léxico* + sintaxe literária ampliada; ornamentos das Belas Letras no Modo de Leitura, Academia e Cartório; **Galeria de Dioramas** (`888fbd7d` + `aec2be95`) com 15 monumentos literários, silhuetas fiéis, timer de trabalho ativo (`5 min → 1h → 2h → 4h → 7h → ... → 150h`), backup `.scrvrl`, retroatividade garantida (VI–XV com *"Aguarde atualização"*), 5 dioramas 3D completos (Estação da Luz, Cora Coralina, Clarice Lispector, Real Gabinete, Casa do Rio Vermelho) e `docs/BIBLIA-DO-DIORAMA.md` (regras da Seção 17).
-- **Próximos passos naturais ao retomar:** digitar **`tier`** para seguir o ranking de prioridades em `docs/jornada/TIER-PRIORIDADES.md` (começando pelo Tier 0: sincronizar `plano-voo.json`/`estado.json`/`/jornada/` e fechar decisão `M00`).
+- **Concluído e publicado em `main` (`badbb750`, Plano v4 `20/25 DONE`, 85 verificações essenciais + CI/Pages `success`):**
+  - **Tier 0, Tier 1 e Tier 2 100% fechados** e **Fases 0–10 de `docs/PLANO-VOO-TRANSPLANTE-ES5.md` 100% concluídas**:
+    - Sync de `plano-voo.json`/`estado.json`/`/jornada/` (`5d1c8980`);
+    - `M00` decisão formal Portparser.v2 fora do núcleo v1, plug CoNLL-U preservado (`40df06ea`);
+    - `M07` Estilo e poesia da v1 (`85a870f0`);
+    - `M01` Léxico e flexões em 3 camadas OWN-PT + PortiLexicon + P01 92.148 chaves / 64 blocos SHA-256 (`7b1d8892`);
+    - `U01` + `U02` + Fases 8–9 (`Escape`/foco no *Examinar* e escopo *"Só esta pasta"* em impressão, `.DOCX` e `.EPUB`) (`c915b4e4`);
+    - `Q01` auditoria estática de simplicidade/acessibilidade travada no CI + foco visível em `#esc-new-project` (`14d6d3a5`);
+    - **Fase 7** Papel paginado por lauda (30×60) no Superfoco com a Máquina (`f9e93e19`);
+    - `M03` Relações da oração (`P05`) fechadas no corpus `m03-consolidacao.json` (`20 úteis / 20 abstenções / 0 erradas`) (`ed09023c`);
+    - `A03` Preparação incremental por regiões com prova cancelável de proteções (`<= 8.000 chars` / `<= 4 fatias`) (`badbb750`).
+  - **Base anterior já publicada (`aec2be95`):** máquina mecânica de 10 quadros + 5 sons MP3 com tablet/IME; Examinar redesenhado; Modo de Leitura editorial marfim; Cartório do Escrevaral com SHA-256 ES5 e conferência `.scrvrl`; ponte offline P01; ornamentos das Belas Letras; Galeria de Dioramas (15 monumentos, I–V em 3D, VI–XV retroativos, `docs/BIBLIA-DO-DIORAMA.md`).
+- **Próximos passos naturais ao retomar:** digitar **`tier`** para seguir os 5 itens restantes em `docs/jornada/TIER-PRIORIDADES.md`:
+  - **Tier 3:** Item 10 `M05` (Convenções da v1 `P07`) → Item 11 `M04` (Subordinação `P06`) → Item 12 `A02` (IndexedDB para pacotes grandes, só se necessário).
+  - **Tier 4:** Item 13 `M06` (Sentido, coesão e texto `P08`) → Item 14 `Q02` (Avaliação reservada + Beta Fechado de 15 dias).
 
 ## Leia antes de alterar
 
