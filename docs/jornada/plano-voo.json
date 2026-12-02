@@ -313,17 +313,18 @@
         {
           "id": "M07",
           "title": "Estilo e poesia da primeira versão",
-          "state": "TODO",
+          "state": "DONE",
           "acceptance": "Definir alcance de repetição, expressão, ritmo, rima e métrica; documentar algoritmos e validar aproximações. P08.",
           "evidence": [
-            "docs/JORNADA-LINGUISTICA.md",
+            "ptbr/ESTILO-POESIA-1.md",
+            "tests/estilo-poesia-m07.cjs",
             "src/ui/verso-core.js",
             "src/ui/soneto.js",
             "src/ui/musica.js",
             "tests/modelos-e-soneto.cjs",
             "tests/pack-linguagem-fase1.cjs"
           ],
-          "progress": "Lentes de repetição, expressões, ritmo, métrica e rima com visuais dedicados, Soneto Ao Vivo (mapa 1..14 e formas) e Oficina de Canção implementados; falta documentar limites dos algoritmos de escansão/rima e rodar validação dirigida para encerrar o marco."
+          "progress": "M07 DONE (02/12/2026): alcance, algoritmos e limites explícitos (sem transcrição fonética, timbre aberto/fechado, hiatos fora das 58 leituras curadas e abstenção em hífen/número) documentados em ptbr/ESTILO-POESIA-1.md e validados em tests/estilo-poesia-m07.cjs sobre repetição, expressões (1.448), ritmo, métrica, rima, versoCore, Soneto e Canção. Avaliação reservada de campo separada em Q02."
         }
       ]
     },
@@ -399,15 +400,15 @@
       ]
     }
   ],
-  "next": "M07",
+  "next": "M01",
   "lastDelivery": {
     "version": "6.65.0",
     "completed": [
-      "M00"
+      "M07"
     ],
-    "baselineDone": 12,
-    "publication": "Decisão formal M00 em 02/12/2026 (Portparser.v2 fora do núcleo v1, plug CoNLL-U preservado para o futuro); Tier 0 concluído (13/25 DONE). Consultar CI/Pages pelo SHA em Actions.",
-    "evidence": "packages/connectors/portparser/README.md",
+    "baselineDone": 13,
+    "publication": "M07 concluído em 02/12/2026 (Estilo e poesia da v1 documentado em ptbr/ESTILO-POESIA-1.md e validado em tests/estilo-poesia-m07.cjs; 14/25 DONE). Consultar CI/Pages pelo SHA em Actions.",
+    "evidence": "ptbr/ESTILO-POESIA-1.md",
     "record": "docs/jornada/entregas/v6-65.json"
   },
   "scopeChanges": [

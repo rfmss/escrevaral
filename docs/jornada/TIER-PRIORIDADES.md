@@ -1,10 +1,10 @@
 # Ranking de Prioridades em Tiers — Escrevaral
 
 - **Palavra-chave de retomada:** `tier`
-- **Fotografia atualizada em:** 02/12/2026 · **Base de referência:** `5d1c8980`
-- **Estado no registro:** 16 lentes síncronas no Cofre + P01 (92.148 chaves / 7.661 verbetes) + Cartório SHA-256 + Exportação `.docx`/`.epub` + Estúdio de Impressão + Estante Diorama + **Galeria de Dioramas (I–V em 3D + retroatividade VI–XV + `docs/BIBLIA-DO-DIORAMA.md`)** + Academia (15 guias) · 78 verificações essenciais (`npm test`) + 11 suítes E2E de navegador.
+- **Fotografia atualizada em:** 02/12/2026 · **Base de referência:** `40df06ea`
+- **Estado no registro:** 16 lentes síncronas no Cofre + P01 (92.148 chaves / 7.661 verbetes) + Cartório SHA-256 + Exportação `.docx`/`.epub` + Estúdio de Impressão + Estante Diorama + **Galeria de Dioramas (I–V em 3D + retroatividade VI–XV + `docs/BIBLIA-DO-DIORAMA.md`)** + Academia (15 guias) · 79 verificações essenciais (`npm test`) + 11 suítes E2E de navegador.
 - **Planos reconciliados neste ranking:**
-  - `docs/jornada/plano-voo.json` / `docs/PLANO-MESTRE.md` / `docs/jornada/estado.json` / `/jornada/` (sincronizados em 02/12/2026, **13/25 `DONE`**, Tier 0 fechado).
+  - `docs/jornada/plano-voo.json` / `docs/PLANO-MESTRE.md` / `docs/jornada/estado.json` / `/jornada/` (sincronizados em 02/12/2026, **14/25 `DONE`**, Tier 0 fechado + `M07` fechado).
   - `docs/PLANO-VOO-TRANSPLANTE-ES5.md` (Fases 0–6 e 10 concluídas; Fases 8–9 parciais apenas pelo escopo *"só esta pasta"*; Fase 7 aberta).
   - `docs/PLANO-LANCAMENTO-BETA.md` (3 pré-requisitos técnicos prontos; faltam os 15 dias de Beta Fechado).
 
@@ -21,8 +21,8 @@
 
 ## Tier 1 — Mais fáceis (80–90% pronto no código; falta arremate + fechamento)
 
-- [ ] **3. `M07` — Estilo e poesia da v1** (`repeticao`, `expressoes`, `ritmo`, `metrica`, `rima`, Soneto Ao Vivo, Oficina de Canção)
-  - Documentar limites dos algoritmos de escansão/rima e rodar validação dirigida para encerrar o marco.
+- [x] **3. `M07` — Estilo e poesia da v1** (`ptbr/ESTILO-POESIA-1.md`, `tests/estilo-poesia-m07.cjs`, `repeticao`, `expressoes`, `ritmo`, `metrica`, `rima`, Soneto Ao Vivo, Oficina de Canção)
+  - Concluído em 02/12/2026 (`14/25 DONE`): algoritmos, alcances e limites explícitos documentados e validados em suíte dirigida.
 - [ ] **4. `M01` — Léxico e flexões da v1** (`src/storage/lexico-p01.js`, PortiLexicon, OWN-PT)
   - Fechar escopo oficial da v1 com o P01 (92 mil chaves), conferir lacunas críticas de flexão/acentuação e registrar critérios/limites.
 - [ ] **5. `U01` + `U02` — Controle Escrevaral, Oficina e escopo "só esta pasta"**

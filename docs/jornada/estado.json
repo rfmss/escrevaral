@@ -1,12 +1,11 @@
 {
-  "version": 56,
+  "version": 57,
   "updated": "02/12/2026",
-  "baseline": "5d1c8980cc04bdea88d9c4f19715d5296961ad4e",
+  "baseline": "40df06ea1ba0a65501d8dc42849b846fd114547e",
   "purpose": "Escrever com liberdade. Examinar com clareza. Preservar cada palavra.",
   "bookCount": 17,
-  "current": "Tier 0 concluído em 02/12/2026 (M00 DONE, 13/25 marcos no plano v4): Portparser.v2 formalmente deliberado fora do núcleo v1 offline ES5 pelo custo (~1,53 GB Python/LatinPipe + léxicos), mantendo o adaptador CoNLL-U pronto e testado como plug opcional para o futuro (packages/connectors/portparser/). Base do produto com 16 lentes síncronas, P01 (92.148 chaves / 7.661 verbetes), Packs Linguagem Fases 1–2, 3 colunas ES5, Superfoco + Máquina mecânica, Modo Leitor, Cartório SHA-256, Exportação .docx/.epub, Estúdio de Impressão, Academia (15 guias) e Galeria de Dioramas (I–V em 3D).",
+  "current": "M07 concluído em 02/12/2026 (14/25 marcos DONE no plano v4): alcance, algoritmos e limites explícitos de Estilo e poesia da v1 (repetição, 1.448 expressões, ritmo, métrica, rima, versoCore, Soneto Ao Vivo e Oficina de Canção) documentados em ptbr/ESTILO-POESIA-1.md e validados em tests/estilo-poesia-m07.cjs. Próximo marco no Tier 1: M01 (fechar escopo oficial da v1 de léxico/flexões com P01).",
   "next": [
-    "M07 (Tier 1): documentar limites dos algoritmos de escansão/rima/ritmo e rodar validação dirigida para encerrar Estilo e poesia da v1.",
     "M01 (Tier 1): fechar escopo oficial da v1 com P01 (92 mil chaves), conferir lacunas críticas de flexão/acentuação e registrar limites formais.",
     "U01 + U02 (Tier 1): conferência final de foco/teclado/cancelamento no Examinar e checagem do escopo intermediário só esta pasta em exportação/impressão (Fases 8–9).",
     "Q01 (Tier 1): revisão estática de simplicidade, dependências, marcação semântica, foco/teclado e caminhos de falha no código.",
@@ -255,7 +254,7 @@
     {
       "id": "P08",
       "title": "Ler o texto e seus efeitos",
-      "status": "Estilo/poesia avançados (repetição, ritmo, métrica, rima, Soneto e Canção); coesão/sentido pendente",
+      "status": "Estilo e poesia da v1 fechados (M07 DONE); sentido e coesão (M06) pendentes",
       "depends": [
         "P05",
         "P06"
@@ -266,8 +265,10 @@
         "Repetição, expressões, figuras, ritmo, rima e métrica com escopo próprio.",
         "Adaptar explicações a gêneros e finalidades sem pontuar valor literário."
       ],
-      "done": "Efeitos de sentido são leituras possíveis. Métricas só aparecem com algoritmo explicado e validação; intenção do autor não é inventada. Falta documentar limites de escansão/rima (M07) e delimitar coesão local (M06).",
+      "done": "M07 concluído: repetição, 1.448 expressões, ritmo, métrica, rima, versoCore, Soneto e Canção documentados com limites explícitos em ptbr/ESTILO-POESIA-1.md e validados em tests/estilo-poesia-m07.cjs. Falta delimitar o recorte local de sentido/coesão (M06) e rodar avaliação de campo (Q02).",
       "evidence": [
+        "ptbr/ESTILO-POESIA-1.md",
+        "tests/estilo-poesia-m07.cjs",
         "src/ui/verso-core.js",
         "src/ui/soneto.js",
         "src/ui/musica.js",
@@ -320,7 +321,7 @@
     {
       "id": "P10",
       "title": "Integrar e comprovar cada módulo",
-      "status": "78 verificações essenciais + E2E em navegador; revisão Q01 e corpus reservado Q02 pendentes",
+      "status": "79 verificações essenciais + E2E em navegador; revisão Q01 e corpus reservado Q02 pendentes",
       "depends": [
         "P02",
         "P09"
@@ -742,9 +743,9 @@
   "primarySource": "B09 — Cunha e Cintra, Nova gramática do português contemporâneo, 7ª ed., 2ª impressão, 2017.",
   "focusDecision": {
     "date": "02/12/2026",
-    "request": "Rafael aprovou encerrar M00 mantendo o conector Portparser.v2 pronto como plug opcional para o futuro, sem mexer nele na v1.",
-    "decision": "Tier 0 concluído em 02/12/2026 (13/25 marcos DONE no plano v4). Próximo bloco: Tier 1 (M07, M01, U01/U02, Q01).",
-    "nextDeliverable": "M07 (Tier 1): documentar limites dos algoritmos de escansão/rima/ritmo e rodar validação dirigida para encerrar Estilo e poesia da v1."
+    "request": "Rafael aprovou seguir a ordem dos Tiers (Tier 1: M07 -> M01 -> U01/U02 -> Q01).",
+    "decision": "M07 concluído em 02/12/2026 (14/25 marcos DONE no plano v4). Próximo passo no Tier 1: M01 (Léxico e flexões da v1).",
+    "nextDeliverable": "M01 (Tier 1): fechar escopo oficial da v1 com P01 (92 mil chaves), conferir lacunas críticas de flexão/acentuação e registrar limites formais."
   },
   "publicationDecision": {
     "authorizedBy": "Rafael",
@@ -752,14 +753,14 @@
     "scope": "Publicar incrementos úteis na main, com integridade essencial; avaliar cobertura e acabamento amplo posteriormente.",
     "validationPolicy": "Verificações essenciais de integridade em cada incremento; sem testes KitKat/iPad e sem teste visual obrigatório. Publicar e ajustar pelo retorno do autor.",
     "pending": [
-      "Estilo e poesia da v1 (M07) e Léxico v1 (M01)",
+      "Léxico e flexões da v1 (M01) e conferência U01/U02",
       "Revisão de simplicidade e acessibilidade no código (Q01)",
       "Avaliação linguística reservada e Beta Fechado (Q02)"
     ],
     "status": "CI e publicação: consultar as execuções vinculadas ao commit desta entrega; sem segundo commit apenas para confirmar deploy.",
     "commit": null,
     "deployment": "https://github.com/rfmss/escrevaral/actions?query=branch%3Amain",
-    "verification": "Decisão formal M00 registrada em packages/connectors/portparser/README.md e docs/CONECTORES.md; plano-voo.json (13/25 DONE), estado.json, docs/PLANO-MESTRE.md, docs/JORNADA-LINGUISTICA.md e jornada/index.html regenerados; node tests/portparser-connector.cjs e npm run build:check aprovados. Base anterior 5d1c8980 confirmada com CI 46790181661 e Pages 46790179846 success.",
+    "verification": "M07 encerrado com ptbr/ESTILO-POESIA-1.md e tests/estilo-poesia-m07.cjs (repetição, 1.448 expressões, ritmo, métrica, rima, versoCore, Soneto e Canção + zero mutação + limites explícitos). Conferidos node tests/estilo-poesia-m07.cjs, npm run build:check e regeneração de planos/Jornada. Base anterior 40df06ea confirmada com CI 46792016312 e Pages 46792014610 success.",
     "evidencePolicy": "O baseline é a última referência confirmada antes desta entrega. O estado remoto por commit está em Actions; este documento não infere sucesso a partir de implementação."
   },
   "continuityGuide": "docs/PLANO-MESTRE.md",

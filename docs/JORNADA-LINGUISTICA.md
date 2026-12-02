@@ -2,11 +2,11 @@
 
 Página permanente: https://escrevaral.com/jornada/
 
-Atualizado em 02/12/2026. Base do produto auditada: `5d1c8980cc04bdea88d9c4f19715d5296961ad4e`.
+Atualizado em 02/12/2026. Base do produto auditada: `40df06ea1ba0a65501d8dc42849b846fd114547e`.
 
 **Propósito:** Escrever com liberdade. Examinar com clareza. Preservar cada palavra.
 
-**Estado:** Tier 0 concluído em 02/12/2026 (M00 DONE, 13/25 marcos no plano v4): Portparser.v2 formalmente deliberado fora do núcleo v1 offline ES5 pelo custo (~1,53 GB Python/LatinPipe + léxicos), mantendo o adaptador CoNLL-U pronto e testado como plug opcional para o futuro (packages/connectors/portparser/). Base do produto com 16 lentes síncronas, P01 (92.148 chaves / 7.661 verbetes), Packs Linguagem Fases 1–2, 3 colunas ES5, Superfoco + Máquina mecânica, Modo Leitor, Cartório SHA-256, Exportação .docx/.epub, Estúdio de Impressão, Academia (15 guias) e Galeria de Dioramas (I–V em 3D).
+**Estado:** M07 concluído em 02/12/2026 (14/25 marcos DONE no plano v4): alcance, algoritmos e limites explícitos de Estilo e poesia da v1 (repetição, 1.448 expressões, ritmo, métrica, rima, versoCore, Soneto Ao Vivo e Oficina de Canção) documentados em ptbr/ESTILO-POESIA-1.md e validados em tests/estilo-poesia-m07.cjs. Próximo marco no Tier 1: M01 (fechar escopo oficial da v1 de léxico/flexões com P01).
 
 Fonte desta página e do mapa: `docs/jornada/estado.json`. Gerar com `python3 ferramentas/gerar-jornada.py`. Não editar as cópias geradas.
 
@@ -16,7 +16,6 @@ O autor escreve; liga Escrevaral; escolhe uma única lente; recebe trechos exato
 
 ## Fila atual
 
-- M07 (Tier 1): documentar limites dos algoritmos de escansão/rima/ritmo e rodar validação dirigida para encerrar Estilo e poesia da v1.
 - M01 (Tier 1): fechar escopo oficial da v1 com P01 (92 mil chaves), conferir lacunas críticas de flexão/acentuação e registrar limites formais.
 - U01 + U02 (Tier 1): conferência final de foco/teclado/cancelamento no Examinar e checagem do escopo intermediário só esta pasta em exportação/impressão (Fases 8–9).
 - Q01 (Tier 1): revisão estática de simplicidade, dependências, marcação semântica, foco/teclado e caminhos de falha no código.
@@ -140,7 +139,7 @@ Evidências: `src/storage/dificuldades-ptbr.js`, `src/ui/dificuldades-ptbr.js`, 
 
 ### P08 — Ler o texto e seus efeitos
 
-Estado: **Estilo/poesia avançados (repetição, ritmo, métrica, rima, Soneto e Canção); coesão/sentido pendente**. Depende de: P05, P06.
+Estado: **Estilo e poesia da v1 fechados (M07 DONE); sentido e coesão (M06) pendentes**. Depende de: P05, P06.
 
 Observar relações além de uma palavra isolada.
 
@@ -148,9 +147,9 @@ Observar relações além de uma palavra isolada.
 - Repetição, expressões, figuras, ritmo, rima e métrica com escopo próprio.
 - Adaptar explicações a gêneros e finalidades sem pontuar valor literário.
 
-**Condição de conclusão:** Efeitos de sentido são leituras possíveis. Métricas só aparecem com algoritmo explicado e validação; intenção do autor não é inventada. Falta documentar limites de escansão/rima (M07) e delimitar coesão local (M06).
+**Condição de conclusão:** M07 concluído: repetição, 1.448 expressões, ritmo, métrica, rima, versoCore, Soneto e Canção documentados com limites explícitos em ptbr/ESTILO-POESIA-1.md e validados em tests/estilo-poesia-m07.cjs. Falta delimitar o recorte local de sentido/coesão (M06) e rodar avaliação de campo (Q02).
 
-Evidências: `src/ui/verso-core.js`, `src/ui/soneto.js`, `src/ui/musica.js`, `tests/modelos-e-soneto.cjs`, `tests/pack-linguagem-fase1.cjs`.
+Evidências: `ptbr/ESTILO-POESIA-1.md`, `tests/estilo-poesia-m07.cjs`, `src/ui/verso-core.js`, `src/ui/soneto.js`, `src/ui/musica.js`, `tests/modelos-e-soneto.cjs`, `tests/pack-linguagem-fase1.cjs`.
 
 ### P09 — Construir a cortina Escrevaral
 
@@ -168,7 +167,7 @@ Evidências: `docs/jornada/CONTRATO-ANALISE.md`, `ptbr/CONTEXTO-1.md`, `ptbr/lei
 
 ### P10 — Integrar e comprovar cada módulo
 
-Estado: **78 verificações essenciais + E2E em navegador; revisão Q01 e corpus reservado Q02 pendentes**. Depende de: P02, P09.
+Estado: **79 verificações essenciais + E2E em navegador; revisão Q01 e corpus reservado Q02 pendentes**. Depende de: P02, P09.
 
 Transformar conhecimento em comportamento confiável no produto.
 
