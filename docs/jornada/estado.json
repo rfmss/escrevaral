@@ -1,20 +1,19 @@
 {
-  "version": 54,
-  "updated": "14/10/2026",
-  "baseline": "90aa8cc4111ae9c5ab5eb91d453ddfec9fb5ca67",
+  "version": 55,
+  "updated": "02/12/2026",
+  "baseline": "6d6aa8480bf9f3995b008135571c779037497b53",
   "purpose": "Escrever com liberdade. Examinar com clareza. Preservar cada palavra.",
   "bookCount": 17,
-  "current": "v6.65 / U01-estabilidade: exame da folha confere registro/revisão, cancela o timer pendente e distingue falha do motor de conclusão. Resultado antigo não localiza trechos nem guarda escolhas em outra revisão. CI e publicação: consultar as execuções vinculadas ao commit desta entrega; sem segundo commit apenas para confirmar deploy.",
+  "current": "Sincronização documental de 02/12/2026 (base 6d6aa848, +105 commits desde v6.65): 16 lentes síncronas no Cofre + acervo offline P01 (92.148 chaves / 7.661 verbetes) integrado às lentes e ao Cartão de Sinônimos + Packs Linguagem Fases 1–2 (sintaxe literária, clíticos, reduzidas, ritmo/métrica/rima) + fusão ES5 de 3 colunas com Papel Digital E-Ink Sálvia / Modo Noturno, Superfoco com Máquina mecânica (10 quadros + 5 sons), Modo Leitor, Cartório SHA-256, Exportação .docx/.epub, Estúdio de Impressão, Academia (15 guias), Estante Diorama e Galeria de Dioramas (I–V em 3D + retroatividade VI–XV). Plano v4 preservado em 12/25 marcos DONE (sem inflar conclusões); fila ordenada em docs/jornada/TIER-PRIORIDADES.md.",
   "next": [
-    "A03-regioes: delimitar o primeiro recorte de preparação de sinais fora do início da folha, reutilizando a prova cancelável de proteções anteriores. Fixar casos de citação/código abertos, revisão e troca de folha antes de ativar sinais; manter não verificado quando a prova não couber nos limites existentes.",
-    "M01: ampliar/revisar formas e definições por recortes úteis; definir avaliação reservada sem tratar fidelidade ao léxico como acurácia linguística.",
-    "Manter A02 em fila: catálogo sequencial em arquivo e instalação com retomada sobre store endereçado; não bloquear consultas pequenas incorporadas. A03 permanece parcial.",
-    "Avaliar Portparser em ambiente local isolado: primeiro fixar dependências, licenças e corpus reservado; depois medir inferência, alinhamento e custo antes de propor integração.",
-    "Decompor gradualmente o controlador legado por fluxo, preservando armazenamento e experiência de escrita.",
-    "Ampliar P06 a partir da base lexical separada: estudar contrastes entre que-sujeito, que-objeto, sujeito posposto e integrante; definir sinais de decisão e abstenção antes de implementar.",
-    "Continuar P03–P05 por unidades delimitadas: revisar outros usos dos verbos, registrar candidatos de regência e ampliar dados somente com fonte, contexto e limites. O inventário atual não é dicionário geral.",
-    "Publicar incrementos autorizados com verificações essenciais e pendências explícitas; revisar simplicidade/acessibilidade no código e ajustar o visual pelo retorno do autor, conforme decisão de 27/09/2026.",
-    "Preparar avaliação reservada com critérios definidos antes da execução; não tratar casos usados no desenvolvimento como prova de generalização nem depender de outro modelo para continuar."
+    "M00 (Tier 0): fechar decisão formal sobre Portparser.v2 (fora do núcleo v1 offline ES5 pelo custo ~1,53 GB Python/LatinPipe, mantendo o adaptador CoNLL-U como conector opcional).",
+    "M07 (Tier 1): documentar limites dos algoritmos de escansão/rima/ritmo e rodar validação dirigida para encerrar Estilo e poesia da v1.",
+    "M01 (Tier 1): fechar escopo oficial da v1 com P01 (92 mil chaves), conferir lacunas críticas de flexão/acentuação e registrar limites formais.",
+    "U01 + U02 (Tier 1): conferência final de foco/teclado/cancelamento no Examinar e checagem do escopo intermediário só esta pasta em exportação/impressão (Fases 8–9).",
+    "Q01 (Tier 1): revisão estática de simplicidade, dependências, marcação semântica, foco/teclado e caminhos de falha no código.",
+    "Tier 2: Fase 7 (papel paginado por lauda no Superfoco com a Máquina), M03 (consolidar exclusões/corpus fechado de P05) e A03 (preparação incremental de proteções fora do início da folha).",
+    "Tier 3: M05 (convenções amplas P07 com corpus de contrastes), M04 (subordinação completa P06) e A02 (instalação persistente de pacotes grandes sob demanda).",
+    "Tier 4: M06 (recorte local de sentido/coesão P08 ou pós-v1) e Q02 (avaliação reservada blindada + 15 dias de Beta Fechado)."
   ],
   "phases": [
     {
@@ -93,7 +92,7 @@
     {
       "id": "P03",
       "title": "Consolidar o dicionário PTBR",
-      "status": "Consulta lexical e flexões delimitadas publicadas; expansão e avaliação pendentes",
+      "status": "Acervo offline P01 (92 mil chaves), OWN-PT e PortiLexicon integrados; fechamento v1 pendente",
       "depends": [
         "P01",
         "P02"
@@ -104,7 +103,7 @@
         "Revisar sinônimos por sentido e registro; revisar flexões e homógrafos.",
         "Carregar dados maiores sob demanda, com índices e sem polyfills globais."
       ],
-      "done": "PortiLexicon recorte 12: 230 sementes,3220 formas,5683 leituras; se com PRON Acc/Dat/Nom e SCONJ. Todas leituras anteriores preservadas; M01 geral parcial.",
+      "done": "Acervo offline P01 (92.148 chaves / 7.661 verbetes) integrado ao Cartão de Sinônimos, Classes de palavras e Sintaxe, com PortiLexicon (3.220 formas, 5.683 leituras) e OWN-PT preservados no portátil. Fechamento formal de M01 e revisão de lacunas críticas pendentes.",
       "evidence": [
         "ptbr/auditoria/pacote.json",
         "ptbr/auditoria/DEVOLUCAO-GEMINI-1.md",
@@ -125,7 +124,11 @@
         "docs/jornada/ENTREGA-V6-46.md",
         "docs/jornada/ENTREGA-V6-47.md",
         "docs/jornada/ENTREGA-V6-50.md",
-        "docs/jornada/ENTREGA-V6-52.md"
+        "docs/jornada/ENTREGA-V6-52.md",
+        "src/storage/lexico-p01.js",
+        "src/ui/cartao-sinonimos.js",
+        "tests/bunker-lexico-p01.cjs",
+        "tests/cartao-sinonimos-p01.cjs"
       ]
     },
     {
@@ -175,7 +178,7 @@
     {
       "id": "P05",
       "title": "Construir as relações da oração",
-      "status": "Relações e locuções publicadas; padrões de regência separados no incremento v6-24",
+      "status": "Sintaxe literária e Pack Fase 2 publicados; consolidação de exclusões e corpus fechado pendentes",
       "depends": [
         "P04"
       ],
@@ -185,7 +188,7 @@
         "Tratar locuções verbais, elipse, sujeito não expresso, coordenação e encaixamento.",
         "Separar hipóteses de análise das relações confirmadas."
       ],
-      "done": "Testes verificam constituintes, vínculos, sujeito e limites; locução verbal não vira várias orações por contagem mecânica.",
+      "done": "Testes verificam constituintes, vínculos, sujeito oculto/composto, coordenadas, passiva analítica, adjunto deslocado, perífrases aspectuais, clíticos e ponte P01; fechamento formal de exclusões em corpus fechado pendente (M03).",
       "evidence": [
         "docs/jornada/ESTUDO-SINTAXE-1.md",
         "docs/jornada/regras-sintaxe-1.json",
@@ -198,13 +201,16 @@
         "ptbr/LOCUCOES-1.md",
         "tests/ptbr-locucoes.cjs",
         "ptbr/lexico-sintatico.js",
-        "ptbr/REGENCIA-1.md"
+        "ptbr/REGENCIA-1.md",
+        "tests/sintaxe-literaria.cjs",
+        "tests/pack-linguagem-fase1.cjs",
+        "tests/pack-linguagem-fase2.cjs"
       ]
     },
     {
       "id": "P06",
       "title": "Entregar orações subordinadas",
-      "status": "Primeiro recorte de relativas publicado; alcance geral pendente",
+      "status": "Relativas ampliadas, integrantes/adverbiais iniciais e reduzidas publicados; cobertura geral pendente",
       "depends": [
         "P05"
       ],
@@ -214,20 +220,22 @@
         "Mostrar relação com a oração ou termo de referência.",
         "Representar orações encaixadas e casos de classificação controversa."
       ],
-      "done": "Detecção geral aprovada em exemplos inéditos. O parágrafo da demonstração integra o corpus, mas acertá-lo sozinho não aprova a lente.",
+      "done": "Detecção geral aprovada em exemplos inéditos. Relativas (que-sujeito, que-objeto, onde), adverbiais/integrantes iniciais e reduzidas estão testadas em desenvolvimento; expansão geral de substantivas, adverbiais e contrastes de que segue pendente (M04).",
       "evidence": [
         "docs/jornada/CONTRATO-ANALISE.md",
         "docs/jornada/ESTUDO-RELATIVAS-1.md",
         "docs/jornada/regras-relativas-1.json",
         "ptbr/relativas.js",
         "ptbr/RELATIVAS-1.md",
-        "tests/ptbr-relativas.cjs"
+        "tests/ptbr-relativas.cjs",
+        "tests/pack-linguagem-fase1.cjs",
+        "tests/pack-linguagem-fase2.cjs"
       ]
     },
     {
       "id": "P07",
       "title": "Conferir convenções de escrita",
-      "status": "Parcial",
+      "status": "Parcial (crase/concordância Fase 1 e guia Usos da língua PT-BR integrados)",
       "depends": [
         "P04",
         "P05"
@@ -238,13 +246,17 @@
         "Ampliar concordância, regência, crase, pronomes e pontuação.",
         "Distinguir variedade, registro, opção estilística e infração de regra aplicável."
       ],
-      "done": "Toda observação diz o critério, o contexto necessário e as exceções. Nenhuma correção automática ou selo de texto perfeito.",
-      "evidence": []
+      "done": "Toda observação diz o critério, o contexto necessário e as exceções. Nenhuma correção automática ou selo de texto perfeito. Regência ampla, colocação pronominal e pontuação sintática com corpus de contrastes seguem pendentes (M05).",
+      "evidence": [
+        "src/storage/dificuldades-ptbr.js",
+        "src/ui/dificuldades-ptbr.js",
+        "tests/pack-linguagem-fase1.cjs"
+      ]
     },
     {
       "id": "P08",
       "title": "Ler o texto e seus efeitos",
-      "status": "Parcial",
+      "status": "Estilo/poesia avançados (repetição, ritmo, métrica, rima, Soneto e Canção); coesão/sentido pendente",
       "depends": [
         "P05",
         "P06"
@@ -255,13 +267,19 @@
         "Repetição, expressões, figuras, ritmo, rima e métrica com escopo próprio.",
         "Adaptar explicações a gêneros e finalidades sem pontuar valor literário."
       ],
-      "done": "Efeitos de sentido são leituras possíveis. Métricas só aparecem com algoritmo explicado e validação; intenção do autor não é inventada.",
-      "evidence": []
+      "done": "Efeitos de sentido são leituras possíveis. Métricas só aparecem com algoritmo explicado e validação; intenção do autor não é inventada. Falta documentar limites de escansão/rima (M07) e delimitar coesão local (M06).",
+      "evidence": [
+        "src/ui/verso-core.js",
+        "src/ui/soneto.js",
+        "src/ui/musica.js",
+        "tests/modelos-e-soneto.cjs",
+        "tests/pack-linguagem-fase1.cjs"
+      ]
     },
     {
       "id": "P09",
       "title": "Construir a cortina Escrevaral",
-      "status": "Incrementos integrados/testados; publicação por commit em Actions e avaliação ampla pendente",
+      "status": "Examinar redesenhado e oficina ES5 publicados; fechamento final de foco/teclado pendente",
       "depends": [
         "P00"
       ],
@@ -271,7 +289,7 @@
         "Ligado: mostra opções sem executar análises. Uma única lente por vez, escolhida explicitamente pelo escritor.",
         "Trocar de lente cancela a anterior; não existe varredura geral, fila automática de lentes ou reanálise ao digitar."
       ],
-      "done": "Navegação por tarefa, consulta lexical e filtro de pertinência preservados. Exame da folha simplificado para um pedido/um timer/uma lente, com validade de texto, folha, registro, revisão, geração, IME e visibilidade. Falhas permitem tentativa explícita; ações de resultados antigos são recusadas. U01 segue parcial pelo controle final; A03 permanece parcial pela preparação de regiões.",
+      "done": "Examinar redesenhado com nota ativa, pílulas coloridas, setas sintáticas SVG, visuais dedicados por lente, guias rápidos e ponte Academia ↔ Oficina; exame preserva validade de revisão/falha e manuscrito imutável. U01 aguarda conferência final de foco/teclado/cancelamento; A03 permanece parcial pela preparação de regiões.",
       "evidence": [
         "docs/jornada/CONTRATO-ANALISE.md",
         "ptbr/CONTEXTO-1.md",
@@ -294,13 +312,16 @@
         "docs/jornada/ENTREGA-V6-62.md",
         "docs/jornada/ENTREGA-V6-63.md",
         "docs/jornada/ENTREGA-V6-64.md",
-        "docs/jornada/ENTREGA-V6-65.md"
+        "docs/jornada/ENTREGA-V6-65.md",
+        "tests/pack-visual-belas-letras.cjs",
+        "tests/pack-experiencia-escrita.cjs",
+        "tests/pack-guias-e-acabamento.cjs"
       ]
     },
     {
       "id": "P10",
       "title": "Integrar e comprovar cada módulo",
-      "status": "Verificações essenciais; revisão do código e avaliação linguística",
+      "status": "78 verificações essenciais + E2E em navegador; revisão Q01 e corpus reservado Q02 pendentes",
       "depends": [
         "P02",
         "P09"
@@ -326,13 +347,18 @@
         "ptbr/RELATIVAS-1.md",
         "tests/ptbr-relativas.cjs",
         "ptbr/auditoria/DEVOLUCAO-GEMINI-1.md",
-        "ptbr/auditoria/custo-relativas-1.json"
+        "ptbr/auditoria/custo-relativas-1.json",
+        "tests/cartorio.cjs",
+        "tests/exportacao-editorial.cjs",
+        "tests/impressao-paginacao.cjs",
+        "tests/galeria.cjs",
+        "tests/academia-e-integracao.cjs"
       ]
     },
     {
       "id": "P11",
       "title": "Pilotar, publicar e manter",
-      "status": "Contínuo",
+      "status": "Pré-requisitos técnicos do Beta Fechado prontos; 15 dias de campo pendentes",
       "depends": [
         "P10"
       ],
@@ -344,7 +370,9 @@
       ],
       "done": "Cada versão declarada concluída cobre o escopo prometido, tem evidências e limitações acessíveis. Incidentes geram regressões; a manutenção continua.",
       "evidence": [
-        "docs/jornada/PASSAGEM-DE-TRABALHO.md"
+        "docs/jornada/PASSAGEM-DE-TRABALHO.md",
+        "docs/PLANO-LANCAMENTO-BETA.md",
+        "docs/jornada/TIER-PRIORIDADES.md"
       ]
     }
   ],
@@ -714,25 +742,26 @@
   ],
   "primarySource": "B09 — Cunha e Cintra, Nova gramática do português contemporâneo, 7ª ed., 2ª impressão, 2017.",
   "focusDecision": {
-    "date": "29/09/2026",
-    "request": "Rafael aprovou acelerar por motores funcionando e entregas completas, com verificações essenciais e auditoria ampla depois.",
-    "decision": "Coordenação solo aprovada em 30/09/2026. Entregas por capacidades úteis, amostra pré-fixada, fonte única de relato e verificações sem repetição. A02 não bloqueia motores pequenos.",
-    "nextDeliverable": "A03-regioes: delimitar o primeiro recorte de preparação de sinais fora do início da folha, reutilizando a prova cancelável de proteções anteriores. Fixar casos de citação/código abertos, revisão e troca de folha antes de ativar sinais; manter não verificado quando a prova não couber nos limites existentes."
+    "date": "02/12/2026",
+    "request": "Rafael aprovou acelerar por motores funcionando e entregas completas, com retomada ordenada por Tiers (palavra-chave tier).",
+    "decision": "Sincronização documental de 02/12/2026 mantendo 12/25 marcos DONE sem inflar conclusões. Próximo bloco rápido: Tier 0 (M00 Portparser) -> Tier 1 (M07, M01, U01/U02, Q01).",
+    "nextDeliverable": "M00 (Tier 0): fechar decisão formal sobre Portparser.v2 fora do núcleo v1 offline ES5, preservando o adaptador CoNLL-U como conector opcional."
   },
   "publicationDecision": {
     "authorizedBy": "Rafael",
     "date": "30/09/2026",
-    "scope": "Publicar incrementos linguísticos úteis na main, com integridade essencial; avaliar cobertura e acabamento amplo posteriormente.",
+    "scope": "Publicar incrementos úteis na main, com integridade essencial; avaliar cobertura e acabamento amplo posteriormente.",
     "validationPolicy": "Verificações essenciais de integridade em cada incremento; sem testes KitKat/iPad e sem teste visual obrigatório. Publicar e ajustar pelo retorno do autor.",
     "pending": [
-      "Revisão de simplicidade e acessibilidade no código",
-      "Avaliação linguística reservada"
+      "Decisão formal M00 (Portparser.v2)",
+      "Revisão de simplicidade e acessibilidade no código (Q01)",
+      "Avaliação linguística reservada e Beta Fechado (Q02)"
     ],
     "status": "CI e publicação: consultar as execuções vinculadas ao commit desta entrega; sem segundo commit apenas para confirmar deploy.",
     "commit": null,
     "deployment": "https://github.com/rfmss/escrevaral/actions?query=branch%3Amain",
-    "verification": "Falhas reproduzidas na base: após mudar só a revisão, a lente ainda executava; exceção simulada do motor terminava com Análise concluída. Após o patch, node tests/exame-validade.cjs passou: nove invalidações de pedido, três mudanças de identidade em ações de resultado, falha/retentativa, dispensa que salva nova revisão, remoção efetiva do timer e manuscrito intacto. ES5 do painel conferido. node ptbr/teste-painel.js, npm run build e npm run build:check aprovados. Sem bateria ampla local; regressão completa mantida no CI. Base v6.64: CI38654247534 e Pages38654247231 success no SHA90aa8cc4111ae9c5ab5eb91d453ddfec9fb5ca67. Consultar CI/Pages desta entrega pelo SHA.",
-    "evidencePolicy": "O baseline é a última referência confirmada antes desta ficha. O estado remoto por commit está em Actions; este documento não infere sucesso a partir de implementação."
+    "verification": "Sincronização documental de 02/12/2026 sobre a base 6d6aa848 (+105 commits desde v6.65). Conferidos npm run build:check, suíte essencial npm test e regeneração de docs/PLANO-MESTRE.md, docs/JORNADA-LINGUISTICA.md e jornada/index.html. Consultar CI/Pages deste commit pelo SHA em Actions.",
+    "evidencePolicy": "O baseline é a última referência confirmada antes desta sincronização. O estado remoto por commit está em Actions; este documento não infere sucesso a partir de implementação."
   },
   "continuityGuide": "docs/PLANO-MESTRE.md",
   "executionPlan": "docs/jornada/plano-voo.json",

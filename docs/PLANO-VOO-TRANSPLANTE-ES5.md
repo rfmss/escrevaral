@@ -83,21 +83,26 @@
 - **Objetivo:** Quando o autor entra no Superfoco com a máquina habilitada, exibir uma folha de papel física (com margens e proporção de página/lauda padrão Word) deslizando por trás da barra prensa-papel da máquina.
 - **Comportamento:** À medida que o texto completa uma lauda/página (padrão Word/ABNT), o papel avança e troca para a nova folha seguinte, reforçando a ilusão real de datilografia página por página sem quebrar a rolagem nem os offsets UTF-16 do Cofre.
 - **Compatibilidade:** ES5 estrito no núcleo (`src/ui/superfoco.js`, `src/ui/styles/maquina-superfoco.css`).
+- **Estado (02/12/2026):** Aberta (rastreada no Tier 2, item 7 de `docs/jornada/TIER-PRIORIDADES.md`).
 
-### [ ] Fase 8 — Revisão de Salvamento e Exportação Seletiva por Escopo
-- **Objetivo:** Tornar o salvamento e a exportação 100% claros, explícitos e sem ambiguidade para o escritor:
-  - **Salvar / exportar só este projeto (ex.: "só este romance")** — gera arquivo/pacote contendo todas as pastas e textos daquele projeto específico.
-  - **Salvar / exportar só esta pasta / capítulo** — exporta o subconjunto selecionado.
-  - **Salvar / exportar só esta nota** — exportação rápida individual (`.txt`, `.md`, `.html`).
-  - **Backup completo do acervo** — claramente separado das exportações individuais/por projeto.
-- **Fluxos a revisar:** `src/ui/transferencia.js`, `src/storage/cadernos.js`, `src/editor/controlador.js`, menu da pasta em `src/ui/tres-colunas.js` e diálogo `Baixar` / `Ajustes`.
+### [~] Fase 8 — Revisão de Salvamento e Exportação Seletiva por Escopo *(majoritariamente entregue; falta escopo "só esta pasta")*
+- **Entregas concluídas (verificadas em `tests/exportacao-editorial.cjs`, `tests/backup-local.cjs`, `tests/cartorio.cjs`):**
+  - [x] **Exportar só esta nota** (`.txt`, `.md`, `.html`, `.docx`, `.epub`) + cópia verificável `.scrvrl` com Cartório SHA-256.
+  - [x] **Exportar projeto / livro completo** em `.docx` (OOXML), `.epub` (3.0 + 2.0 NCX) e HTML paginado 100% offline em ES5 (`src/ui/exportacao-editorial.js`), com seleção inteligente de pastas de manuscrito (`manuscriptFolders`).
+  - [x] **Backup completo do acervo** separado das exportações, com indicador de saúde do backup e espelhamento opcional em pasta local (File System Access API, `src/storage/backup-local.js`).
+- **Pendência explícita:**
+  - [ ] **Salvar / exportar só esta pasta / capítulo** (escopo intermediário no menu da pasta / Estúdio — rastreado no Tier 1, item 5).
 
-### [ ] Fase 9 — Revisão de Impressão Editorial (Nota, Pasta e Projeto Completo)
-- **Objetivo:** Permitir imprimir com acabamento tipográfico limpo (papel branco + tinta preta pura em `@media print`, sem elementos de interface):
-  - **Imprimir nota atual** (documento individual).
-  - **Imprimir pasta / parte selecionada** (todas as notas da pasta em ordem, com cabeçalhos limpos).
-  - **Imprimir projeto / obra inteira** (folha de rosto com título do projeto, divisão por pastas/capítulos e quebras de página coerentes).
-- **Fluxos a revisar:** `#print-sheet`, `src/ui/styles/base.css` (`@media print`), `src/editor/controlador.js` (`desk-print`) e menu da pasta/projeto em `src/ui/tres-colunas.js`.
+### [~] Fase 9 — Revisão de Impressão Editorial (Nota, Pasta e Projeto Completo) *(majoritariamente entregue; falta escopo "só esta pasta")*
+- **Entregas concluídas (verificadas em `tests/impressao-paginacao.cjs`):**
+  - [x] **Estúdio de Impressão e Paginação Editorial** (`src/ui/impressao.js`, `#print-sheet`, `@media print`): 6 formatos físicos (`14x21`, `16x23`, `A4`, `A5`, `Bolso`, `Carta`), margens espelhadas (`@page :left/:right`), hifenização PT-BR, folha de rosto, dedicatória, sumário, capítulos com capitular e colofão, com blindagem de gabinete trancado.
+  - [x] **Imprimir nota atual** (`scope: 'current'`) e **imprimir projeto / livro inteiro** (`scope: 'book'`, selecionando pastas de manuscrito e omitindo prompts de modelo).
+- **Pendência explícita:**
+  - [ ] **Imprimir só esta pasta / parte selecionada** (escopo intermediário no menu da pasta / Estúdio — rastreado no Tier 1, item 5).
 
-### [ ] Fase 10 — Novos Temas Derivados do E-Ink Calibrado (Futuro)
-- **Objetivo:** Somente após o tema único **Papel digital (E-Ink Sálvia)** estar 100% validado em uso real, criar temas adicionais (Papel creme, Escuro Carbon, Claro neutro) herdando a mesma disciplina de folha contínua, contraste AAA e hover sem quadrados.
+### [x] Fase 10 — Novos Temas Derivados do E-Ink Calibrado *(concluída na direção calibrada em 02/12/2026)*
+- **Decisão e entregas concluídas (verificadas em `tests/superfoco-automatico-e-temas.cjs`, `tests/pack-tipografia-clareza.cjs`):**
+  - Em vez de multiplicar temas genéricos, o produto consolidou **2 modos calibrados de Trabalho** (*Papel digital E-Ink Sálvia `#c4cfc2`* ↔ *Modo Noturno opaco*, com persistência e botão dedicado) + **atmosferas dedicadas de Estudo e Oficina** (*Real Gabinete `#cfc3ae`* na Academia e *Reino Verde Musgo* na Oficina/Estante com ornamentos Belas Letras/Mucha), preservando folha contínua, contraste AA/AAA e ausência de caixas bruscas no hover.
+
+---
+*Sincronizado em 02/12/2026 (base `6d6aa848`). Fila ativa de retomada: `docs/jornada/TIER-PRIORIDADES.md`.*

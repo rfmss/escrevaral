@@ -120,14 +120,14 @@ const invalidDoc = E.freshDocument();
 invalidDoc.starred = 'yes';
 assert.throws(() => archive.save(invalidDoc));
 
-// 2. Pantone project colors (6 palettes)
-assert.equal(E.projectColors.list().length, 6);
+// 2. Pantone project colors (14 curated pastel palettes: 7 light + 7 dark)
+assert.equal(E.projectColors.list().length, 14);
 const updatedBook = E.projectColors.assign(books, book.id, 'lavanda');
 assert.equal(updatedBook.data.palette, 'lavanda');
-assert.equal(updatedBook.color, '#b2a8be');
+assert.equal(updatedBook.color, '#c2b7d3');
 const applied = E.projectColors.apply(context.document.body, updatedBook);
 assert.equal(applied.paper, '#f3f1f6');
-assert.equal(context.document.body.style.getPropertyValue('--esc-project-color'), '#b2a8be');
+assert.equal(context.document.body.style.getPropertyValue('--esc-project-color'), '#c2b7d3');
 
 // 3. Three-column UI mounting, Library filters, Tree & E-Ink flash
 let current = reloaded;
@@ -154,4 +154,4 @@ assert.equal(byIdMap['writing-space'].getAttribute('data-eink-flash'), 'true');
 timers.forEach(fn => fn());
 assert.equal(byIdMap['writing-space'].getAttribute('data-eink-flash'), null);
 
-console.log('OK: três colunas, metadados de nota, 6 cores Pantone e flash E-Ink verificados.');
+console.log('OK: três colunas, metadados de nota, 14 cores Pantone e flash E-Ink verificados.');

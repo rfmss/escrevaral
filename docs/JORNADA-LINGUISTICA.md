@@ -2,11 +2,11 @@
 
 Página permanente: https://escrevaral.com/jornada/
 
-Atualizado em 14/10/2026. Base do produto auditada: `90aa8cc4111ae9c5ab5eb91d453ddfec9fb5ca67`.
+Atualizado em 02/12/2026. Base do produto auditada: `6d6aa8480bf9f3995b008135571c779037497b53`.
 
 **Propósito:** Escrever com liberdade. Examinar com clareza. Preservar cada palavra.
 
-**Estado:** v6.65 / U01-estabilidade: exame da folha confere registro/revisão, cancela o timer pendente e distingue falha do motor de conclusão. Resultado antigo não localiza trechos nem guarda escolhas em outra revisão. CI e publicação: consultar as execuções vinculadas ao commit desta entrega; sem segundo commit apenas para confirmar deploy.
+**Estado:** Sincronização documental de 02/12/2026 (base 6d6aa848, +105 commits desde v6.65): 16 lentes síncronas no Cofre + acervo offline P01 (92.148 chaves / 7.661 verbetes) integrado às lentes e ao Cartão de Sinônimos + Packs Linguagem Fases 1–2 (sintaxe literária, clíticos, reduzidas, ritmo/métrica/rima) + fusão ES5 de 3 colunas com Papel Digital E-Ink Sálvia / Modo Noturno, Superfoco com Máquina mecânica (10 quadros + 5 sons), Modo Leitor, Cartório SHA-256, Exportação .docx/.epub, Estúdio de Impressão, Academia (15 guias), Estante Diorama e Galeria de Dioramas (I–V em 3D + retroatividade VI–XV). Plano v4 preservado em 12/25 marcos DONE (sem inflar conclusões); fila ordenada em docs/jornada/TIER-PRIORIDADES.md.
 
 Fonte desta página e do mapa: `docs/jornada/estado.json`. Gerar com `python3 ferramentas/gerar-jornada.py`. Não editar as cópias geradas.
 
@@ -16,15 +16,14 @@ O autor escreve; liga Escrevaral; escolhe uma única lente; recebe trechos exato
 
 ## Fila atual
 
-- A03-regioes: delimitar o primeiro recorte de preparação de sinais fora do início da folha, reutilizando a prova cancelável de proteções anteriores. Fixar casos de citação/código abertos, revisão e troca de folha antes de ativar sinais; manter não verificado quando a prova não couber nos limites existentes.
-- M01: ampliar/revisar formas e definições por recortes úteis; definir avaliação reservada sem tratar fidelidade ao léxico como acurácia linguística.
-- Manter A02 em fila: catálogo sequencial em arquivo e instalação com retomada sobre store endereçado; não bloquear consultas pequenas incorporadas. A03 permanece parcial.
-- Avaliar Portparser em ambiente local isolado: primeiro fixar dependências, licenças e corpus reservado; depois medir inferência, alinhamento e custo antes de propor integração.
-- Decompor gradualmente o controlador legado por fluxo, preservando armazenamento e experiência de escrita.
-- Ampliar P06 a partir da base lexical separada: estudar contrastes entre que-sujeito, que-objeto, sujeito posposto e integrante; definir sinais de decisão e abstenção antes de implementar.
-- Continuar P03–P05 por unidades delimitadas: revisar outros usos dos verbos, registrar candidatos de regência e ampliar dados somente com fonte, contexto e limites. O inventário atual não é dicionário geral.
-- Publicar incrementos autorizados com verificações essenciais e pendências explícitas; revisar simplicidade/acessibilidade no código e ajustar o visual pelo retorno do autor, conforme decisão de 27/09/2026.
-- Preparar avaliação reservada com critérios definidos antes da execução; não tratar casos usados no desenvolvimento como prova de generalização nem depender de outro modelo para continuar.
+- M00 (Tier 0): fechar decisão formal sobre Portparser.v2 (fora do núcleo v1 offline ES5 pelo custo ~1,53 GB Python/LatinPipe, mantendo o adaptador CoNLL-U como conector opcional).
+- M07 (Tier 1): documentar limites dos algoritmos de escansão/rima/ritmo e rodar validação dirigida para encerrar Estilo e poesia da v1.
+- M01 (Tier 1): fechar escopo oficial da v1 com P01 (92 mil chaves), conferir lacunas críticas de flexão/acentuação e registrar limites formais.
+- U01 + U02 (Tier 1): conferência final de foco/teclado/cancelamento no Examinar e checagem do escopo intermediário só esta pasta em exportação/impressão (Fases 8–9).
+- Q01 (Tier 1): revisão estática de simplicidade, dependências, marcação semântica, foco/teclado e caminhos de falha no código.
+- Tier 2: Fase 7 (papel paginado por lauda no Superfoco com a Máquina), M03 (consolidar exclusões/corpus fechado de P05) e A03 (preparação incremental de proteções fora do início da folha).
+- Tier 3: M05 (convenções amplas P07 com corpus de contrastes), M04 (subordinação completa P06) e A02 (instalação persistente de pacotes grandes sob demanda).
+- Tier 4: M06 (recorte local de sentido/coesão P08 ou pós-v1) e Q02 (avaliação reservada blindada + 15 dias de Beta Fechado).
 
 ## Etapas
 
@@ -72,7 +71,7 @@ Evidências: `docs/jornada/corpus-inicial.json`, `docs/jornada/regra-modelo.json
 
 ### P03 — Consolidar o dicionário PTBR
 
-Estado: **Consulta lexical e flexões delimitadas publicadas; expansão e avaliação pendentes**. Depende de: P01, P02.
+Estado: **Acervo offline P01 (92 mil chaves), OWN-PT e PortiLexicon integrados; fechamento v1 pendente**. Depende de: P01, P02.
 
 Dar às palavras inventário, flexões e possibilidades coerentes.
 
@@ -80,9 +79,9 @@ Dar às palavras inventário, flexões e possibilidades coerentes.
 - Revisar sinônimos por sentido e registro; revisar flexões e homógrafos.
 - Carregar dados maiores sob demanda, com índices e sem polyfills globais.
 
-**Condição de conclusão:** PortiLexicon recorte 12: 230 sementes,3220 formas,5683 leituras; se com PRON Acc/Dat/Nom e SCONJ. Todas leituras anteriores preservadas; M01 geral parcial.
+**Condição de conclusão:** Acervo offline P01 (92.148 chaves / 7.661 verbetes) integrado ao Cartão de Sinônimos, Classes de palavras e Sintaxe, com PortiLexicon (3.220 formas, 5.683 leituras) e OWN-PT preservados no portátil. Fechamento formal de M01 e revisão de lacunas críticas pendentes.
 
-Evidências: `ptbr/auditoria/pacote.json`, `ptbr/auditoria/DEVOLUCAO-GEMINI-1.md`, `ptbr/lexico-sintatico.js`, `ptbr/REGENCIA-1.md`, `docs/jornada/ENTREGA-V6-33.md`, `resources/pt-BR/own-pt/ORIGEM.json`, `tests/lexico-own-pt.cjs`, `docs/jornada/ENTREGA-V6-34.md`, `tests/portilexicon.cjs`, `docs/jornada/ENTREGA-V6-38.md`, `docs/jornada/ENTREGA-V6-39.md`, `docs/jornada/ENTREGA-V6-41.md`, `docs/jornada/ENTREGA-V6-42.md`, `docs/jornada/ENTREGA-V6-43.md`, `docs/jornada/ENTREGA-V6-44.md`, `docs/jornada/ENTREGA-V6-45.md`, `docs/jornada/ENTREGA-V6-46.md`, `docs/jornada/ENTREGA-V6-47.md`, `docs/jornada/ENTREGA-V6-50.md`, `docs/jornada/ENTREGA-V6-52.md`.
+Evidências: `ptbr/auditoria/pacote.json`, `ptbr/auditoria/DEVOLUCAO-GEMINI-1.md`, `ptbr/lexico-sintatico.js`, `ptbr/REGENCIA-1.md`, `docs/jornada/ENTREGA-V6-33.md`, `resources/pt-BR/own-pt/ORIGEM.json`, `tests/lexico-own-pt.cjs`, `docs/jornada/ENTREGA-V6-34.md`, `tests/portilexicon.cjs`, `docs/jornada/ENTREGA-V6-38.md`, `docs/jornada/ENTREGA-V6-39.md`, `docs/jornada/ENTREGA-V6-41.md`, `docs/jornada/ENTREGA-V6-42.md`, `docs/jornada/ENTREGA-V6-43.md`, `docs/jornada/ENTREGA-V6-44.md`, `docs/jornada/ENTREGA-V6-45.md`, `docs/jornada/ENTREGA-V6-46.md`, `docs/jornada/ENTREGA-V6-47.md`, `docs/jornada/ENTREGA-V6-50.md`, `docs/jornada/ENTREGA-V6-52.md`, `src/storage/lexico-p01.js`, `src/ui/cartao-sinonimos.js`, `tests/bunker-lexico-p01.cjs`, `tests/cartao-sinonimos-p01.cjs`.
 
 ### P04 — Reconhecer classes no contexto
 
@@ -100,7 +99,7 @@ Evidências: `ptbr/morfologia-contextual.js`, `tests/ptbr-contexto.cjs`, `ptbr/C
 
 ### P05 — Construir as relações da oração
 
-Estado: **Relações e locuções publicadas; padrões de regência separados no incremento v6-24**. Depende de: P04.
+Estado: **Sintaxe literária e Pack Fase 2 publicados; consolidação de exclusões e corpus fechado pendentes**. Depende de: P04.
 
 Reconhecer núcleos, dependências e fronteiras.
 
@@ -108,13 +107,13 @@ Reconhecer núcleos, dependências e fronteiras.
 - Tratar locuções verbais, elipse, sujeito não expresso, coordenação e encaixamento.
 - Separar hipóteses de análise das relações confirmadas.
 
-**Condição de conclusão:** Testes verificam constituintes, vínculos, sujeito e limites; locução verbal não vira várias orações por contagem mecânica.
+**Condição de conclusão:** Testes verificam constituintes, vínculos, sujeito oculto/composto, coordenadas, passiva analítica, adjunto deslocado, perífrases aspectuais, clíticos e ponte P01; fechamento formal de exclusões em corpus fechado pendente (M03).
 
-Evidências: `docs/jornada/ESTUDO-SINTAXE-1.md`, `docs/jornada/regras-sintaxe-1.json`, `ptbr/relacoes-sintaticas.js`, `tests/ptbr-sintaxe.cjs`, `ptbr/SINTAXE-1.md`, `docs/jornada/ESTUDO-LOCUCOES-1.md`, `docs/jornada/regras-locucoes-1.json`, `ptbr/grupos-verbais.js`, `ptbr/LOCUCOES-1.md`, `tests/ptbr-locucoes.cjs`, `ptbr/lexico-sintatico.js`, `ptbr/REGENCIA-1.md`.
+Evidências: `docs/jornada/ESTUDO-SINTAXE-1.md`, `docs/jornada/regras-sintaxe-1.json`, `ptbr/relacoes-sintaticas.js`, `tests/ptbr-sintaxe.cjs`, `ptbr/SINTAXE-1.md`, `docs/jornada/ESTUDO-LOCUCOES-1.md`, `docs/jornada/regras-locucoes-1.json`, `ptbr/grupos-verbais.js`, `ptbr/LOCUCOES-1.md`, `tests/ptbr-locucoes.cjs`, `ptbr/lexico-sintatico.js`, `ptbr/REGENCIA-1.md`, `tests/sintaxe-literaria.cjs`, `tests/pack-linguagem-fase1.cjs`, `tests/pack-linguagem-fase2.cjs`.
 
 ### P06 — Entregar orações subordinadas
 
-Estado: **Primeiro recorte de relativas publicado; alcance geral pendente**. Depende de: P05.
+Estado: **Relativas ampliadas, integrantes/adverbiais iniciais e reduzidas publicados; cobertura geral pendente**. Depende de: P05.
 
 Permitir escolher a lente e ler os trechos na própria aba.
 
@@ -122,13 +121,13 @@ Permitir escolher a lente e ler os trechos na própria aba.
 - Mostrar relação com a oração ou termo de referência.
 - Representar orações encaixadas e casos de classificação controversa.
 
-**Condição de conclusão:** Detecção geral aprovada em exemplos inéditos. O parágrafo da demonstração integra o corpus, mas acertá-lo sozinho não aprova a lente.
+**Condição de conclusão:** Detecção geral aprovada em exemplos inéditos. Relativas (que-sujeito, que-objeto, onde), adverbiais/integrantes iniciais e reduzidas estão testadas em desenvolvimento; expansão geral de substantivas, adverbiais e contrastes de que segue pendente (M04).
 
-Evidências: `docs/jornada/CONTRATO-ANALISE.md`, `docs/jornada/ESTUDO-RELATIVAS-1.md`, `docs/jornada/regras-relativas-1.json`, `ptbr/relativas.js`, `ptbr/RELATIVAS-1.md`, `tests/ptbr-relativas.cjs`.
+Evidências: `docs/jornada/CONTRATO-ANALISE.md`, `docs/jornada/ESTUDO-RELATIVAS-1.md`, `docs/jornada/regras-relativas-1.json`, `ptbr/relativas.js`, `ptbr/RELATIVAS-1.md`, `tests/ptbr-relativas.cjs`, `tests/pack-linguagem-fase1.cjs`, `tests/pack-linguagem-fase2.cjs`.
 
 ### P07 — Conferir convenções de escrita
 
-Estado: **Parcial**. Depende de: P04, P05.
+Estado: **Parcial (crase/concordância Fase 1 e guia Usos da língua PT-BR integrados)**. Depende de: P04, P05.
 
 Explicar ocorrências de ortografia e gramática dentro de critérios explícitos.
 
@@ -136,11 +135,13 @@ Explicar ocorrências de ortografia e gramática dentro de critérios explícito
 - Ampliar concordância, regência, crase, pronomes e pontuação.
 - Distinguir variedade, registro, opção estilística e infração de regra aplicável.
 
-**Condição de conclusão:** Toda observação diz o critério, o contexto necessário e as exceções. Nenhuma correção automática ou selo de texto perfeito.
+**Condição de conclusão:** Toda observação diz o critério, o contexto necessário e as exceções. Nenhuma correção automática ou selo de texto perfeito. Regência ampla, colocação pronominal e pontuação sintática com corpus de contrastes seguem pendentes (M05).
+
+Evidências: `src/storage/dificuldades-ptbr.js`, `src/ui/dificuldades-ptbr.js`, `tests/pack-linguagem-fase1.cjs`.
 
 ### P08 — Ler o texto e seus efeitos
 
-Estado: **Parcial**. Depende de: P05, P06.
+Estado: **Estilo/poesia avançados (repetição, ritmo, métrica, rima, Soneto e Canção); coesão/sentido pendente**. Depende de: P05, P06.
 
 Observar relações além de uma palavra isolada.
 
@@ -148,11 +149,13 @@ Observar relações além de uma palavra isolada.
 - Repetição, expressões, figuras, ritmo, rima e métrica com escopo próprio.
 - Adaptar explicações a gêneros e finalidades sem pontuar valor literário.
 
-**Condição de conclusão:** Efeitos de sentido são leituras possíveis. Métricas só aparecem com algoritmo explicado e validação; intenção do autor não é inventada.
+**Condição de conclusão:** Efeitos de sentido são leituras possíveis. Métricas só aparecem com algoritmo explicado e validação; intenção do autor não é inventada. Falta documentar limites de escansão/rima (M07) e delimitar coesão local (M06).
+
+Evidências: `src/ui/verso-core.js`, `src/ui/soneto.js`, `src/ui/musica.js`, `tests/modelos-e-soneto.cjs`, `tests/pack-linguagem-fase1.cjs`.
 
 ### P09 — Construir a cortina Escrevaral
 
-Estado: **Incrementos integrados/testados; publicação por commit em Actions e avaliação ampla pendente**. Depende de: P00.
+Estado: **Examinar redesenhado e oficina ES5 publicados; fechamento final de foco/teclado pendente**. Depende de: P00.
 
 Uma entrada simples para estudar o próprio texto.
 
@@ -160,13 +163,13 @@ Uma entrada simples para estudar o próprio texto.
 - Ligado: mostra opções sem executar análises. Uma única lente por vez, escolhida explicitamente pelo escritor.
 - Trocar de lente cancela a anterior; não existe varredura geral, fila automática de lentes ou reanálise ao digitar.
 
-**Condição de conclusão:** Navegação por tarefa, consulta lexical e filtro de pertinência preservados. Exame da folha simplificado para um pedido/um timer/uma lente, com validade de texto, folha, registro, revisão, geração, IME e visibilidade. Falhas permitem tentativa explícita; ações de resultados antigos são recusadas. U01 segue parcial pelo controle final; A03 permanece parcial pela preparação de regiões.
+**Condição de conclusão:** Examinar redesenhado com nota ativa, pílulas coloridas, setas sintáticas SVG, visuais dedicados por lente, guias rápidos e ponte Academia ↔ Oficina; exame preserva validade de revisão/falha e manuscrito imutável. U01 aguarda conferência final de foco/teclado/cancelamento; A03 permanece parcial pela preparação de regiões.
 
-Evidências: `docs/jornada/CONTRATO-ANALISE.md`, `ptbr/CONTEXTO-1.md`, `ptbr/leitura-visual.js`, `ptbr/leitura-visual.css`, `ptbr/LEITURA-VISUAL.md`, `ptbr/SINTAXE-1.md`, `tests/ptbr-sintaxe.cjs`, `ptbr/LOCUCOES-1.md`, `tests/ptbr-locucoes.cjs`, `ptbr/auditoria/GEMINI-SET26.md`, `ptbr/RELATIVAS-1.md`, `tests/ptbr-relativas.cjs`, `docs/jornada/ENTREGA-V6-56.md`, `docs/jornada/ENTREGA-V6-57.md`, `docs/jornada/ENTREGA-V6-58.md`, `docs/jornada/ENTREGA-V6-59.md`, `docs/jornada/ENTREGA-V6-60.md`, `docs/jornada/ENTREGA-V6-61.md`, `docs/jornada/ENTREGA-V6-62.md`, `docs/jornada/ENTREGA-V6-63.md`, `docs/jornada/ENTREGA-V6-64.md`, `docs/jornada/ENTREGA-V6-65.md`.
+Evidências: `docs/jornada/CONTRATO-ANALISE.md`, `ptbr/CONTEXTO-1.md`, `ptbr/leitura-visual.js`, `ptbr/leitura-visual.css`, `ptbr/LEITURA-VISUAL.md`, `ptbr/SINTAXE-1.md`, `tests/ptbr-sintaxe.cjs`, `ptbr/LOCUCOES-1.md`, `tests/ptbr-locucoes.cjs`, `ptbr/auditoria/GEMINI-SET26.md`, `ptbr/RELATIVAS-1.md`, `tests/ptbr-relativas.cjs`, `docs/jornada/ENTREGA-V6-56.md`, `docs/jornada/ENTREGA-V6-57.md`, `docs/jornada/ENTREGA-V6-58.md`, `docs/jornada/ENTREGA-V6-59.md`, `docs/jornada/ENTREGA-V6-60.md`, `docs/jornada/ENTREGA-V6-61.md`, `docs/jornada/ENTREGA-V6-62.md`, `docs/jornada/ENTREGA-V6-63.md`, `docs/jornada/ENTREGA-V6-64.md`, `docs/jornada/ENTREGA-V6-65.md`, `tests/pack-visual-belas-letras.cjs`, `tests/pack-experiencia-escrita.cjs`, `tests/pack-guias-e-acabamento.cjs`.
 
 ### P10 — Integrar e comprovar cada módulo
 
-Estado: **Verificações essenciais; revisão do código e avaliação linguística**. Depende de: P02, P09.
+Estado: **78 verificações essenciais + E2E em navegador; revisão Q01 e corpus reservado Q02 pendentes**. Depende de: P02, P09.
 
 Transformar conhecimento em comportamento confiável no produto.
 
@@ -176,11 +179,11 @@ Transformar conhecimento em comportamento confiável no produto.
 
 **Condição de conclusão:** Zero mutação do manuscrito e zero erro conhecido de posição no corpus de liberação. Limiares linguísticos e orçamento de desempenho definidos antes da avaliação reservada.
 
-Evidências: `tests/ptbr-contexto.cjs`, `tests/ptbr-browser.cjs`, `ptbr/CONTEXTO-1.md`, `tests/ptbr-visual.cjs`, `ptbr/LEITURA-VISUAL.md`, `ptbr/SINTAXE-1.md`, `tests/ptbr-sintaxe.cjs`, `ptbr/LOCUCOES-1.md`, `tests/ptbr-locucoes.cjs`, `ptbr/auditoria/GEMINI-SET26.md`, `ptbr/RELATIVAS-1.md`, `tests/ptbr-relativas.cjs`, `ptbr/auditoria/DEVOLUCAO-GEMINI-1.md`, `ptbr/auditoria/custo-relativas-1.json`.
+Evidências: `tests/ptbr-contexto.cjs`, `tests/ptbr-browser.cjs`, `ptbr/CONTEXTO-1.md`, `tests/ptbr-visual.cjs`, `ptbr/LEITURA-VISUAL.md`, `ptbr/SINTAXE-1.md`, `tests/ptbr-sintaxe.cjs`, `ptbr/LOCUCOES-1.md`, `tests/ptbr-locucoes.cjs`, `ptbr/auditoria/GEMINI-SET26.md`, `ptbr/RELATIVAS-1.md`, `tests/ptbr-relativas.cjs`, `ptbr/auditoria/DEVOLUCAO-GEMINI-1.md`, `ptbr/auditoria/custo-relativas-1.json`, `tests/cartorio.cjs`, `tests/exportacao-editorial.cjs`, `tests/impressao-paginacao.cjs`, `tests/galeria.cjs`, `tests/academia-e-integracao.cjs`.
 
 ### P11 — Pilotar, publicar e manter
 
-Estado: **Contínuo**. Depende de: P10.
+Estado: **Pré-requisitos técnicos do Beta Fechado prontos; 15 dias de campo pendentes**. Depende de: P10.
 
 Entregar versões úteis e manter a confiança ao longo do tempo.
 
@@ -190,7 +193,7 @@ Entregar versões úteis e manter a confiança ao longo do tempo.
 
 **Condição de conclusão:** Cada versão declarada concluída cobre o escopo prometido, tem evidências e limitações acessíveis. Incidentes geram regressões; a manutenção continua.
 
-Evidências: `docs/jornada/PASSAGEM-DE-TRABALHO.md`.
+Evidências: `docs/jornada/PASSAGEM-DE-TRABALHO.md`, `docs/PLANO-LANCAMENTO-BETA.md`, `docs/jornada/TIER-PRIORIDADES.md`.
 
 ## Cobertura de estudo
 
