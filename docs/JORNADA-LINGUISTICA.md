@@ -2,11 +2,11 @@
 
 Página permanente: https://escrevaral.com/jornada/
 
-Atualizado em 02/12/2026. Base do produto auditada: `c915b4e496551d7de655b22e08b83d1153754b93`.
+Atualizado em 02/12/2026. Base do produto auditada: `14d6d3a5297a3a32bb70b04609e8907273715627`.
 
 **Propósito:** Escrever com liberdade. Examinar com clareza. Preservar cada palavra.
 
-**Estado:** Tier 1 fechado com Q01 concluído em 02/12/2026 (18/25 marcos DONE no plano v4; bloco rápido Tier 0 -> Tier 1 concluído de 12/25 para 18/25): auditoria estática de simplicidade e acessibilidade registrada em docs/jornada/AUDITORIA-Q01-CODIGO.md, foco visível restaurado em #esc-new-project e guarda permanente travada no CI via tests/q01-simplicidade-acessibilidade.cjs (82 verificações essenciais). Próxima escolha de produto: Tier 2 (Fase 7 papel paginado no Superfoco, M03, A03) ou abrir o Beta Fechado (Q02).
+**Estado:** Fase 7 (Tier 2 · Item 7) concluída em 02/12/2026 (Plano ES5 Fases 0–10 100% fechadas; plano v4 mantido em 18/25 marcos DONE): Papel paginado por lauda (30 linhas × 60 toques) integrado ao Superfoco com a Máquina (src/ui/superfoco.js, src/ui/styles/maquina-superfoco.css, tests/superfoco-papel-paginado.cjs), com carimbo discreto de fólio, marca visual de quebra de lauda, pulso breve de virada de folha e alternância Lauda/Papel contínuo preservando scrollTop e offsets UTF-16. Próximo no Tier 2: M03 (fechar Relações da oração P05 com corpus fechado).
 
 Fonte desta página e do mapa: `docs/jornada/estado.json`. Gerar com `python3 ferramentas/gerar-jornada.py`. Não editar as cópias geradas.
 
@@ -16,7 +16,6 @@ O autor escreve; liga Escrevaral; escolhe uma única lente; recebe trechos exato
 
 ## Fila atual
 
-- Tier 2 — Fase 7: papel paginado por lauda no Superfoco com a Máquina habilitada (src/ui/superfoco.js, src/ui/styles/maquina-superfoco.css).
 - Tier 2 — M03: consolidar exclusões/casos de borda pós-Pack Fase 2 e fechar Relações da oração (P05) com corpus fechado.
 - Tier 2 — A03: estender preparação incremental por regiões (proteções abertas fora do início da folha).
 - Tier 3: M05 (convenções amplas P07 com corpus de contrastes), M04 (subordinação completa P06) e A02 (instalação persistente de pacotes grandes sob demanda).
@@ -166,7 +165,7 @@ Evidências: `docs/jornada/CONTRATO-ANALISE.md`, `ptbr/painel.js`, `ptbr/teste-p
 
 ### P10 — Integrar e comprovar cada módulo
 
-Estado: **Q01 concluído (82 verificações essenciais + E2E em navegador); corpus reservado Q02 pendente**. Depende de: P02, P09.
+Estado: **Q01 concluído (83 verificações essenciais + E2E em navegador); corpus reservado Q02 pendente**. Depende de: P02, P09.
 
 Transformar conhecimento em comportamento confiável no produto.
 

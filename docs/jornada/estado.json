@@ -1,12 +1,11 @@
 {
-  "version": 60,
+  "version": 61,
   "updated": "02/12/2026",
-  "baseline": "c915b4e496551d7de655b22e08b83d1153754b93",
+  "baseline": "14d6d3a5297a3a32bb70b04609e8907273715627",
   "purpose": "Escrever com liberdade. Examinar com clareza. Preservar cada palavra.",
   "bookCount": 17,
-  "current": "Tier 1 fechado com Q01 concluído em 02/12/2026 (18/25 marcos DONE no plano v4; bloco rápido Tier 0 -> Tier 1 concluído de 12/25 para 18/25): auditoria estática de simplicidade e acessibilidade registrada em docs/jornada/AUDITORIA-Q01-CODIGO.md, foco visível restaurado em #esc-new-project e guarda permanente travada no CI via tests/q01-simplicidade-acessibilidade.cjs (82 verificações essenciais). Próxima escolha de produto: Tier 2 (Fase 7 papel paginado no Superfoco, M03, A03) ou abrir o Beta Fechado (Q02).",
+  "current": "Fase 7 (Tier 2 · Item 7) concluída em 02/12/2026 (Plano ES5 Fases 0–10 100% fechadas; plano v4 mantido em 18/25 marcos DONE): Papel paginado por lauda (30 linhas × 60 toques) integrado ao Superfoco com a Máquina (src/ui/superfoco.js, src/ui/styles/maquina-superfoco.css, tests/superfoco-papel-paginado.cjs), com carimbo discreto de fólio, marca visual de quebra de lauda, pulso breve de virada de folha e alternância Lauda/Papel contínuo preservando scrollTop e offsets UTF-16. Próximo no Tier 2: M03 (fechar Relações da oração P05 com corpus fechado).",
   "next": [
-    "Tier 2 — Fase 7: papel paginado por lauda no Superfoco com a Máquina habilitada (src/ui/superfoco.js, src/ui/styles/maquina-superfoco.css).",
     "Tier 2 — M03: consolidar exclusões/casos de borda pós-Pack Fase 2 e fechar Relações da oração (P05) com corpus fechado.",
     "Tier 2 — A03: estender preparação incremental por regiões (proteções abertas fora do início da folha).",
     "Tier 3: M05 (convenções amplas P07 com corpus de contrastes), M04 (subordinação completa P06) e A02 (instalação persistente de pacotes grandes sob demanda).",
@@ -296,7 +295,7 @@
     {
       "id": "P10",
       "title": "Integrar e comprovar cada módulo",
-      "status": "Q01 concluído (82 verificações essenciais + E2E em navegador); corpus reservado Q02 pendente",
+      "status": "Q01 concluído (83 verificações essenciais + E2E em navegador); corpus reservado Q02 pendente",
       "depends": [
         "P02",
         "P09"
@@ -716,9 +715,9 @@
   "primarySource": "B09 — Cunha e Cintra, Nova gramática do português contemporâneo, 7ª ed., 2ª impressão, 2017.",
   "focusDecision": {
     "date": "02/12/2026",
-    "request": "Rafael aprovou fechar o bloco rápido Tier 0 -> Tier 1 na ordem estabelecida.",
-    "decision": "Bloco rápido Tier 0 -> Tier 1 100% concluído em 02/12/2026 (18/25 marcos DONE no plano v4: M00, M07, M01, U01, U02, Q01 fechados). Próxima escolha: Tier 2 (Fase 7 papel paginado, M03, A03) ou abrir o Beta Fechado (Q02).",
-    "nextDeliverable": "Tier 2 (Fase 7: papel paginado por lauda no Superfoco com a Máquina; M03: fechar Relações da oração P05; A03: preparação incremental por regiões) ou abertura do Beta Fechado (Q02)."
+    "request": "Rafael aprovou seguir a fila do Tier 2 começando pela Fase 7 (papel paginado no Superfoco com a Máquina).",
+    "decision": "Fase 7 concluída em 02/12/2026 (Fases 0–10 do Plano ES5 100% fechadas; plano v4 em 18/25 marcos DONE). Próximo no Tier 2: M03 (Relações da oração P05).",
+    "nextDeliverable": "M03 (Tier 2): consolidar exclusões/casos de borda pós-Pack Fase 2 e validar Relações da oração (P05) com corpus fechado."
   },
   "publicationDecision": {
     "authorizedBy": "Rafael",
@@ -726,13 +725,13 @@
     "scope": "Publicar incrementos úteis na main, com integridade essencial; avaliar cobertura e acabamento amplo posteriormente.",
     "validationPolicy": "Verificações essenciais de integridade em cada incremento; sem testes KitKat/iPad e sem teste visual obrigatório. Publicar e ajustar pelo retorno do autor.",
     "pending": [
-      "Tier 2: Fase 7 (papel paginado no Superfoco), M03 (P05) e A03 (regiões)",
+      "Tier 2: M03 (P05) e A03 (regiões)",
       "Avaliação linguística reservada e Beta Fechado (Q02)"
     ],
     "status": "CI e publicação: consultar as execuções vinculadas ao commit desta entrega; sem segundo commit apenas para confirmar deploy.",
     "commit": null,
     "deployment": "https://github.com/rfmss/escrevaral/actions?query=branch%3Amain",
-    "verification": "Q01 encerrado com docs/jornada/AUDITORIA-Q01-CODIGO.md, correção de foco visível em #esc-new-project (src/ui/styles/temas-linux.css), guarda permanente tests/q01-simplicidade-acessibilidade.cjs, build reproduzível (npm run build && npm run build:check) e regeneração de planos/Jornada. Base anterior c915b4e4 confirmada com CI 46795789756 e Pages 46795788159 success.",
+    "verification": "Fase 7 entregue em src/ui/superfoco.js e src/ui/styles/maquina-superfoco.css, validada em tests/superfoco-papel-paginado.cjs, tests/superfoco-automatico-e-temas.cjs, tests/superfoco-maquina.cjs, tests/controles-static.cjs e tests/q01-simplicidade-acessibilidade.cjs; npm run build && npm run build:check aprovados. Base anterior 14d6d3a5 confirmada com CI 46796990489 e Pages 46796989613 success.",
     "evidencePolicy": "O baseline é a última referência confirmada antes desta entrega. O estado remoto por commit está em Actions; este documento não infere sucesso a partir de implementação."
   },
   "continuityGuide": "docs/PLANO-MESTRE.md",

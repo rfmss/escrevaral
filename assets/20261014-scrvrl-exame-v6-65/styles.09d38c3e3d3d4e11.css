@@ -7448,6 +7448,117 @@ body[data-theme="escuro"] #ptbr-dashboard .ptbr-syntax-term[aria-pressed="true"]
   body[data-immersion="true"] .esc-sonnet-editor-hint {
     display: none !important;
   }
+
+  /* Fase 7 — Papel físico paginado por lauda (30 linhas x 60 toques) no Superfoco com a Máquina */
+  body[data-view="workspace"][data-immersion="true"][data-esc-machine="on"][data-esc-paged="on"] #writing-space .paper {
+    max-width: 720px;
+    background-color: #cbd5c7;
+    border-left: 1px solid rgba(53, 66, 49, 0.28);
+    border-right: 1px solid rgba(53, 66, 49, 0.28);
+    box-shadow: 0 0 28px rgba(24, 34, 24, 0.10);
+    transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 240ms ease;
+  }
+
+  body[data-view="workspace"][data-immersion="true"][data-esc-machine="on"][data-esc-paged="on"] #manuscrito,
+  body[data-view="workspace"][data-immersion="true"][data-esc-machine="on"][data-esc-paged="on"] #esc-rich-editor {
+    padding-left: 56px !important;
+    padding-right: 56px !important;
+    background-attachment: local;
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent calc(var(--esc-lauda-height, 1050px) - 2px),
+      rgba(74, 88, 70, 0.22) calc(var(--esc-lauda-height, 1050px) - 2px),
+      rgba(74, 88, 70, 0.22) var(--esc-lauda-height, 1050px)
+    );
+  }
+
+  body[data-theme="escuro"][data-view="workspace"][data-immersion="true"][data-esc-machine="on"][data-esc-paged="on"] #writing-space .paper {
+    background-color: #212721;
+    border-left-color: rgba(188, 204, 184, 0.16);
+    border-right-color: rgba(188, 204, 184, 0.16);
+    box-shadow: 0 0 28px rgba(0, 0, 0, 0.34);
+  }
+
+  body[data-theme="escuro"][data-view="workspace"][data-immersion="true"][data-esc-machine="on"][data-esc-paged="on"] #manuscrito,
+  body[data-theme="escuro"][data-view="workspace"][data-immersion="true"][data-esc-machine="on"][data-esc-paged="on"] #esc-rich-editor {
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent calc(var(--esc-lauda-height, 1050px) - 2px),
+      rgba(170, 188, 166, 0.16) calc(var(--esc-lauda-height, 1050px) - 2px),
+      rgba(170, 188, 166, 0.16) var(--esc-lauda-height, 1050px)
+    );
+  }
+
+  /* Pulso tátil breve ao cruzar da linha 30 para a nova lauda */
+  body[data-esc-lauda-turn="true"][data-immersion="true"][data-esc-machine="on"][data-esc-paged="on"] #writing-space .paper {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 32px rgba(36, 48, 34, 0.18);
+  }
+
+  /* Carimbo discreto de fólio da lauda ativa */
+  .esc-lauda-pill {
+    position: fixed;
+    top: 50px;
+    right: 18px;
+    z-index: 1220;
+    pointer-events: none;
+    padding: 4px 10px;
+    border: 1px solid rgba(53, 66, 49, 0.28);
+    border-radius: 3px;
+    background: rgba(196, 207, 194, 0.88);
+    color: #2d382a;
+    font: 600 11px/1.35 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    letter-spacing: 0.03em;
+    opacity: 0.82;
+    transition: opacity 160ms ease, border-color 160ms ease, color 160ms ease;
+  }
+  .esc-lauda-pill[hidden] {
+    display: none !important;
+  }
+  .esc-lauda-pill[data-near-end="true"] {
+    border-color: #8a5a2b;
+    color: #5d3814;
+    opacity: 0.96;
+  }
+  body[data-immersion="true"][data-esc-writing-sonnet="true"] .esc-lauda-pill {
+    right: 334px;
+  }
+  body[data-theme="escuro"] .esc-lauda-pill {
+    background: rgba(29, 34, 29, 0.88);
+    border-color: rgba(188, 204, 184, 0.22);
+    color: #bcc8b8;
+  }
+  body[data-theme="escuro"] .esc-lauda-pill[data-near-end="true"] {
+    border-color: #c89b44;
+    color: #e6c67e;
+  }
+
+  @media (max-width: 760px) {
+    body[data-view="workspace"][data-immersion="true"][data-esc-machine="on"][data-esc-paged="on"] #manuscrito,
+    body[data-view="workspace"][data-immersion="true"][data-esc-machine="on"][data-esc-paged="on"] #esc-rich-editor {
+      padding-left: 20px !important;
+      padding-right: 20px !important;
+    }
+    .esc-lauda-pill {
+      top: 46px;
+      right: 10px;
+      font-size: 10.5px;
+      padding: 3px 8px;
+    }
+    body[data-immersion="true"][data-esc-writing-sonnet="true"] .esc-lauda-pill {
+      right: 10px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    body[data-view="workspace"][data-immersion="true"][data-esc-machine="on"][data-esc-paged="on"] #writing-space .paper,
+    .esc-lauda-pill {
+      transition: none !important;
+      transform: none !important;
+    }
+  }
 }
 
 /* Fonte: src/ui/styles/temas-linux.css */

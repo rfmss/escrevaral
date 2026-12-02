@@ -4,6 +4,10 @@
   root.Escr = root.Escr || {};
 
   var AUTO_KEY = 'escrevaral.writing.automatic.v1';
+  var PAGED_KEY = 'escrevaral.writing.paged.v1';
+  var LAUDA_COLS = 60;
+  var LAUDA_LINES = 30;
+  var LAUDA_TURN_MS = 260;
   var IDLE_MS = 30000;
   var WORD_RE = /[A-Za-z0-9\u00C0-\u00D6\u00D8-\u00F6\u00F8-\u024F]/;
   var JOIN_RE = /['\u2019\-]/;
@@ -60,6 +64,13 @@
     'M48 160v48h48',
     'M208 160v48h-48'
   ];
+  var ICON_LAUDA = [
+    'M56 32h104l40 40v152a8 8 0 0 1-8 8H56a8 8 0 0 1-8-8V40a8 8 0 0 1 8-8Z',
+    'M160 32v40h40',
+    'M84 116h88',
+    'M84 152h88',
+    'M84 188h56'
+  ];
 
   function createAutomaticPreference(storage) {
     var enabled = true;
@@ -115,10 +126,103 @@
     } catch (ignore) {}
   }
 
+  function createPagedPreference(storage) {
+    var enabled = true;
+    var listeners = [];
+    try {
+      if (storage) {
+        var raw = storage.getItem(PAGED_KEY);
+        if (raw === 'false' || raw === '0' || raw === 'off') { enabled = false; }
+        else if (raw === 'true' || raw === '1' || raw === 'on') { enabled = true; }
+      }
+    } catch (ignore) {}
+
+    return {
+      get: function () { return enabled; },
+      set: function (value) {
+        enabled = !!value;
+        var saved = true;
+        try {
+          if (storage) { storage.setItem(PAGED_KEY, enabled ? 'true' : 'false'); }
+        } catch (ignore) { saved = false; }
+        var i;
+        for (i = 0; i < listeners.length; i += 1) {
+          try { listeners[i](enabled); } catch (ignore) {}
+        }
+        return saved;
+      },
+      subscribe: function (fn) {
+        if (typeof fn === 'function') { listeners.push(fn); }
+        return function () {
+          var idx = listeners.indexOf(fn);
+          if (idx >= 0) { listeners.splice(idx, 1); }
+        };
+      }
+    };
+  }
+
+  /* Cálculo puro de laudas (padrão editorial BR: 30 linhas × 60 toques = 1.800 caracteres/lauda).
+   * Não modifica a string original nem altera offsets UTF-16 do Cofre. */
+  function computeLaudaMetrics(text, cursorOffset) {
+    var src = typeof text === 'string' ? text : '';
+    var len = src.length;
+    var caret = typeof cursorOffset === 'number' && isFinite(cursorOffset)
+      ? Math.max(0, Math.min(len, Math.floor(cursorOffset)))
+      : len;
+
+    var totalLines = 0;
+    var cursorLine = 1;
+    var cursorFound = false;
+    var pos = 0;
+
+    while (pos <= len) {
+      var nl = src.indexOf('\n', pos);
+      var end = nl === -1 ? len : nl;
+      var paraLen = end - pos;
+      var wrapped = paraLen === 0 ? 1 : Math.ceil(paraLen / LAUDA_COLS);
+
+      if (!cursorFound && caret >= pos && caret <= end) {
+        var rel = caret - pos;
+        var offsetLine = rel === 0 ? 1 : Math.min(wrapped, Math.floor((rel - 1) / LAUDA_COLS) + 1);
+        cursorLine = totalLines + offsetLine;
+        cursorFound = true;
+      }
+
+      totalLines += wrapped;
+      if (nl === -1) { break; }
+      pos = nl + 1;
+    }
+
+    if (totalLines < 1) { totalLines = 1; }
+    if (cursorLine < 1) { cursorLine = 1; }
+    if (cursorLine > totalLines) { cursorLine = totalLines; }
+
+    var totalPages = Math.max(1, Math.ceil(totalLines / LAUDA_LINES));
+    var currentPage = Math.floor((cursorLine - 1) / LAUDA_LINES) + 1;
+    var lineInPage = ((cursorLine - 1) % LAUDA_LINES) + 1;
+
+    return {
+      cols: LAUDA_COLS,
+      linesPerPage: LAUDA_LINES,
+      totalLines: totalLines,
+      totalPages: totalPages,
+      cursorLine: cursorLine,
+      currentPage: currentPage,
+      lineInPage: lineInPage,
+      progress: lineInPage / LAUDA_LINES,
+      nearEnd: lineInPage >= (LAUDA_LINES - 3)
+    };
+  }
+
   root.Escr.superfocoCore = {
     AUTO_KEY: AUTO_KEY,
+    PAGED_KEY: PAGED_KEY,
+    LAUDA_COLS: LAUDA_COLS,
+    LAUDA_LINES: LAUDA_LINES,
     IDLE_MS: IDLE_MS,
     createAutomaticPreference: createAutomaticPreference,
+    createPagedPreference: createPagedPreference,
+    computeLaudaMetrics: computeLaudaMetrics,
     toggleFullscreen: toggleFullscreen,
     isFullscreen: isFullscreen
   };
@@ -141,7 +245,10 @@
     var isEditable = opts.isEditable || function () { return true; };
 
     var pref = createAutomaticPreference(storage);
+    var pagedPref = createPagedPreference(storage);
     var idleTimer = null;
+    var laudaTurnTimer = null;
+    var lastLaudaPage = 1;
     var words = 0;
     var inWord = false;
     var suppressed = false;
@@ -152,16 +259,129 @@
     var barEl = null;
     var backBtn = null;
     var faceBtn = null;
+    var pagedBtn = null;
     var soundBtn = null;
     var machineBtn = null;
     var idleNote = null;
     var fullBtn = null;
+    var laudaPill = null;
     var switchBtn = opts.switchBtn || (typeof document !== 'undefined' ? document.getElementById('esc-superfocus-auto-toggle') : null);
 
     function isConsultaOpen() {
       try {
         return !!(document.body && document.body.getAttribute('data-esc-consulta-open') === 'true');
       } catch (e) { return false; }
+    }
+
+    function clearLaudaTurn() {
+      if (laudaTurnTimer !== null) {
+        clock.clearTimeout(laudaTurnTimer);
+        laudaTurnTimer = null;
+      }
+      if (typeof document !== 'undefined' && document.body) {
+        document.body.removeAttribute('data-esc-lauda-turn');
+      }
+    }
+
+    function readCurrentLaudaMetrics() {
+      var text = '';
+      var caret = 0;
+      if (richEl && !richEl.hidden) {
+        text = String(richEl.textContent || '');
+        caret = text.length;
+      } else if (manuscriptEl) {
+        text = String(manuscriptEl.value || '');
+        caret = typeof manuscriptEl.selectionEnd === 'number' ? manuscriptEl.selectionEnd : text.length;
+      }
+      return computeLaudaMetrics(text, caret);
+    }
+
+    function estimateLaudaHeightPx() {
+      var el = (richEl && !richEl.hidden) ? richEl : manuscriptEl;
+      var linePx = 35;
+      try {
+        if (el && typeof window !== 'undefined' && window.getComputedStyle) {
+          var st = window.getComputedStyle(el);
+          var parsed = st ? parseFloat(st.lineHeight) : NaN;
+          if (!isNaN(parsed) && parsed >= 18 && parsed <= 72) { linePx = parsed; }
+        }
+      } catch (ignore) {}
+      return Math.round(linePx * LAUDA_LINES);
+    }
+
+    function ensureLaudaPill() {
+      if (laudaPill || typeof document === 'undefined' || !document.body) { return; }
+      laudaPill = document.createElement('div');
+      laudaPill.id = 'esc-lauda-pill';
+      laudaPill.className = 'esc-lauda-pill';
+      laudaPill.setAttribute('role', 'status');
+      laudaPill.setAttribute('aria-live', 'polite');
+      laudaPill.hidden = true;
+      document.body.appendChild(laudaPill);
+    }
+
+    function syncLauda(allowTurnPulse) {
+      var active = !!getActive();
+      var machOn = !!getMachineEnabled();
+      var pagedOn = active && machOn && pagedPref.get();
+      var metrics = readCurrentLaudaMetrics();
+
+      if (typeof document !== 'undefined' && document.body) {
+        if (pagedOn) {
+          document.body.setAttribute('data-esc-paged', 'on');
+          if (document.body.style && document.body.style.setProperty) {
+            document.body.style.setProperty('--esc-lauda-height', estimateLaudaHeightPx() + 'px');
+          }
+        } else {
+          document.body.removeAttribute('data-esc-paged');
+          clearLaudaTurn();
+          if (document.body.style && document.body.style.removeProperty) {
+            document.body.style.removeProperty('--esc-lauda-height');
+          }
+        }
+      }
+
+      if (pagedOn) {
+        ensureLaudaPill();
+        if (allowTurnPulse && metrics.currentPage > lastLaudaPage && typeof document !== 'undefined' && document.body) {
+          clearLaudaTurn();
+          document.body.setAttribute('data-esc-lauda-turn', 'true');
+          laudaTurnTimer = clock.setTimeout(function () {
+            laudaTurnTimer = null;
+            if (document.body) { document.body.removeAttribute('data-esc-lauda-turn'); }
+          }, LAUDA_TURN_MS);
+        }
+        lastLaudaPage = metrics.currentPage;
+      } else {
+        lastLaudaPage = metrics.currentPage;
+      }
+
+      if (laudaPill) {
+        laudaPill.hidden = !pagedOn;
+        if (pagedOn) {
+          laudaPill.textContent = 'Lauda ' + metrics.currentPage + ' de ' + metrics.totalPages +
+            ' \u00B7 linha ' + metrics.lineInPage + '/' + metrics.linesPerPage;
+          if (metrics.nearEnd) {
+            laudaPill.setAttribute('data-near-end', 'true');
+          } else {
+            laudaPill.removeAttribute('data-near-end');
+          }
+        }
+      }
+
+      if (pagedBtn) {
+        pagedBtn.hidden = !machOn;
+        pagedBtn.setAttribute('aria-pressed', pagedPref.get() ? 'true' : 'false');
+        pagedBtn.textContent = '';
+        pagedBtn.appendChild(svgEl(ICON_LAUDA));
+        var lbl = document.createElement('span');
+        lbl.textContent = pagedPref.get()
+          ? ('Lauda ' + metrics.currentPage + '/' + metrics.totalPages)
+          : 'Papel cont\u00EDnuo';
+        pagedBtn.appendChild(lbl);
+      }
+
+      return metrics;
     }
 
     function clearIdle() {
@@ -281,7 +501,7 @@
     }
 
     var pointerDown = false;
-    function syncFlow() {
+    function syncFlow(allowTurnPulse) {
       if (!getActive()) {
         if (richEl && richEl.children) {
           var i;
@@ -310,6 +530,7 @@
         } catch (ignore) {}
         updateRichParagraphFocus();
       }
+      syncLauda(!!allowTurnPulse);
     }
 
     function syncSwitch() {
@@ -354,6 +575,18 @@
         syncBar();
       });
       left.appendChild(faceBtn);
+
+      pagedBtn = document.createElement('button');
+      pagedBtn.id = 'esc-writing-paged';
+      pagedBtn.type = 'button';
+      pagedBtn.className = 'esc-writing-btn';
+      pagedBtn.title = 'Alternar papel paginado por lauda (30 linhas \u00D7 60 toques) ou folha cont\u00EDnua';
+      on(pagedBtn, 'click', function () {
+        pagedPref.set(!pagedPref.get());
+        syncLauda(false);
+        syncBar();
+      });
+      left.appendChild(pagedBtn);
 
       var right = document.createElement('div');
       right.className = 'esc-writing-bar-group';
@@ -416,9 +649,9 @@
           document.body.removeAttribute('data-esc-writing-sonnet');
         }
       }
-      if (!barEl) { return; }
+      if (!barEl) { syncLauda(false); return; }
       barEl.hidden = !active;
-      if (!active) { return; }
+      if (!active) { syncLauda(false); return; }
 
       var face = getFace();
       if (faceBtn) {
@@ -448,6 +681,7 @@
         sp.textContent = fs ? 'Sair da tela cheia' : 'Tela cheia';
         fullBtn.appendChild(sp);
       }
+      syncLauda(false);
     }
 
     function exitForNonFluidEdit(reason) {
@@ -467,7 +701,7 @@
           return;
         }
         armIdle();
-        syncFlow();
+        syncFlow(true);
       }
       if (composing || ev.isComposing) { return; }
       if (inputType) {
@@ -572,6 +806,9 @@
 
     return {
       preference: pref,
+      pagedPreference: pagedPref,
+      getLaudaMetrics: readCurrentLaudaMetrics,
+      syncLauda: syncLauda,
       syncBar: syncBar,
       syncFlow: syncFlow,
       notifyState: function (active, reason) {
@@ -580,10 +817,12 @@
           pointerDown = false;
           openedAutomatically = false;
           clearIdle();
+          clearLaudaTurn();
           resetCounter();
         } else {
           if (reason === 'manual') { openedAutomatically = false; clearIdle(); }
           else if (reason === 'automatic') { openedAutomatically = true; armIdle(); }
+          lastLaudaPage = readCurrentLaudaMetrics().currentPage;
         }
         syncBar();
         syncFlow();
@@ -592,20 +831,28 @@
         composing = false;
         pointerDown = false;
         clearIdle();
+        clearLaudaTurn();
         resetCounter();
         openedAutomatically = false;
+        lastLaudaPage = 1;
         syncBar();
       },
       isAutomaticOpen: function () { return openedAutomatically; },
       destroy: function () {
         disposed = true;
         clearIdle();
+        clearLaudaTurn();
         if (typeof document !== 'undefined') {
           off(document, 'input', onInput, true);
           off(document, 'compositionstart', onCompStart, true);
           off(document, 'compositionend', onCompEnd, true);
           off(document, 'keydown', onKeyDown, true);
-          off(document, 'mousedown', onActivity, true);
+          off(document, 'mousedown', onPointerStart, true);
+          off(document, 'touchstart', onPointerStart, true);
+          off(document, 'mouseup', onPointerEnd, true);
+          off(document, 'touchend', onPointerEnd, true);
+          off(document, 'touchcancel', onPointerEnd, true);
+          off(document, 'blur', onEditorBlur, true);
           off(document, 'wheel', onActivity, true);
           off(document, 'selectionchange', syncFlow, false);
           off(document, 'fullscreenchange', syncBar, false);

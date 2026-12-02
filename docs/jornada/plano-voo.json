@@ -363,10 +363,11 @@
             "tests/exportacao-editorial.cjs",
             "tests/impressao-paginacao.cjs",
             "tests/u01-u02-examinar-e-pasta.cjs",
+            "tests/superfoco-papel-paginado.cjs",
             "tests/galeria.cjs",
             "tests/academia-e-integracao.cjs"
           ],
-          "progress": "U02 DONE (02/12/2026): oficina ES5 em 3 colunas fechada com Papel Digital E-Ink Sálvia / Modo Noturno, Superfoco + Máquina mecânica, Modo Leitor, Cartório SHA-256, Academia (15 guias), Estante Diorama, Galeria de Dioramas (I–V em 3D) e Fases 8–9 completas (impressão e exportação .docx/.epub nos 3 escopos: folha aberta, só esta pasta e caderno inteiro + atalho no menu da pasta). Fase 7 (papel paginado no Superfoco) segue como evolução de Tier 2."
+          "progress": "U02 DONE (02/12/2026): oficina ES5 em 3 colunas fechada com Papel Digital E-Ink Sálvia / Modo Noturno, Superfoco + Máquina mecânica + Fase 7 (Papel paginado por lauda 30×60), Modo Leitor, Cartório SHA-256, Academia (15 guias), Estante Diorama, Galeria de Dioramas (I–V em 3D) e Fases 8–9 completas (impressão e exportação .docx/.epub nos 3 escopos: folha aberta, só esta pasta e caderno inteiro). Fases 0–10 do Plano ES5 100% concluídas."
         }
       ]
     },

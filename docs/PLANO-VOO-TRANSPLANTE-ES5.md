@@ -79,11 +79,15 @@
   - Barra de rolagem oculta no Superfoco e `2px` quase imperceptível na mesa.
   - **Máquina de escrever técnica fotorrealista** (`assets/typewriter/*.{webp,png}`, `1222×296`, aço escovado, roletes de borracha fosca, régua milimetrada, carretéis perfurados e cesto de hastes): removidas todas as explosões/estalos cartoon; ilusão baseada apenas em **haste metálica real (typebar)** + micro-elevação da fita + recuo físico ponderado + retorno lateral real do carro no `Enter` + som mecânico.
 
-### [ ] Fase 7 — Papel Paginado no Superfoco com Máquina Habilitada (Padrão Word / Laudas)
-- **Objetivo:** Quando o autor entra no Superfoco com a máquina habilitada, exibir uma folha de papel física (com margens e proporção de página/lauda padrão Word) deslizando por trás da barra prensa-papel da máquina.
-- **Comportamento:** À medida que o texto completa uma lauda/página (padrão Word/ABNT), o papel avança e troca para a nova folha seguinte, reforçando a ilusão real de datilografia página por página sem quebrar a rolagem nem os offsets UTF-16 do Cofre.
+### [x] Fase 7 — Papel Paginado no Superfoco com Máquina Habilitada (Padrão Word / Laudas) *(concluída em 02/12/2026)*
+- **Entregas concluídas (verificadas em `tests/superfoco-papel-paginado.cjs`, `tests/superfoco-automatico-e-temas.cjs`, `tests/controles-static.cjs`):**
+  - [x] Cálculo puro de laudas (`E.superfocoCore.computeLaudaMetrics`: padrão brasileiro **30 linhas × 60 toques = 1.800 caracteres/lauda**) preservando integralmente o texto, o `scrollTop` nativo do `<textarea>` e os offsets UTF-16 do Cofre.
+  - [x] Acabamento físico de folha de lauda em `src/ui/styles/maquina-superfoco.css` (`body[data-immersion="true"][data-esc-machine="on"][data-esc-paged="on"]`), com margens laterais, linhas divisórias de dobra a cada 30 linhas (`--esc-lauda-height`), carimbo discreto `#esc-lauda-pill` (*Lauda X de Y · linha Z/30* + alerta suave nas 3 últimas linhas) e pulso breve de troca de folha ao passar para a lauda seguinte (respeitando `prefers-reduced-motion: reduce`).
+  - [x] Alternância na barra do Superfoco (`#esc-writing-paged`: *Lauda X/Y* ↔ *Papel contínuo*, persistido em `escrevaral.writing.paged.v1`) e desativação automática quando a máquina é recolhida.
 - **Compatibilidade:** ES5 estrito no núcleo (`src/ui/superfoco.js`, `src/ui/styles/maquina-superfoco.css`).
-- **Estado (02/12/2026):** Aberta (rastreada no Tier 2, item 7 de `docs/jornada/TIER-PRIORIDADES.md`).
+
+---
+*Todas as Fases (0 → 10) concluídas em 02/12/2026.*
 
 ### [x] Fase 8 — Revisão de Salvamento e Exportação Seletiva por Escopo *(concluída em 02/12/2026)*
 - **Entregas concluídas (verificadas em `tests/exportacao-editorial.cjs`, `tests/u01-u02-examinar-e-pasta.cjs`, `tests/backup-local.cjs`, `tests/cartorio.cjs`):**

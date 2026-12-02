@@ -1,11 +1,11 @@
 # Ranking de Prioridades em Tiers — Escrevaral
 
 - **Palavra-chave de retomada:** `tier`
-- **Fotografia atualizada em:** 02/12/2026 · **Base de referência:** `c915b4e4`
-- **Estado no registro:** 16 lentes síncronas no Cofre + P01 (92.148 chaves / 7.661 verbetes) + Cartório SHA-256 + Exportação `.docx`/`.epub` + Estúdio de Impressão (3 escopos: folha/pasta/caderno) + Estante Diorama + **Galeria de Dioramas (I–V em 3D + retroatividade VI–XV + `docs/BIBLIA-DO-DIORAMA.md`)** + Academia (15 guias) · 82 verificações essenciais (`npm test`) + 11 suítes E2E de navegador.
+- **Fotografia atualizada em:** 02/12/2026 · **Base de referência:** `14d6d3a5`
+- **Estado no registro:** 16 lentes síncronas no Cofre + P01 (92.148 chaves / 7.661 verbetes) + Cartório SHA-256 + Exportação `.docx`/`.epub` + Estúdio de Impressão (3 escopos: folha/pasta/caderno) + Superfoco com **Papel Paginado por Lauda (30×60)** + Estante Diorama + **Galeria de Dioramas (I–V em 3D + retroatividade VI–XV + `docs/BIBLIA-DO-DIORAMA.md`)** + Academia (15 guias) · 83 verificações essenciais (`npm test`) + 11 suítes E2E de navegador.
 - **Planos reconciliados neste ranking:**
-  - `docs/jornada/plano-voo.json` / `docs/PLANO-MESTRE.md` / `docs/jornada/estado.json` / `/jornada/` (sincronizados em 02/12/2026, **18/25 `DONE`**, **Tier 0 e Tier 1 100% fechados**).
-  - `docs/PLANO-VOO-TRANSPLANTE-ES5.md` (Fases 0–6 e 8–10 concluídas; apenas Fase 7 aberta).
+  - `docs/jornada/plano-voo.json` / `docs/PLANO-MESTRE.md` / `docs/jornada/estado.json` / `/jornada/` (sincronizados em 02/12/2026, **18/25 `DONE`**, Tier 0 e Tier 1 100% fechados).
+  - `docs/PLANO-VOO-TRANSPLANTE-ES5.md` (**Fases 0–10 100% concluídas**).
   - `docs/PLANO-LANCAMENTO-BETA.md` (3 pré-requisitos técnicos prontos; faltam os 15 dias de Beta Fechado).
 
 ---
@@ -34,8 +34,8 @@
 
 ## Tier 2 — Esforço médio (implementação limpa e bem delimitada)
 
-- [ ] **7. Fase 7 — Papel paginado por lauda no Superfoco com a Máquina** (`src/ui/superfoco.js`, `src/ui/styles/maquina-superfoco.css`)
-  - Folha física padrão Word/laudas avançando por trás do rolo da máquina sem quebrar rolagem nem offsets UTF-16.
+- [x] **7. Fase 7 — Papel paginado por lauda no Superfoco com a Máquina** (`src/ui/superfoco.js`, `src/ui/styles/maquina-superfoco.css`, `tests/superfoco-papel-paginado.cjs`)
+  - Concluído em 02/12/2026 (Fases 0–10 do Plano ES5 100% fechadas): folha física de lauda (30×60), marca de dobra por lauda, carimbo de fólio, pulso tátil de troca de página e botão *Lauda / Papel contínuo* sem tocar em `scrollTop` nem offsets UTF-16.
 - [ ] **8. `M03` — Fechar Relações da oração (`P05`)** (`ptbr/relacoes-sintaticas.js`, `ptbr/grupos-verbais.js`)
   - Consolidar exclusões/casos de borda pós-Pack Fase 2 e validar com corpus fechado.
 - [ ] **9. `A03` — Preparação incremental por regiões** (`ptbr/preparacao.js`, `packages/cofre/src/incremental.js`)
