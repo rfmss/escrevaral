@@ -47,7 +47,9 @@ Não basta envolver uma API num botão. A ficha de cada conector precisa registr
 
 Um motor assíncrono deverá receber um identificador de solicitação e uma cópia imutável de origem/revisão, além de sinal de cancelamento. O consumidor deve ignorar respostas canceladas ou antigas mesmo quando o motor não conseguir interromper o cálculo. Esse protocolo assíncrono ainda não está integrado ao cofre síncrono.
 
-## Portparser: fronteira já preparada
+## Portparser: fronteira já preparada (M00 DONE — plug futuro)
+
+**Decisão formal M00 (02/12/2026):** Portparser.v2 fica **fora do núcleo v1** (web/PWA/portátil ES5) pelo custo de runtime e pesos (~1,53 GB Python/LatinPipe + léxicos) frente ao piso tecnológico e ao bunker offline (`connect-src 'none'`). A fronteira abaixo permanece pronta, isolada e testada no CI como **plug opcional para o futuro**, sem integração na v1.
 
 `packages/connectors/portparser/import-conllu.cjs` recebe **texto original e saída CoNLL-U pronta**, ambos locais. Produz `scrvrl.ud-evaluation` v1 com tokens, cabeças UD e posições literais. Não chama Python, não baixa pesos e não instala uma lente.
 

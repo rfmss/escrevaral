@@ -1,6 +1,12 @@
-# Portparser.v2 — avaliação isolada
+# Portparser.v2 — decisão M00 e conector opcional (plug futuro)
 
-**Estado:** documentação e snapshot seletivo recebidos; adaptador de transporte testado; inferência do modelo **não executada**; integração com o editor **não feita**.
+**Estado (02/12/2026 — M00 DONE):** decisão formal concluída pelo autor: **fora do núcleo v1** do Escrevaral (web/PWA/portátil ES5). Documentação, snapshot seletivo com hashes verificados e adaptador CoNLL-U permanecem prontos e testados como **plug opcional para o futuro**; inferência do modelo **não executada**; integração com o editor **não feita**.
+
+## Decisão formal M00 (02/12/2026) — fora do núcleo v1, plug preservado
+
+1. **Inviabilidade contra o piso e o bunker offline da v1:** o pipeline upstream depende de Python 3.11, LatinPipe, arquivo de pesos externo (~1,53 GB), tokenizador/sentenciador separados (`portTokenizer`/`portSentencer`) e léxicos `Portilexicon-UD` (incluindo `VERB.tsv`, ~71 MB), além de verificação independente de licenças de pesos e dados. Esse conjunto viola os limites de memória/armazenamento da referência tecnológica (KitKat/iPad 2012), o núcleo ES5 no navegador, o arquivo único portátil `escrevaral.html` e a política `connect-src 'none'` (nenhum envio de manuscrito a serviço remoto).
+2. **Direção adotada para a v1:** o núcleo linguístico da v1 segue 100% local e offline em ES5 puro (Cofre + P01 + regras explícitas com abstenção segura).
+3. **Plug preservado para o futuro:** nenhuma peça da fronteira é descartada. `import-conllu.cjs`, `scripts/evaluate-portparser.cjs`, `upstream.lock.json` e `tests/portparser-connector.cjs` seguem mantidos e verificados no CI para eventual uso futuro (ex.: edição desktop local opt-in ou avaliação comparativa em ambiente isolado), sem mexer neles agora.
 
 Upstream: https://github.com/LuceleneL/Portparser.v2
 

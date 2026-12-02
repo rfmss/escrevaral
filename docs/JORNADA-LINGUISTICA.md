@@ -2,11 +2,11 @@
 
 Página permanente: https://escrevaral.com/jornada/
 
-Atualizado em 02/12/2026. Base do produto auditada: `6d6aa8480bf9f3995b008135571c779037497b53`.
+Atualizado em 02/12/2026. Base do produto auditada: `5d1c8980cc04bdea88d9c4f19715d5296961ad4e`.
 
 **Propósito:** Escrever com liberdade. Examinar com clareza. Preservar cada palavra.
 
-**Estado:** Sincronização documental de 02/12/2026 (base 6d6aa848, +105 commits desde v6.65): 16 lentes síncronas no Cofre + acervo offline P01 (92.148 chaves / 7.661 verbetes) integrado às lentes e ao Cartão de Sinônimos + Packs Linguagem Fases 1–2 (sintaxe literária, clíticos, reduzidas, ritmo/métrica/rima) + fusão ES5 de 3 colunas com Papel Digital E-Ink Sálvia / Modo Noturno, Superfoco com Máquina mecânica (10 quadros + 5 sons), Modo Leitor, Cartório SHA-256, Exportação .docx/.epub, Estúdio de Impressão, Academia (15 guias), Estante Diorama e Galeria de Dioramas (I–V em 3D + retroatividade VI–XV). Plano v4 preservado em 12/25 marcos DONE (sem inflar conclusões); fila ordenada em docs/jornada/TIER-PRIORIDADES.md.
+**Estado:** Tier 0 concluído em 02/12/2026 (M00 DONE, 13/25 marcos no plano v4): Portparser.v2 formalmente deliberado fora do núcleo v1 offline ES5 pelo custo (~1,53 GB Python/LatinPipe + léxicos), mantendo o adaptador CoNLL-U pronto e testado como plug opcional para o futuro (packages/connectors/portparser/). Base do produto com 16 lentes síncronas, P01 (92.148 chaves / 7.661 verbetes), Packs Linguagem Fases 1–2, 3 colunas ES5, Superfoco + Máquina mecânica, Modo Leitor, Cartório SHA-256, Exportação .docx/.epub, Estúdio de Impressão, Academia (15 guias) e Galeria de Dioramas (I–V em 3D).
 
 Fonte desta página e do mapa: `docs/jornada/estado.json`. Gerar com `python3 ferramentas/gerar-jornada.py`. Não editar as cópias geradas.
 
@@ -16,7 +16,6 @@ O autor escreve; liga Escrevaral; escolhe uma única lente; recebe trechos exato
 
 ## Fila atual
 
-- M00 (Tier 0): fechar decisão formal sobre Portparser.v2 (fora do núcleo v1 offline ES5 pelo custo ~1,53 GB Python/LatinPipe, mantendo o adaptador CoNLL-U como conector opcional).
 - M07 (Tier 1): documentar limites dos algoritmos de escansão/rima/ritmo e rodar validação dirigida para encerrar Estilo e poesia da v1.
 - M01 (Tier 1): fechar escopo oficial da v1 com P01 (92 mil chaves), conferir lacunas críticas de flexão/acentuação e registrar limites formais.
 - U01 + U02 (Tier 1): conferência final de foco/teclado/cancelamento no Examinar e checagem do escopo intermediário só esta pasta em exportação/impressão (Fases 8–9).

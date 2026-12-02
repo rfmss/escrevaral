@@ -1,21 +1,21 @@
 # Ranking de Prioridades em Tiers — Escrevaral
 
 - **Palavra-chave de retomada:** `tier`
-- **Fotografia atualizada em:** 02/12/2026 · **Base de referência:** `6d6aa848`
+- **Fotografia atualizada em:** 02/12/2026 · **Base de referência:** `5d1c8980`
 - **Estado no registro:** 16 lentes síncronas no Cofre + P01 (92.148 chaves / 7.661 verbetes) + Cartório SHA-256 + Exportação `.docx`/`.epub` + Estúdio de Impressão + Estante Diorama + **Galeria de Dioramas (I–V em 3D + retroatividade VI–XV + `docs/BIBLIA-DO-DIORAMA.md`)** + Academia (15 guias) · 78 verificações essenciais (`npm test`) + 11 suítes E2E de navegador.
 - **Planos reconciliados neste ranking:**
-  - `docs/jornada/plano-voo.json` / `docs/PLANO-MESTRE.md` / `docs/jornada/estado.json` / `/jornada/` (sincronizados em 02/12/2026, 12/25 `DONE` sem inflar conclusões).
+  - `docs/jornada/plano-voo.json` / `docs/PLANO-MESTRE.md` / `docs/jornada/estado.json` / `/jornada/` (sincronizados em 02/12/2026, **13/25 `DONE`**, Tier 0 fechado).
   - `docs/PLANO-VOO-TRANSPLANTE-ES5.md` (Fases 0–6 e 10 concluídas; Fases 8–9 parciais apenas pelo escopo *"só esta pasta"*; Fase 7 aberta).
   - `docs/PLANO-LANCAMENTO-BETA.md` (3 pré-requisitos técnicos prontos; faltam os 15 dias de Beta Fechado).
 
 ---
 
-## Tier 0 — Quase zero código (destravam o painel hoje)
+## Tier 0 — Concluído (02/12/2026)
 
 - [x] **1. Sincronizar documentos do plano** (`docs/jornada/plano-voo.json`, `docs/jornada/estado.json`, `/jornada/` e `docs/PLANO-VOO-TRANSPLANTE-ES5.md`)
-  - Sincronizados em 02/12/2026 refletindo os 105 commits desde `v6.65` (P01, Cartório, Exportação/Impressão, Sintaxe Fase 2, Estante, Dioramas, Fases 8–10) preservando `12/25 DONE`.
-- [ ] **2. `M00` — Fechar decisão sobre Portparser.v2** (`packages/connectors/portparser/README.md`)
-  - Decisão de arquitetura: deliberar formalmente fora do núcleo v1 pelo custo (~1,53 GB Python/LatinPipe) frente ao bunker offline ES5, preservando o adaptador CoNLL-U como conector opcional.
+  - Sincronizados em 02/12/2026 refletindo os 105 commits desde `v6.65` (P01, Cartório, Exportação/Impressão, Sintaxe Fase 2, Estante, Dioramas, Fases 8–10) — publicado em `5d1c8980`.
+- [x] **2. `M00` — Fechar decisão sobre Portparser.v2** (`packages/connectors/portparser/README.md`, `docs/CONECTORES.md`)
+  - Decisão formal em 02/12/2026: deliberado fora do núcleo v1 pelo custo (~1,53 GB Python/LatinPipe + léxicos) frente ao bunker offline ES5, preservando o adaptador CoNLL-U pronto e testado como plug opcional para o futuro (`13/25 DONE`).
 
 ---
 

@@ -180,11 +180,14 @@
         {
           "id": "M00",
           "title": "Decidir reaproveitamento de motor brasileiro",
-          "state": "TODO",
+          "state": "DONE",
           "acceptance": "Protocolo e ambiente isolados; resultado real ou bloqueio documentado; decisão de viabilidade contra o piso antes de integrar.",
           "evidence": [
-            "packages/connectors/portparser/README.md"
-          ]
+            "packages/connectors/portparser/README.md",
+            "tests/portparser-connector.cjs",
+            "docs/CONECTORES.md"
+          ],
+          "progress": "Decisão formal M00 (02/12/2026): Portparser.v2 deliberado fora do núcleo v1 offline ES5 pelo custo (~1,53 GB Python/LatinPipe + léxicos) frente ao piso e ao bunker offline; adaptador CoNLL-U e snapshot com hashes permanecem prontos e testados como plug opcional para o futuro."
         },
         {
           "id": "M01a",
@@ -396,13 +399,15 @@
       ]
     }
   ],
-  "next": "M00",
+  "next": "M07",
   "lastDelivery": {
     "version": "6.65.0",
-    "completed": [],
+    "completed": [
+      "M00"
+    ],
     "baselineDone": 12,
-    "publication": "Sincronização documental em 02/12/2026 sobre a base 6d6aa848 (105 commits desde v6.65), preservando 12/25 DONE sem inflar conclusões. Consultar CI/Pages pelo SHA em Actions.",
-    "evidence": "docs/jornada/TIER-PRIORIDADES.md",
+    "publication": "Decisão formal M00 em 02/12/2026 (Portparser.v2 fora do núcleo v1, plug CoNLL-U preservado para o futuro); Tier 0 concluído (13/25 DONE). Consultar CI/Pages pelo SHA em Actions.",
+    "evidence": "packages/connectors/portparser/README.md",
     "record": "docs/jornada/entregas/v6-65.json"
   },
   "scopeChanges": [
