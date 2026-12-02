@@ -276,7 +276,7 @@
 
           var pTop = mk('div', 'gal-plate-top');
           pTop.appendChild(mk('span', 'gal-plate-roman', place.roman));
-          pTop.appendChild(mk('span', 'gal-plate-badge', place.ready ? 'Diorama 3D' : 'Revelado'));
+          pTop.appendChild(mk('span', 'gal-plate-badge', place.ready ? 'Diorama 3D' : 'Aguarde atualização'));
           card.appendChild(pTop);
 
           var pThumb = mk('div', 'gal-plate-thumb');
@@ -286,7 +286,7 @@
           card.appendChild(mk('h3', 'gal-plate-title', place.name));
           card.appendChild(mk('p', 'gal-plate-city', place.city));
           card.appendChild(mk('div', 'gal-plate-birth', 'Desbloqueado em ' + data.formatBirthDate(unlockedIso)));
-          card.appendChild(mk('div', 'gal-plate-cta', place.ready ? 'Abrir diorama ›' : 'Ver registro e 3 fatos ›'));
+          card.appendChild(mk('div', 'gal-plate-cta', place.ready ? 'Abrir diorama ›' : 'Conquista garantida · ver 3 fatos ›'));
 
           (function (p) {
             card.addEventListener('click', function () { renderStage(p); }, false);
@@ -397,10 +397,16 @@
       barMid.appendChild(mk('span', 'gal-stage-bar-birth', 'Desbloqueado em ' + data.formatBirthDate(birthIso)));
       stageBar.appendChild(barMid);
 
+      var dioramaFactory = null;
+      if (place.ready) {
+        if (place.id === 'museu-lingua-portuguesa' && E.dioramaLuz) { dioramaFactory = E.dioramaLuz; }
+        else if (E.dioramas && E.dioramas[place.id]) { dioramaFactory = E.dioramas[place.id]; }
+      }
+
       var silToggleBtn = null;
       var silOn = false;
       var barRight = mk('div', 'gal-stage-bar-right');
-      if (place.ready && place.id === 'museu-lingua-portuguesa' && E.dioramaLuz) {
+      if (dioramaFactory) {
         silToggleBtn = mk('button', 'gal-btn', 'Ver silhueta');
         silToggleBtn.type = 'button';
         barRight.appendChild(silToggleBtn);
@@ -421,7 +427,7 @@
       var canvasHost = mk('div', 'gal-canvas-host');
       left.appendChild(canvasHost);
 
-      if (place.ready && place.id === 'museu-lingua-portuguesa' && E.dioramaLuz) {
+      if (dioramaFactory) {
         var cv = document.createElement('canvas');
         cv.className = 'gal-diorama-cv';
         canvasHost.appendChild(cv);
@@ -432,7 +438,7 @@
         var hint = mk('div', 'gal-stage-hint', 'Arraste o diorama para girar');
         left.appendChild(hint);
 
-        dioramaInst = E.dioramaLuz.mount(cv, {
+        dioramaInst = dioramaFactory.mount(cv, {
           silhouette: false,
           onRail: function (norm, hitSide, hitFlash) {
             astro.update(norm, hitSide, hitFlash);
@@ -453,7 +459,7 @@
       } else {
         var silBox = mk('div', 'gal-sil-stage-box');
         silBox.appendChild(sil.createSvg(place.id, 'gal-sil-stage-svg'));
-        silBox.appendChild(mk('p', 'gal-sil-stage-cap', 'Conquista revelada em ' + data.formatBirthDate(birthIso) + ' · diorama interativo em preparo na oficina.'));
+        silBox.appendChild(mk('p', 'gal-sil-stage-cap', 'Conquista garantida em ' + data.formatBirthDate(birthIso) + '. Aguarde atualização do Escrevaral para explorar este diorama 3D — seu tempo de oficina já está salvo.'));
         canvasHost.appendChild(silBox);
         resizeBound = null;
       }

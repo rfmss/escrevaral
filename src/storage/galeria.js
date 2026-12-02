@@ -44,7 +44,7 @@
       subtitle: 'Museu Casa de Cora Coralina',
       city: 'Cidade de Goiás, GO',
       year: 'Séc. XVIII',
-      ready: false,
+      ready: true,
       facts: [
         {
           label: 'Sobre o Rio Vermelho',
@@ -69,11 +69,11 @@
       subtitle: 'Praça Maciel Pinheiro',
       city: 'Recife, PE',
       year: 'Séc. XIX',
-      ready: false,
+      ready: true,
       facts: [
         {
           label: 'Infância no Recife',
-          text: 'No sobrado amarelo da Praça Maciel Pinheiro, na Boa Vista, Clarice passou parte decisiva da infância entre 1925 e 1935, aprendendo a ler o mundo e o silêncio.'
+          text: 'No sobrado da Praça Maciel Pinheiro, na Boa Vista, Clarice passou parte decisiva da infância entre 1925 e 1935, aprendendo a ler o mundo e o silêncio.'
         },
         {
           label: 'Onde nasceu o desejo de escrever',
@@ -94,7 +94,7 @@
       subtitle: 'Rua Luís de Camões',
       city: 'Rio de Janeiro, RJ',
       year: '1887',
-      ready: false,
+      ready: true,
       facts: [
         {
           label: 'Catedral dos livros',
@@ -119,7 +119,7 @@
       subtitle: 'Jorge Amado e Zélia Gattai',
       city: 'Salvador, BA',
       year: '1963',
-      ready: false,
+      ready: true,
       facts: [
         {
           label: 'A casa de portas abertas',

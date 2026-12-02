@@ -35,16 +35,26 @@ const ctx = loadContext();
 const G = ctx.Escr.galeriaData;
 const S = ctx.Escr.galeriaSilhuetas;
 
-/* 1. Catálogo: 15 lugares, curva 5m / 1h / 2h / 4h..., 3 fatos cada, 15 silhuetas */
+/* 1. Catálogo: 15 lugares, curva 5m / 1h / 2h / 4h / 7h..., 3 fatos cada, 15 silhuetas, 5 dioramas prontos */
 assert.equal(G.PLACES.length, 15);
 assert.equal(G.PLACES[0].targetSeconds, 5 * 60);
 assert.equal(G.PLACES[1].targetSeconds, 1 * 3600);
 assert.equal(G.PLACES[2].targetSeconds, 2 * 3600);
 assert.equal(G.PLACES[3].targetSeconds, 4 * 3600);
+assert.equal(G.PLACES[4].targetSeconds, 7 * 3600);
+assert.equal(G.PLACES.filter(p => p.ready).length, 5, 'Primeiros 5 dioramas devem estar prontos');
 for (const p of G.PLACES) {
   assert.equal(p.facts.length, 3, p.id + ' deve ter exatamente 3 fatos');
   assert.ok(S.SHAPES[p.id], 'Silhueta ausente para ' + p.id);
 }
+
+/* 1B. Retroatividade garantida: 40h trabalhadas garantem imediatamente os 10 primeiros monumentos (até 38h) mesmo antes de novas atualizações */
+const stRetro = makeStorage();
+stRetro.setItem(G.STORAGE_KEY, JSON.stringify({ version: 2, activeSeconds: 40 * 3600, unlocked: {}, opened: {} }));
+const snapRetro = G.createTracker(stRetro).getSnapshot();
+assert.equal(snapRetro.unlockedCount, 10, '40h deve garantir retroativamente os 10 marcos até 38h');
+assert.ok(snapRetro.unlocked['casa-graciliano'], 'Marco de 38h deve ficar garantido retroativamente');
+assert.ok(!snapRetro.unlocked['casa-jose-alencar'], 'Marco de 50h ainda permanece fechado com 40h');
 
 /* 2. Começa com 0 desbloqueados; 5 min libera o 1º envelope com data de nascimento */
 const st = makeStorage();
@@ -97,8 +107,8 @@ assert.equal(restored.activeSeconds, 3600);
 assert.equal(restored.unlockedCount, 2);
 assert.ok(restored.opened['museu-lingua-portuguesa']);
 
-/* 4. Zero degradês */
-for (const f of ['src/ui/diorama-luz.js', 'src/ui/galeria.js', 'src/ui/styles/galeria.css']) {
+/* 4. Zero degradês em todos os módulos da Galeria e Dioramas */
+for (const f of ['src/ui/diorama-core.js', 'src/ui/diorama-luz.js', 'src/ui/dioramas-colecao.js', 'src/ui/galeria.js', 'src/ui/styles/galeria.css']) {
   const body = fs.readFileSync(path.join(rootDir, f), 'utf8');
   assert.equal((body.match(/Gradient|gradient/g) || []).length, 0, f + ' não pode usar degradês');
 }
