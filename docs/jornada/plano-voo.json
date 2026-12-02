@@ -377,11 +377,15 @@
         {
           "id": "Q01",
           "title": "Revisão de simplicidade e acessibilidade no código",
-          "state": "TODO",
+          "state": "DONE",
           "acceptance": "Revisar dependências, custo evitável, marcação semântica, foco/teclado e caminhos de falha; corrigir problemas identificáveis no código e no retorno do autor. Sem homologação de aparelhos ou teste visual obrigatório. P10.",
           "evidence": [
+            "docs/jornada/AUDITORIA-Q01-CODIGO.md",
+            "tests/q01-simplicidade-acessibilidade.cjs",
+            "tests/controles-static.cjs",
             "docs/jornada/estado.json"
-          ]
+          ],
+          "progress": "Q01 DONE (02/12/2026): auditoria estática completa documentada em docs/jornada/AUDITORIA-Q01-CODIGO.md e travada no CI em tests/q01-simplicidade-acessibilidade.cjs (0 deps runtime, CSP connect-src none, Cofre isolado, 0 imgs sem alt, 0 tabindex>0, 12/12 dialogs com aria-modal, 0 botões sem type em forms, 0 :has(), ES5/ES2016 limpos) + correção do foco visível em #esc-new-project."
         },
         {
           "id": "Q02",
@@ -398,16 +402,15 @@
       ]
     }
   ],
-  "next": "Q01",
+  "next": "M03",
   "lastDelivery": {
     "version": "6.65.0",
     "completed": [
-      "U01",
-      "U02"
+      "Q01"
     ],
-    "baselineDone": 15,
-    "publication": "U01 e U02 concluídos em 02/12/2026 (Escape/foco/cancelamento no Examinar + escopo só esta pasta em impressão/.DOCX/.EPUB + atalho no menu da pasta; Fases 8–9 fechadas; 17/25 DONE). Consultar CI/Pages pelo SHA em Actions.",
-    "evidence": "tests/u01-u02-examinar-e-pasta.cjs",
+    "baselineDone": 17,
+    "publication": "Q01 concluído em 02/12/2026 (bloco rápido Tier 0 -> Tier 1 fechado: 18/25 DONE). Auditoria estática registrada em docs/jornada/AUDITORIA-Q01-CODIGO.md e travada no CI em tests/q01-simplicidade-acessibilidade.cjs. Consultar CI/Pages pelo SHA em Actions.",
+    "evidence": "docs/jornada/AUDITORIA-Q01-CODIGO.md",
     "record": "docs/jornada/entregas/v6-65.json"
   },
   "scopeChanges": [

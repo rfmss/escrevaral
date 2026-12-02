@@ -7617,7 +7617,6 @@ body[data-theme="escuro"] #ptbr-dashboard .ptbr-syntax-term[aria-pressed="true"]
     background: rgba(33, 41, 33, 0.065) !important;
     color: #1c241c !important;
     border: 1px solid rgba(33, 41, 33, 0.3) !important;
-    outline: none !important;
     border-radius: 3px !important;
     font-weight: 600 !important;
     transition:
@@ -7632,6 +7631,10 @@ body[data-theme="escuro"] #ptbr-dashboard .ptbr-syntax-term[aria-pressed="true"]
     color: #e4ede2 !important;
     border-color: #242d23 !important;
     transform: translateY(-1px);
+  }
+  body[data-view="workspace"] #esc-new-project:focus-visible {
+    outline: 2px solid #242d23 !important;
+    outline-offset: 2px;
   }
   body[data-view="workspace"] #esc-new-project:active {
     transform: translateY(0);

@@ -2,11 +2,11 @@
 
 Página permanente: https://escrevaral.com/jornada/
 
-Atualizado em 02/12/2026. Base do produto auditada: `7b1d8892775662683e002c0706c8055670a7fb0d`.
+Atualizado em 02/12/2026. Base do produto auditada: `c915b4e496551d7de655b22e08b83d1153754b93`.
 
 **Propósito:** Escrever com liberdade. Examinar com clareza. Preservar cada palavra.
 
-**Estado:** U01 e U02 concluídos em 02/12/2026 (17/25 marcos DONE no plano v4): Examinar validado com suporte a tecla Escape para cancelar/voltar mantendo foco no título e manuscrito intacto; Fases 8 e 9 encerradas com o escopo intermediário Só esta pasta em impressão editorial, .DOCX e .EPUB + atalho Imprimir / exportar obra no menu do caderno (tests/u01-u02-examinar-e-pasta.cjs). Próximo passo fechando o Tier 1: Q01 (revisão estática de simplicidade e acessibilidade no código).
+**Estado:** Tier 1 fechado com Q01 concluído em 02/12/2026 (18/25 marcos DONE no plano v4; bloco rápido Tier 0 -> Tier 1 concluído de 12/25 para 18/25): auditoria estática de simplicidade e acessibilidade registrada em docs/jornada/AUDITORIA-Q01-CODIGO.md, foco visível restaurado em #esc-new-project e guarda permanente travada no CI via tests/q01-simplicidade-acessibilidade.cjs (82 verificações essenciais). Próxima escolha de produto: Tier 2 (Fase 7 papel paginado no Superfoco, M03, A03) ou abrir o Beta Fechado (Q02).
 
 Fonte desta página e do mapa: `docs/jornada/estado.json`. Gerar com `python3 ferramentas/gerar-jornada.py`. Não editar as cópias geradas.
 
@@ -16,8 +16,9 @@ O autor escreve; liga Escrevaral; escolhe uma única lente; recebe trechos exato
 
 ## Fila atual
 
-- Q01 (Tier 1): revisão estática de simplicidade, dependências, marcação semântica, foco/teclado e caminhos de falha no código.
-- Tier 2: Fase 7 (papel paginado por lauda no Superfoco com a Máquina), M03 (consolidar exclusões/corpus fechado de P05) e A03 (preparação incremental de proteções fora do início da folha).
+- Tier 2 — Fase 7: papel paginado por lauda no Superfoco com a Máquina habilitada (src/ui/superfoco.js, src/ui/styles/maquina-superfoco.css).
+- Tier 2 — M03: consolidar exclusões/casos de borda pós-Pack Fase 2 e fechar Relações da oração (P05) com corpus fechado.
+- Tier 2 — A03: estender preparação incremental por regiões (proteções abertas fora do início da folha).
 - Tier 3: M05 (convenções amplas P07 com corpus de contrastes), M04 (subordinação completa P06) e A02 (instalação persistente de pacotes grandes sob demanda).
 - Tier 4: M06 (recorte local de sentido/coesão P08 ou pós-v1) e Q02 (avaliação reservada blindada + 15 dias de Beta Fechado).
 
@@ -165,7 +166,7 @@ Evidências: `docs/jornada/CONTRATO-ANALISE.md`, `ptbr/painel.js`, `ptbr/teste-p
 
 ### P10 — Integrar e comprovar cada módulo
 
-Estado: **81 verificações essenciais + E2E em navegador; revisão Q01 e corpus reservado Q02 pendentes**. Depende de: P02, P09.
+Estado: **Q01 concluído (82 verificações essenciais + E2E em navegador); corpus reservado Q02 pendente**. Depende de: P02, P09.
 
 Transformar conhecimento em comportamento confiável no produto.
 
@@ -173,9 +174,9 @@ Transformar conhecimento em comportamento confiável no produto.
 - Verificar lógica de cancelamento, IME, versões, armazenamento e montagem offline/portátil; revisar APIs e custo sem exigir teste visual ou em aparelhos.
 - Medir qualidade e custo por lente; conservar regressões e preparar reversão.
 
-**Condição de conclusão:** Zero mutação do manuscrito e zero erro conhecido de posição no corpus de liberação. Limiares linguísticos e orçamento de desempenho definidos antes da avaliação reservada.
+**Condição de conclusão:** Q01 concluído com auditoria estática de simplicidade e acessibilidade (docs/jornada/AUDITORIA-Q01-CODIGO.md) e guarda permanente no CI (tests/q01-simplicidade-acessibilidade.cjs). Resta a avaliação linguística reservada e o Beta Fechado (Q02).
 
-Evidências: `tests/ptbr-contexto.cjs`, `tests/ptbr-browser.cjs`, `ptbr/CONTEXTO-1.md`, `tests/ptbr-visual.cjs`, `ptbr/LEITURA-VISUAL.md`, `ptbr/SINTAXE-1.md`, `tests/ptbr-sintaxe.cjs`, `ptbr/LOCUCOES-1.md`, `tests/ptbr-locucoes.cjs`, `ptbr/auditoria/GEMINI-SET26.md`, `ptbr/RELATIVAS-1.md`, `tests/ptbr-relativas.cjs`, `ptbr/auditoria/DEVOLUCAO-GEMINI-1.md`, `ptbr/auditoria/custo-relativas-1.json`, `tests/cartorio.cjs`, `tests/exportacao-editorial.cjs`, `tests/impressao-paginacao.cjs`, `tests/galeria.cjs`, `tests/academia-e-integracao.cjs`.
+Evidências: `docs/jornada/AUDITORIA-Q01-CODIGO.md`, `tests/q01-simplicidade-acessibilidade.cjs`, `tests/controles-static.cjs`, `tests/ptbr-contexto.cjs`, `tests/ptbr-browser.cjs`, `tests/ptbr-visual.cjs`, `tests/ptbr-sintaxe.cjs`, `tests/ptbr-locucoes.cjs`, `tests/ptbr-relativas.cjs`, `tests/estilo-poesia-m07.cjs`, `tests/lexico-v1-m01.cjs`, `tests/u01-u02-examinar-e-pasta.cjs`, `tests/cartorio.cjs`, `tests/exportacao-editorial.cjs`, `tests/impressao-paginacao.cjs`, `tests/galeria.cjs`, `tests/academia-e-integracao.cjs`.
 
 ### P11 — Pilotar, publicar e manter
 

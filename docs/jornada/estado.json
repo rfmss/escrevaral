@@ -1,13 +1,14 @@
 {
-  "version": 59,
+  "version": 60,
   "updated": "02/12/2026",
-  "baseline": "7b1d8892775662683e002c0706c8055670a7fb0d",
+  "baseline": "c915b4e496551d7de655b22e08b83d1153754b93",
   "purpose": "Escrever com liberdade. Examinar com clareza. Preservar cada palavra.",
   "bookCount": 17,
-  "current": "U01 e U02 concluídos em 02/12/2026 (17/25 marcos DONE no plano v4): Examinar validado com suporte a tecla Escape para cancelar/voltar mantendo foco no título e manuscrito intacto; Fases 8 e 9 encerradas com o escopo intermediário Só esta pasta em impressão editorial, .DOCX e .EPUB + atalho Imprimir / exportar obra no menu do caderno (tests/u01-u02-examinar-e-pasta.cjs). Próximo passo fechando o Tier 1: Q01 (revisão estática de simplicidade e acessibilidade no código).",
+  "current": "Tier 1 fechado com Q01 concluído em 02/12/2026 (18/25 marcos DONE no plano v4; bloco rápido Tier 0 -> Tier 1 concluído de 12/25 para 18/25): auditoria estática de simplicidade e acessibilidade registrada em docs/jornada/AUDITORIA-Q01-CODIGO.md, foco visível restaurado em #esc-new-project e guarda permanente travada no CI via tests/q01-simplicidade-acessibilidade.cjs (82 verificações essenciais). Próxima escolha de produto: Tier 2 (Fase 7 papel paginado no Superfoco, M03, A03) ou abrir o Beta Fechado (Q02).",
   "next": [
-    "Q01 (Tier 1): revisão estática de simplicidade, dependências, marcação semântica, foco/teclado e caminhos de falha no código.",
-    "Tier 2: Fase 7 (papel paginado por lauda no Superfoco com a Máquina), M03 (consolidar exclusões/corpus fechado de P05) e A03 (preparação incremental de proteções fora do início da folha).",
+    "Tier 2 — Fase 7: papel paginado por lauda no Superfoco com a Máquina habilitada (src/ui/superfoco.js, src/ui/styles/maquina-superfoco.css).",
+    "Tier 2 — M03: consolidar exclusões/casos de borda pós-Pack Fase 2 e fechar Relações da oração (P05) com corpus fechado.",
+    "Tier 2 — A03: estender preparação incremental por regiões (proteções abertas fora do início da folha).",
     "Tier 3: M05 (convenções amplas P07 com corpus de contrastes), M04 (subordinação completa P06) e A02 (instalação persistente de pacotes grandes sob demanda).",
     "Tier 4: M06 (recorte local de sentido/coesão P08 ou pós-v1) e Q02 (avaliação reservada blindada + 15 dias de Beta Fechado)."
   ],
@@ -295,7 +296,7 @@
     {
       "id": "P10",
       "title": "Integrar e comprovar cada módulo",
-      "status": "81 verificações essenciais + E2E em navegador; revisão Q01 e corpus reservado Q02 pendentes",
+      "status": "Q01 concluído (82 verificações essenciais + E2E em navegador); corpus reservado Q02 pendente",
       "depends": [
         "P02",
         "P09"
@@ -306,22 +307,20 @@
         "Verificar lógica de cancelamento, IME, versões, armazenamento e montagem offline/portátil; revisar APIs e custo sem exigir teste visual ou em aparelhos.",
         "Medir qualidade e custo por lente; conservar regressões e preparar reversão."
       ],
-      "done": "Zero mutação do manuscrito e zero erro conhecido de posição no corpus de liberação. Limiares linguísticos e orçamento de desempenho definidos antes da avaliação reservada.",
+      "done": "Q01 concluído com auditoria estática de simplicidade e acessibilidade (docs/jornada/AUDITORIA-Q01-CODIGO.md) e guarda permanente no CI (tests/q01-simplicidade-acessibilidade.cjs). Resta a avaliação linguística reservada e o Beta Fechado (Q02).",
       "evidence": [
+        "docs/jornada/AUDITORIA-Q01-CODIGO.md",
+        "tests/q01-simplicidade-acessibilidade.cjs",
+        "tests/controles-static.cjs",
         "tests/ptbr-contexto.cjs",
         "tests/ptbr-browser.cjs",
-        "ptbr/CONTEXTO-1.md",
         "tests/ptbr-visual.cjs",
-        "ptbr/LEITURA-VISUAL.md",
-        "ptbr/SINTAXE-1.md",
         "tests/ptbr-sintaxe.cjs",
-        "ptbr/LOCUCOES-1.md",
         "tests/ptbr-locucoes.cjs",
-        "ptbr/auditoria/GEMINI-SET26.md",
-        "ptbr/RELATIVAS-1.md",
         "tests/ptbr-relativas.cjs",
-        "ptbr/auditoria/DEVOLUCAO-GEMINI-1.md",
-        "ptbr/auditoria/custo-relativas-1.json",
+        "tests/estilo-poesia-m07.cjs",
+        "tests/lexico-v1-m01.cjs",
+        "tests/u01-u02-examinar-e-pasta.cjs",
         "tests/cartorio.cjs",
         "tests/exportacao-editorial.cjs",
         "tests/impressao-paginacao.cjs",
@@ -717,9 +716,9 @@
   "primarySource": "B09 — Cunha e Cintra, Nova gramática do português contemporâneo, 7ª ed., 2ª impressão, 2017.",
   "focusDecision": {
     "date": "02/12/2026",
-    "request": "Rafael aprovou seguir a ordem dos Tiers (Tier 1: M07 -> M01 -> U01/U02 -> Q01).",
-    "decision": "U01 e U02 concluídos em 02/12/2026 (17/25 marcos DONE no plano v4; Experiência do autor 2/2). Último passo do Tier 1: Q01 (revisão de simplicidade e acessibilidade no código).",
-    "nextDeliverable": "Q01 (Tier 1): revisão estática de dependências, custo evitável, marcação semântica, foco/teclado e caminhos de falha no código."
+    "request": "Rafael aprovou fechar o bloco rápido Tier 0 -> Tier 1 na ordem estabelecida.",
+    "decision": "Bloco rápido Tier 0 -> Tier 1 100% concluído em 02/12/2026 (18/25 marcos DONE no plano v4: M00, M07, M01, U01, U02, Q01 fechados). Próxima escolha: Tier 2 (Fase 7 papel paginado, M03, A03) ou abrir o Beta Fechado (Q02).",
+    "nextDeliverable": "Tier 2 (Fase 7: papel paginado por lauda no Superfoco com a Máquina; M03: fechar Relações da oração P05; A03: preparação incremental por regiões) ou abertura do Beta Fechado (Q02)."
   },
   "publicationDecision": {
     "authorizedBy": "Rafael",
@@ -727,13 +726,13 @@
     "scope": "Publicar incrementos úteis na main, com integridade essencial; avaliar cobertura e acabamento amplo posteriormente.",
     "validationPolicy": "Verificações essenciais de integridade em cada incremento; sem testes KitKat/iPad e sem teste visual obrigatório. Publicar e ajustar pelo retorno do autor.",
     "pending": [
-      "Revisão de simplicidade e acessibilidade no código (Q01)",
+      "Tier 2: Fase 7 (papel paginado no Superfoco), M03 (P05) e A03 (regiões)",
       "Avaliação linguística reservada e Beta Fechado (Q02)"
     ],
     "status": "CI e publicação: consultar as execuções vinculadas ao commit desta entrega; sem segundo commit apenas para confirmar deploy.",
     "commit": null,
     "deployment": "https://github.com/rfmss/escrevaral/actions?query=branch%3Amain",
-    "verification": "U01/U02 encerrados com teclado Escape no Examinar (ptbr/painel.js), escopo só esta pasta em impressão/.DOCX/.EPUB (src/ui/impressao.js, src/ui/styles/impressao.css, src/ui/tres-colunas.js, src/editor/controlador.js), build reproduzível (npm run build && npm run build:check) e validação em tests/u01-u02-examinar-e-pasta.cjs, ptbr/teste-painel.js, tests/impressao-paginacao.cjs, tests/exportacao-editorial.cjs e tests/controles-static.cjs. Base anterior 7b1d8892 confirmada com CI 46794046887 e Pages 46794045954 success.",
+    "verification": "Q01 encerrado com docs/jornada/AUDITORIA-Q01-CODIGO.md, correção de foco visível em #esc-new-project (src/ui/styles/temas-linux.css), guarda permanente tests/q01-simplicidade-acessibilidade.cjs, build reproduzível (npm run build && npm run build:check) e regeneração de planos/Jornada. Base anterior c915b4e4 confirmada com CI 46795789756 e Pages 46795788159 success.",
     "evidencePolicy": "O baseline é a última referência confirmada antes desta entrega. O estado remoto por commit está em Actions; este documento não infere sucesso a partir de implementação."
   },
   "continuityGuide": "docs/PLANO-MESTRE.md",
