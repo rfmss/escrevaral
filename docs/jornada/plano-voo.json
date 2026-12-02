@@ -328,22 +328,26 @@
         {
           "id": "U01",
           "title": "Controle Escrevaral final",
-          "state": "TODO",
+          "state": "DONE",
           "acceptance": "Uma lente por escolha; explicar/localizar/copiar sem editar; foco/teclado, invalidação e cancelamento verificados. P09.",
           "evidence": [
             "docs/jornada/CONTRATO-ANALISE.md",
             "docs/jornada/ENTREGA-V6-56.md",
             "docs/jornada/ENTREGA-V6-65.md",
+            "ptbr/painel.js",
+            "ptbr/teste-painel.js",
+            "tests/exame-validade.cjs",
+            "tests/u01-u02-examinar-e-pasta.cjs",
             "tests/pack-visual-belas-letras.cjs",
             "tests/pack-experiencia-escrita.cjs",
             "tests/pack-guias-e-acabamento.cjs"
           ],
-          "progress": "Examinar redesenhado com faixa da nota ativa, pílulas coloridas por classe, setas sintáticas SVG direcionais, visuais dedicados por lente, guias rápidos e ponte bidirecional Academia ↔ Oficina; validação de revisão/falha preservada. Falta conferência final de foco/teclado/cancelamento para encerrar U01."
+          "progress": "U01 DONE (02/12/2026): Examinar redesenhado com faixa da nota ativa, pílulas por classe, setas SVG, guias rápidos e ponte Academia ↔ Oficina; conferência final de foco/teclado (Escape para cancelar análise em andamento e retornar ao grupo/início focando título), uma lente por escolha, invalidação por revisão/IME/folha e manuscrito imutável validados em tests/u01-u02-examinar-e-pasta.cjs e ptbr/teste-painel.js."
         },
         {
           "id": "U02",
           "title": "Coerência visual e oficina",
-          "state": "TODO",
+          "state": "DONE",
           "acceptance": "Inventariar discrepâncias com a filosofia; fechar componentes/menu/guias desta versão e revisar sem reconstruir os fluxos aprovados.",
           "evidence": [
             "docs/FILOSOFIA-E-COMPATIBILIDADE.md",
@@ -358,10 +362,11 @@
             "tests/cartorio.cjs",
             "tests/exportacao-editorial.cjs",
             "tests/impressao-paginacao.cjs",
+            "tests/u01-u02-examinar-e-pasta.cjs",
             "tests/galeria.cjs",
             "tests/academia-e-integracao.cjs"
           ],
-          "progress": "Fusão ES5 em 3 colunas concluída: Papel Digital E-Ink Sálvia / Modo Noturno, Superfoco automático com Máquina mecânica (10 quadros + 5 sons), Modo Leitor editorial, Cartório SHA-256, Exportação .docx/.epub, Estúdio de Impressão, Academia (15 guias), Estante Diorama e Galeria de Dioramas (I–V em 3D + retroatividade VI–XV). Pendentes: checagem do escopo só esta pasta em exportação/impressão e Fase 7 (papel paginado por lauda no Superfoco)."
+          "progress": "U02 DONE (02/12/2026): oficina ES5 em 3 colunas fechada com Papel Digital E-Ink Sálvia / Modo Noturno, Superfoco + Máquina mecânica, Modo Leitor, Cartório SHA-256, Academia (15 guias), Estante Diorama, Galeria de Dioramas (I–V em 3D) e Fases 8–9 completas (impressão e exportação .docx/.epub nos 3 escopos: folha aberta, só esta pasta e caderno inteiro + atalho no menu da pasta). Fase 7 (papel paginado no Superfoco) segue como evolução de Tier 2."
         }
       ]
     },
@@ -393,15 +398,16 @@
       ]
     }
   ],
-  "next": "U01",
+  "next": "Q01",
   "lastDelivery": {
     "version": "6.65.0",
     "completed": [
-      "M01"
+      "U01",
+      "U02"
     ],
-    "baselineDone": 14,
-    "publication": "M01 concluído em 02/12/2026 (escopo oficial do léxico v1 em 3 camadas — OWN-PT + PortiLexicon + P01 92.148 chaves — documentado em ptbr/LEXICO-V1.md e validado com SHA-256 dos 64 blocos em tests/lexico-v1-m01.cjs; 15/25 DONE). Consultar CI/Pages pelo SHA em Actions.",
-    "evidence": "ptbr/LEXICO-V1.md",
+    "baselineDone": 15,
+    "publication": "U01 e U02 concluídos em 02/12/2026 (Escape/foco/cancelamento no Examinar + escopo só esta pasta em impressão/.DOCX/.EPUB + atalho no menu da pasta; Fases 8–9 fechadas; 17/25 DONE). Consultar CI/Pages pelo SHA em Actions.",
+    "evidence": "tests/u01-u02-examinar-e-pasta.cjs",
     "record": "docs/jornada/entregas/v6-65.json"
   },
   "scopeChanges": [

@@ -1,11 +1,11 @@
 # Ranking de Prioridades em Tiers — Escrevaral
 
 - **Palavra-chave de retomada:** `tier`
-- **Fotografia atualizada em:** 02/12/2026 · **Base de referência:** `85a870f0`
-- **Estado no registro:** 16 lentes síncronas no Cofre + P01 (92.148 chaves / 7.661 verbetes) + Cartório SHA-256 + Exportação `.docx`/`.epub` + Estúdio de Impressão + Estante Diorama + **Galeria de Dioramas (I–V em 3D + retroatividade VI–XV + `docs/BIBLIA-DO-DIORAMA.md`)** + Academia (15 guias) · 80 verificações essenciais (`npm test`) + 11 suítes E2E de navegador.
+- **Fotografia atualizada em:** 02/12/2026 · **Base de referência:** `7b1d8892`
+- **Estado no registro:** 16 lentes síncronas no Cofre + P01 (92.148 chaves / 7.661 verbetes) + Cartório SHA-256 + Exportação `.docx`/`.epub` + Estúdio de Impressão (3 escopos: folha/pasta/caderno) + Estante Diorama + **Galeria de Dioramas (I–V em 3D + retroatividade VI–XV + `docs/BIBLIA-DO-DIORAMA.md`)** + Academia (15 guias) · 81 verificações essenciais (`npm test`) + 11 suítes E2E de navegador.
 - **Planos reconciliados neste ranking:**
-  - `docs/jornada/plano-voo.json` / `docs/PLANO-MESTRE.md` / `docs/jornada/estado.json` / `/jornada/` (sincronizados em 02/12/2026, **15/25 `DONE`**, Tier 0 + `M07` + `M01` fechados).
-  - `docs/PLANO-VOO-TRANSPLANTE-ES5.md` (Fases 0–6 e 10 concluídas; Fases 8–9 parciais apenas pelo escopo *"só esta pasta"*; Fase 7 aberta).
+  - `docs/jornada/plano-voo.json` / `docs/PLANO-MESTRE.md` / `docs/jornada/estado.json` / `/jornada/` (sincronizados em 02/12/2026, **17/25 `DONE`**, Tier 0 + `M07` + `M01` + `U01` + `U02` fechados).
+  - `docs/PLANO-VOO-TRANSPLANTE-ES5.md` (Fases 0–6 e 8–10 concluídas; apenas Fase 7 aberta).
   - `docs/PLANO-LANCAMENTO-BETA.md` (3 pré-requisitos técnicos prontos; faltam os 15 dias de Beta Fechado).
 
 ---
@@ -25,8 +25,8 @@
   - Concluído em 02/12/2026 (`14/25 DONE`): algoritmos, alcances e limites explícitos documentados e validados em suíte dirigida.
 - [x] **4. `M01` — Léxico e flexões da v1** (`ptbr/LEXICO-V1.md`, `tests/lexico-v1-m01.cjs`, `src/storage/lexico-p01.js`, PortiLexicon, OWN-PT)
   - Concluído em 02/12/2026 (`15/25 DONE`): escopo oficial em 3 camadas (OWN-PT + PortiLexicon + P01 92.148 chaves / 64 blocos SHA-256), lacunas críticas de flexão/acentuação e fallback portátil documentados e validados.
-- [ ] **5. `U01` + `U02` — Controle Escrevaral, Oficina e escopo "só esta pasta"**
-  - Conferência final de foco/teclado/cancelamento no *Examinar* e checagem do escopo intermediário *"só esta pasta"* em exportação/impressão (Fases 8–9).
+- [x] **5. `U01` + `U02` — Controle Escrevaral, Oficina e escopo "só esta pasta"** (`ptbr/painel.js`, `src/ui/impressao.js`, `src/ui/tres-colunas.js`, `tests/u01-u02-examinar-e-pasta.cjs`)
+  - Concluído em 02/12/2026 (`17/25 DONE`): `Escape`/foco/cancelamento validados no *Examinar* e escopo *"Só esta pasta"* entregue em impressão editorial, `.DOCX` e `.EPUB` + atalho no menu do caderno (Fases 8–9 fechadas).
 - [ ] **6. `Q01` — Revisão de simplicidade e acessibilidade no código**
   - Auditoria estática de dependências, custo evitável, marcação semântica, foco/teclado e caminhos de falha (sem gate de aparelhos).
 

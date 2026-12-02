@@ -2,11 +2,11 @@
 
 Página permanente: https://escrevaral.com/jornada/
 
-Atualizado em 02/12/2026. Base do produto auditada: `85a870f0b5f8794497e4e4ab49df9d483b35ce0b`.
+Atualizado em 02/12/2026. Base do produto auditada: `7b1d8892775662683e002c0706c8055670a7fb0d`.
 
 **Propósito:** Escrever com liberdade. Examinar com clareza. Preservar cada palavra.
 
-**Estado:** M01 concluído em 02/12/2026 (15/25 marcos DONE no plano v4): escopo oficial do léxico e flexões da v1 fechado em 3 camadas (OWN-PT 179 lemas + PortiLexicon 3.220 formas/5.683 leituras + P01 64 blocos / 92.148 chaves / 7.661 verbetes), com fontes/licenças, lacunas críticas explícitas e integridade SHA-256 verificados em ptbr/LEXICO-V1.md e tests/lexico-v1-m01.cjs. Próximo passo no Tier 1: U01 + U02 (conferência final do Examinar e escopo só esta pasta em exportação/impressão).
+**Estado:** U01 e U02 concluídos em 02/12/2026 (17/25 marcos DONE no plano v4): Examinar validado com suporte a tecla Escape para cancelar/voltar mantendo foco no título e manuscrito intacto; Fases 8 e 9 encerradas com o escopo intermediário Só esta pasta em impressão editorial, .DOCX e .EPUB + atalho Imprimir / exportar obra no menu do caderno (tests/u01-u02-examinar-e-pasta.cjs). Próximo passo fechando o Tier 1: Q01 (revisão estática de simplicidade e acessibilidade no código).
 
 Fonte desta página e do mapa: `docs/jornada/estado.json`. Gerar com `python3 ferramentas/gerar-jornada.py`. Não editar as cópias geradas.
 
@@ -16,7 +16,6 @@ O autor escreve; liga Escrevaral; escolhe uma única lente; recebe trechos exato
 
 ## Fila atual
 
-- U01 + U02 (Tier 1): conferência final de foco/teclado/cancelamento no Examinar e checagem do escopo intermediário só esta pasta em exportação/impressão (Fases 8–9).
 - Q01 (Tier 1): revisão estática de simplicidade, dependências, marcação semântica, foco/teclado e caminhos de falha no código.
 - Tier 2: Fase 7 (papel paginado por lauda no Superfoco com a Máquina), M03 (consolidar exclusões/corpus fechado de P05) e A03 (preparação incremental de proteções fora do início da folha).
 - Tier 3: M05 (convenções amplas P07 com corpus de contrastes), M04 (subordinação completa P06) e A02 (instalação persistente de pacotes grandes sob demanda).
@@ -152,7 +151,7 @@ Evidências: `ptbr/ESTILO-POESIA-1.md`, `tests/estilo-poesia-m07.cjs`, `src/ui/v
 
 ### P09 — Construir a cortina Escrevaral
 
-Estado: **Examinar redesenhado e oficina ES5 publicados; fechamento final de foco/teclado pendente**. Depende de: P00.
+Estado: **Concluído na v1 (U01 e U02 DONE); preparação incremental de regiões segue em A03**. Depende de: P00.
 
 Uma entrada simples para estudar o próprio texto.
 
@@ -160,13 +159,13 @@ Uma entrada simples para estudar o próprio texto.
 - Ligado: mostra opções sem executar análises. Uma única lente por vez, escolhida explicitamente pelo escritor.
 - Trocar de lente cancela a anterior; não existe varredura geral, fila automática de lentes ou reanálise ao digitar.
 
-**Condição de conclusão:** Examinar redesenhado com nota ativa, pílulas coloridas, setas sintáticas SVG, visuais dedicados por lente, guias rápidos e ponte Academia ↔ Oficina; exame preserva validade de revisão/falha e manuscrito imutável. U01 aguarda conferência final de foco/teclado/cancelamento; A03 permanece parcial pela preparação de regiões.
+**Condição de conclusão:** U01 e U02 concluídos: Examinar validado com uma lente por escolha, foco/teclado (Escape para cancelar e voltar), invalidação por revisão/IME/folha, manuscrito imutável e oficina ES5 com impressão/exportação nos 3 escopos (folha, pasta e caderno). Preparação de regiões fora do início segue em A03.
 
-Evidências: `docs/jornada/CONTRATO-ANALISE.md`, `ptbr/CONTEXTO-1.md`, `ptbr/leitura-visual.js`, `ptbr/leitura-visual.css`, `ptbr/LEITURA-VISUAL.md`, `ptbr/SINTAXE-1.md`, `tests/ptbr-sintaxe.cjs`, `ptbr/LOCUCOES-1.md`, `tests/ptbr-locucoes.cjs`, `ptbr/auditoria/GEMINI-SET26.md`, `ptbr/RELATIVAS-1.md`, `tests/ptbr-relativas.cjs`, `docs/jornada/ENTREGA-V6-56.md`, `docs/jornada/ENTREGA-V6-57.md`, `docs/jornada/ENTREGA-V6-58.md`, `docs/jornada/ENTREGA-V6-59.md`, `docs/jornada/ENTREGA-V6-60.md`, `docs/jornada/ENTREGA-V6-61.md`, `docs/jornada/ENTREGA-V6-62.md`, `docs/jornada/ENTREGA-V6-63.md`, `docs/jornada/ENTREGA-V6-64.md`, `docs/jornada/ENTREGA-V6-65.md`, `tests/pack-visual-belas-letras.cjs`, `tests/pack-experiencia-escrita.cjs`, `tests/pack-guias-e-acabamento.cjs`.
+Evidências: `docs/jornada/CONTRATO-ANALISE.md`, `ptbr/painel.js`, `ptbr/teste-painel.js`, `tests/exame-validade.cjs`, `tests/u01-u02-examinar-e-pasta.cjs`, `ptbr/leitura-visual.js`, `ptbr/leitura-visual.css`, `ptbr/LEITURA-VISUAL.md`, `tests/pack-visual-belas-letras.cjs`, `tests/pack-experiencia-escrita.cjs`, `tests/pack-guias-e-acabamento.cjs`.
 
 ### P10 — Integrar e comprovar cada módulo
 
-Estado: **80 verificações essenciais + E2E em navegador; revisão Q01 e corpus reservado Q02 pendentes**. Depende de: P02, P09.
+Estado: **81 verificações essenciais + E2E em navegador; revisão Q01 e corpus reservado Q02 pendentes**. Depende de: P02, P09.
 
 Transformar conhecimento em comportamento confiável no produto.
 

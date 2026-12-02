@@ -681,6 +681,22 @@
   manuscript.addEventListener('compositionstart',function(){composing=true;if(preparation){preparation.cancel(true);}paintPreparation(null);root.clearTimeout(debounce);epoch++;busy=false;draft=null;action.disabled=true;cancel.hidden=true;clearResults();updateActiveNoteStrip();},false);
   manuscript.addEventListener('compositionend',function(){composing=false;root.clearTimeout(debounce);action.disabled=!lastLens||!manuscript.value||manuscript.value.length>fullScope;var buttons=wheel.querySelectorAll('button');for(var j=0;j<buttons.length;j++){buttons[j].disabled=!manuscript.value||manuscript.value.length>fullScope;}updateActiveNoteStrip();if(preparation){preparation.request();}},false);
   panel.addEventListener('focus',function(){if(!panel.hidden){refresh(false);}},false);
+  panel.addEventListener('keydown',function(e){
+    if(e.keyCode!==27||e.isComposing){return;}
+    if(busy){
+      if(e.preventDefault){e.preventDefault();}
+      cancel.click();
+      title.focus();
+      return;
+    }
+    if(screen==='result'||screen==='reserved'){
+      if(e.preventDefault){e.preventDefault();}
+      showScreen('group',currentGroup||0,true);
+    }else if(screen==='lexical'||screen==='group'){
+      if(e.preventDefault){e.preventDefault();}
+      showScreen('home',null,true);
+    }
+  },false);
   var openers=['examinar-toggle','cabinet-examine'];
   for(var i=0;i<openers.length;i++){var b=D.getElementById(openers[i]);if(b){b.addEventListener('click',function(){root.setTimeout(function(){if(!panel.hidden&&!busy&&screen==='home'){refresh(false);}},0);},false);}}
   D.addEventListener('keydown',function(e){if((e.ctrlKey||e.metaKey)&&e.keyCode===13){root.setTimeout(function(){if(!panel.hidden&&!busy&&screen==='home'){refresh(false);}},0);}},false);

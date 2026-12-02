@@ -12456,7 +12456,8 @@
     var okPos = pos === 'bottom-center' || pos === 'bottom-outer' || pos === 'top-outer' || pos === 'none';
     return {
       presetId: typeof p.presetId === 'string' && Object.prototype.hasOwnProperty.call(PRESETS, p.presetId) ? p.presetId : base.id,
-      scope: p.scope === 'book' ? 'book' : 'current',
+      scope: p.scope === 'book' ? 'book' : (p.scope === 'folder' ? 'folder' : 'current'),
+      folderName: typeof p.folderName === 'string' ? p.folderName.slice(0, 120) : '',
       format: fmt.id,
       font: p.font === 'mono' ? 'mono' : (p.font === 'serif' ? 'serif' : base.font),
       sizePt: clamp(typeof p.sizePt !== 'undefined' ? p.sizePt : base.sizePt, 9.5, 14, base.sizePt),
@@ -12623,6 +12624,31 @@
     var filtered = ordered.filter(function (d) { return isManuscriptDoc(book, d); });
     if (filtered.length) { return filtered; }
     return ordered.filter(function (d) { return d && d.category !== 'reference'; });
+  }
+
+  function listProjectFolders(book, docs) {
+    var out = [], seen = Object.create(null), i, f;
+    if (book && book.data && Object.prototype.toString.call(book.data.folders) === '[object Array]') {
+      for (i = 0; i < book.data.folders.length; i += 1) {
+        f = String(book.data.folders[i] || '').replace(/^\s+|\s+$/g, '');
+        if (f && !seen[f]) { seen[f] = true; out.push(f); }
+      }
+    }
+    var list = sortBookDocs(book, docs, null);
+    for (i = 0; i < list.length; i += 1) {
+      f = String(list[i].folder || '').replace(/^\s+|\s+$/g, '');
+      if (f && !seen[f]) { seen[f] = true; out.push(f); }
+    }
+    return out;
+  }
+
+  function selectFolderDocs(book, docs, folderName) {
+    var target = String(folderName || '').replace(/^\s+|\s+$/g, '');
+    if (!target) { return []; }
+    var ordered = sortBookDocs(book, docs, null);
+    return ordered.filter(function (d) {
+      return d && !d.trashed && d.kind !== 'reminder' && d.category !== 'reference' && String(d.folder || '') === target;
+    });
   }
 
   function formatMargins(config) {
@@ -13012,6 +13038,8 @@
     stripGuidePlaceholders: stripGuidePlaceholders,
     sortBookDocs: sortBookDocs,
     selectManuscriptDocs: selectManuscriptDocs,
+    listProjectFolders: listProjectFolders,
+    selectFolderDocs: selectFolderDocs,
     isManuscriptDoc: isManuscriptDoc,
     formatMargins: formatMargins,
     estimatePages: estimatePages,
@@ -13108,28 +13136,45 @@
       } catch (ignore) {}
     }
 
-    function initForContext(initialScope) {
+    function initForContext(initialScope, initialFolder) {
       var book = getActiveBook();
       var cur = getLiveCurrentDoc();
       state.bookId = book ? book.id : null;
       state.config = loadSavedConfig(book);
-      if (initialScope === 'current' || initialScope === 'book') {
-        state.config.scope = (initialScope === 'book' && book) ? 'book' : 'current';
-      } else if (!book) {
-        state.config.scope = 'current';
-      }
-      if (!state.config.bookTitle) {
-        state.config.bookTitle = book ? book.name : (cur.title || 'Sem t\u00EDtulo');
-      }
 
       var savedCfg = book && book.data && book.data.printConfig ? book.data.printConfig : null;
       var savedOrder = savedCfg && Object.prototype.toString.call(savedCfg.orderIds) === '[object Array]' ? savedCfg.orderIds : null;
       var docs = book ? sortBookDocs(book, getBookDocs(book), savedOrder) : [];
+      var folders = book ? listProjectFolders(book, docs) : [];
       state.bookDocs = docs;
       state.orderIds = docs.map(function (d) { return d.noteId || d.id; });
       state.selectedIds = {};
 
-      if (savedCfg && Object.prototype.toString.call(savedCfg.selectedIds) === '[object Array]' && savedCfg.selectedIds.length) {
+      if (initialScope === 'current' || initialScope === 'book' || initialScope === 'folder') {
+        if (initialScope === 'book' && book) { state.config.scope = 'book'; }
+        else if (initialScope === 'folder' && book && folders.length) { state.config.scope = 'folder'; }
+        else { state.config.scope = 'current'; }
+      } else if (!book) {
+        state.config.scope = 'current';
+      } else if (state.config.scope === 'folder' && !folders.length) {
+        state.config.scope = 'book';
+      }
+
+      if (typeof initialFolder === 'string' && initialFolder && folders.indexOf(initialFolder) !== -1) {
+        state.config.folderName = initialFolder;
+      } else if (!state.config.folderName || folders.indexOf(state.config.folderName) === -1) {
+        if (cur && cur.folder && folders.indexOf(cur.folder) !== -1) {
+          state.config.folderName = cur.folder;
+        } else {
+          state.config.folderName = folders[0] || '';
+        }
+      }
+
+      if (!state.config.bookTitle) {
+        state.config.bookTitle = book ? book.name : (cur.title || 'Sem t\u00EDtulo');
+      }
+
+      if (savedCfg && Object.prototype.hasOwnProperty.call(savedCfg, 'selectedIds') && Object.prototype.toString.call(savedCfg.selectedIds) === '[object Array]' && savedCfg.selectedIds.length) {
         var si;
         for (si = 0; si < savedCfg.selectedIds.length; si += 1) {
           state.selectedIds[savedCfg.selectedIds[si]] = true;
@@ -13147,7 +13192,9 @@
     function collectChapters() {
       var cfg = state.config;
       var list = [];
-      if (cfg.scope === 'book' && state.bookDocs.length) {
+      if (cfg.scope === 'folder' && state.bookDocs.length) {
+        list = selectFolderDocs(getActiveBook(), state.bookDocs, cfg.folderName);
+      } else if (cfg.scope === 'book' && state.bookDocs.length) {
         var byKey = Object.create(null), i, d, k;
         for (i = 0; i < state.bookDocs.length; i += 1) {
           d = state.bookDocs[i];
@@ -13468,10 +13515,12 @@
         addSelect(body, 'Perfil editorial r\u00E1pido', cfg.presetId, presetOpts, function (pid) {
           var p = presetById(pid);
           var keepScope = cfg.scope;
+          var keepFolder = cfg.folderName;
           var keepMeta = { bookTitle: cfg.bookTitle, bookSubtitle: cfg.bookSubtitle, authorName: cfg.authorName, editionNote: cfg.editionNote, dedication: cfg.dedication, showGuides: cfg.showGuides };
           state.config = normalizeConfig(p, '');
           state.config.presetId = pid;
           state.config.scope = keepScope;
+          state.config.folderName = keepFolder;
           state.config.bookTitle = keepMeta.bookTitle;
           state.config.bookSubtitle = keepMeta.bookSubtitle;
           state.config.authorName = keepMeta.authorName;
@@ -13481,7 +13530,8 @@
           renderControls();
         });
 
-        // 2. Escopo: Folha aberta vs Caderno inteiro
+        // 2. Escopo: Folha aberta vs Só esta pasta vs Caderno inteiro
+        var folders = book ? listProjectFolders(book, state.bookDocs) : [];
         var scopeWrap = mk('div', 'ep-scope-row');
         scopeWrap.setAttribute('role', 'group');
         scopeWrap.setAttribute('aria-label', 'O que imprimir');
@@ -13491,13 +13541,35 @@
         on(btnCur, 'click', function () { cfg.scope = 'current'; previewIndex = 0; persistConfig(); renderControls(); renderPreview(); });
         scopeWrap.appendChild(btnCur);
 
-        var btnBook = mk('button', 'ep-seg-btn', book ? 'Caderno inteiro (' + book.name + ')' : 'Caderno inteiro (sem projeto)');
+        var btnFolder = mk('button', 'ep-seg-btn', 'S\u00F3 esta pasta');
+        btnFolder.type = 'button';
+        btnFolder.disabled = !book || !folders.length;
+        btnFolder.setAttribute('aria-pressed', cfg.scope === 'folder' ? 'true' : 'false');
+        on(btnFolder, 'click', function () {
+          cfg.scope = 'folder';
+          if (!cfg.folderName || folders.indexOf(cfg.folderName) === -1) { cfg.folderName = folders[0] || ''; }
+          previewIndex = 0; persistConfig(); renderControls(); renderPreview();
+        });
+        scopeWrap.appendChild(btnFolder);
+
+        var btnBook = mk('button', 'ep-seg-btn', book ? 'Caderno inteiro' : 'Caderno inteiro (sem projeto)');
         btnBook.type = 'button';
         btnBook.disabled = !book || !state.bookDocs.length;
         btnBook.setAttribute('aria-pressed', cfg.scope === 'book' ? 'true' : 'false');
         on(btnBook, 'click', function () { cfg.scope = 'book'; previewIndex = 0; persistConfig(); renderControls(); renderPreview(); });
         scopeWrap.appendChild(btnBook);
         body.appendChild(scopeWrap);
+
+        if (cfg.scope === 'folder' && book && folders.length) {
+          var folderOpts = folders.map(function (fn) {
+            var countIn = selectFolderDocs(book, state.bookDocs, fn).length;
+            return { value: fn, label: fn + ' (' + countIn + (countIn === 1 ? ' texto' : ' textos') + ')' };
+          });
+          addSelect(body, 'Pasta / parte selecionada', cfg.folderName || folders[0], folderOpts, function (v) {
+            cfg.folderName = v;
+            previewIndex = 0;
+          });
+        }
 
         if (cfg.scope === 'book' && book && state.bookDocs.length) {
           var chapBox = mk('div', 'ep-chapters-box');
@@ -13687,10 +13759,10 @@
         return false;
       }
       if (opts.checkpoint) { opts.checkpoint(); }
-      if (overlayEl && !overlayEl.hidden) {
+      if (overlayEl && !overlayEl.hidden && !(exportOpts && exportOpts.scope)) {
         persistConfig();
       } else {
-        initForContext(exportOpts && exportOpts.scope ? exportOpts.scope : null);
+        initForContext(exportOpts && exportOpts.scope ? exportOpts.scope : null, exportOpts && exportOpts.folderName ? exportOpts.folderName : null);
       }
       var chapters = collectChapters();
       var res = kind === 'epub'
@@ -13809,7 +13881,7 @@
       buildOverlay();
       previousFocus = document.activeElement;
       activeTab = 'escopo';
-      initForContext(openOpts && openOpts.scope ? openOpts.scope : null);
+      initForContext(openOpts && openOpts.scope ? openOpts.scope : null, openOpts && openOpts.folderName ? openOpts.folderName : null);
       renderTabs();
       renderControls();
       renderPreview();
@@ -13828,6 +13900,11 @@
       close: close,
       isOpen: function () { return !!(overlayEl && !overlayEl.hidden); },
       prepareQuickPrint: prepareQuickPrint,
+      prepareFolderPrint: function (folderName) {
+        if (document.body && document.body.getAttribute('data-locked') === 'true') { return false; }
+        initForContext('folder', folderName);
+        return applyToPrintSheet(state.config, collectChapters());
+      },
       finishPrint: clearPrintSheet,
       exportDocx: function (exportOpts) { return exportEditorial('docx', exportOpts); },
       exportEpub: function (exportOpts) { return exportEditorial('epub', exportOpts); }
@@ -20868,6 +20945,12 @@
           }
         },
         {
+          label: 'Imprimir / exportar obra\u2026',
+          action: function () {
+            if (opts.openProjectPrint) { opts.openProjectPrint(book); }
+          }
+        },
+        {
           label: 'Mover textos para a lixeira',
           action: function () {
             if (opts.trashProjectDocs) { opts.trashProjectDocs(book); }
@@ -24474,6 +24557,13 @@
         if (chalkUI && chalkUI.open) { chalkUI.open(); }
         else if (byId('start-chalkboard')) { byId('start-chalkboard').click(); }
       },
+      openProjectPrint: function (book) {
+        if (!book) { return; }
+        activeNotebookId = book.id;
+        if (printStudioUI && printStudioUI.open) {
+          printStudioUI.open({ scope: 'book' });
+        }
+      },
       trashProjectDocs: function (book) {
         if (!archive || !book) { return; }
         if (dirty) { persist(); }
@@ -27240,6 +27330,22 @@
   manuscript.addEventListener('compositionstart',function(){composing=true;if(preparation){preparation.cancel(true);}paintPreparation(null);root.clearTimeout(debounce);epoch++;busy=false;draft=null;action.disabled=true;cancel.hidden=true;clearResults();updateActiveNoteStrip();},false);
   manuscript.addEventListener('compositionend',function(){composing=false;root.clearTimeout(debounce);action.disabled=!lastLens||!manuscript.value||manuscript.value.length>fullScope;var buttons=wheel.querySelectorAll('button');for(var j=0;j<buttons.length;j++){buttons[j].disabled=!manuscript.value||manuscript.value.length>fullScope;}updateActiveNoteStrip();if(preparation){preparation.request();}},false);
   panel.addEventListener('focus',function(){if(!panel.hidden){refresh(false);}},false);
+  panel.addEventListener('keydown',function(e){
+    if(e.keyCode!==27||e.isComposing){return;}
+    if(busy){
+      if(e.preventDefault){e.preventDefault();}
+      cancel.click();
+      title.focus();
+      return;
+    }
+    if(screen==='result'||screen==='reserved'){
+      if(e.preventDefault){e.preventDefault();}
+      showScreen('group',currentGroup||0,true);
+    }else if(screen==='lexical'||screen==='group'){
+      if(e.preventDefault){e.preventDefault();}
+      showScreen('home',null,true);
+    }
+  },false);
   var openers=['examinar-toggle','cabinet-examine'];
   for(var i=0;i<openers.length;i++){var b=D.getElementById(openers[i]);if(b){b.addEventListener('click',function(){root.setTimeout(function(){if(!panel.hidden&&!busy&&screen==='home'){refresh(false);}},0);},false);}}
   D.addEventListener('keydown',function(e){if((e.ctrlKey||e.metaKey)&&e.keyCode===13){root.setTimeout(function(){if(!panel.hidden&&!busy&&screen==='home'){refresh(false);}},0);}},false);

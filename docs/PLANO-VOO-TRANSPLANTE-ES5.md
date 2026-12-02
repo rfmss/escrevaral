@@ -85,20 +85,17 @@
 - **Compatibilidade:** ES5 estrito no núcleo (`src/ui/superfoco.js`, `src/ui/styles/maquina-superfoco.css`).
 - **Estado (02/12/2026):** Aberta (rastreada no Tier 2, item 7 de `docs/jornada/TIER-PRIORIDADES.md`).
 
-### [~] Fase 8 — Revisão de Salvamento e Exportação Seletiva por Escopo *(majoritariamente entregue; falta escopo "só esta pasta")*
-- **Entregas concluídas (verificadas em `tests/exportacao-editorial.cjs`, `tests/backup-local.cjs`, `tests/cartorio.cjs`):**
+### [x] Fase 8 — Revisão de Salvamento e Exportação Seletiva por Escopo *(concluída em 02/12/2026)*
+- **Entregas concluídas (verificadas em `tests/exportacao-editorial.cjs`, `tests/u01-u02-examinar-e-pasta.cjs`, `tests/backup-local.cjs`, `tests/cartorio.cjs`):**
   - [x] **Exportar só esta nota** (`.txt`, `.md`, `.html`, `.docx`, `.epub`) + cópia verificável `.scrvrl` com Cartório SHA-256.
-  - [x] **Exportar projeto / livro completo** em `.docx` (OOXML), `.epub` (3.0 + 2.0 NCX) e HTML paginado 100% offline em ES5 (`src/ui/exportacao-editorial.js`), com seleção inteligente de pastas de manuscrito (`manuscriptFolders`).
+  - [x] **Exportar só esta pasta / capítulo** (`scope: 'folder'` no Estúdio de Impressão e `exportDocx`/`exportEpub`, isolando apenas os textos da pasta selecionada).
+  - [x] **Exportar projeto / livro completo** em `.docx` (OOXML), `.epub` (3.0 + 2.0 NCX) e HTML paginado 100% offline em ES5 (`src/ui/exportacao-editorial.js`), com seleção inteligente de pastas de manuscrito (`manuscriptFolders`) e atalho *Imprimir / exportar obra…* no menu do caderno.
   - [x] **Backup completo do acervo** separado das exportações, com indicador de saúde do backup e espelhamento opcional em pasta local (File System Access API, `src/storage/backup-local.js`).
-- **Pendência explícita:**
-  - [ ] **Salvar / exportar só esta pasta / capítulo** (escopo intermediário no menu da pasta / Estúdio — rastreado no Tier 1, item 5).
 
-### [~] Fase 9 — Revisão de Impressão Editorial (Nota, Pasta e Projeto Completo) *(majoritariamente entregue; falta escopo "só esta pasta")*
-- **Entregas concluídas (verificadas em `tests/impressao-paginacao.cjs`):**
+### [x] Fase 9 — Revisão de Impressão Editorial (Nota, Pasta e Projeto Completo) *(concluída em 02/12/2026)*
+- **Entregas concluídas (verificadas em `tests/impressao-paginacao.cjs`, `tests/u01-u02-examinar-e-pasta.cjs`):**
   - [x] **Estúdio de Impressão e Paginação Editorial** (`src/ui/impressao.js`, `#print-sheet`, `@media print`): 6 formatos físicos (`14x21`, `16x23`, `A4`, `A5`, `Bolso`, `Carta`), margens espelhadas (`@page :left/:right`), hifenização PT-BR, folha de rosto, dedicatória, sumário, capítulos com capitular e colofão, com blindagem de gabinete trancado.
-  - [x] **Imprimir nota atual** (`scope: 'current'`) e **imprimir projeto / livro inteiro** (`scope: 'book'`, selecionando pastas de manuscrito e omitindo prompts de modelo).
-- **Pendência explícita:**
-  - [ ] **Imprimir só esta pasta / parte selecionada** (escopo intermediário no menu da pasta / Estúdio — rastreado no Tier 1, item 5).
+  - [x] **Imprimir nota atual** (`scope: 'current'`), **imprimir só esta pasta / parte selecionada** (`scope: 'folder'` / `prepareFolderPrint`) e **imprimir projeto / livro inteiro** (`scope: 'book'`, selecionando pastas de manuscrito e omitindo prompts de modelo).
 
 ### [x] Fase 10 — Novos Temas Derivados do E-Ink Calibrado *(concluída na direção calibrada em 02/12/2026)*
 - **Decisão e entregas concluídas (verificadas em `tests/superfoco-automatico-e-temas.cjs`, `tests/pack-tipografia-clareza.cjs`):**

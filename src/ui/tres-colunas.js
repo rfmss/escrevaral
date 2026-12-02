@@ -360,6 +360,12 @@
           }
         },
         {
+          label: 'Imprimir / exportar obra\u2026',
+          action: function () {
+            if (opts.openProjectPrint) { opts.openProjectPrint(book); }
+          }
+        },
+        {
           label: 'Mover textos para a lixeira',
           action: function () {
             if (opts.trashProjectDocs) { opts.trashProjectDocs(book); }

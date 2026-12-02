@@ -2650,6 +2650,13 @@
         if (chalkUI && chalkUI.open) { chalkUI.open(); }
         else if (byId('start-chalkboard')) { byId('start-chalkboard').click(); }
       },
+      openProjectPrint: function (book) {
+        if (!book) { return; }
+        activeNotebookId = book.id;
+        if (printStudioUI && printStudioUI.open) {
+          printStudioUI.open({ scope: 'book' });
+        }
+      },
       trashProjectDocs: function (book) {
         if (!archive || !book) { return; }
         if (dirty) { persist(); }
