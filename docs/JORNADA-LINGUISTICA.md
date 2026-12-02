@@ -2,11 +2,11 @@
 
 Página permanente: https://escrevaral.com/jornada/
 
-Atualizado em 02/12/2026. Base do produto auditada: `f9e93e19f6dac98c3d0ab23857e1b89b09f355da`.
+Atualizado em 02/12/2026. Base do produto auditada: `ed09023c1daab65676b48315cfb9167beb4cc0f1`.
 
 **Propósito:** Escrever com liberdade. Examinar com clareza. Preservar cada palavra.
 
-**Estado:** M03 concluído em 02/12/2026 (19/25 marcos DONE no plano v4): Relações da oração da primeira versão (P05) consolidadas em ptbr/SINTAXE-V1.md com 16 IDs de regra, exclusões explícitas e corpus fechado ptbr/corpus/m03-consolidacao.json validado em tests/consolidacao-m03.cjs (40 alvos: 20 úteis, 20 abstenções obrigatórias, 0 erradas; 84 verificações essenciais). Último item do Tier 2: A03 (preparação incremental por regiões).
+**Estado:** Tier 2 100% fechado com A03 concluído em 02/12/2026 (20/25 marcos DONE no plano v4; 85 verificações essenciais): preparação incremental por regiões estendida fora do início da folha reutilizando E.analysisContract.createBoundaryScan em fatias canceláveis (<= 8.000 chars / <= 4 passos de 2.000 visitas), bloqueando sinais em citações/código abertos e mantendo não-verificado acima do orçamento (ptbr/preparacao.js, ptbr/painel.js, tests/preparacao-regioes-a03.cjs). Próxima etapa: Tier 3 (M05, M04, A02) ou abertura do Beta Fechado (Q02).
 
 Fonte desta página e do mapa: `docs/jornada/estado.json`. Gerar com `python3 ferramentas/gerar-jornada.py`. Não editar as cópias geradas.
 
@@ -16,8 +16,9 @@ O autor escreve; liga Escrevaral; escolhe uma única lente; recebe trechos exato
 
 ## Fila atual
 
-- Tier 2 — A03: estender preparação incremental por regiões (proteções abertas fora do início da folha).
-- Tier 3: M05 (convenções amplas P07 com corpus de contrastes), M04 (subordinação completa P06) e A02 (instalação persistente de pacotes grandes sob demanda).
+- Tier 3 — M05: ampliar convenções da v1 (P07: regência verbal/nominal, colocação pronominal e pontuação sintática com corpus de contrastes).
+- Tier 3 — M04: expandir subordinação completa (P06: substantivas, adverbiais e contrastes gerais de que com abstenção segura).
+- Tier 3 — A02: instalação persistente de pacotes grandes (IndexedDB/addressed-store) se a v1 demandar acervos de centenas de MB.
 - Tier 4: M06 (recorte local de sentido/coesão P08 ou pós-v1) e Q02 (avaliação reservada blindada + 15 dias de Beta Fechado).
 
 ## Etapas
@@ -150,7 +151,7 @@ Evidências: `ptbr/ESTILO-POESIA-1.md`, `tests/estilo-poesia-m07.cjs`, `src/ui/v
 
 ### P09 — Construir a cortina Escrevaral
 
-Estado: **Concluído na v1 (U01 e U02 DONE); preparação incremental de regiões segue em A03**. Depende de: P00.
+Estado: **Concluído na v1 (U01, U02 e A03 DONE)**. Depende de: P00.
 
 Uma entrada simples para estudar o próprio texto.
 
@@ -158,13 +159,13 @@ Uma entrada simples para estudar o próprio texto.
 - Ligado: mostra opções sem executar análises. Uma única lente por vez, escolhida explicitamente pelo escritor.
 - Trocar de lente cancela a anterior; não existe varredura geral, fila automática de lentes ou reanálise ao digitar.
 
-**Condição de conclusão:** U01 e U02 concluídos: Examinar validado com uma lente por escolha, foco/teclado (Escape para cancelar e voltar), invalidação por revisão/IME/folha, manuscrito imutável e oficina ES5 com impressão/exportação nos 3 escopos (folha, pasta e caderno). Preparação de regiões fora do início segue em A03.
+**Condição de conclusão:** U01, U02 e A03 concluídos: Examinar validado com uma lente por escolha, foco/teclado (Escape), invalidação por revisão/IME/folha, preparação incremental por regiões com prova cancelável de proteções fora do início da folha, manuscrito imutável e oficina ES5 com impressão/exportação nos 3 escopos e papel paginado por lauda.
 
-Evidências: `docs/jornada/CONTRATO-ANALISE.md`, `ptbr/painel.js`, `ptbr/teste-painel.js`, `tests/exame-validade.cjs`, `tests/u01-u02-examinar-e-pasta.cjs`, `ptbr/leitura-visual.js`, `ptbr/leitura-visual.css`, `ptbr/LEITURA-VISUAL.md`, `tests/pack-visual-belas-letras.cjs`, `tests/pack-experiencia-escrita.cjs`, `tests/pack-guias-e-acabamento.cjs`.
+Evidências: `docs/jornada/CONTRATO-ANALISE.md`, `ptbr/painel.js`, `ptbr/preparacao.js`, `ptbr/pertinencia.js`, `ptbr/teste-painel.js`, `tests/exame-validade.cjs`, `tests/u01-u02-examinar-e-pasta.cjs`, `tests/preparacao-regioes-a03.cjs`, `ptbr/leitura-visual.js`, `ptbr/leitura-visual.css`, `ptbr/LEITURA-VISUAL.md`.
 
 ### P10 — Integrar e comprovar cada módulo
 
-Estado: **Q01 concluído (84 verificações essenciais + E2E em navegador); corpus reservado Q02 pendente**. Depende de: P02, P09.
+Estado: **Q01 concluído (85 verificações essenciais + E2E em navegador); corpus reservado Q02 pendente**. Depende de: P02, P09.
 
 Transformar conhecimento em comportamento confiável no produto.
 

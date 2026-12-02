@@ -5,7 +5,7 @@
   'use strict';
   function create(E,host){
     var timer=null,generation=0,cached=null,scanner=null;
-    var limits={delay:700,characters:2000,tokens:400,snapshotCharacters:2001,cacheEntries:1,occurrences:24,lexicalTokens:200,signalTokens:200};
+    var limits={delay:700,characters:2000,tokens:400,snapshotCharacters:2001,cacheEntries:1,occurrences:24,lexicalTokens:200,signalTokens:200,boundaryCharacters:8000,boundarySteps:4};
     var supported={ortografia:true,acentuacao:true,pontuacao:true,crase:true,concordancia:true,
       morfologia:true,expressoes:true,repeticao:true,adverbios:true,dialogo:true,ritmo:true,rima:true,metrica:true};
     function reserve(input){
@@ -42,21 +42,49 @@
         timer=null;if(ticket!==generation||!host.active()){return;}
         var input=host.read(limits.snapshotCharacters),result;
         if(!input||typeof input.head!=='string'||input.head.length>limits.snapshotCharacters){host.deliver(null);return;}
-        if(cached&&cached.document===input.document&&cached.revision===input.revision&&cached.head===input.head&&cached.length===input.length&&cached.start===(input.start||0)&&cached.leftContinues===!!input.leftContinues&&cached.anchor===input.anchor){host.deliver(cached.result);return;}
-        try{
-          var lexical=reserve(input),start=input.start||0;
-          /* Contexto anterior desconhecido: não rodar heurísticas de frase no meio da folha. */
-          if(start===0){
-            if(!scanner){scanner=E.createSignalTriage(E,{maxChars:limits.characters,maxTokens:limits.signalTokens});}
-            result=scanner.scan(input.head);
-          }else{result={signals:{},read:Math.min(input.head.length,limits.characters),work:{characters:Math.min(input.head.length,limits.characters),tokens:0}};}
-          result={signals:result.signals,signalsVerified:start===0,read:result.read,scope:{start:start,end:start+Math.min(input.head.length,limits.characters)},
-            partial:start>0||result.read<input.length||lexical.limited,work:{characters:Math.min(input.head.length,limits.characters),tokens:result.work.tokens+lexical.visited},
-            document:input.document,revision:input.revision,occurrences:lexical.items,lexicalAvailable:lexical.available,lexicalLimited:lexical.limited};
-
-        }catch(error){cached=null;host.deliver(null);return;}
-        if(ticket!==generation||!host.active()){return;}
-        cached={document:input.document,revision:input.revision,head:input.head,length:input.length,start:input.start||0,leftContinues:!!input.leftContinues,anchor:input.anchor,result:result};host.deliver(result);
+        if(cached&&cached.document===input.document&&cached.revision===input.revision&&cached.head===input.head&&cached.length===input.length&&cached.start===(input.start||0)&&cached.leftContinues===!!input.leftContinues&&cached.anchor===input.anchor&&cached.hasBoundary===!!input.boundary){host.deliver(cached.result);return;}
+        function finish(verified,protectionOpen,boundaryVisits){
+          var lexical,start=input.start||0;
+          if(ticket!==generation||!host.active()){return;}
+          if(host.sameIdentity&&!host.sameIdentity(input)){return;}
+          try{
+            lexical=reserve(input);
+            if(verified&&!protectionOpen){
+              if(!scanner){scanner=E.createSignalTriage(E,{maxChars:limits.characters,maxTokens:limits.signalTokens});}
+              result=scanner.scan(input.head);
+            }else{
+              result={signals:{},read:Math.min(input.head.length,limits.characters),work:{characters:Math.min(input.head.length,limits.characters),tokens:0}};
+            }
+            result={signals:result.signals,signalsVerified:!!(verified&&!protectionOpen),protectionOpen:protectionOpen||null,
+              read:result.read,scope:{start:start,end:start+Math.min(input.head.length,limits.characters)},
+              partial:start>0||result.read<input.length||lexical.limited,
+              work:{characters:Math.min(input.head.length,limits.characters),tokens:result.work.tokens+lexical.visited,boundaryVisits:boundaryVisits||0},
+              document:input.document,revision:input.revision,occurrences:lexical.items,lexicalAvailable:lexical.available,lexicalLimited:lexical.limited};
+          }catch(error){cached=null;host.deliver(null);return;}
+          if(ticket!==generation||!host.active()){return;}
+          cached={document:input.document,revision:input.revision,head:input.head,length:input.length,start:start,leftContinues:!!input.leftContinues,anchor:input.anchor,hasBoundary:!!input.boundary,result:result};
+          host.deliver(result);
+        }
+        var startPos=input.start||0;
+        if(startPos===0){finish(true,null,0);return;}
+        if(!input.boundary||typeof input.boundary.step!=='function'||startPos>limits.boundaryCharacters){finish(false,null,0);return;}
+        var stepsDone=0;
+        function advanceBoundary(){
+          if(ticket!==generation||!host.active()){return;}
+          if(host.sameIdentity&&!host.sameIdentity(input)){return;}
+          var st;
+          try{st=input.boundary.step();}catch(error){finish(false,null,0);return;}
+          stepsDone++;
+          if(st.done){
+            if(st.reason||st.offset!==startPos){finish(false,null,st.totalVisits||0);}
+            else if(st.closer){finish(false,st.closer,st.totalVisits||0);}
+            else{finish(true,null,st.totalVisits||0);}
+            return;
+          }
+          if(stepsDone>=limits.boundarySteps){finish(false,null,st.totalVisits||0);return;}
+          timer=host.setTimeout(function(){timer=null;advanceBoundary();},0);
+        }
+        advanceBoundary();
       },limits.delay);
     }
     function state(result,lens){

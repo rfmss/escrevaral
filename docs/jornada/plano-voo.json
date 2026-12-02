@@ -156,20 +156,21 @@
         {
           "id": "A03",
           "title": "Preparação incremental e pertinência das lentes",
-          "state": "TODO",
+          "state": "DONE",
           "acceptance": "Coordenação A2, após A01/A02: trabalho limitado por trecho/contexto nas pausas; suspender na digitação, IME, página oculta e análise desligada; descartar revisões antigas, limitar cache e distinguir os três estados de sinal. Exame completo explícito e acesso a todas as análises.",
           "evidence": [
             "docs/CONTRATO-PACOTES-LINGUISTICOS.md",
-            "docs/jornada/ENTREGA-V6-57.md",
-            "docs/jornada/ENTREGA-V6-58.md",
-            "docs/jornada/ENTREGA-V6-59.md",
-            "docs/jornada/ENTREGA-V6-60.md",
-            "docs/jornada/ENTREGA-V6-61.md",
-            "docs/jornada/ENTREGA-V6-62.md",
-            "docs/jornada/ENTREGA-V6-63.md",
+            "ptbr/preparacao.js",
+            "ptbr/pertinencia.js",
+            "src/editor/contrato-analise.js",
+            "tests/preparacao-regioes-a03.cjs",
+            "tests/preparacao.cjs",
+            "tests/preparacao-reserva.cjs",
+            "tests/preparacao-contexto.cjs",
+            "tests/pertinencia.cjs",
             "docs/jornada/ENTREGA-V6-64.md"
           ],
-          "progress": "Filtro de pertinência integrado por tarefa; padrão Todas as análises. Política separada em ptbr/pertinencia.js, sem manuscrito, DOM ou motores. Mostra contagens dos três estados; filtrar não agenda preparação nem exames. Limites 700 ms/2000 unidades/400 visitas/24 ocorrências e invalidação existentes preservados. A03 continua parcial: sinais fora do início dependem de contexto de proteção comprovado; preparação incremental geral pendente."
+          "progress": "A03 DONE (02/12/2026): preparação incremental por regiões concluída reutilizando E.analysisContract.createBoundaryScan em fatias canceláveis (<= 8.000 chars / <= 4 fatias de 2.000 visitas) fora do início da folha, bloqueando sinais dentro de citações/código abertos, mantendo não-verificado acima do orçamento, cancelando entre fatias por digitação/IME/aba oculta/revisão/troca de folha e preservando filtro de pertinência com acesso manual a todas as análises (tests/preparacao-regioes-a03.cjs)."
         }
       ]
     },
@@ -407,15 +408,15 @@
       ]
     }
   ],
-  "next": "A03",
+  "next": "M05",
   "lastDelivery": {
     "version": "6.65.0",
     "completed": [
-      "M03"
+      "A03"
     ],
-    "baselineDone": 18,
-    "publication": "M03 concluído em 02/12/2026 (Relações da oração da v1 consolidadas em ptbr/SINTAXE-V1.md e validadas no corpus fechado ptbr/corpus/m03-consolidacao.json: 20 úteis, 20 abstenções, 0 erradas; 19/25 DONE). Consultar CI/Pages pelo SHA em Actions.",
-    "evidence": "ptbr/SINTAXE-V1.md",
+    "baselineDone": 19,
+    "publication": "A03 concluído em 02/12/2026 (Tier 2 100% fechado; 20/25 DONE): preparação incremental por regiões com prova cancelável de proteções fora do início da folha (ptbr/preparacao.js, ptbr/painel.js, tests/preparacao-regioes-a03.cjs). Consultar CI/Pages pelo SHA em Actions.",
+    "evidence": "tests/preparacao-regioes-a03.cjs",
     "record": "docs/jornada/entregas/v6-65.json"
   },
   "scopeChanges": [
