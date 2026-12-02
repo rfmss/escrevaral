@@ -1,8 +1,8 @@
 # Ranking de Prioridades em Tiers — Escrevaral
 
 - **Palavra-chave de retomada:** `tier`
-- **Fotografia registrada em:** 01/12/2026 · **HEAD de referência:** `af2c081f`
-- **Estado no registro:** 16 lentes síncronas no Cofre + P01 (92.148 chaves / 7.661 verbetes) + Cartório SHA-256 + Exportação `.docx`/`.epub` + Estúdio de Impressão + Estante Diorama + Academia (15 guias) · 77 verificações essenciais (`npm test`) + 11 suítes E2E de navegador.
+- **Fotografia atualizada em:** 02/12/2026 · **HEAD de referência:** `aec2be95`
+- **Estado no registro:** 16 lentes síncronas no Cofre + P01 (92.148 chaves / 7.661 verbetes) + Cartório SHA-256 + Exportação `.docx`/`.epub` + Estúdio de Impressão + Estante Diorama + **Galeria de Dioramas (I–V em 3D + retroatividade VI–XV + `docs/BIBLIA-DO-DIORAMA.md`)** + Academia (15 guias) · 77+ verificações essenciais (`npm test`) + 11 suítes E2E de navegador.
 - **Planos reconciliados neste ranking:**
   - `docs/jornada/plano-voo.json` / `docs/PLANO-MESTRE.md` (congelado em 14/10/2026, 12/25 `DONE`).
   - `docs/PLANO-VOO-TRANSPLANTE-ES5.md` (Fases 0–6 fechadas; Fases 8–10 amplamente entregues mas não marcadas; Fase 7 aberta).

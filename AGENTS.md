@@ -13,11 +13,16 @@ Antes de propor qualquer recurso, lente, fluxo ou mudança de interface, respeit
    - **Honestidade técnica obrigatória:** o Cartório certifica com precisão o que a criptografia e a trilha local provam (cadeia encadeada íntegra de criação, histórico de versões e registro/ausência de colagem externa na oficina), e entrega a impressão digital criptográfica (`SHA-256`) da obra para eventual ancoragem externa de data quando uma editora ou processo jurídico exigir prova independente do relógio local. Nunca forjar selos nem exagerar garantias além do verificável.
 5. **Estética das Belas Letras e ornamentos discretos (21/11/2026):** poucos, mas preciosos detalhes ornamentais — inspirados na riqueza artesanal do *AFK Journey*, na máquina de escrever antiga e no acabamento vitoriano (como o varão torneado de latão que segura o tapete em cada degrau de uma escada). Cantoneiras filigranadas, varões divisores e colofões entram **sempre na periferia** (bordas, cabeçalhos, rodapés do Modo de Leitura, Academia e Cartório), em SVG leve e contraste sussurrado, **nunca** competindo com o texto nem atrapalhando a escrita ou a leitura.
 
-## Estado da pausa registrada (21/11/2026)
+## Palavra-chave `tier` (retomada imediata em qualquer chat)
 
-- **Concluído e publicado em `main`:** máquina mecânica de 10 quadros + 5 sons MP3 com suporte a tablet/IME; Examinar redesenhado com nota ativa, Classes em pílulas coloridas, Sintaxe com setas curvas e visuais próprios para todas as lentes; Modo de Leitura editorial marfim; menu único de seleção; **Cartório do Escrevaral** (`b801bfe2`) com SHA-256 ES5, selo ao vivo e conferência de `.scrvrl`; ponte offline **P01 (92 mil formas)** ↔ *Classes de palavras* e *Léxico* + sintaxe literária ampliada; ornamentos das Belas Letras no Modo de Leitura, Academia e Cartório.
-- **Próximos passos naturais ao retomar:** ampliar a ponte *Academia ↔ Oficina*, aprofundar novas construções sintáticas ou refinar detalhes visuais das Belas Letras conforme retorno de uso real.
-- **Palavra-chave `tier` (01/12/2026):** quando o autor escrever `tier`, recuperar e continuar a partir do ranking salvo em `docs/jornada/TIER-PRIORIDADES.md`.
+Quando o autor escrever **`tier`** (mesmo sozinha, sem contexto extra, num chat novo):
+1. Leia imediatamente `docs/jornada/TIER-PRIORIDADES.md`.
+2. Mostre o panorama curto dos itens pendentes por Tier (destacando o próximo passo natural no **Tier 0** e o bloco rápido **Tier 0 → Tier 1**) e pergunte se pode começar pelo item 1 — ou execute direto se o autor já indicar o item/tier.
+
+## Estado da pausa registrada (02/12/2026)
+
+- **Concluído e publicado em `main` (`aec2be95`):** máquina mecânica de 10 quadros + 5 sons MP3 com suporte a tablet/IME; Examinar redesenhado com nota ativa, Classes em pílulas coloridas, Sintaxe com setas curvas e visuais próprios para todas as lentes; Modo de Leitura editorial marfim; menu único de seleção; **Cartório do Escrevaral** (`b801bfe2`) com SHA-256 ES5, selo ao vivo e conferência de `.scrvrl`; ponte offline **P01 (92 mil formas)** ↔ *Classes de palavras* e *Léxico* + sintaxe literária ampliada; ornamentos das Belas Letras no Modo de Leitura, Academia e Cartório; **Galeria de Dioramas** (`888fbd7d` + `aec2be95`) com 15 monumentos literários, silhuetas fiéis, timer de trabalho ativo (`5 min → 1h → 2h → 4h → 7h → ... → 150h`), backup `.scrvrl`, retroatividade garantida (VI–XV com *"Aguarde atualização"*), 5 dioramas 3D completos (Estação da Luz, Cora Coralina, Clarice Lispector, Real Gabinete, Casa do Rio Vermelho) e `docs/BIBLIA-DO-DIORAMA.md` (regras da Seção 17).
+- **Próximos passos naturais ao retomar:** digitar **`tier`** para seguir o ranking de prioridades em `docs/jornada/TIER-PRIORIDADES.md` (começando pelo Tier 0: sincronizar `plano-voo.json`/`estado.json`/`/jornada/` e fechar decisão `M00`).
 
 ## Leia antes de alterar
 
