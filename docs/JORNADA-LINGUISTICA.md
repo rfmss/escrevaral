@@ -2,11 +2,11 @@
 
 Página permanente: https://escrevaral.com/jornada/
 
-Atualizado em 02/12/2026. Base do produto auditada: `40df06ea1ba0a65501d8dc42849b846fd114547e`.
+Atualizado em 02/12/2026. Base do produto auditada: `85a870f0b5f8794497e4e4ab49df9d483b35ce0b`.
 
 **Propósito:** Escrever com liberdade. Examinar com clareza. Preservar cada palavra.
 
-**Estado:** M07 concluído em 02/12/2026 (14/25 marcos DONE no plano v4): alcance, algoritmos e limites explícitos de Estilo e poesia da v1 (repetição, 1.448 expressões, ritmo, métrica, rima, versoCore, Soneto Ao Vivo e Oficina de Canção) documentados em ptbr/ESTILO-POESIA-1.md e validados em tests/estilo-poesia-m07.cjs. Próximo marco no Tier 1: M01 (fechar escopo oficial da v1 de léxico/flexões com P01).
+**Estado:** M01 concluído em 02/12/2026 (15/25 marcos DONE no plano v4): escopo oficial do léxico e flexões da v1 fechado em 3 camadas (OWN-PT 179 lemas + PortiLexicon 3.220 formas/5.683 leituras + P01 64 blocos / 92.148 chaves / 7.661 verbetes), com fontes/licenças, lacunas críticas explícitas e integridade SHA-256 verificados em ptbr/LEXICO-V1.md e tests/lexico-v1-m01.cjs. Próximo passo no Tier 1: U01 + U02 (conferência final do Examinar e escopo só esta pasta em exportação/impressão).
 
 Fonte desta página e do mapa: `docs/jornada/estado.json`. Gerar com `python3 ferramentas/gerar-jornada.py`. Não editar as cópias geradas.
 
@@ -16,7 +16,6 @@ O autor escreve; liga Escrevaral; escolhe uma única lente; recebe trechos exato
 
 ## Fila atual
 
-- M01 (Tier 1): fechar escopo oficial da v1 com P01 (92 mil chaves), conferir lacunas críticas de flexão/acentuação e registrar limites formais.
 - U01 + U02 (Tier 1): conferência final de foco/teclado/cancelamento no Examinar e checagem do escopo intermediário só esta pasta em exportação/impressão (Fases 8–9).
 - Q01 (Tier 1): revisão estática de simplicidade, dependências, marcação semântica, foco/teclado e caminhos de falha no código.
 - Tier 2: Fase 7 (papel paginado por lauda no Superfoco com a Máquina), M03 (consolidar exclusões/corpus fechado de P05) e A03 (preparação incremental de proteções fora do início da folha).
@@ -69,7 +68,7 @@ Evidências: `docs/jornada/corpus-inicial.json`, `docs/jornada/regra-modelo.json
 
 ### P03 — Consolidar o dicionário PTBR
 
-Estado: **Acervo offline P01 (92 mil chaves), OWN-PT e PortiLexicon integrados; fechamento v1 pendente**. Depende de: P01, P02.
+Estado: **Escopo oficial da v1 concluído (M01 DONE); expansão massiva em A02 e avaliação de campo em Q02**. Depende de: P01, P02.
 
 Dar às palavras inventário, flexões e possibilidades coerentes.
 
@@ -77,9 +76,9 @@ Dar às palavras inventário, flexões e possibilidades coerentes.
 - Revisar sinônimos por sentido e registro; revisar flexões e homógrafos.
 - Carregar dados maiores sob demanda, com índices e sem polyfills globais.
 
-**Condição de conclusão:** Acervo offline P01 (92.148 chaves / 7.661 verbetes) integrado ao Cartão de Sinônimos, Classes de palavras e Sintaxe, com PortiLexicon (3.220 formas, 5.683 leituras) e OWN-PT preservados no portátil. Fechamento formal de M01 e revisão de lacunas críticas pendentes.
+**Condição de conclusão:** M01 concluído: inventário da v1 fechado em 3 camadas (OWN-PT 179 lemas + PortiLexicon 3.220 formas/5.683 leituras + P01 64 blocos / 92.148 chaves / 7.661 verbetes) com fontes/licenças, SHA-256 verificado, cache LRU=4, fallback portátil e lacunas explícitas em ptbr/LEXICO-V1.md e tests/lexico-v1-m01.cjs.
 
-Evidências: `ptbr/auditoria/pacote.json`, `ptbr/auditoria/DEVOLUCAO-GEMINI-1.md`, `ptbr/lexico-sintatico.js`, `ptbr/REGENCIA-1.md`, `docs/jornada/ENTREGA-V6-33.md`, `resources/pt-BR/own-pt/ORIGEM.json`, `tests/lexico-own-pt.cjs`, `docs/jornada/ENTREGA-V6-34.md`, `tests/portilexicon.cjs`, `docs/jornada/ENTREGA-V6-38.md`, `docs/jornada/ENTREGA-V6-39.md`, `docs/jornada/ENTREGA-V6-41.md`, `docs/jornada/ENTREGA-V6-42.md`, `docs/jornada/ENTREGA-V6-43.md`, `docs/jornada/ENTREGA-V6-44.md`, `docs/jornada/ENTREGA-V6-45.md`, `docs/jornada/ENTREGA-V6-46.md`, `docs/jornada/ENTREGA-V6-47.md`, `docs/jornada/ENTREGA-V6-50.md`, `docs/jornada/ENTREGA-V6-52.md`, `src/storage/lexico-p01.js`, `src/ui/cartao-sinonimos.js`, `tests/bunker-lexico-p01.cjs`, `tests/cartao-sinonimos-p01.cjs`.
+Evidências: `ptbr/LEXICO-V1.md`, `tests/lexico-v1-m01.cjs`, `resources/pt-BR/lexico-ptbr/FONTES.md`, `resources/pt-BR/lexico-ptbr/manifesto.json`, `ptbr/lexico-sintatico.js`, `ptbr/REGENCIA-1.md`, `resources/pt-BR/own-pt/ORIGEM.json`, `tests/lexico-own-pt.cjs`, `resources/pt-BR/portilexicon/ORIGEM.json`, `tests/portilexicon.cjs`, `src/storage/lexico-p01.js`, `src/ui/cartao-sinonimos.js`, `tests/bunker-lexico-p01.cjs`, `tests/cartao-sinonimos-p01.cjs`.
 
 ### P04 — Reconhecer classes no contexto
 
@@ -167,7 +166,7 @@ Evidências: `docs/jornada/CONTRATO-ANALISE.md`, `ptbr/CONTEXTO-1.md`, `ptbr/lei
 
 ### P10 — Integrar e comprovar cada módulo
 
-Estado: **79 verificações essenciais + E2E em navegador; revisão Q01 e corpus reservado Q02 pendentes**. Depende de: P02, P09.
+Estado: **80 verificações essenciais + E2E em navegador; revisão Q01 e corpus reservado Q02 pendentes**. Depende de: P02, P09.
 
 Transformar conhecimento em comportamento confiável no produto.
 
