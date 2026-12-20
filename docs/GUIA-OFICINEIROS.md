@@ -49,4 +49,4 @@ O Escrevaral registra versões locais do manuscrito e gera uma impressão digita
 
 - **Os textos dos alunos vão para algum servidor ou treinam IA?** Não. O aplicativo publicado opera localmente no navegador sob política `connect-src 'none'`; nenhuma palavra do manuscrito sai do aparelho.
 - **Precisa de internet na hora da aula?** Só no primeiro carregamento para salvar no aparelho (ou leve a cópia portátil em arquivo único `escrevaral.html` num pendrive).
-- **Quem dirige a ferramenta?** O projeto é idealizado e dirigido por **[Rafa Mass (Rafael Massena)](https://rafa.pro.br)**, escritor e professor de língua portuguesa. Dúvidas ou relatos de uso em oficinas: `rafamass@proton.me`.
+- **Quem dirige a ferramenta?** O projeto é idealizado e dirigido por **[Rafa Mass](https://rafa.pro.br)**, escritor e professor de língua portuguesa. Dúvidas ou relatos de uso em oficinas: `rafamass@proton.me`.

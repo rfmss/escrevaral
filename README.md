@@ -23,7 +23,7 @@ Se você dá aulas de redação, oficinas literárias ou clubes de escrita, leia
 
 ## Autoria e transparência sobre IA
 
-Dirigido por **[Rafa Mass](https://rafa.pro.br)** (*Creative Technologist | LLM-Native Builder*, escritor e professor de língua portuguesa). Eu uso IA para construir e testar o software; **dentro do Escrevaral, zero IA toca no seu texto** — nenhuma palavra sai do aparelho (`connect-src 'none'`).
+Dirigido por **[Rafa Mass](https://rafa.pro.br)** (*Creative Technologist | Maker*, escritor e professor de língua portuguesa). Eu uso IA para construir e testar o software; **dentro do Escrevaral, zero IA toca no seu texto** — nenhuma palavra sai do aparelho (`connect-src 'none'`).
 
 ---
 

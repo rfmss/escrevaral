@@ -123,16 +123,19 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 36px;
+      gap: 7px;
       height: 36px;
+      padding: 0 13px;
       border: 1px solid var(--rule);
       border-radius: 999px;
-      background: transparent;
+      background: var(--surface);
       color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 13px;
+      font-weight: 600;
       cursor: pointer;
-      padding: 0;
     }
-    .theme-toggle:hover { background: var(--surface); }
+    .theme-toggle:hover { opacity: 0.85; }
     .theme-toggle:focus-visible, .btn-open:focus-visible, a:focus-visible {
       outline: 2px solid var(--ink);
       outline-offset: 2px;
@@ -146,8 +149,10 @@
       stroke-linecap: round;
       stroke-linejoin: round;
     }
-    html[data-theme="light"] .icon-sun { display: none; }
-    html[data-theme="dark"] .icon-moon { display: none; }
+    html[data-theme="light"] .icon-sun,
+    html[data-theme="light"] .label-light { display: none; }
+    html[data-theme="dark"] .icon-moon,
+    html[data-theme="dark"] .label-dark { display: none; }
 
     main {
       max-width: 720px;
@@ -291,10 +296,12 @@
           <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"></path>
           </svg>
+          <span class="label-dark">Escuro</span>
           <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
             <circle cx="12" cy="12" r="4"></circle>
             <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
           </svg>
+          <span class="label-light">Claro</span>
         </button>
       </div>
     </div>
@@ -352,7 +359,7 @@
       <ul>
         <li><strong>Os textos dos alunos vão para algum servidor?</strong> Não. O aplicativo opera localmente sob <code>connect-src 'none'</code>; nenhuma palavra do manuscrito sai do aparelho.</li>
         <li><strong>Precisa de internet na aula?</strong> Apenas no primeiro acesso para o navegador guardar a oficina (ou leve o arquivo único portátil <code>escrevaral.html</code> num pendrive).</li>
-        <li><strong>Posso falar com quem dirige o projeto?</strong> Sim — idealizado e dirigido por <a href="https://rafa.pro.br" target="_blank" rel="noopener noreferrer">Rafa Mass (Rafael Massena)</a>, escritor e professor de língua portuguesa. Contato e relatos de oficinas: <a href="mailto:rafamass@proton.me">rafamass@proton.me</a>.</li>
+        <li><strong>Posso falar com quem dirige o projeto?</strong> Sim — idealizado e dirigido por <a href="https://rafa.pro.br" target="_blank" rel="noopener noreferrer">Rafa Mass</a>, escritor e professor de língua portuguesa. Contato e relatos de oficinas: <a href="mailto:rafamass@proton.me">rafamass@proton.me</a>.</li>
       </ul>
     </section>
 
