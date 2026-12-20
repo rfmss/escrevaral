@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Escrevaral — Guia curto para oficineiros</title>
+  <meta name="description" content="Como usar o Escrevaral em oficinas de escrita, salas de aula e laboratórios compartilhados: sem cadastro, offline e 100% humano." />
+  <link rel="icon" href="../icons/icon.svg" type="image/svg+xml" />
+  <script>
+    (function () {
+      var saved = null;
+      try { saved = window.localStorage.getItem('esc_guia_tema'); } catch (e) {}
+      var dark = saved ? saved === 'dark' : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+    })();
+  </script>
+  <style>
+    :root {
+      --bg: #faf9f6;
+      --surface: #f2efe8;
+      --ink: #161817;
+      --muted: #565b57;
+      --rule: rgba(22, 24, 23, 0.14);
+      --accent: #161817;
+      --accent-ink: #faf9f6;
+      --mark-bg: rgba(22, 24, 23, 0.06);
+      --radius: 8px;
+    }
+    html[data-theme="dark"] {
+      --bg: #111315;
+      --surface: #181b1e;
+      --ink: #eceae4;
+      --muted: #9da39f;
+      --rule: rgba(236, 234, 228, 0.14);
+      --accent: #eceae4;
+      --accent-ink: #111315;
+      --mark-bg: rgba(236, 234, 228, 0.08);
+    }
+    * { box-sizing: border-box; }
+    html {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Georgia, serif;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      transition: background-color 180ms ease, color 180ms ease;
+    }
+    body {
+      margin: 0;
+      font-family: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+      font-size: 18px;
+      line-height: 1.72;
+    }
+    .skip {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+    }
+    .skip:focus {
+      left: 16px;
+      top: 16px;
+      background: var(--accent);
+      color: var(--accent-ink);
+      padding: 8px 12px;
+      border-radius: 4px;
+      z-index: 20;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 14px;
+      text-decoration: none;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      background: var(--bg);
+      border-bottom: 1px solid var(--rule);
+      z-index: 10;
+    }
+    .topbar-inner {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+    .brand-tag {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      font-weight: 400;
+      color: var(--muted);
+    }
+    .topbar-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .btn-open {
+      display: inline-flex;
+      align-items: center;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: var(--accent-ink);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+    .btn-open:hover { opacity: 0.88; }
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border: 1px solid var(--rule);
+      border-radius: 999px;
+      background: transparent;
+      color: var(--ink);
+      cursor: pointer;
+      padding: 0;
+    }
+    .theme-toggle:hover { background: var(--surface); }
+    .theme-toggle:focus-visible, .btn-open:focus-visible, a:focus-visible {
+      outline: 2px solid var(--ink);
+      outline-offset: 2px;
+    }
+    .theme-toggle svg {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    html[data-theme="light"] .icon-sun { display: none; }
+    html[data-theme="dark"] .icon-moon { display: none; }
+
+    main {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 56px 24px 88px;
+    }
+    .eyebrow {
+      margin: 0 0 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    h1 {
+      margin: 0 0 18px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: clamp(28px, 5vw, 40px);
+      font-weight: 700;
+      line-height: 1.16;
+      letter-spacing: -0.025em;
+    }
+    .lead {
+      margin: 0 0 32px;
+      font-size: 20px;
+      line-height: 1.58;
+      color: var(--muted);
+    }
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 0 0 48px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    .hero-cta a {
+      padding: 11px 20px;
+      border-radius: var(--radius);
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 600;
+    }
+    .cta-primary {
+      background: var(--accent);
+      color: var(--accent-ink);
+    }
+    .cta-secondary {
+      border: 1px solid var(--rule);
+      color: var(--ink);
+    }
+    .cta-secondary:hover { background: var(--surface); }
+
+    section {
+      padding: 32px 0;
+      border-top: 1px solid var(--rule);
+    }
+    h2 {
+      margin: 0 0 16px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      line-height: 1.3;
+    }
+    p { margin: 0 0 16px; }
+    ul, ol {
+      margin: 0 0 16px;
+      padding-left: 22px;
+    }
+    li { margin-bottom: 10px; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.88em;
+      background: var(--mark-bg);
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+    .callout {
+      background: var(--surface);
+      border-left: 3px solid var(--ink);
+      padding: 18px 20px;
+      border-radius: 0 var(--radius) var(--radius) 0;
+      margin: 20px 0;
+    }
+    .callout p:last-child { margin-bottom: 0; }
+    .steps {
+      list-style: none;
+      padding-left: 0;
+      counter-reset: step;
+    }
+    .steps li {
+      position: relative;
+      padding-left: 36px;
+      margin-bottom: 16px;
+    }
+    .steps li::before {
+      counter-increment: step;
+      content: "0" counter(step);
+      position: absolute;
+      left: 0;
+      top: 3px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    footer {
+      border-top: 1px solid var(--rule);
+      padding-top: 28px;
+      margin-top: 24px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    footer a {
+      color: var(--ink);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    @media (max-width: 560px) {
+      .brand-tag { display: none; }
+      main { padding: 36px 18px 64px; }
+      body { font-size: 17px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#conteudo">Pular para o guia</a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../">
+        <span>ESCREVARAL</span>
+        <span class="brand-tag">/ oficineiros</span>
+      </a>
+      <div class="topbar-actions">
+        <a class="btn-open" href="../">Abrir editor</a>
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Alternar tema claro e escuro" title="Alternar tema claro e escuro">
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"></path>
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <p class="eyebrow">Guia curto · leitura de 3 minutos</p>
+    <h1>Escrevaral em oficinas de escrita.</h1>
+    <p class="lead">Uma mesa silenciosa para turmas escreverem, estudarem e revisarem em português brasileiro — sem cadastro, sem nuvem e sem IA mexendo no texto de quem escreve.</p>
+
+    <div class="hero-cta">
+      <a class="cta-primary" href="../">Abrir o Escrevaral agora</a>
+      <a class="cta-secondary" href="https://github.com/rfmss/escrevaral/blob/main/docs/GUIA-OFICINEIROS.md" target="_blank" rel="noopener noreferrer">Ver versão Markdown</a>
+    </div>
+
+    <section>
+      <h2>1. Por que funciona em sala e oficina</h2>
+      <ul>
+        <li><strong>Zero cadastro:</strong> nenhum aluno precisa criar conta, senha ou informar e-mail — adequado inclusive para turmas adolescentes.</li>
+        <li><strong>Offline após o primeiro acesso:</strong> abriu <code>escrevaral.com</code> uma vez com internet, a turma continua escrevendo e consultando dicionário e lentes mesmo se o Wi-Fi cair.</li>
+        <li><strong>Escrita 100% humana:</strong> nenhuma IA completa frases, reescreve parágrafos ou dá notas. As lentes explicam ocorrências e seus limites; a decisão pertence sempre a quem escreve.</li>
+        <li><strong>Gratuito e leve:</strong> roda direto no navegador de notebooks, Chromebooks, tablets e celulares.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>2. Regra de ouro para computadores compartilhados</h2>
+      <p>O Escrevaral guarda o trabalho apenas no navegador daquele aparelho. Em computadores pessoais isso salva automaticamente; já em <strong>laboratórios escolares ou bibliotecas</strong> (onde a máquina limpa o navegador ao reiniciar), feche toda aula com 2 minutos de guarda:</p>
+      <div class="callout">
+        <p><strong>Fim de aula em 3 passos:</strong> peça à turma para exportar em <code>.scrvrl</code> (conserva projeto e histórico local) ou em <code>.docx</code> / <code>.txt</code> (para leitura e entrega), guarde no pendrive ou pasta da turma e, no encontro seguinte, importe o <code>.scrvrl</code> de volta em <code>escrevaral.com</code>.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>3. Roteiro pronto para um encontro de 60 a 90 minutos</h2>
+      <ol class="steps">
+        <li><strong>Abertura (5 min):</strong> cada participante abre <code>escrevaral.com</code>, cria um texto com título e data e, se quiser foco total, liga o modo <strong>Superfoco</strong>.</li>
+        <li><strong>Escrita livre sem interrupção (25–40 min):</strong> lentes fechadas durante o primeiro jato. Dúvidas de vocabulário ou sinônimo são resolvidas no dicionário offline sem sair da tela.</li>
+        <li><strong>Leitura crítica dirigida (15–20 min):</strong> o oficineiro propõe <strong>uma única lente</strong> por encontro (convenções, estilo/ritmo ou relações da oração). O editor nunca altera o texto sozinho.</li>
+        <li><strong>Roda de leitura e guarda (15–20 min):</strong> use o <strong>Modo de Leitura</strong> para ler em voz alta com calma visual e finalize exportando o arquivo.</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>4. O que explicar sobre o Cartório (registro local)</h2>
+      <p>O Escrevaral registra versões locais do manuscrito e gera uma impressão digital criptográfica (<code>SHA-256</code>) da mesa exportada (<code>.scrvrl</code>).</p>
+      <ul>
+        <li><strong>O que ajuda a fazer na oficina:</strong> acompanhar a evolução real entre rascunhos e conferir a integridade do arquivo entregue.</li>
+        <li><strong>O que NÃO faz:</strong> não substitui registro legal de direitos autorais nem prova independente de data externa — o próprio aplicativo exibe esse aviso.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>5. Perguntas frequentes de coordenações</h2>
+      <ul>
+        <li><strong>Os textos dos alunos vão para algum servidor?</strong> Não. O aplicativo opera localmente sob <code>connect-src 'none'</code>; nenhuma palavra do manuscrito sai do aparelho.</li>
+        <li><strong>Precisa de internet na aula?</strong> Apenas no primeiro acesso para o navegador guardar a oficina (ou leve o arquivo único portátil <code>escrevaral.html</code> num pendrive).</li>
+        <li><strong>Posso falar com quem dirige o projeto?</strong> Sim — idealizado e dirigido por <a href="https://rafa.pro.br" target="_blank" rel="noopener noreferrer">Rafa Mass (Rafael Massena)</a>, escritor e professor de língua portuguesa. Contato e relatos de oficinas: <a href="mailto:rafamass@proton.me">rafamass@proton.me</a>.</li>
+      </ul>
+    </section>
+
+    <footer>
+      <p><a href="../">Abrir Escrevaral</a> · <a href="https://rafa.pro.br" target="_blank" rel="noopener noreferrer">rafa.pro.br</a> · <a href="https://github.com/rfmss/escrevaral" target="_blank" rel="noopener noreferrer">GitHub</a></p>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      var btn = document.getElementById('theme-toggle');
+      if (!btn) { return; }
+      function sync() {
+        var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        btn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+        btn.setAttribute('aria-label', isDark ? 'Mudar para tema claro' : 'Mudar para tema escuro');
+      }
+      btn.addEventListener('click', function () {
+        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try { window.localStorage.setItem('esc_guia_tema', next); } catch (e) {}
+        sync();
+      });
+      sync();
+    })();
+  </script>
+</body>
+</html>

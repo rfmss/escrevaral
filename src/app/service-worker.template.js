@@ -36,7 +36,7 @@ self.addEventListener('install', event => {
     await Promise.all(REQUIRED_ASSETS.map(async asset => cache.put(asset.url, await checkedAsset(asset))));
     await cache.put('./index.html', index.clone()); await cache.put('./', index);
     // Ícone, logo ENEM e arquivo portátil não impedem o editor de funcionar offline.
-    await Promise.all(['./escrevaral.html', './manifest.webmanifest', './icons/icon.svg', './assets/study/enem-logo.png'].map(p => cache.add(p).catch(() => null)));
+    await Promise.all(['./escrevaral.html', './manifest.webmanifest', './icons/icon.svg'].map(p => cache.add(p).catch(() => null)));
     // Pré-cache opcional dos guias da Academia, ilustrações do Real Gabinete e sprites WebP da máquina para modo bunker.
     try {
       const runtime = await caches.open(RUNTIME_CACHE);

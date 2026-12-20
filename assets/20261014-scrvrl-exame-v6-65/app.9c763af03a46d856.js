@@ -8071,12 +8071,11 @@
         top.appendChild(strong);
 
         if (tpl.id === 'redacao-enem' || /enem/i.test(tpl.id) || /enem/i.test(tpl.title)) {
-          var logo = document.createElement('img');
-          logo.className = 'esc-template-enem-logo';
-          logo.src = 'assets/study/enem-logo.png';
-          logo.alt = 'Enem';
-          logo.onerror = function () { logo.style.display = 'none'; };
-          top.appendChild(logo);
+          var badge = document.createElement('span');
+          badge.className = 'esc-template-enem-logo';
+          badge.textContent = 'ENEM';
+          badge.setAttribute('aria-label', 'Modelo Redação do Enem');
+          top.appendChild(badge);
         }
         body.appendChild(top);
 

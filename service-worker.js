@@ -1,6 +1,6 @@
 /* Gerado: editar src/app/service-worker.template.js. */
-const CACHE_NAME = "scrvrl-offline-v6-65-576b3bd2320b";
-const RUNTIME_CACHE = "scrvrl-runtime-576b3bd2320b";
+const CACHE_NAME = "scrvrl-offline-v6-65-50dac457b548";
+const RUNTIME_CACHE = "scrvrl-runtime-50dac457b548";
 const ASSET_VERSION = "20261014-scrvrl-exame-v6-65";
 const REQUIRED_ASSETS = [
   {
@@ -8,12 +8,12 @@ const REQUIRED_ASSETS = [
     "sha256": "d6cd9da15371a34f5b69d5a91a907cf30116c3b496ca45907eed8c1422548e64"
   },
   {
-    "url": "./assets/20261014-scrvrl-exame-v6-65/app.077849fba7ed39fe.js",
-    "sha256": "077849fba7ed39fe1bcc3d5453946892eb8bcce095b15f6a230ec607d762e699"
+    "url": "./assets/20261014-scrvrl-exame-v6-65/app.9c763af03a46d856.js",
+    "sha256": "9c763af03a46d856471a8e4c46361b845b1daf591e1e7c6e5d9f64ffe91cdda0"
   },
   {
-    "url": "./assets/20261014-scrvrl-exame-v6-65/styles.09d38c3e3d3d4e11.css",
-    "sha256": "09d38c3e3d3d4e11f9362793416e1acfe27e488fc14a9b562276505794e4c26e"
+    "url": "./assets/20261014-scrvrl-exame-v6-65/styles.a6ad96e7e8411087.css",
+    "sha256": "a6ad96e7e8411087c5371d032185b82b1f58ae0cbe53896458e5cffeb1425ecf"
   }
 ];
 const BUNKER_ASSETS = [
@@ -103,12 +103,12 @@ async function checkedAsset(asset) {
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE_NAME);
-    const index = await checkedAsset({ url: './index.html', sha256: '94aa287ce01444d1a924193539705d89241e8dacdb54892042f1bb74cb526692' });
+    const index = await checkedAsset({ url: './index.html', sha256: 'e722f764e4cf16518add605a0a2c8424c11c408e1e2e32f0674f0d88f72b981e' });
     if (!index.ok || (await index.clone().text()).indexOf('content="' + ASSET_VERSION + '"') < 0) throw new Error('Documento de outra versão');
     await Promise.all(REQUIRED_ASSETS.map(async asset => cache.put(asset.url, await checkedAsset(asset))));
     await cache.put('./index.html', index.clone()); await cache.put('./', index);
     // Ícone, logo ENEM e arquivo portátil não impedem o editor de funcionar offline.
-    await Promise.all(['./escrevaral.html', './manifest.webmanifest', './icons/icon.svg', './assets/study/enem-logo.png'].map(p => cache.add(p).catch(() => null)));
+    await Promise.all(['./escrevaral.html', './manifest.webmanifest', './icons/icon.svg'].map(p => cache.add(p).catch(() => null)));
     // Pré-cache opcional dos guias da Academia, ilustrações do Real Gabinete e sprites WebP da máquina para modo bunker.
     try {
       const runtime = await caches.open(RUNTIME_CACHE);

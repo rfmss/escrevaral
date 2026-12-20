@@ -5084,10 +5084,17 @@ body[data-theme="escuro"] #ptbr-dashboard .ptbr-syntax-term[aria-pressed="true"]
     justify-content: space-between;
   }
   .esc-template-enem-logo {
-    height: 22px;
-    width: auto;
+    display: inline-block;
     margin-left: 8px;
-    object-fit: contain;
+    padding: 2px 6px;
+    border: 1px solid currentColor;
+    border-radius: 3px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    line-height: 1.2;
+    opacity: 0.78;
   }
   .esc-tpl-option-desc {
     display: block;
