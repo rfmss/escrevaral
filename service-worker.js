@@ -1,6 +1,6 @@
 /* Gerado: editar src/app/service-worker.template.js. */
-const CACHE_NAME = "scrvrl-offline-v6-65-50dac457b548";
-const RUNTIME_CACHE = "scrvrl-runtime-50dac457b548";
+const CACHE_NAME = "scrvrl-offline-v6-65-5d83eabcb7b8";
+const RUNTIME_CACHE = "scrvrl-runtime-5d83eabcb7b8";
 const ASSET_VERSION = "20261014-scrvrl-exame-v6-65";
 const REQUIRED_ASSETS = [
   {
@@ -103,7 +103,7 @@ async function checkedAsset(asset) {
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE_NAME);
-    const index = await checkedAsset({ url: './index.html', sha256: 'e722f764e4cf16518add605a0a2c8424c11c408e1e2e32f0674f0d88f72b981e' });
+    const index = await checkedAsset({ url: './index.html', sha256: '9b8585dd06da770c166d8d60ecbfd9d896550f1d92959388ef14cb32d3dfc70d' });
     if (!index.ok || (await index.clone().text()).indexOf('content="' + ASSET_VERSION + '"') < 0) throw new Error('Documento de outra versão');
     await Promise.all(REQUIRED_ASSETS.map(async asset => cache.put(asset.url, await checkedAsset(asset))));
     await cache.put('./index.html', index.clone()); await cache.put('./', index);
