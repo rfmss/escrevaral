@@ -185,60 +185,101 @@
             for (k = 0; k < terms.length; k += 1) { push(terms[k]); }
           }
         }
-        return out.slice(0, 3);
+        return out;
       }
 
       var entries = [];
       for (i = 0; i < dictSenses.length; i += 1) {
         var d = dictSenses[i];
-        var def = d.definitions && d.definitions[0] ? d.definitions[0] : '';
+        var defs = (d.definitions && d.definitions.length) ? d.definitions.slice() : [];
+        var def = defs[0] || '';
         var link = null, li;
         for (li = 0; li < LINKS.length; li += 1) {
           if (LINKS[li][0] === d.id && LINKS[li][1] === def) { link = LINKS[li]; break; }
         }
         var primary = link ? link[3] : [];
+        var allAlts = collectAlts(primary, d.pos, d.lemma);
         entries.push({
           lemma: d.lemma,
           pos: d.pos,
           posLabel: CLASSES[d.pos] || d.pos || '',
           definition: def,
-          synonyms: collectAlts(primary, d.pos, d.lemma),
+          definitions: defs,
+          labels: (d.labels && d.labels.length) ? d.labels.slice() : [],
+          synonyms: allAlts.slice(0, 3),
+          allSynonyms: allAlts.slice(0, 10),
           source: d.source || 'Wikcionário / OpenWordNet-PT'
         });
       }
       if (!entries.length && synGroups.length) {
         var g0 = synGroups[0];
+        var gAlts = collectAlts([], g0.pos, g0.lemma);
         entries.push({
           lemma: g0.lemma,
           pos: g0.pos,
           posLabel: CLASSES[g0.pos] || g0.pos || '',
           definition: '',
-          synonyms: collectAlts([], g0.pos, g0.lemma),
+          definitions: [],
+          labels: [],
+          synonyms: gAlts.slice(0, 3),
+          allSynonyms: gAlts.slice(0, 10),
           source: g0.source || 'OpenWordNet-PT'
         });
       }
       entries.sort(function (a, b) {
         return (b.synonyms.length ? 1 : 0) - (a.synonyms.length ? 1 : 0);
       });
+      if (root.Escr.glossarioTecnico && typeof root.Escr.glossarioTecnico.lookup === 'function') {
+        var tech = root.Escr.glossarioTecnico.lookup(query);
+        if (tech) { entries.unshift(tech); }
+      }
       return entries;
     }
 
-    function fallbackCofreLookup(query) {
-      if (!root.Escr.lookupLexeme) { return null; }
-      var lex = root.Escr.lookupLexeme(query);
-      if (!lex || lex.state !== 'found') { return null; }
-      var entries = [], i;
-      for (i = 0; i < (lex.senses || []).length; i += 1) {
-        var s = lex.senses[i];
-        var alts = (s.terms || []).filter(function (t) { return canonical(t) !== query; }).slice(0, 3);
-        entries.push({
-          lemma: s.lemma,
-          pos: s.pos,
-          posLabel: CLASSES[s.pos] || s.pos || '',
-          definition: s.definitions && s.definitions[0] ? s.definitions[0] : '',
-          synonyms: alts,
-          source: 'OpenWordNet-PT (léxico base)'
+    function formatForms(rawForms) {
+      var out = [], seen = {}, i, item, key;
+      for (i = 0; i < (rawForms || []).length; i += 1) {
+        item = rawForms[i];
+        if (!item || !item.lemma) { continue; }
+        key = item.lemma + '|' + (item.pos || '') + '|' + (item.features || '');
+        if (seen[key]) { continue; }
+        seen[key] = true;
+        out.push({
+          lemma: item.lemma,
+          pos: item.pos || '',
+          posLabel: CLASSES[item.pos] || item.pos || '',
+          features: item.features || '_'
         });
+      }
+      return out;
+    }
+
+    function fallbackCofreLookup(query) {
+      var entries = [], i;
+      if (root.Escr.lookupLexeme) {
+        var lex = root.Escr.lookupLexeme(query);
+        if (lex && lex.state === 'found') {
+          for (i = 0; i < (lex.senses || []).length; i += 1) {
+            var s = lex.senses[i];
+            var allAlts = (s.terms || []).filter(function (t) { return canonical(t) !== query; });
+            var defs = (s.definitions && s.definitions.length) ? s.definitions.slice() : [];
+            entries.push({
+              lemma: s.lemma,
+              pos: s.pos,
+              posLabel: CLASSES[s.pos] || s.pos || '',
+              definition: defs[0] || '',
+              definitions: defs,
+              labels: [],
+              synonyms: allAlts.slice(0, 3),
+              allSynonyms: allAlts.slice(0, 10),
+              source: 'OpenWordNet-PT (léxico base)'
+            });
+          }
+        }
+      }
+      if (root.Escr.glossarioTecnico && typeof root.Escr.glossarioTecnico.lookup === 'function') {
+        var tech = root.Escr.glossarioTecnico.lookup(query);
+        if (tech) { entries.unshift(tech); }
       }
       return entries.length ? { state: 'found', query: query, entries: entries, fallback: true } : null;
     }
@@ -246,6 +287,12 @@
     function lookup(rawWord, cb) {
       var q = canonical(rawWord);
       if (!isValidWord(q)) {
+        var compoundTech = (q && q.length <= 64 && root.Escr.glossarioTecnico && typeof root.Escr.glossarioTecnico.lookup === 'function')
+          ? root.Escr.glossarioTecnico.lookup(q) : null;
+        if (compoundTech) {
+          cb({ state: 'found', query: q, entries: [compoundTech], lemmas: [compoundTech.lemma], forms: [] });
+          return;
+        }
         cb({ state: 'invalid', query: q, entries: [] });
         return;
       }
@@ -257,11 +304,18 @@
           return;
         }
         if (!direct) {
-          cb({ state: 'uncovered', query: q, entries: [] });
+          var techOnly = (root.Escr.glossarioTecnico && typeof root.Escr.glossarioTecnico.lookup === 'function')
+            ? root.Escr.glossarioTecnico.lookup(q) : null;
+          if (techOnly) {
+            cb({ state: 'found', query: q, entries: [techOnly], lemmas: [techOnly.lemma], forms: [] });
+          } else {
+            cb({ state: 'uncovered', query: q, entries: [], forms: [] });
+          }
           return;
         }
         var gathered = (direct.s || []).slice();
         var fList = direct.f || [];
+        var formattedForms = formatForms(fList);
         var lemmas = [], seenL = {}, i;
         seenL[q] = true;
         for (i = 0; i < fList.length && lemmas.length < 6; i += 1) {
@@ -270,7 +324,7 @@
         }
         if (!lemmas.length) {
           var ents = present(q, gathered);
-          cb({ state: ents.length ? 'found' : 'uncovered', query: q, entries: ents, lemmas: [q] });
+          cb({ state: ents.length ? 'found' : 'uncovered', query: q, entries: ents, lemmas: [q], forms: formattedForms });
           return;
         }
         var remaining = lemmas.length;
@@ -283,7 +337,7 @@
             remaining -= 1;
             if (remaining === 0) {
               var ents2 = present(q, gathered);
-              cb({ state: ents2.length ? 'found' : 'uncovered', query: q, entries: ents2, lemmas: [q].concat(lemmas) });
+              cb({ state: ents2.length ? 'found' : 'uncovered', query: q, entries: ents2, lemmas: [q].concat(lemmas), forms: formattedForms });
             }
           });
         }
