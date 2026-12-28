@@ -101,23 +101,25 @@
 - **Entregues:** `packages/cofre/src/lentes/pontuacao-editorial.js` (`PTBR-PON-003..008`, máscara sentinela `\u0007`, vírgula sujeito-verbo via M03), gancho em `protecao-e-ortografia.js`, `build/modules.json`, `tests/m05-pontuacao.cjs`.
 
 ### Lote 3 — Crase Completa + Concordância PortiLexicon/P01 + Regência, Porquês e Registro — Fecha `M05 / P07` (28/12/2026)
+- **Status:** `DONE` (`03c02379` · CI `✓` 28s · GitHub Pages `✓` 1m0s)
+- **Entregues:** `maturacao.js` + `concordancia-crase.js` (6 IDs de crase + concordância com PortiLexicon/P01), `packages/cofre/src/lentes/regencia-registro.js` (`regencia`, 9 IDs), `ptbr/CONVENCOES-V1.md`, `tests/m05-consolidacao.cjs`.
+
+### Lote 4 — Nova Lente `Coesão e conectivos` — Fecha `M06` v1 / `P08` (28/12/2026)
 - **Status:** `DONE`
 - **Entregues:**
-  - `resources/pt-BR/local/maturacao.js` — expandido com `craseInfinitives`, `craseMasculines`, `craseForbiddenDeterminers`, `craseRepeatedWords`, `pluralNouns` (redações/provas) e `agreementConnectors`.
-  - `packages/cofre/src/lentes/concordancia-crase.js` — crase ampliada para **6 IDs (`PTBR-CRA-001..006`)** incluindo `à` + plural (`004`), locuções repetidas (`frente à frente`, `005`), determinantes/pronomes proibidos (`006`, com guarda em `à uma hora / à uma da...`), e silenciamento próprio de diálogo/metalinguagem (sem calar frases negativas com `não/nunca`); concordância ampliada com **PortiLexicon + ponte P01 (`E.getLexicoP01().peekPos`, `word !== p01.lemma`)** e suporte a cláusulas internas após conjunção/pontuação.
-  - `packages/cofre/src/lentes/regencia-registro.js` *(novo, ES5 estrito, registra lente `'regencia'` no Cofre)* — `PTBR-REG-001..004` (`preferir ... do que`, `implicar em` não reflexivo, `assistir o/os/a/as` + lista fechada de mídia/espetáculo, `obedecer/desobedecer o/os/as`), `PTBR-PRQ-001..003` (4 porquês em contextos inequívocos) e espelho descritivo de registro `PTBR-PRN-001..002` (próclise inicial `Me/Te/Lhe/Se` indicativo; `chegar em/no/na`, `namorar com`, `pra/pro/tá/tô/né/tipo assim`, severidade `informação`, **desativado em diálogos e citações**).
-  - `build/modules.json` — `regencia-registro.js` adicionado após `pontuacao-editorial.js` em `sourceOrder` e `cofre`.
-  - `ptbr/CONVENCOES-V1.md` *(novo)* — consolidação oficial do marco **`M05 / P07`** (27 IDs de regra e exclusões obrigatórias).
-  - `tests/m05-consolidacao.cjs` *(novo)* — ES5, crase 6 IDs, concordância + prova da ponte P01 + invariável `ônibus`, regência/porquês/registro, UTF-16/NFD e 0 falsos positivos nos 5 manuscritos multi-gênero.
+  - `resources/pt-BR/local/coesao.js` *(novo, ES5 estrito)* — **143 conectivos e operadores argumentativos** em **9 famílias semânticas** com Trie determinística (`longest match`).
+  - `packages/cofre/src/lentes/coesao.js` *(novo, ES5 estrito, registra lente `'coesao'` no Cofre)* — `PTBR-COE-001` (panorama estrutural: parágrafos, palavras, linhas estimadas 60 chars/linha, conectivos por família, operadores interparágrafos, parágrafos longos de período único >= 45 palavras e alerta de bloco único >= 180 palavras), `PTBR-COE-002` (elo interparágrafo em prosa dissertativa/contínua, desativado em diálogos e poesia), `PTBR-COE-003` (repetição de conectivo no mesmo parágrafo ou em 3 parágrafos consecutivos), `PTBR-COE-004` (queísmo >= 3 `que` na mesma frase fora de diálogos e citações) e `PTBR-COE-005` (mapa de operadores com guardas contra `segundo` ordinal, `caso` substantivo, `até logo` e `tipo assim`, e suporte NFD).
+  - `build/modules.json` — `resources/pt-BR/local/coesao.js` e `packages/cofre/src/lentes/coesao.js` inseridos logo após `regencia-registro.js` em `sourceOrder` e `cofre`.
+  - `ptbr/COESAO-V1.md` *(novo)* — consolidação de `M06` v1 / `P08` com limites explícitos.
+  - `tests/m06-coesao.cjs` *(novo)* — ES5, inventário 143 operadores / 9 famílias, `PTBR-COE-001..005`, redação ENEM, conto literário, poema, NFD e corpus multi-gênero.
   - Distribuições regeneradas via `npm run build`.
-- **Verificação:** `npm run build && npm run build:check` OK (7 arquivos); `node tests/m05-consolidacao.cjs` OK; `npm test` **88/88 OK** (incluindo `COFRE OK`, `Q01 OK`, Oráculo P01 OK).
-- **Ressalvas para o Lote 4:**
-  - Adicionar `resources/pt-BR/local/coesao.js` e `packages/cofre/src/lentes/coesao.js` em **ambas** as listas `sourceOrder` e `cofre` de `build/modules.json` logo após `regencia-registro.js` (sempre antes de `src/editor/contrato-analise.js` e `packages/cofre/src/contagem.js`).
-  - Lente `id: 'coesao'` no Cofre: construir Trie determinística (ou reaproveitar `E.instruments.matches` / longest match por tokens) sobre ~120 conectivos/operadores em 9 famílias lógicas, preservando spans UTF-16 exatos.
-  - Cuidado com `PTBR-COE-002` (elos interparágrafos): no conto literário e no poema do `release-multigenero.json`, é normal abrir parágrafos sem conector dissertativo — portanto, emitir observação estritamente **descritiva/informativa** (nunca acusar erro!) e distinguir prosa com diálogos/poesia de prosa dissertativa longa (`>= 3` parágrafos sem maioria de versos curtos ou diálogos).
-  - Deixar a integração visual de `regencia` e `coesao` em `ptbr/painel.js`, `ptbr/leitura-visual.js`, `E.lensCatalog` e `tests/ptbr-browser.cjs` para o **Lote 6**.
-- **Próximo passo:** **Lote 4** — Nova lente `Coesão e conectivos` (`resources/pt-BR/local/coesao.js`, `packages/cofre/src/lentes/coesao.js`, `ptbr/COESAO-V1.md`, `tests/m06-coesao.cjs`) — **fecha `M06` v1**.
-- **Modelo recomendado para o Lote 4:** **Alto / Pro (High)** — motor determinístico de operadores/conectivos (Trie/longest match), contagem de queísmo e anatomia de parágrafos/linhas.
+- **Verificação:** `npm run build && npm run build:check` OK (7 arquivos); `node tests/m06-coesao.cjs` OK; `npm test` **89/89 OK** (incluindo `COFRE OK`, `Q01 OK` e Oráculo P01 OK).
+- **Ressalvas CRÍTICAS para o Lote 5 (`M04` v1 — Subordinação):**
+  - **LER `tests/ptbr-relativas.cjs` e `ptbr/corpus/relativas-1.json` ANTES de editar `ptbr/relativas.js`!** Há 84 casos de regressão + abstenções explícitas (incluindo casos negativos de relativas com vírgula ou `que` integrante que podem ter asserções específicas em `tests/ptbr-relativas.cjs`!).
+  - Verificar cuidadosamente se `tests/ptbr-relativas.cjs` testa `relativas-1.json` esperando `0` achados em frases que agora seriam `PTBR-ORA-004` (explicativa) ou `PTBR-ORA-005` (`que` integrante) — se houver conflito com casos históricos que testavam "explicativa fora do recorte de `relativas-1`", inspecionar cada caso explicitamente (e documentar ou atualizar somente com justificativa transparente em `ptbr/SUBORDINACAO-V1.md`, **nunca** quebrando abstenções de ambiguidade real como `A menina que viu o menino canta.`!).
+  - Verificar também `ptbr/leitura-visual.js` e `tests/ptbr-visual.cjs` para garantir que os novos achados (`PTBR-ORA-004..006`) mantêm todos os campos estruturais esperados (`nodeId`, `parentId`, `head`, `clause`, `antecedent` quando relativa, `relations`, `components`).
+- **Próximo passo:** **Lote 5** — Subordinação v1 ampliada (`PTBR-ORA-004` relativas explicativas, `PTBR-ORA-005` contraste `que` integrante vs. relativo, `PTBR-ORA-006` subordinadas adverbiais por conjunções inequívocas) + `ptbr/SUBORDINACAO-V1.md` + `ptbr/corpus/m04-consolidacao.json` + `tests/consolidacao-m04.cjs` (**fecha `M04` v1**).
+- **Modelo recomendado para o Lote 5:** **Raciocínio Máximo (XHigh)** — fronteira sintática mais delicada do plano (distinguir `que` relativo vs. `que` integrante, explicativas com vírgula, adverbiais inequívocas e manter `0 erradas` + compatibilidade com os 84 casos de `relativas-1.json`).
 
 ---
 

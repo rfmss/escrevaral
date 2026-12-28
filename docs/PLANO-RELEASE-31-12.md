@@ -41,8 +41,8 @@ Nenhum lote pode ser marcado como `DONE` sem passar pelas **5 travas**:
 | --- | --- | --- | --- | --- | --- |
 | **Lote 1** | 28/12 | Oráculo anti-colisão P01 + Corpus multi-gênero + Ortografia & Acentuação v1 | Alto / Pro (guiado pelo Oráculo) | `DONE` | `39aba7e2` (CI/Pages ✓) |
 | **Lote 2** | 28/12–29/12 | Pontuação editorial v1 + Vírgula sujeito-verbo via M03 | Raciocínio Máximo (XHigh) | `DONE` | `02053b11` (CI/Pages ✓) |
-| **Lote 3** | 29/12 | Crase completa + Concordância P01 + Regência, Porquês e Registro (**fecha `M05`**) | Alto / Pro | `DONE` | ver `git log` (Lote 3) |
-| **Lote 4** | 30/12 manhã | Nova lente `Coesão e conectivos` + Queísmo + Anatomia de parágrafos (**fecha `M06` v1**) | Alto / Pro | `TODO` | — |
+| **Lote 3** | 29/12 | Crase completa + Concordância P01 + Regência, Porquês e Registro (**fecha `M05`**) | Alto / Pro | `DONE` | `03c02379` (CI/Pages ✓) |
+| **Lote 4** | 30/12 manhã | Nova lente `Coesão e conectivos` + Queísmo + Anatomia de parágrafos (**fecha `M06` v1**) | Alto / Pro | `DONE` | ver `git log` (Lote 4) |
 | **Lote 5** | 30/12 tarde | Subordinação ampliada: explicativas, `que` integrante vs. relativo, adverbiais (**fecha `M04` v1**) | Raciocínio Máximo (XHigh) | `TODO` | — |
 | **Lote 6** | 31/12 até 12h | Polimento do *Examinar* + Guia Redação & Provas (ENEM/PAEBES) na Academia + Auditoria de Release | Raciocínio Máximo (XHigh) | `TODO` | — |
 

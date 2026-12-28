@@ -36,6 +36,8 @@
     "packages/cofre/src/lentes/estudio.js",
     "packages/cofre/src/lentes/pontuacao-editorial.js",
     "packages/cofre/src/lentes/regencia-registro.js",
+    "resources/pt-BR/local/coesao.js",
+    "packages/cofre/src/lentes/coesao.js",
     "src/editor/contrato-analise.js",
     "packages/cofre/src/contagem.js",
     "src/app/utilitarios.js",
@@ -133,6 +135,8 @@
     "packages/cofre/src/lentes/estudio.js",
     "packages/cofre/src/lentes/pontuacao-editorial.js",
     "packages/cofre/src/lentes/regencia-registro.js",
+    "resources/pt-BR/local/coesao.js",
+    "packages/cofre/src/lentes/coesao.js",
     "packages/cofre/src/contagem.js",
     "packages/cofre/src/incremental.js"
   ],
