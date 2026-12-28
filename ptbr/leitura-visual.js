@@ -828,20 +828,28 @@
       var mainVerb = f.context && f.context[3] && valid(snapshot, f.context[3]) ? f.context[3] : null;
 
       var anteBtn = null;
+      var subCat = f.subordCategory || '';
       if (ante) {
         anteBtn = el('button', strip, 'ptbr-syntax-term'); anteBtn.type = 'button';
         anteBtn.setAttribute('data-syntax-role', 'sujeito'); anteBtn.setAttribute('aria-pressed', 'false');
-        el('span', anteBtn, 'ptbr-word-tag', 'Antecedente');
+        el('span', anteBtn, 'ptbr-word-tag', ante.role || 'Antecedente');
         el('span', anteBtn, 'ptbr-word-text', ante.snippet);
         anteBtn.addEventListener('click', function () { select(index); }, false);
       }
 
       var relHead = f.head && f.head.snippet ? f.head.snippet : 'que';
       var relFn = f.relativeFunction === 'objeto direto' ? 'objeto' : (f.relativeFunction === 'adjunto adverbial de lugar' ? 'lugar' : 'sujeito');
+      var relTag = subCat === 'integrante'
+        ? 'Substantiva integrante · ' + relHead
+        : (subCat === 'adverbial'
+          ? 'Adverbial (' + (f.subordKind || 'circunstância') + ') · ' + relHead
+          : (subCat === 'adjetiva-explicativa'
+            ? 'Relativa explicativa · ' + relHead + '-' + relFn
+            : 'Oração relativa · ' + relHead + '-' + relFn));
       var relBtn = el('button', strip, 'ptbr-syntax-term'); relBtn.type = 'button';
       relBtn.setAttribute('data-syntax-role', 'objeto'); relBtn.setAttribute('aria-pressed', 'false');
       relBtn.setAttribute('aria-controls', uid);
-      el('span', relBtn, 'ptbr-word-tag', 'Oração relativa · ' + relHead + '-' + relFn);
+      el('span', relBtn, 'ptbr-word-tag', relTag);
       el('span', relBtn, 'ptbr-word-text', f.snippet);
       if (f.components && f.components.length) {
         f.components.forEach(function (c) { if (valid(snapshot, c)) { el('span', relBtn, 'ptbr-syntax-head', c.role + ': ' + c.snippet); } });
@@ -858,7 +866,10 @@
       }
 
       if (f.clause && valid(snapshot, f.clause)) { el('p', s, 'ptbr-fragment-original', f.clause.snippet); }
-      rows.push({ row: row, svg: svg, anteBtn: anteBtn, relBtn: relBtn, mvBtn: mvBtn, relHead: relHead });
+      var arcLbl = subCat === 'integrante'
+        ? 'completa verbo principal'
+        : (subCat === 'adverbial' ? 'subordina-se à principal' : (relHead || 'que') + ' retoma antecedente');
+      rows.push({ row: row, svg: svg, anteBtn: anteBtn, relBtn: relBtn, mvBtn: mvBtn, relHead: relHead, arcLbl: arcLbl });
       rowButtons.push(relBtn);
     });
 
@@ -873,7 +884,7 @@
       r.svg.setAttribute('width', rb.width); r.svg.setAttribute('height', svgH); r.svg.setAttribute('viewBox', '0 0 ' + rb.width + ' ' + svgH);
       var ar = r.anteBtn.getBoundingClientRect(), rr = r.relBtn.getBoundingClientRect();
       var xFrom = rr.left - rb.left + rr.width / 2, xTo = ar.left - rb.left + ar.width / 2;
-      var lbl = (r.relHead || 'que') + ' retoma antecedente';
+      var lbl = r.arcLbl || ((r.relHead || 'que') + ' retoma antecedente');
       drawArchitecturalArc(r.svg, {
         x1: xFrom,
         x2: xTo,

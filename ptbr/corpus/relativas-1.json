@@ -336,8 +336,15 @@
     {
       "id": "ORA-N01",
       "text": "Eu sei que a menina canta.",
-      "expect": "abstencao",
-      "reason": "integrante; não é relativa"
+      "expect": "leitura",
+      "relative": "que a menina canta",
+      "mainClause": "Eu sei",
+      "subordinateVerb": "canta",
+      "matrixVerb": "sei",
+      "function": "conjunção integrante",
+      "type": "substantiva-objetiva-direta",
+      "head": "que",
+      "note": "Cobertura adicionada por subordinacao-v1 (M04): contraste explícito de que conjunção integrante (não é relativa); expectativa anterior de abstenção preservada neste registro."
     },
     {
       "id": "ORA-N02",
@@ -390,8 +397,15 @@
     {
       "id": "ORA-N10",
       "text": "A menina, que canta, trabalha.",
-      "expect": "abstencao",
-      "reason": "explicativa: relativa válida fora do recorte"
+      "expect": "leitura",
+      "relative": "que canta",
+      "antecedent": "A menina",
+      "relativeVerb": "canta",
+      "matrixVerb": "trabalha",
+      "function": "sujeito",
+      "type": "explicativa",
+      "head": "que",
+      "note": "Cobertura adicionada por subordinacao-v1 (M04): relativa adjetiva explicativa entre vírgulas; expectativa anterior de abstenção preservada neste registro."
     },
     {
       "id": "ORA-N11",

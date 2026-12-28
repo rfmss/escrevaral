@@ -105,21 +105,34 @@
 - **Entregues:** `maturacao.js` + `concordancia-crase.js` (6 IDs de crase + concordância com PortiLexicon/P01), `packages/cofre/src/lentes/regencia-registro.js` (`regencia`, 9 IDs), `ptbr/CONVENCOES-V1.md`, `tests/m05-consolidacao.cjs`.
 
 ### Lote 4 — Nova Lente `Coesão e conectivos` — Fecha `M06` v1 / `P08` (28/12/2026)
+- **Status:** `DONE` (`bcb86f31` · CI `✓` 42s · GitHub Pages `✓` 48s)
+- **Entregues:** `resources/pt-BR/local/coesao.js` (143 operadores em 9 famílias), `packages/cofre/src/lentes/coesao.js` (`PTBR-COE-001..005`), `ptbr/COESAO-V1.md`, `tests/m06-coesao.cjs`.
+
+### Lote 5 — Subordinação Ampliada (`subordinacao-v1`) — Fecha `M04` v1 / `P06` (28/12/2026)
 - **Status:** `DONE`
 - **Entregues:**
-  - `resources/pt-BR/local/coesao.js` *(novo, ES5 estrito)* — **143 conectivos e operadores argumentativos** em **9 famílias semânticas** com Trie determinística (`longest match`).
-  - `packages/cofre/src/lentes/coesao.js` *(novo, ES5 estrito, registra lente `'coesao'` no Cofre)* — `PTBR-COE-001` (panorama estrutural: parágrafos, palavras, linhas estimadas 60 chars/linha, conectivos por família, operadores interparágrafos, parágrafos longos de período único >= 45 palavras e alerta de bloco único >= 180 palavras), `PTBR-COE-002` (elo interparágrafo em prosa dissertativa/contínua, desativado em diálogos e poesia), `PTBR-COE-003` (repetição de conectivo no mesmo parágrafo ou em 3 parágrafos consecutivos), `PTBR-COE-004` (queísmo >= 3 `que` na mesma frase fora de diálogos e citações) e `PTBR-COE-005` (mapa de operadores com guardas contra `segundo` ordinal, `caso` substantivo, `até logo` e `tipo assim`, e suporte NFD).
-  - `build/modules.json` — `resources/pt-BR/local/coesao.js` e `packages/cofre/src/lentes/coesao.js` inseridos logo após `regencia-registro.js` em `sourceOrder` e `cofre`.
-  - `ptbr/COESAO-V1.md` *(novo)* — consolidação de `M06` v1 / `P08` com limites explícitos.
-  - `tests/m06-coesao.cjs` *(novo)* — ES5, inventário 143 operadores / 9 famílias, `PTBR-COE-001..005`, redação ENEM, conto literário, poema, NFD e corpus multi-gênero.
+  - `ptbr/relativas.js` (`subordinacao-v1`, ES5 estrito) — preserva 100% `PTBR-ORA-001..003` (relativas restritivas) e acrescenta:
+    - `PTBR-ORA-004`: relativas adjetivas explicativas entre exatamente duas vírgulas (`que`-sujeito, `que`-OD, `onde` locativo);
+    - `PTBR-ORA-005`: contraste explícito de `que` conjunção integrante (subordinada substantiva objetiva direta após verbo declarativo/cognitivo concordante no indicativo + subordinada validada em `M03`, **sem** inventar antecedente nominal e com teste prático de substituição por “isso”);
+    - `PTBR-ORA-006`: subordinadas adverbiais com 25 conjunções/locuções inequívocas em 5 valores (**concessiva**, **causal**, **condicional**, **final**, **temporal**), antepostas com vírgula ou pospostas, com prova verbal finita dupla (indicativo/subjuntivo) e abstenção obrigatória em `que`/`se`/`como`/`quando`/`porque`/`pois` isolados, `caso` substantivo e orações sem verbo finito.
+  - `ptbr/leitura-visual.js` — `relativeMap` atualizado para exibir rótulos e legendas de arco SVG adequados a restritivas, explicativas, integrantes e adverbiais.
+  - `ptbr/corpus/relativas-1.json` + `tests/ptbr-relativas.cjs` — `ORA-N01` (`Eu sei que a menina canta.`) e `ORA-N10` (`A menina, que canta, trabalha.`) atualizados com registro histórico explícito (todos os outros 49 casos de abstenção mantidos 100% intactos; `tests/ptbr-relativas.cjs` valida explicitamente que integrante não possui `Antecedente`).
+  - `ptbr/SUBORDINACAO-V1.md`, `ptbr/corpus/m04-consolidacao.json` e `tests/consolidacao-m04.cjs` — corpus fechado de 36 alvos (**18 úteis / 18 abstenções / 0 erradas**; no corpus multi-gênero real, identificou cirurgicamente `enquanto os pais contam histórias antigas ao pé do fogo` no conto literário, com 0 erradas nos 5 manuscritos).
   - Distribuições regeneradas via `npm run build`.
-- **Verificação:** `npm run build && npm run build:check` OK (7 arquivos); `node tests/m06-coesao.cjs` OK; `npm test` **89/89 OK** (incluindo `COFRE OK`, `Q01 OK` e Oráculo P01 OK).
-- **Ressalvas CRÍTICAS para o Lote 5 (`M04` v1 — Subordinação):**
-  - **LER `tests/ptbr-relativas.cjs` e `ptbr/corpus/relativas-1.json` ANTES de editar `ptbr/relativas.js`!** Há 84 casos de regressão + abstenções explícitas (incluindo casos negativos de relativas com vírgula ou `que` integrante que podem ter asserções específicas em `tests/ptbr-relativas.cjs`!).
-  - Verificar cuidadosamente se `tests/ptbr-relativas.cjs` testa `relativas-1.json` esperando `0` achados em frases que agora seriam `PTBR-ORA-004` (explicativa) ou `PTBR-ORA-005` (`que` integrante) — se houver conflito com casos históricos que testavam "explicativa fora do recorte de `relativas-1`", inspecionar cada caso explicitamente (e documentar ou atualizar somente com justificativa transparente em `ptbr/SUBORDINACAO-V1.md`, **nunca** quebrando abstenções de ambiguidade real como `A menina que viu o menino canta.`!).
-  - Verificar também `ptbr/leitura-visual.js` e `tests/ptbr-visual.cjs` para garantir que os novos achados (`PTBR-ORA-004..006`) mantêm todos os campos estruturais esperados (`nodeId`, `parentId`, `head`, `clause`, `antecedent` quando relativa, `relations`, `components`).
-- **Próximo passo:** **Lote 5** — Subordinação v1 ampliada (`PTBR-ORA-004` relativas explicativas, `PTBR-ORA-005` contraste `que` integrante vs. relativo, `PTBR-ORA-006` subordinadas adverbiais por conjunções inequívocas) + `ptbr/SUBORDINACAO-V1.md` + `ptbr/corpus/m04-consolidacao.json` + `tests/consolidacao-m04.cjs` (**fecha `M04` v1**).
-- **Modelo recomendado para o Lote 5:** **Raciocínio Máximo (XHigh)** — fronteira sintática mais delicada do plano (distinguir `que` relativo vs. `que` integrante, explicativas com vírgula, adverbiais inequívocas e manter `0 erradas` + compatibilidade com os 84 casos de `relativas-1.json`).
+- **Verificação:** `npm run build && npm run build:check` OK (7 arquivos); `node tests/ptbr-relativas.cjs` OK (84 casos); `node tests/consolidacao-m04.cjs` OK (`18 úteis / 18 abstenções / 0 erradas`); `node tests/ptbr-visual.cjs` OK; `npm test` **90/90 OK**.
+- **Ressalvas CRÍTICAS para o Lote 6 (Polimento Final, Guia Academia & Auditoria de Release):**
+  - Ao expor as 2 novas lentes (`regencia` em `'Revisar a escrita'` e `coesao` em `'Observar o estilo'`) no UI:
+    1. Atualizar `resources/pt-BR/local/maturacao.js` (`E.lensCatalog` com todas as 18 lentes + corrigir a descrição defasada de `sintaxe`);
+    2. Atualizar `ptbr/painel.js` (`labels`, `descriptions`, `quickLenses`, `quickShort`, `groups` + atalho de contexto para o guia da Academia), `ptbr/preparacao.js` (`supported`), `ptbr/leitura-visual.js` (`LENS_EXAMPLES`, `LENS_GUIDES`, rótulos);
+    3. Conferir `tests/ptbr-browser.cjs` (`groups` na linha 8), `tests/pack-guias-e-acabamento.cjs` e `tests/pack-exemplos-humanos.cjs` para alinhar expectativas com as 18 lentes!
+  - Ao criar `academia/redacao-e-provas.html` e registrá-lo em `src/ui/academia.js`:
+    1. Seguir exatamente o estilo visual, `embedded.css` e `bridge.js` de `academia/revisao-manuscrito.html` (zero `<script src="https://...">`, zero `on*=`, ES2016 max em JS);
+    2. **NÃO quebrar** as asserções de recomendações automáticas em `tests/academia-e-integracao.cjs` (`['revisao-manuscrito', 'objeto-livro']` e `['revisao-manuscrito', 'mapa-lancamento-editorial']`)!
+  - Criar `tests/release-auditoria-31-12.cjs` rodando **todas as 18 lentes** sobre os 5 manuscritos de `ptbr/corpus/release-multigenero.json`.
+  - Atualizar `docs/jornada/plano-voo.json` (`M05`, `M04`, `M06` → `DONE`, `23/25 DONE`), `docs/jornada/estado.json`, rodar `python3 ferramentas/gerar-plano-voo.py` e `python3 ferramentas/gerar-jornada.py`, atualizar `docs/jornada/TIER-PRIORIDADES.md` e `AGENTS.md`.
+  - Rodar **todas** as verificações finais: `npm run build && npm run build:check && npm test && npm run test:browser`!
+- **Próximo passo:** **Lote 6 (Etapa Final)** — Polimento do *Examinar* (18 lentes) + Guia *Redação, Argumentação e Provas (ENEM, PAEBES e Vestibulares)* na Academia + Auditoria de Release + E2E de navegador + governança (`plano-voo.json` `23/25 DONE`).
+- **Modelo recomendado para o Lote 6:** **Raciocínio Máximo (XHigh)** — fechamento completo de UI, redação pedagógica de alto nível do guia ENEM/PAEBES, E2E de navegador e auditoria final de release.
 
 ---
 

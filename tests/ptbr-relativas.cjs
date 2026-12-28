@@ -7,7 +7,12 @@ for(const c of corpus.cases){try{
  const r=vault.analyze('relativas',c.text);exact(c.text,r.findings);
  if(c.expect==='abstencao'){assert.equal(r.findings.length,0,c.reason);continue;}
  assert.equal(r.findings.length,1);const f=r.findings[0];assert.equal(f.snippet,c.relative);assert.equal(f.relativeFunction,c.function);assert.equal(f.relativeType,c.type);
- for(const [role,value] of [['Antecedente',c.antecedent],['Verbo da relativa',c.relativeVerb],['Verbo da principal',c.matrixVerb]])assert.equal(f.context.find(s=>s.role===role).snippet,value);
+ if(c.type==='substantiva-objetiva-direta'){
+  assert.equal(f.context.find(s=>s.role==='Antecedente'),undefined,'integrante não inventa antecedente');
+  for(const [role,value] of [['Oração principal',c.mainClause],['Verbo da subordinada',c.subordinateVerb],['Verbo da principal',c.matrixVerb]])assert.equal(f.context.find(s=>s.role===role).snippet,value);
+ }else{
+  for(const [role,value] of [['Antecedente',c.antecedent],['Verbo da relativa',c.relativeVerb],['Verbo da principal',c.matrixVerb]])assert.equal(f.context.find(s=>s.role===role).snippet,value);
+ }
  assert.equal(f.head.snippet,c.head||'que');assert.equal(r.coverageInfo.relatives,1);
 }catch(e){failures.push(c.id+' '+e.message);}}
 assert.deepEqual(failures,[]);

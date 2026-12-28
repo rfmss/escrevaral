@@ -1,15 +1,15 @@
 /* Gerado: editar src/app/service-worker.template.js. */
-const CACHE_NAME = "scrvrl-offline-v6-65-6e94c7675255";
-const RUNTIME_CACHE = "scrvrl-runtime-6e94c7675255";
+const CACHE_NAME = "scrvrl-offline-v6-65-9b264af6c28e";
+const RUNTIME_CACHE = "scrvrl-runtime-9b264af6c28e";
 const ASSET_VERSION = "20261014-scrvrl-exame-v6-65";
 const REQUIRED_ASSETS = [
   {
-    "url": "./assets/20261014-scrvrl-exame-v6-65/cofre.04ecb3eb0593a4f3.js",
-    "sha256": "04ecb3eb0593a4f3c9d352e82ec63dc9b321872cba89350517e8634280885905"
+    "url": "./assets/20261014-scrvrl-exame-v6-65/cofre.1d1ef1d43fbacbd3.js",
+    "sha256": "1d1ef1d43fbacbd3acdd74f2f7e36485a4635e123b3d0850634496db6b445a8a"
   },
   {
-    "url": "./assets/20261014-scrvrl-exame-v6-65/app.9c763af03a46d856.js",
-    "sha256": "9c763af03a46d856471a8e4c46361b845b1daf591e1e7c6e5d9f64ffe91cdda0"
+    "url": "./assets/20261014-scrvrl-exame-v6-65/app.7b264db15272e317.js",
+    "sha256": "7b264db15272e317024a95a3480c0cff8a86f8ca1edc799d9ac9b84148e0f52a"
   },
   {
     "url": "./assets/20261014-scrvrl-exame-v6-65/styles.a6ad96e7e8411087.css",
@@ -103,7 +103,7 @@ async function checkedAsset(asset) {
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE_NAME);
-    const index = await checkedAsset({ url: './index.html', sha256: '47e1ee66495f7eef2161306048576fa305ccc62bf55b39090b4ea0184cf46353' });
+    const index = await checkedAsset({ url: './index.html', sha256: '67c7834e2c87b9bd379de08b8433e4cdb71a38a51810f8212e22185d4877c2e2' });
     if (!index.ok || (await index.clone().text()).indexOf('content="' + ASSET_VERSION + '"') < 0) throw new Error('Documento de outra versão');
     await Promise.all(REQUIRED_ASSETS.map(async asset => cache.put(asset.url, await checkedAsset(asset))));
     await cache.put('./index.html', index.clone()); await cache.put('./', index);
