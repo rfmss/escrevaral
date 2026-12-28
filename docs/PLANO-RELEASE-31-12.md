@@ -39,7 +39,7 @@ Nenhum lote pode ser marcado como `DONE` sem passar pelas **5 travas**:
 
 | Lote | Janela alvo | Foco e marco | Modelo recomendado | Status | Commit |
 | --- | --- | --- | --- | --- | --- |
-| **Lote 1** | 28/12 | Oráculo anti-colisão P01 + Corpus multi-gênero + Ortografia & Acentuação v1 | Alto / Pro (guiado pelo Oráculo) | `TODO` | — |
+| **Lote 1** | 28/12 | Oráculo anti-colisão P01 + Corpus multi-gênero + Ortografia & Acentuação v1 | Alto / Pro (guiado pelo Oráculo) | `DONE` | ver `git log` (Lote 1) |
 | **Lote 2** | 28/12–29/12 | Pontuação editorial v1 + Vírgula sujeito-verbo via M03 | Raciocínio Máximo (XHigh) | `TODO` | — |
 | **Lote 3** | 29/12 | Crase completa + Concordância P01 + Regência, Porquês e Registro (**fecha `M05`**) | Alto / Pro | `TODO` | — |
 | **Lote 4** | 30/12 manhã | Nova lente `Coesão e conectivos` + Queísmo + Anatomia de parágrafos (**fecha `M06` v1**) | Alto / Pro | `TODO` | — |

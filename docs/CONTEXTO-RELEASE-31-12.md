@@ -51,7 +51,12 @@
   - Consulta no Cofre: `E.lookupMorphology(key)` em `packages/cofre/src/consulta-morfologica.js` retorna `[{ lemma, pos, features }]` (ex.: `pos: 'NOUN'`, `features: 'Gender=Fem|Number=Plur'`).
   - **Atenção SHA-256:** `tests/lexico-v1-m01.cjs` valida o SHA-256 de `own-pt/lexico.js`, `portilexicon/flexoes.js` e dos 64 blocos do P01 contra `ORIGEM.json` e `manifesto.json`. **NUNCA altere arquivos em `resources/pt-BR/own-pt/`, `resources/pt-BR/portilexicon/` ou `resources/pt-BR/lexico-ptbr/`!**
 - **OWN-PT (Camada 1 — 179 lemas):**
-  - Arquivo: `resources/pt-BR/own-pt/lexico.js` → `E.ownPt` / `E.lookupLexeme(word)`.
+  - Arquivo: `resources/pt-BR/own-pt/lexico.js` → `E.ownPtLexicon.entries` / `E.lookupLexeme(word)`.
+- **Carregamento do Cofre em testes Node (`vm.createContext`):**
+  - Carregar na ordem exata de `require('./build/modules.json').cofre` (com `{ setTimeout, clearTimeout }`).
+  - Assinatura verificada em `packages/cofre/src/registro.js`: `const vault = ctx.Escr.createVault(ctx.Escr.knowledge);` e `vault.analyze(lensId, text)` (`lensId` é o 1º parâmetro, `text` é o 2º!).
+  - Arrays retornados do `vm` são cross-realm: em `assert/strict`, usar `Array.from(...)` ou `.length` ao comparar com arrays literais.
+  - `node_modules` já instalado localmente (`npm ci` feito no Lote 1); `npm test` roda integralmente.
 
 ### 2.4 Travas do CI que derrubam o build se violadas (`tests/q01-simplicidade-acessibilidade.cjs` + outros)
 - **ES5 estrito** em `packages/cofre/`, `ptbr/`, `resources/` e `src/` (nada de `const`/`let`/arrow/template string/`for..of` nos módulos do bundle ES5!).
@@ -84,13 +89,24 @@
 > **Instrução obrigatória ao encerrar cada lote:** acrescente uma entrada abaixo com: Data/Hora, Lote concluído, Commit SHA, Arquivos alterados, Resultado dos testes (`npm test` + `npm run build:check` + CI), Eventuais ressalvas para o próximo lote, e **Modelo recomendado para o próximo lote**.
 
 ### Etapa 0 — Fundação Documental & Log de Continuidade (28/12/2026)
-- **Status:** `DONE` (aguardando início do Lote 1 pelo autor)
+- **Status:** `DONE` (`68823b5e`)
+- **Entregues:** `docs/PLANO-RELEASE-31-12.md`, `docs/CONTEXTO-RELEASE-31-12.md`.
+
+### Lote 1 — Oráculo Anti-Colisão P01 + Corpus Multi-Gênero + Ortografia & Acentuação v1 (28/12/2026)
+- **Status:** `DONE`
 - **Entregues:**
-  - `docs/PLANO-RELEASE-31-12.md` (6 lotes isolados, 5 travas anti-alucinação, critérios objetivos)
-  - `docs/CONTEXTO-RELEASE-31-12.md` (este log de decisões, mapa factual anti-alucinação e diário de bastão)
-- **Estado da base:** nenhuma linha de código de produção alterada ainda; build/testes intactos sobre `3d36cf0f`.
-- **Próximo passo:** **Lote 1** — Oráculo Anti-Colisão (`ferramentas/validar-listas-ptbr.cjs`) + Corpus Multi-Gênero (`ptbr/corpus/release-multigenero.json`) + Ortografia & Acentuação v1 (`resources/pt-BR/local/conhecimento.js` + `tests/m05-ortografia-acentuacao.cjs`).
-- **Modelo recomendado para o Lote 1:** **Alto / Pro (High)** — lote determinístico com validação automática pelo Oráculo P01.
+  - `ferramentas/validar-listas-ptbr.cjs` — Oráculo determinístico que valida `conhecimento.js` contra **92.404 formas válidas** (P01=92.148, PortiLexicon=3.220, OWN-PT=179, `verbData`, `grammarData`), lista negra de homógrafos e corpus multi-gênero limpo. Permite `vôo` e `vêem` exclusivamente em `PTBR-ORT-002` (flexões legadas pré-AO no snapshot Wikcionário).
+  - `ptbr/corpus/release-multigenero.json` — 5 manuscritos autorais limpos (`conto-literario`, `redacao-enem`, `narrativa-paebes`, `poema-classico`, `ensaio-citacoes-codigo`).
+  - `resources/pt-BR/local/conhecimento.js` — versão `local-20261228-m05-lote1`: **`PTBR-ORT-001` (209 grafias)**, **`PTBR-ORT-002` (127 formas pré-AO 1990)** e **`PTBR-ACE-001` (380 formas sem acento livres de homografia)** = **716 entradas certificadas** (antes: 12), com 0 colisões (o Oráculo barrou `porem`, `contem`, `provem`, `ferias`, `arvore/arvores`, `acoes`, `alem`, `sofa`; revisão manual barrou também `advinha` [v. *advir*] e `detem/mantem/obtem/intervem/convem` [ambiguidade sg/pl]).
+  - `tests/m05-ortografia-acentuacao.cjs` — trava o Oráculo no `npm test` + positivos + armadilhas de abstenção + UTF-16/NFD + modo `incremental-lexical` + corpus multi-gênero.
+  - Distribuições regeneradas via `npm run build` (`index.html`, `escrevaral.html`, `service-worker.js`, `assets/`, `packages/cofre/dist/`).
+- **Verificação:** `node ferramentas/validar-listas-ptbr.cjs` OK; `npm run build && npm run build:check` OK (7 arquivos); `npm test` **86/86 OK**.
+- **Ressalvas para o Lote 2:**
+  - Para `PTBR-PON-007` (aspas abertas sem fecho no parágrafo), **não** rodar sobre `E.protectedText(text)`, pois `protectionPattern()` mascara aspas abertas até `$`. Mascarar apenas código (`` `...` `` / ```` ```...``` ````), URLs e e-mails antes de checar paridade de aspas!
+  - Se criar novo módulo `packages/cofre/src/lentes/pontuacao-editorial.js`, adicioná-lo em **ambas** as listas `sourceOrder` e `cofre` de `build/modules.json` **após** `ptbr/relacoes-sintaticas.js` (pois `PTBR-PON-008` usa `E.syntaxRelations.analyze`).
+  - Conferir também se `PTBR-PON-003/004/005` ou o novo módulo interfere no modo `incremental` (nota: `incremental.js` só ativa para `ortografia` e `acentuacao`, então `pontuacao` roda integral normalmente).
+- **Próximo passo:** **Lote 2** — Pontuação editorial v1 (`PTBR-PON-003`..`007`) + Vírgula entre sujeito e predicado via `M03` (`PTBR-PON-008`) + `tests/m05-pontuacao.cjs`.
+- **Modelo recomendado para o Lote 2:** **Raciocínio Máximo (XHigh)** — fronteira sintática delicada (distinguir vírgula sujeito-verbo de vocativo, aposto, adjunto anteposto e oração intercalada com 0 falso positivo).
 
 ---
 

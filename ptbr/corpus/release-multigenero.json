@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "created": "2026-12-28",
+  "purpose": "Corpus autoral multi-gênero (limpo) para validar abstenção, zero falso positivo e desempenho das engines do Escrevaral em textos reais PT-BR.",
+  "documents": [
+    {
+      "id": "conto-literario",
+      "genre": "conto",
+      "clean": true,
+      "title": "A chuva na oficina de relógios",
+      "notes": "Contém diálogos com travessão e oralidade legítima, aposto entre vírgulas, vocativo, pares mínimos válidos (esta/está, pode/pôde, sabia/sabiá, pais/país, até) e escolhas estilísticas deliberadas.",
+      "text": "Chovia fino sobre os telhados de Vitória quando o velho relojoeiro, cansado da semana inteira, acendeu a lâmpada da bancada. Ele sabia que o sabiá do quintal não cantaria antes da manhã, mas esta casa antiga sempre guarda um silêncio que acalma quem escuta.\n\n— Me passa aquela lupa, menino, que eu não enxergo direito esse ponteiro.\n\n— Já estou levando, avô! Aí na gaveta de cima tem mais duas molas novas.\n\nO neto, rapaz atento e paciente, pousou o estojo ao lado do caderno de anotações. Ele duvida que alguém na cidade ainda conserte mecanismos de latão daquele tempo, embora o avô insista na prática diária. Até hoje o país inteiro esquece o valor dos ofícios silenciosos, enquanto os pais contam histórias antigas ao pé do fogo.\n\n— Pedro, escute o compasso antes de abrir a caixa — pediu o velho.\n\nQuando ele pôde finalmente ajustar a engrenagem, o relógio voltou a bater com firmeza. Na rua deserta, a chuva diminuía aos poucos."
+    },
+    {
+      "id": "redacao-enem",
+      "genre": "dissertacao-enem",
+      "clean": true,
+      "title": "O acesso à leitura e a formação cidadã no Brasil",
+      "notes": "Redação dissertativo-argumentativa limpa em 4 parágrafos (~28 linhas equivalentes), com operadores interparágrafos e intraparágrafos, tese, argumentos e proposta de intervenção.",
+      "text": "Na constituição cidadã de 1988, a educação e a cultura foram consagradas como direitos sociais indispensáveis ao desenvolvimento humano. No entanto, no Brasil contemporâneo, o acesso desigual a bibliotecas públicas e a livros literários ainda limita a formação crítica de milhões de jovens. Observa-se, portanto, que essa lacuna decorre tanto da concentração de investimentos culturais nos grandes centros quanto da sobrecarga enfrentada pelas escolas básicas.\n\nEm primeiro plano, é necessário reconhecer que a ausência de equipamentos culturais em periferias e municípios pequenos aprofunda disparidades históricas. Conforme destaca o sociólogo Antonio Candido, a literatura é um direito humano incompressível, pois organiza o pensamento e amplia a empatia social. Contudo, quando o estudante não dispõe de acervo acessível em seu bairro, o hábito de ler restringe-se à obrigação escolar, o que enfraquece a autonomia intelectual e dificulta o domínio da escrita formal.\n\nAdemais, a rotina exaustiva de professores e a escassez de mediadores de leitura nas redes públicas agravam esse cenário. Sob essa ótica, não basta distribuir exemplares às escolas sem garantir tempo pedagógico e formação continuada para oficinas de escrita e discussão. Desse modo, perpetua-se um ciclo em que apenas uma parcela privilegiada consegue transformar a leitura em instrumento de participação democrática.\n\nDiante disso, cabe ao Ministério da Educação, em parceria com as secretarias estaduais e municipais de cultura, ampliar a rede de bibliotecas comunitárias e escolares, por meio de repasses permanentes destinados à compra de acervos nacionais e à contratação de mediadores de leitura, com o intuito de democratizar o acesso ao livro desde a infância. Somente assim, o direito previsto na Constituição se concretizará no cotidiano de todos os brasileiros."
+    },
+    {
+      "id": "narrativa-paebes",
+      "genre": "narrativa-escolar",
+      "clean": true,
+      "title": "O mapa desenhado no quintal",
+      "notes": "Narrativa escolar limpa (padrão PAEBES): apresentação, conflito, clímax e desfecho, com marcas temporais e coesão narrativa clara.",
+      "text": "Naquela tarde de sábado, Marina encontrou uma caixa de lata enferrujada atrás da goiabeira do quintal. Dentro dela, havia um bilhete dobrado em quatro partes e um pequeno mapa desenhado a lápis colorido.\n\nCuriosa, ela chamou o irmão mais novo para decifrar as pistas. Primeiro, seguiram a trilha de pedras até o muro de tijolos antigos. Depois, contaram sete passos em direção ao tanque de água, onde o papel indicava uma pequena estrela azul.\n\nQuando começaram a procurar entre as raízes da samambaia, o céu escureceu de repente e o vento derrubou as folhas secas sobre o desenho. Mesmo com medo da chuva, os dois não desistiram e continuaram escavando devagar a terra macia.\n\nPor fim, os dedos de Marina tocaram um pote de vidro bem fechado. Lá dentro, a mãe havia guardado fotografias da infância e uma carta carinhosa explicando que o verdadeiro tesouro da casa eram as memórias compartilhadas pela família."
+    },
+    {
+      "id": "poema-classico",
+      "genre": "poesia",
+      "clean": true,
+      "title": "Canção da janela aberta",
+      "notes": "Poema limpo em redondilhas e decassílabos com rimas consoantes e toantes, vocabulário poético e sinalefas naturais.",
+      "text": "Abro a janela ao vento da manhã,\nEnquanto o mar desenha a linha clara,\nE a luz antiga, mansa e quase vã,\nRepousa sobre a pedra que se ampara.\n\nNo fio lento desta hora serena,\nA casa escuta o passo da maré;\nToda saudade cabe numa cena\nQue o tempo guarda sem dizer por quê."
+    },
+    {
+      "id": "ensaio-citacoes-codigo",
+      "genre": "ensaio-tecnico",
+      "clean": true,
+      "title": "Oficinas digitais e preservação do manuscrito",
+      "notes": "Ensaio limpo com citações entre aspas curvas e retas (inclusive com erros propositais DENTRO de citações e código inline para testar proteção!), decimais, horários e referências técnicas.",
+      "text": "Em projetos de preservação textual, a primeira regra consiste em separar leitura de mutação. Como resumiu um revisor em nota de oficina: “nem toda excessão aparente ou tambem fora de padrão pertence ao autor do ensaio, pois pode ser transcrição literal”.\n\nDo ponto de vista técnico, a versão 1.0 opera às 14:30 com margem de erro de 0,5 ponto percentual em testes locais. No módulo de verificação, o identificador `tambem_raw` e a chave `concerteza` ficam isolados dentro de blocos de código, enquanto referências como https://example.org/voce/excessao permanecem protegidas contra qualquer diagnóstico indevido.\n\nPor essa razão, uma boa ferramenta editorial distingue o texto autoral das citações, dos dados numéricos e das anotações técnicas."
+    }
+  ]
+}
