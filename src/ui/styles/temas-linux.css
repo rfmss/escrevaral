@@ -496,6 +496,8 @@
   #location-path #esc-path-return {
     display: inline-flex;
     align-items: center;
+    flex-shrink: 0;
+    white-space: nowrap;
     height: 26px;
     min-height: 26px !important;
     padding: 0 10px !important;
@@ -3526,13 +3528,27 @@
     white-space: nowrap;
   }
   @media (max-width: 760px) {
-    #location-path #path-panel { max-width: 28vw; }
+    #location-path > button:not(#esc-path-return):not(.esc-theme-btn):not(#esc-fullscreen-btn) {
+      min-width: 0;
+      flex-shrink: 1;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    #location-path #path-panel { max-width: 24vw; }
     #location-path .esc-theme-label { display: none; }
-    #location-path .esc-theme-btn { padding: 0 9px !important; min-width: 38px; min-height: 36px; justify-content: center; }
-    #location-path #esc-path-return { padding: 0 9px !important; min-height: 36px; font-size: 11.5px !important; }
+    #location-path .esc-theme-btn { flex-shrink: 0; padding: 0 9px !important; min-width: 38px; min-height: 36px; justify-content: center; }
+    #location-path #esc-path-return { flex-shrink: 0; white-space: nowrap; padding: 0 9px !important; min-height: 36px; font-size: 11.5px !important; margin-right: 4px; }
+    body[data-view="workspace"] #writing-space .writing-toolbar .esc-tool-sep { display: none; }
     #chalkboard .chalk-tools button,
     #chalkboard .chalk-actions button,
     #chalkboard .chalk-upload { min-height: 40px !important; min-width: 40px; }
+  }
+  @media (max-width: 520px) {
+    #location-path #path-project,
+    #location-path #path-project-separator,
+    #location-path #path-original,
+    #location-path #path-original-separator { display: none !important; }
   }
   @media (max-width: 600px) {
     #location-path #esc-fullscreen-btn { display: none !important; }

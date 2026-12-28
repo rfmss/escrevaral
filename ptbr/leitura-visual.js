@@ -825,8 +825,8 @@
     var box = el('div', parent, 'ptbr-reading'), main = el('div', box, 'ptbr-reading-paper');
     box.setAttribute('data-reading-lens', 'relativas');
     renderExampleBanner(main, options);
-    el('p', main, 'ptbr-overline', 'ORAÇÕES RELATIVAS · VÍNCULO COM O ANTECEDENTE');
-    el('p', main, 'ptbr-reading-help', 'Cada frase mostra o antecedente, a oração relativa encaixada e o verbo principal na ordem de leitura, com seta indicando o que “que” ou “onde” retoma.');
+    el('p', main, 'ptbr-overline', 'SUBORDINAÇÃO E RELATIVAS · VÍNCULOS NO PERÍODO');
+    el('p', main, 'ptbr-reading-help', 'Cada período mostra relativas (restritivas e explicativas), integrantes após verbo declarativo ou adverbiais com seus vínculos na ordem de leitura.');
     renderLensGuide(main, 'relativas');
     var canvas = el('div', main, 'ptbr-reading-canvas'), aside = el('aside', box, 'ptbr-reading-aside');
     aside.id = uid; aside.setAttribute('aria-label', 'Explicação da relativa selecionada');
@@ -1176,6 +1176,15 @@
           if (dm.markers.enDash) { el('span', dChips, 'ptbr-metric-chip', '– meia-risca: ' + dm.markers.enDash); }
           if (dm.markers.hyphen) { el('span', dChips, 'ptbr-metric-chip', '- hífen: ' + dm.markers.hyphen); }
         }
+      } else if (f.id === 'PTBR-COE-001' && f.metrics) {
+        var cm = f.metrics;
+        el('span', b, 'ptbr-rhyme-badge', 'PANORAMA DE COESÃO');
+        el('span', b, 'ptbr-word-text', f.message);
+        var cChips = el('span', b, 'ptbr-metric-chips');
+        el('span', cChips, 'ptbr-metric-chip', cm.paragraphs + (cm.paragraphs === 1 ? ' parágrafo' : ' parágrafos'));
+        el('span', cChips, 'ptbr-metric-chip', '~' + cm.estimatedLines + (cm.estimatedLines === 1 ? ' linha' : ' linhas'));
+        el('span', cChips, 'ptbr-metric-chip', cm.connectorsTotal + (cm.connectorsTotal === 1 ? ' conectivo' : ' conectivos'));
+        el('span', cChips, 'ptbr-metric-chip', cm.familiesUsed + (cm.familiesUsed === 1 ? ' família' : ' famílias'));
       } else if (isRitmo && f.id === 'PTBR-RIT-001' && f.metrics) {
         var rm = f.metrics;
         el('span', b, 'ptbr-rhyme-badge', 'PANORAMA');
@@ -1287,9 +1296,12 @@
       active = index;
       buttons.forEach(function (b, j) { b.setAttribute('aria-pressed', j === index ? 'true' : 'false'); b.setAttribute('data-reading-support', 'false'); });
       var itemStatus = arr[index].analysisStatus;
-      selected.textContent = (morph && (itemStatus === 'ambiguo' || itemStatus === 'desconhecido'))
-        ? ('“' + arr[index].snippet + '”')
-        : ('“' + arr[index].snippet + '” · ' + label(arr[index]));
+      var isOverview = arr[index].id === 'PTBR-COE-001' || arr[index].id === 'PTBR-RIT-001' || arr[index].id === 'PTBR-DIA-001';
+      selected.textContent = isOverview
+        ? (label(arr[index]) + ' · texto inteiro')
+        : (morph && (itemStatus === 'ambiguo' || itemStatus === 'desconhecido'))
+          ? ('“' + arr[index].snippet + '”')
+          : ('“' + arr[index].snippet + '” · ' + label(arr[index]));
       var mGloss = morph ? glossForMorphFinding(arr[index]) : (options.lens === 'adverbios' ? TERM_GLOSSARY.adverbio : '');
       termGloss.textContent = mGloss;
       termGloss.hidden = !mGloss;
@@ -1303,7 +1315,7 @@
           : null;
         peek.show(hitAnchor, {
           badge: morph ? '¶' : '◆',
-          title: label(arr[index]) + ' · “' + arr[index].snippet + '”',
+          title: isOverview ? label(arr[index]) : (label(arr[index]) + ' · “' + arr[index].snippet + '”'),
           summary: summaryForFinding(arr[index], mGloss),
           usoId: usoHit ? usoHit.id : '',
           usoTitle: usoHit ? usoHit.titulo : ''

@@ -3,7 +3,7 @@
   .esc-palavra {
     position: fixed;
     right: 22px;
-    bottom: 20px;
+    bottom: 44px;
     z-index: 2100;
     width: 296px;
     max-width: calc(100vw - 32px);

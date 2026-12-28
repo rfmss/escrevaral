@@ -40,6 +40,7 @@
   show('preparing', 'Preparando uma cópia do site neste navegador. Para guardar uma mesa independente, use o arquivo portátil abaixo.');
   try {
     sw.register('service-worker.js').then(function (registration) {
+      if (!registration) { fallback(); return; }
       function available() {
         show('cached', 'Uma cópia do site está preparada neste navegador para voltar sem internet. O navegador pode removê-la; guarde também a mesa portátil e seus textos.');
       }
