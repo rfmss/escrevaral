@@ -1,0 +1,66 @@
+{
+  "version": "q02-reservado-2026-12-28",
+  "description": "Corpus inédito da avaliação reservada (Q02 — prova surpresa): 8 manuscritos sintéticos originais criados exclusivamente para validação pré-beta das 18 lentes do Cofre (M03, M04, M05, M06, M07) e do Dicionário Técnico.",
+  "documents": [
+    {
+      "id": "Q02-ENEM-LIMPO",
+      "genre": "redacao-enem-limpa",
+      "clean": true,
+      "expectMinConnectors": 4,
+      "text": "A formação de leitores críticos constitui um pilar decisivo para a vida democrática no Brasil. Entretanto, o acesso cotidiano a bibliotecas públicas vivas ainda permanece desigual entre centros urbanos e periferias.\n\nSob essa ótica, a presença de acervos comunitários aproxima jovens e adultos da palavra escrita sem a barreira do custo dos livros. Além disso, rodas de leitura mediadas por educadores ampliam o repertório cultural e fortalecem a autonomia argumentativa.\n\nPor outro lado, a ausência de manutenção contínua transforma muitos espaços escolares em depósitos fechados. Caso o poder público trate a biblioteca apenas como vitrine burocrática, a leitura perde o vínculo com o cotidiano dos estudantes.\n\nDiante disso, cabe às secretarias de educação e cultura manter acervos atualizados, ampliar horários de atendimento e formar mediadores locais. Assim, a escrita e a leitura deixam de ser privilégio e passam a sustentar a cidadania."
+    },
+    {
+      "id": "Q02-ENEM-DESLIZES",
+      "genre": "redacao-enem-com-deslizes-controlados",
+      "clean": false,
+      "expectedIds": [
+        "PTBR-ORT-001",
+        "PTBR-ORT-002",
+        "PTBR-ACE-001",
+        "PTBR-CRA-001",
+        "PTBR-CON-001",
+        "PTBR-REG-001",
+        "PTBR-COE-004",
+        "PTBR-PON-008"
+      ],
+      "text": "A falta de bibliotecas não deve ser impecilho para a formação leitora. Essa idéia tambem orienta projetos comunitários que começam à falar diretamente com as famílias.\n\nHaviam muitos livros guardados sem circulação. O estudante prefere ler romances do que decorar resumos prontos. O menino, leu o livro.\n\nAlém disso, o projeto que a escola que os pais conhecem apoia cresce que nem ninguém esperava."
+    },
+    {
+      "id": "Q02-PAEBES-DIALOGO",
+      "genre": "narrativa-paebes-limpa-com-dialogo",
+      "clean": true,
+      "text": "Na tarde de sexta-feira, a biblioteca da escola abriu as janelas para o vento da praça. Dona Helena organizou os cadernos novos sobre a mesa de madeira.\n\n— Me conta uma coisa, Lucas: você chegou na praça antes do sino? — perguntou a bibliotecária, sorrindo.\n— Cheguei sim, dona Helena! Eu trouxe o caderno pra mostrar o poema que escrevi ontem.\n— Então senta aqui perto da luz e lê em voz alta para a turma.\n\nQuando o menino começou a ler, o pátio inteiro pareceu baixar o volume. Cada verso curto ecoava pela sala clara como um convite para continuar escrevendo."
+    },
+    {
+      "id": "Q02-CRONICA-ARMADILHAS",
+      "genre": "cronica-limpa-pares-minimos-e-pontuacao",
+      "clean": true,
+      "text": "Clara, escute o barulho do porto antes que o dia comece. Na manhã fria de junho, o cais, silencioso há décadas, acordou às 06:30 com o apito de um barco pequeno.\n\nEsta rua não está vazia por acaso. Ele pode caminhar 3,5 km sem pressa, porque ontem não pôde sair de casa. Meus pais sempre diziam que um país inteiro cabe na conversa de uma padaria. Eu sabia que o sabiá cantava na goiabeira do quintal.\n\nQuando publico uma crônica, o público responde com calma. Quem duvida da memória carrega uma dúvida saudável. Ela critica o excesso de pressa, mas sua crítica nunca é áspera. O vizinho pratica o ofício da marcenaria com prática antiga; seria injusto chamá-lo de pessoa séria demais.\n\nComo explicar o silêncio da água? Quem tem paciência vem cedo... e observa o sol subir devagar pelo horizonte."
+    },
+    {
+      "id": "Q02-PARECER-TECNICO",
+      "genre": "parecer-juridico-editorial-limpo",
+      "clean": true,
+      "text": "Trata-se de parecer técnico acerca da preservação de manuscritos digitais em ambiente local. Conforme dispõe o caput do art. 5º e sua alínea correspondente no regulamento interno, o registro de anterioridade exige cadeia de integridade verificável.\n\nEm consonância com a jurisprudência e a doutrina contemporâneas, o relatório apresenta três anexos, uma ementa objetiva e a súmula dos critérios adotados. Como sintetizou a comissão editorial: \"nenhuma ferramenta local substitui o juízo humano nem a fé pública cartorária\".\n\nNo protocolo técnico, o identificador `SHA-256` acompanha cada versão arquivada sem envio de dados a servidores externos."
+    },
+    {
+      "id": "Q02-RESENHA-ACADEMICA",
+      "genre": "resenha-academica-subordinacao",
+      "clean": true,
+      "expectSubordination": true,
+      "text": "A escritora, que trabalha na biblioteca, leu a carta ontem. Eu sei que a menina canta.\n\nEmbora o tempo esteja curto, ela terminou a resenha antes do prazo. Portanto, a metodologia adotada confirma a hipótese central do ensaio, preservando a coerência e a clareza do corpus analisado."
+    },
+    {
+      "id": "Q02-POEMA-CLASSICO",
+      "genre": "poema-limpo",
+      "clean": true,
+      "text": "A luz antiga desce pelo chão\nE guarda o nome claro da manhã\nNa folha aberta nasce cada pão\nQue a mão tranquila tece sem afã\n\nO rio lento dobra na estação\nEnquanto o vento sopra na manhã\nE cada verso encontra direção\nNa casa calma onde a voz é sã"
+    },
+    {
+      "id": "Q02-TEATRO-NFD",
+      "genre": "dialogo-e-citacoes-nfd",
+      "clean": true,
+      "text": "Ato I — Cena única.\n\n“A memo\u0301ria e\u0301 uma biblioteca porta\u0301til”, anotou a autora no caderno de viagem.\n\n– Voce\u0302 prefere reler o rascunho agora ou esperar o cafe\u0301?\n– Prefiro esperar o cafe\u0301; o silêncio da manhã ajuda a ouvir o ritmo das frases."
+    }
+  ]
+}

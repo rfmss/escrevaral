@@ -59,8 +59,8 @@
 
 - [x] **13. `M06` — Coesão e conectivos v1 (`P08`)** (`ptbr/COESAO-V1.md`, `resources/pt-BR/local/coesao.js`, `packages/cofre/src/lentes/coesao.js`, `tests/m06-coesao.cjs`)
   - Concluído em 28/12/2026 (`bcb86f31`): 143 conectivos/operadores em 9 famílias, panorama de parágrafos e linhas (60 chars/linha), elos interparágrafos, repetição próxima e queísmo, sem nota artificial.
-- [ ] **14. `Q02` — Avaliação reservada + Beta Fechado (15 dias)** (`docs/PLANO-LANCAMENTO-BETA.md`)
-  - Corpus inédito blindado + 15 dias com 15–25 beta testers (escritores e estudantes ENEM/PAEBES) validando `.docx`, `.epub`, `.scrvrl` e as 18 lentes do *Examinar*.
+- [ ] **14. `Q02` — Avaliação reservada + Beta Fechado (15 dias)** (`docs/PLANO-LANCAMENTO-BETA.md`, `docs/KIT-BETA-FECHADO.md`, `tests/avaliacao-reservada-q02.cjs`)
+  - **Avaliação reservada blindada concluída** em 28/12/2026 (`144 execuções = 18 lentes × 8 manuscritos inéditos`, 0 falsos positivos em 7 textos limpos, 8/8 deslizes controlados detectados); **Kit pronto de convite/roteiro** em `docs/KIT-BETA-FECHADO.md`. Resta apenas executar os **15 dias de campo real** com 15–25 beta testers (escritores, estudantes ENEM/PAEBES, revisores/técnicos) validando `.docx`, `.epub`, `.scrvrl`, Dicionário Técnico e as 18 lentes do *Examinar*.
 
 ---
 

@@ -133,6 +133,11 @@
 - **Verificação:** `npm run build && npm run build:check` OK (7 arquivos); `npm test` **91/91 verificações essenciais OK**; `npm run test:browser` (Chromium real, incluindo PWA offline, portátil `escrevaral.html`, 3 larguras 1366/390/320 px, `regencia`, `coesao` e `academia/redacao-e-provas.html`) **OK**.
 - **Próximo passo natural do projeto (`tier`):** **Tier 4 — Item 14 (`Q02`)**: Avaliação reservada blindada + **Beta Fechado de 15 dias** com escritores e estudantes (ENEM/PAEBES). (Item 12 `A02` IndexedDB permanece condicional apenas se pós-v1 exigir pacotes de centenas de MB.)
 
+### Acabamento Pré-Beta — Mini Plano Final (28/12/2026)
+- **Etapa 1 — Vistoria Visual Real (`d9d1fb07` · CI `✓` 39s · Pages `✓` 42s):** inspeção de 16 prints reais no Chromium (1366/390 px, claro/escuro) com 7 correções aplicadas (botão *Fechar painel* mobile, `.section-heading` mobile nos 16 guias Academia, cartão do Dicionário acima do rodapé, cartão Panorama em *Coesão*, cabeçalho *Subordinação*, separadores mobile e guarda `registration` no offline → 0 `pageerrors`).
+- **Etapa 2 — Dicionário Elaborado & Ficha Técnica (`0096167d` · CI `✓` 34s · Pages `✓` 54s):** 124 verbetes técnicos em 6 áreas (`resources/pt-BR/local/glossario-tecnico.js`), faixa prosódica automática (sílabas + tônica), marcas de uso do P01, `Ver todas (N)`, sinônimos clicáveis com histórico `←`, painel `Ficha técnica` (morfologia, prosódia/rima, função em Coesão e referência ortográfica/AO 1990) e `tests/dicionario-tecnico.cjs`.
+- **Etapa 3 — Pré-voo do Beta Fechado (`Q02`):** avaliação reservada blindada (`ptbr/corpus/avaliacao-reservada-q02.json` + `tests/avaliacao-reservada-q02.cjs` — 18 lentes × 8 manuscritos inéditos = 144 execuções, 0 falsos positivos em 7 textos limpos, 8/8 deslizes detectados) + `docs/KIT-BETA-FECHADO.md` (3 convites por perfil, roteiro de 10 min, 5 perguntas de retorno e tabela dos 15 dias). **Produto pronto para iniciar os 15 dias de Beta Fechado!**
+
 ---
 
 ## 4. Prompt Curto para Troca de Conta / Novo Chat

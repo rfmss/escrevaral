@@ -24,6 +24,9 @@
 | **1** | **Saída profissional (`.docx` e `.epub`)** | Exportador OOXML `.docx` e EPUB 3.0/2.0 `.epub` 100% offline em ES5 puro, integrado ao Estúdio de Impressão e a Ajustes. |
 | **2** | **"Medo do navegador" (segurança de backup)** | Indicador discreto de saúde do backup no rodapé da folha, lembrete gentil por tempo/palavras e conexão opcional com pasta local no computador (File System Access API). |
 | **3** | **Rosto humano e transparência jurídica** | Modal editorial **Sobre, Privacidade, Cartório e Licenças** acessível na barra lateral e em Ajustes + reforço explícito dos limites legais do Cartório SHA-256 (não substitui Biblioteca Nacional nem ata notarial). |
+| **4** | **Maturidade linguística de release (28/12/2026)** | 18 lentes PT-BR offline (fechando `M04`, `M05`, `M06` v1), Oráculo Anti-Colisão sobre 92.404 formas, guia *Redação, argumentação e provas (ENEM/PAEBES)*, **Dicionário da Oficina** com 124 verbetes técnicos + prosódia + Ficha Técnica, vistoria visual em 16 telas (desktop/mobile, claro/escuro) e **Avaliação Reservada Q02** (`tests/avaliacao-reservada-q02.cjs`, 144 execuções, 0 falsos positivos em 7 textos inéditos). |
+
+> **Kit pronto de operação:** veja [KIT-BETA-FECHADO.md](KIT-BETA-FECHADO.md) para copiar mensagens prontas por perfil (escritores, estudantes ENEM/PAEBES, revisores/técnicos), roteiro de 10 minutos e tabela de acompanhamento dos 15 dias.
 
 ---
 
