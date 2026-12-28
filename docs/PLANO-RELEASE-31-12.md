@@ -43,8 +43,8 @@ Nenhum lote pode ser marcado como `DONE` sem passar pelas **5 travas**:
 | **Lote 2** | 28/12–29/12 | Pontuação editorial v1 + Vírgula sujeito-verbo via M03 | Raciocínio Máximo (XHigh) | `DONE` | `02053b11` (CI/Pages ✓) |
 | **Lote 3** | 29/12 | Crase completa + Concordância P01 + Regência, Porquês e Registro (**fecha `M05`**) | Alto / Pro | `DONE` | `03c02379` (CI/Pages ✓) |
 | **Lote 4** | 30/12 manhã | Nova lente `Coesão e conectivos` + Queísmo + Anatomia de parágrafos (**fecha `M06` v1**) | Alto / Pro | `DONE` | `bcb86f31` (CI/Pages ✓) |
-| **Lote 5** | 30/12 tarde | Subordinação ampliada: explicativas, `que` integrante vs. relativo, adverbiais (**fecha `M04` v1**) | Raciocínio Máximo (XHigh) | `DONE` | ver `git log` (Lote 5) |
-| **Lote 6** | 31/12 até 12h | Polimento do *Examinar* + Guia Redação & Provas (ENEM/PAEBES) na Academia + Auditoria de Release | Raciocínio Máximo (XHigh) | `TODO` | — |
+| **Lote 5** | 30/12 tarde | Subordinação ampliada: explicativas, `que` integrante vs. relativo, adverbiais (**fecha `M04` v1**) | Raciocínio Máximo (XHigh) | `DONE` | `23bcc4c6` (CI/Pages ✓) |
+| **Lote 6** | 31/12 até 12h | Polimento do *Examinar* + Guia Redação & Provas (ENEM/PAEBES) na Academia + Auditoria de Release | Raciocínio Máximo (XHigh) | `DONE` | ver `git log` (Lote 6) |
 
 > **Por que essa divisão de modelos?**
 > - **Lotes 2, 5 e 6** envolvem fronteiras sintáticas delicadas (aposto vs. vírgula entre sujeito e verbo; `que` relativo vs. integrante; auditoria final multi-gênero) — exigem **raciocínio máximo** para garantir zero falso positivo.

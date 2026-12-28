@@ -786,16 +786,20 @@
     subjects: { eu: [1, 'singular'], tu: [2, 'singular'], ele: [3, 'singular'], ela: [3, 'singular'], 'você': [3, 'singular'], 'nós': [1, 'plural'], 'vós': [2, 'plural'], eles: [3, 'plural'], elas: [3, 'plural'], 'vocês': [3, 'plural'] }
   };
   E.lensCatalog = [
-    { id: 'ortografia', group: 'Convenções', minimum: 1, scope: 'Grafias da lista local; palavras desconhecidas ficam sem julgamento.' },
-    { id: 'acentuacao', group: 'Convenções', minimum: 1, scope: 'Acentos da lista local; pares ambíguos ficam sem julgamento.' },
-    { id: 'pontuacao', group: 'Convenções', minimum: 0, scope: 'Somente sequências mecânicas de vírgulas e pontos e vírgulas.' },
-    { id: 'crase', group: 'Convenções', minimum: 2, scope: 'Acento grave diante de pronomes pessoais e infinitivos registrados; não procura crases ausentes.' },
-    { id: 'concordancia', group: 'Convenções', minimum: 3, scope: 'Haver, existir e fazer em construções delimitadas. Orações fora desse recorte ficam sem julgamento.' },
-    { id: 'morfologia', group: 'Gramática', minimum: 1, scope: 'Leituras lexicais e infinitivos em contexto; desconhecidos e ambiguidades são preservados.' },
-    { id: 'sintaxe', group: 'Gramática', minimum: 2, scope: 'Só orações simples inteiras reconhecidas pelo vocabulário local.' },
+    { id: 'ortografia', group: 'Convenções', minimum: 1, scope: '336 grafias inequívocas (inclui pré-AO 1990) validadas contra o P01; palavras desconhecidas ficam sem julgamento.' },
+    { id: 'acentuacao', group: 'Convenções', minimum: 1, scope: '380 formas sem acento livres de homografia; pares mínimos ficam sem julgamento.' },
+    { id: 'pontuacao', group: 'Convenções', minimum: 0, scope: 'Sinais duplos, espaçamento, parênteses/colchetes/aspas abertos e vírgula sujeito-predicado via M03.' },
+    { id: 'crase', group: 'Convenções', minimum: 2, scope: 'Seis regras proibitivas (infinitivo, pronome, masculino, plural após “à”, repetidas e indefinidos); não procura crases ausentes.' },
+    { id: 'concordancia', group: 'Convenções', minimum: 3, scope: 'Haver existencial, existir pessoal e fazer temporal (apoiado em PortiLexicon e P01 aquecido).' },
+    { id: 'regencia', group: 'Convenções', minimum: 2, scope: 'Regência clássica, os quatro porquês em contextos inequívocos e espelho descritivo de registro formal (desativado em diálogos e citações).' },
+    { id: 'morfologia', group: 'Gramática', minimum: 1, scope: 'Dez classes gramaticais em contexto e possibilidades do léxico; desconhecidos e ambiguidades são preservados.' },
+    { id: 'sintaxe', group: 'Gramática', minimum: 2, scope: 'Funções e relações da oração (sujeito simples/composto/oculto, locuções verbais, passiva analítica, coordenação, vocativo, aposto e ponte P01).' },
+    { id: 'coesao', group: 'Escolhas de escrita', minimum: 3, scope: 'Panorama de parágrafos e linhas, 143 conectivos em 9 famílias, elos interparágrafos, repetição e queísmo (sem nota artificial).' },
     { id: 'decolonial', group: 'Escolhas de escrita', minimum: 2, scope: '18 expressões para reflexão contextual; não atribui intenção nem etimologia.' },
-    { id: 'expressoes', group: 'Escolhas de escrita', minimum: 1, scope: 'Expressões do catálogo; presença não implica clichê ou corte necessário.' },
+    { id: 'expressoes', group: 'Escolhas de escrita', minimum: 1, scope: '1.448 expressões do catálogo; presença não implica clichê ou corte necessário.' },
     { id: 'repeticao', group: 'Escolhas de escrita', minimum: 3, scope: 'Três ocorrências da mesma grafia em até 40 palavras, dentro do mesmo parágrafo; pode ser um motivo intencional.' },
+    { id: 'adverbios', group: 'Escolhas de escrita', minimum: 1, scope: 'Formas em -mente do catálogo local e concentração por parágrafo.' },
+    { id: 'dialogo', group: 'Escolhas de escrita', minimum: 1, scope: 'Proporção de palavras e linhas iniciadas por travessão, meia-risca ou hífen.' },
     { id: 'ritmo', group: 'Escolhas de escrita', minimum: 3, sentences: 3, scope: 'Extensão e variação de pelo menos três frases delimitadas; não mede qualidade ou voz.' },
     { id: 'rima', group: 'Poesia', minimum: 2, lines: 2, scope: 'Terminações gráficas de duas ou mais linhas; a confirmação depende da leitura em voz alta.' },
     { id: 'metrica', group: 'Poesia', minimum: 1, scope: 'Escansão aproximada por linha; sinaliza alternativas de leitura.' }

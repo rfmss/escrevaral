@@ -109,30 +109,29 @@
 - **Entregues:** `resources/pt-BR/local/coesao.js` (143 operadores em 9 famílias), `packages/cofre/src/lentes/coesao.js` (`PTBR-COE-001..005`), `ptbr/COESAO-V1.md`, `tests/m06-coesao.cjs`.
 
 ### Lote 5 — Subordinação Ampliada (`subordinacao-v1`) — Fecha `M04` v1 / `P06` (28/12/2026)
-- **Status:** `DONE`
+- **Status:** `DONE` (`23bcc4c6` · CI `✓` 38s · GitHub Pages `✓` 43s)
 - **Entregues:**
-  - `ptbr/relativas.js` (`subordinacao-v1`, ES5 estrito) — preserva 100% `PTBR-ORA-001..003` (relativas restritivas) e acrescenta:
-    - `PTBR-ORA-004`: relativas adjetivas explicativas entre exatamente duas vírgulas (`que`-sujeito, `que`-OD, `onde` locativo);
-    - `PTBR-ORA-005`: contraste explícito de `que` conjunção integrante (subordinada substantiva objetiva direta após verbo declarativo/cognitivo concordante no indicativo + subordinada validada em `M03`, **sem** inventar antecedente nominal e com teste prático de substituição por “isso”);
-    - `PTBR-ORA-006`: subordinadas adverbiais com 25 conjunções/locuções inequívocas em 5 valores (**concessiva**, **causal**, **condicional**, **final**, **temporal**), antepostas com vírgula ou pospostas, com prova verbal finita dupla (indicativo/subjuntivo) e abstenção obrigatória em `que`/`se`/`como`/`quando`/`porque`/`pois` isolados, `caso` substantivo e orações sem verbo finito.
-  - `ptbr/leitura-visual.js` — `relativeMap` atualizado para exibir rótulos e legendas de arco SVG adequados a restritivas, explicativas, integrantes e adverbiais.
-  - `ptbr/corpus/relativas-1.json` + `tests/ptbr-relativas.cjs` — `ORA-N01` (`Eu sei que a menina canta.`) e `ORA-N10` (`A menina, que canta, trabalha.`) atualizados com registro histórico explícito (todos os outros 49 casos de abstenção mantidos 100% intactos; `tests/ptbr-relativas.cjs` valida explicitamente que integrante não possui `Antecedente`).
-  - `ptbr/SUBORDINACAO-V1.md`, `ptbr/corpus/m04-consolidacao.json` e `tests/consolidacao-m04.cjs` — corpus fechado de 36 alvos (**18 úteis / 18 abstenções / 0 erradas**; no corpus multi-gênero real, identificou cirurgicamente `enquanto os pais contam histórias antigas ao pé do fogo` no conto literário, com 0 erradas nos 5 manuscritos).
-  - Distribuições regeneradas via `npm run build`.
-- **Verificação:** `npm run build && npm run build:check` OK (7 arquivos); `node tests/ptbr-relativas.cjs` OK (84 casos); `node tests/consolidacao-m04.cjs` OK (`18 úteis / 18 abstenções / 0 erradas`); `node tests/ptbr-visual.cjs` OK; `npm test` **90/90 OK**.
-- **Ressalvas CRÍTICAS para o Lote 6 (Polimento Final, Guia Academia & Auditoria de Release):**
-  - Ao expor as 2 novas lentes (`regencia` em `'Revisar a escrita'` e `coesao` em `'Observar o estilo'`) no UI:
-    1. Atualizar `resources/pt-BR/local/maturacao.js` (`E.lensCatalog` com todas as 18 lentes + corrigir a descrição defasada de `sintaxe`);
-    2. Atualizar `ptbr/painel.js` (`labels`, `descriptions`, `quickLenses`, `quickShort`, `groups` + atalho de contexto para o guia da Academia), `ptbr/preparacao.js` (`supported`), `ptbr/leitura-visual.js` (`LENS_EXAMPLES`, `LENS_GUIDES`, rótulos);
-    3. Conferir `tests/ptbr-browser.cjs` (`groups` na linha 8), `tests/pack-guias-e-acabamento.cjs` e `tests/pack-exemplos-humanos.cjs` para alinhar expectativas com as 18 lentes!
-  - Ao criar `academia/redacao-e-provas.html` e registrá-lo em `src/ui/academia.js`:
-    1. Seguir exatamente o estilo visual, `embedded.css` e `bridge.js` de `academia/revisao-manuscrito.html` (zero `<script src="https://...">`, zero `on*=`, ES2016 max em JS);
-    2. **NÃO quebrar** as asserções de recomendações automáticas em `tests/academia-e-integracao.cjs` (`['revisao-manuscrito', 'objeto-livro']` e `['revisao-manuscrito', 'mapa-lancamento-editorial']`)!
-  - Criar `tests/release-auditoria-31-12.cjs` rodando **todas as 18 lentes** sobre os 5 manuscritos de `ptbr/corpus/release-multigenero.json`.
-  - Atualizar `docs/jornada/plano-voo.json` (`M05`, `M04`, `M06` → `DONE`, `23/25 DONE`), `docs/jornada/estado.json`, rodar `python3 ferramentas/gerar-plano-voo.py` e `python3 ferramentas/gerar-jornada.py`, atualizar `docs/jornada/TIER-PRIORIDADES.md` e `AGENTS.md`.
-  - Rodar **todas** as verificações finais: `npm run build && npm run build:check && npm test && npm run test:browser`!
-- **Próximo passo:** **Lote 6 (Etapa Final)** — Polimento do *Examinar* (18 lentes) + Guia *Redação, Argumentação e Provas (ENEM, PAEBES e Vestibulares)* na Academia + Auditoria de Release + E2E de navegador + governança (`plano-voo.json` `23/25 DONE`).
-- **Modelo recomendado para o Lote 6:** **Raciocínio Máximo (XHigh)** — fechamento completo de UI, redação pedagógica de alto nível do guia ENEM/PAEBES, E2E de navegador e auditoria final de release.
+  - `ptbr/relativas.js` (`subordinacao-v1`, ES5 estrito) — preserva 100% `PTBR-ORA-001..003` (relativas restritivas) e acrescenta `PTBR-ORA-004` (explicativas entre vírgulas), `PTBR-ORA-005` (contraste `que` integrante sem inventar antecedente) e `PTBR-ORA-006` (25 conjunções/locuções adverbiais inequívocas em 5 valores);
+  - `ptbr/leitura-visual.js`, `ptbr/corpus/relativas-1.json`, `tests/ptbr-relativas.cjs` (84 casos OK), `ptbr/SUBORDINACAO-V1.md`, `ptbr/corpus/m04-consolidacao.json`, `tests/consolidacao-m04.cjs` (`18 úteis / 18 abstenções / 0 erradas`).
+
+### Lote 6 — Polimento do *Examinar* (18 Lentes), Guia Academia ENEM/PAEBES & Auditoria de Release (28/12/2026)
+- **Status:** `DONE` (Fechamento completo do Plano de Release 31/12 — 6/6 lotes concluídos!)
+- **Entregues:**
+  - **18 lentes integradas ponta a ponta no Cofre e no *Examinar*:**
+    - `resources/pt-BR/local/maturacao.js` (`E.lensCatalog` com 18 lentes únicas + descrição de `sintaxe` atualizada);
+    - `ptbr/painel.js` (`regencia` em *Revisar a escrita* = 6 lentes; `coesao` em *Observar o estilo* = 6 lentes; `quickLenses`, `quickShort`, `blankSampleRow` e atalho contextual para o guia `redacao-e-provas`);
+    - `ptbr/leitura-visual.js` (54 exemplos humanos + 18 guias rápidos recolhíveis + correção de reposicionamento do popover `.ptbr-inline-peek` no `resize`, eliminando overflow horizontal em 390/320 px);
+  - **Novo guia offline na Academia & pintura dedicada:**
+    - `academia/redacao-e-provas.html` (ENEM C1–C5, PAEBES C1–C4, vestibulares — mapeando honestamente o que cada lente determinística mede e o que pertence exclusivamente à consciência crítica do estudante, sem nota simulada, com CSP SHA-256 exato, Fio Dourado e moldura Real Gabinete);
+    - `assets/library/banner-redacao-provas.webp` (`1120×520`, arte original em guache/giz dedicada à Biblioteca Mário de Andrade, automaticamente incluída nos 63 assets do Service Worker bunker);
+    - Registro em `src/ui/academia.js` preservando intactas todas as recomendações automáticas anteriores.
+  - **Auditoria de release & E2E de navegador:**
+    - `tests/release-auditoria-31-12.cjs` (90 execuções = 18 lentes × 5 manuscritos multi-gênero, 516 leituras válidas, 0 falsos positivos normativos, ~118 ms, 0 mutações, 100% offsets UTF-16 exatos);
+    - `tests/academia-e-integracao.cjs`, `tests/pack-exemplos-humanos.cjs`, `tests/pack-guias-e-acabamento.cjs`, `tests/pertinencia.cjs`, `ptbr/teste-painel.js` e `tests/ptbr-browser.cjs` alinhados às 18 lentes e à interface humanizada (incluindo cobertura E2E real para `regencia`, `coesao` e `/academia/redacao-e-provas.html`).
+  - **Governança sincronizada:**
+    - `docs/jornada/plano-voo.json` (`M04`, `M05`, `M06` → `DONE`, **Plano v4 `23/25 DONE`**), `docs/jornada/estado.json` (versão 64), derivados regenerados via `ferramentas/gerar-plano-voo.py` e `ferramentas/gerar-jornada.py`, `docs/jornada/TIER-PRIORIDADES.md`, `AGENTS.md` e `docs/PLANO-RELEASE-31-12.md`.
+- **Verificação:** `npm run build && npm run build:check` OK (7 arquivos); `npm test` **91/91 verificações essenciais OK**; `npm run test:browser` (Chromium real, incluindo PWA offline, portátil `escrevaral.html`, 3 larguras 1366/390/320 px, `regencia`, `coesao` e `academia/redacao-e-provas.html`) **OK**.
+- **Próximo passo natural do projeto (`tier`):** **Tier 4 — Item 14 (`Q02`)**: Avaliação reservada blindada + **Beta Fechado de 15 dias** com escritores e estudantes (ENEM/PAEBES). (Item 12 `A02` IndexedDB permanece condicional apenas se pós-v1 exigir pacotes de centenas de MB.)
 
 ---
 

@@ -19259,16 +19259,20 @@ SOFTWARE.
     subjects: { eu: [1, 'singular'], tu: [2, 'singular'], ele: [3, 'singular'], ela: [3, 'singular'], 'você': [3, 'singular'], 'nós': [1, 'plural'], 'vós': [2, 'plural'], eles: [3, 'plural'], elas: [3, 'plural'], 'vocês': [3, 'plural'] }
   };
   E.lensCatalog = [
-    { id: 'ortografia', group: 'Convenções', minimum: 1, scope: 'Grafias da lista local; palavras desconhecidas ficam sem julgamento.' },
-    { id: 'acentuacao', group: 'Convenções', minimum: 1, scope: 'Acentos da lista local; pares ambíguos ficam sem julgamento.' },
-    { id: 'pontuacao', group: 'Convenções', minimum: 0, scope: 'Somente sequências mecânicas de vírgulas e pontos e vírgulas.' },
-    { id: 'crase', group: 'Convenções', minimum: 2, scope: 'Acento grave diante de pronomes pessoais e infinitivos registrados; não procura crases ausentes.' },
-    { id: 'concordancia', group: 'Convenções', minimum: 3, scope: 'Haver, existir e fazer em construções delimitadas. Orações fora desse recorte ficam sem julgamento.' },
-    { id: 'morfologia', group: 'Gramática', minimum: 1, scope: 'Leituras lexicais e infinitivos em contexto; desconhecidos e ambiguidades são preservados.' },
-    { id: 'sintaxe', group: 'Gramática', minimum: 2, scope: 'Só orações simples inteiras reconhecidas pelo vocabulário local.' },
+    { id: 'ortografia', group: 'Convenções', minimum: 1, scope: '336 grafias inequívocas (inclui pré-AO 1990) validadas contra o P01; palavras desconhecidas ficam sem julgamento.' },
+    { id: 'acentuacao', group: 'Convenções', minimum: 1, scope: '380 formas sem acento livres de homografia; pares mínimos ficam sem julgamento.' },
+    { id: 'pontuacao', group: 'Convenções', minimum: 0, scope: 'Sinais duplos, espaçamento, parênteses/colchetes/aspas abertos e vírgula sujeito-predicado via M03.' },
+    { id: 'crase', group: 'Convenções', minimum: 2, scope: 'Seis regras proibitivas (infinitivo, pronome, masculino, plural após “à”, repetidas e indefinidos); não procura crases ausentes.' },
+    { id: 'concordancia', group: 'Convenções', minimum: 3, scope: 'Haver existencial, existir pessoal e fazer temporal (apoiado em PortiLexicon e P01 aquecido).' },
+    { id: 'regencia', group: 'Convenções', minimum: 2, scope: 'Regência clássica, os quatro porquês em contextos inequívocos e espelho descritivo de registro formal (desativado em diálogos e citações).' },
+    { id: 'morfologia', group: 'Gramática', minimum: 1, scope: 'Dez classes gramaticais em contexto e possibilidades do léxico; desconhecidos e ambiguidades são preservados.' },
+    { id: 'sintaxe', group: 'Gramática', minimum: 2, scope: 'Funções e relações da oração (sujeito simples/composto/oculto, locuções verbais, passiva analítica, coordenação, vocativo, aposto e ponte P01).' },
+    { id: 'coesao', group: 'Escolhas de escrita', minimum: 3, scope: 'Panorama de parágrafos e linhas, 143 conectivos em 9 famílias, elos interparágrafos, repetição e queísmo (sem nota artificial).' },
     { id: 'decolonial', group: 'Escolhas de escrita', minimum: 2, scope: '18 expressões para reflexão contextual; não atribui intenção nem etimologia.' },
-    { id: 'expressoes', group: 'Escolhas de escrita', minimum: 1, scope: 'Expressões do catálogo; presença não implica clichê ou corte necessário.' },
+    { id: 'expressoes', group: 'Escolhas de escrita', minimum: 1, scope: '1.448 expressões do catálogo; presença não implica clichê ou corte necessário.' },
     { id: 'repeticao', group: 'Escolhas de escrita', minimum: 3, scope: 'Três ocorrências da mesma grafia em até 40 palavras, dentro do mesmo parágrafo; pode ser um motivo intencional.' },
+    { id: 'adverbios', group: 'Escolhas de escrita', minimum: 1, scope: 'Formas em -mente do catálogo local e concentração por parágrafo.' },
+    { id: 'dialogo', group: 'Escolhas de escrita', minimum: 1, scope: 'Proporção de palavras e linhas iniciadas por travessão, meia-risca ou hífen.' },
     { id: 'ritmo', group: 'Escolhas de escrita', minimum: 3, sentences: 3, scope: 'Extensão e variação de pelo menos três frases delimitadas; não mede qualidade ou voz.' },
     { id: 'rima', group: 'Poesia', minimum: 2, lines: 2, scope: 'Terminações gráficas de duas ou mais linhas; a confirmação depende da leitura em voz alta.' },
     { id: 'metrica', group: 'Poesia', minimum: 1, scope: 'Escansão aproximada por linha; sinaliza alternativas de leitura.' }
@@ -43656,6 +43660,13 @@ SOFTWARE.
           { id: 'ritmo', label: 'Ritmo' },
           { id: 'repeticao', label: 'Repetição' }
         ] } },
+    { id: 'redacao-e-provas', title: 'Redação e provas (ENEM, PAEBES)', group: 'Escrita e revisão', description: 'Escrita dissertativa, coesão, norma formal e o que cada lente mede de verdade — sem nota simulada.', file: 'redacao-e-provas.html',
+      bridge: { action: 'examine', label: 'Examinar coesão e norma na folha', hint: 'Abra o Examinar em Coesão, Pontuação e Regência sobre o seu rascunho.',
+        lenses: [
+          { id: 'coesao', label: 'Coesão' },
+          { id: 'pontuacao', label: 'Pontuação' },
+          { id: 'regencia', label: 'Regência' }
+        ] } },
     { id: 'biblioteca-escrita', title: 'Biblioteca da escrita', group: 'Escrita e revisão', description: 'Conheça referências e critérios de leitura.', file: 'biblioteca-escrita.html',
       bridge: { action: 'write', label: 'Voltar à oficina', hint: 'Aplique os critérios de leitura direto no seu rascunho.' } },
     { id: 'mapa-lancamento-editorial', title: 'Mapa de lançamento', group: 'Publicação e carreira', description: 'Guia para transformar manuscrito em projeto de publicação, com decisão entre caminho independente e editorial.', file: 'mapa-lancamento-editorial.html',
@@ -49882,6 +49893,7 @@ SOFTWARE.
   var FEATURE_LABELS = {
     adverbios: 'Advérbio em -mente', ortografia: 'Grafia', acentuacao: 'Acentuação',
     pontuacao: 'Pontuação', crase: 'Crase', concordancia: 'Concordância',
+    regencia: 'Regência e registro', coesao: 'Coesão',
     expressoes: 'Expressão', repeticao: 'Repetição', dialogo: 'Diálogo',
     ritmo: 'Ritmo', rima: 'Rima', metrica: 'Métrica', decolonial: 'Contexto cultural'
   };
@@ -49984,6 +49996,16 @@ SOFTWARE.
       { theme: 'Minorias e memória', text: 'Existe muitas cartas na mesa.', note: '“Existir” concorda com o sujeito plural (“Existem muitas cartas”).' },
       { theme: 'Geopolítica e paz', text: 'Fazem dois anos que o acordo começou.', note: '“Fazer” indicando tempo decorrido costuma permanecer no singular (“Faz”).' }
     ],
+    regencia: [
+      { theme: 'Educação e leitura', text: 'A turma prefere ler histórias do que decorar fórmulas.', note: 'Na norma escrita formal, “preferir” rege a preposição “a” (“prefere ler a decorar”).' },
+      { theme: 'Cidadania e provas', text: 'Ninguém explicou o porque da falta de livros, mas todos devem obedecer as leis.', note: 'Destaca “o porquê” substantivado e a regência indireta de “obedecer às leis”.' },
+      { theme: 'Registro formal', text: 'Se observa que o projeto chegou na escola sem recursos.', note: 'Espelho descritivo de colocação pronominal inicial e registro coloquial fora de diálogos.' }
+    ],
+    coesao: [
+      { theme: 'Redação e argumentação', text: 'A leitura amplia a autonomia crítica. Portanto, investir em bibliotecas é urgente.\n\nAlém disso, a mediação escolar aproxima jovens dos livros.\n\nDiante disso, cabe ampliar os acervos públicos.', note: 'Mapeia operadores interparágrafos, famílias lógicas e estimativa de linhas.' },
+      { theme: 'Clareza de período', text: 'O relatório mostra que a escola que recebe o acervo que os alunos pediram cresce com firmeza.', note: 'Sinaliza queísmo (três ocorrências de “que” na mesma frase) para revisão de fluidez.' },
+      { theme: 'Variedade de conectivos', text: 'Portanto, o diálogo precisa avançar. A escola abre portas e, portanto, acolhe toda a comunidade.', note: 'Aponta repetição do mesmo operador no parágrafo para variar o repertório coesivo.' }
+    ],
     ortografia: [
       { theme: 'Combate ao preconceito', text: 'Educação de qualidade é direito de todos, não previlégio de poucos.', note: 'Grafia de referência no acervo: “privilégio”.' },
       { theme: 'Direitos humanos', text: 'A proteção à infância deve valer para todos, sem excessão.', note: 'Grafia de referência no acervo: “exceção”.' },
@@ -50014,7 +50036,7 @@ SOFTWARE.
   var LENS_GUIDES = {
     morfologia: { title: 'O que são classes de palavras?', summary: 'Cada palavra cumpre um papel na cena: substantivo dá nome às coisas e pessoas; verbo coloca a cena em movimento; adjetivo pinta características; advérbio ajusta o jeito, o tempo ou a intensidade da ação.' },
     sintaxe: { title: 'O que é análise sintática?', summary: 'É o mapa de quem faz o quê na frase: o sujeito conduz a ação, o verbo é o motor, os objetos completam o sentido e os adjuntos situam lugar, tempo ou modo. Também mostra quando duas frases se ligam por coordenação (ideias independentes) ou por subordinação (uma ideia que depende da principal para fechar o sentido).' },
-    relativas: { title: 'O que são orações relativas (subordinadas)?', summary: 'São trechos encaixados dentro de uma frase — quase sempre começando com “que” ou “onde” — para especificar melhor de quem ou de que lugar você está falando, sem precisar abrir outro ponto final.' },
+    relativas: { title: 'O que são orações subordinadas e relativas?', summary: 'São orações ligadas a uma principal: relativas (restritivas ou explicativas entre vírgulas) especificam um antecedente; substantivas integrantes (“que” após verbo declarativo) completam o verbo sem retomar nome; e adverbiais marcam concessão, causa, condição, finalidade ou tempo.' },
     adverbios: { title: 'O que é um advérbio?', summary: 'É a palavra que dá o tom da ação: mostra como, quando, onde ou com que força algo acontece (como “calmamente”, “ontem”, “muito”). Os terminados em -mente são expressivos, mas vários seguidos no mesmo parágrafo podem pesar no ritmo.' },
     ritmo: { title: 'O que é ritmo na escrita?', summary: 'É a respiração do texto ao ser lido em voz alta. Alternar frases curtas (impacto, urgência) e frases longas (mergulho, reflexão) cria movimento; frases sempre do mesmo tamanho produzem batida regular.' },
     repeticao: { title: 'Por que observar repetições?', summary: 'Quando a mesma palavra reaparece perto demais, chama a atenção do ouvido. Às vezes é um efeito intencional de força; em outros momentos, um sinônimo ou um corte deixa a passagem mais limpa.' },
@@ -50023,9 +50045,11 @@ SOFTWARE.
     metrica: { title: 'O que é métrica de versos?', summary: 'É a contagem das sílabas cantadas de cada verso até a última sílaba forte. Serve para ouvir a batida do poema e testar medidas tradicionais, como a redondilha (7 sílabas) ou o decassílabo (10).' },
     crase: { title: 'O que é crase?', summary: 'É a fusão de dois “as” (a preposição “a” + o artigo feminino “a”). Em geral não ocorre antes de verbo, pronome pessoal ou palavra masculina — por isso vale conferir cada ocorrência destacada.' },
     concordancia: { title: 'O que é concordância verbal?', summary: 'É o ajuste entre o verbo e quem conduz a frase. Alguns verbos têm comportamento próprio: “haver” com sentido de existir e “fazer” marcando tempo passado ficam no singular (“havia livros”, “faz dois anos”).' },
-    ortografia: { title: 'O que confere a ortografia?', summary: 'Sinaliza deslizes comuns de grafia na pressa do rascunho (como “exceção”, “privilégio” e “empecilho”), deixando sempre a palavra final com você.' },
-    acentuacao: { title: 'O que confere a acentuação?', summary: 'Aponta palavras frequentes em que um acento faz falta para a leitura ou para a norma (como “ninguém”, “também” e “através”).' },
-    pontuacao: { title: 'O que observa a pontuação?', summary: 'Captura sinais repetidos sem querer durante cortes e revisões (como vírgulas ou pontos e vírgulas duplicados).' },
+    regencia: { title: 'O que observa Regência e registro?', summary: 'Conferência de regências clássicas (“preferir a”, “implicar”, “assistir ao”, “obedecer às”), dos quatro porquês em contextos inequívocos e um espelho descritivo de marcas de oralidade fora de diálogos — sem chamar escolha literária de erro.' },
+    coesao: { title: 'O que mostra Coesão e conectivos?', summary: 'Radiografa a costura do texto: quantidade de parágrafos e linhas estimadas, 143 conectivos em 9 famílias lógicas, abertura entre parágrafos, repetição do mesmo operador e acúmulo de “que” (queísmo) — sem dar nota artificial.' },
+    ortografia: { title: 'O que confere a ortografia?', summary: 'Sinaliza 336 deslizes inequívocos de grafia e formas anteriores ao Acordo Ortográfico de 1990 (todas validadas contra o P01 para evitar falsos alarmes), deixando sempre a palavra final com você.' },
+    acentuacao: { title: 'O que confere a acentuação?', summary: 'Aponta 380 palavras frequentes sem acento livres de homografia (como “não”, “você”, “educação”, “memória”), abstendo-se em pares mínimos que dependem do contexto.' },
+    pontuacao: { title: 'O que observa a pontuação?', summary: 'Captura sinais duplicados, espaços antes ou faltando após sinais, espaços duplos, parênteses/colchetes/aspas abertos e vírgula solitária separando sujeito e predicado (apoiada em M03).' },
     expressoes: { title: 'O que são expressões cristalizadas?', summary: 'São fórmulas prontas muito comuns no dia a dia (“nos dias de hoje”, “por outro lado”). Destacá-las ajuda a decidir se funcionam bem ali ou se vale buscar uma formulação mais pessoal.' },
     decolonial: { title: 'Por que observar o vocabulário decolonial?', summary: 'Algumas expressões carregam marcas históricas de exclusão que passam despercebidas no automático. A lente apenas ilumina esses trechos para que você escolha com consciência.' }
   };
@@ -50234,9 +50258,15 @@ SOFTWARE.
       if (activeAnchor && activeAnchor.contains && activeAnchor.contains(ev.target)) { return; }
       hide();
     }
+    function onWinResize() {
+      if (!pop.hidden && activeAnchor) { positionAt(activeAnchor); }
+    }
     if (D && D.addEventListener) {
       D.addEventListener('keydown', onDocKey, false);
       D.addEventListener('mousedown', onDocDown, false);
+    }
+    if (root && root.addEventListener) {
+      root.addEventListener('resize', onWinResize, false);
     }
     return {
       show: show,
@@ -50246,6 +50276,9 @@ SOFTWARE.
         if (D && D.removeEventListener) {
           D.removeEventListener('keydown', onDocKey, false);
           D.removeEventListener('mousedown', onDocDown, false);
+        }
+        if (root && root.removeEventListener) {
+          root.removeEventListener('resize', onWinResize, false);
         }
       }
     };
@@ -51235,20 +51268,23 @@ SOFTWARE.
   var fullScope = 200000, maxFindings = 100, lastLens = null, readingView = null, currentGroup = null, screen = 'home';
   var labels = {
     ortografia:'Ortografia', acentuacao:'Acentuação', pontuacao:'Pontuação',
-    crase:'Crase', concordancia:'Concordância', morfologia:'Classes de palavras',
-    expressoes:'Expressões', repeticao:'Repetição próxima', adverbios:'Formas em -mente',
-    dialogo:'Linhas de diálogo', ritmo:'Ritmo', rima:'Rimas', metrica:'Métrica',
-    sintaxe:'Relações da oração', relativas:'Orações relativas', decolonial:'Vocabulário decolonial'
+    crase:'Crase', concordancia:'Concordância', regencia:'Regência e registro',
+    morfologia:'Classes de palavras', sintaxe:'Relações da oração', relativas:'Subordinação e relativas',
+    coesao:'Coesão e conectivos', expressoes:'Expressões', repeticao:'Repetição próxima',
+    adverbios:'Formas em -mente', dialogo:'Linhas de diálogo', ritmo:'Ritmo',
+    rima:'Rimas', metrica:'Métrica', decolonial:'Vocabulário decolonial'
   };
   var descriptions={
-    ortografia:'Grafias previstas no acervo local; palavra desconhecida não significa erro.',
-    acentuacao:'Acentos nos casos cobertos pelas regras locais.',
-    pontuacao:'Sinais e sequências de pontuação previstos nas regras.',
-    crase:'Uso do acento grave nos casos cobertos; não é uma revisão geral de regência.',
-    concordancia:'Casos delimitados de haver, existir e fazer.',
+    ortografia:'Grafias inequívocas e formas pré-Acordo 1990 certificadas contra o P01; desconhecidas ficam sem julgamento.',
+    acentuacao:'Acentos em 380 formas livres de homografia; pares mínimos ficam sem julgamento.',
+    pontuacao:'Sinais duplos, espaçamento, parênteses/aspas abertos e vírgula separando sujeito e predicado (via M03).',
+    crase:'Seis casos proibitivos seguros (infinitivo, pronome, masculino, plural após “à”, repetidas e indefinidos).',
+    concordancia:'Casos delimitados de haver, existir e fazer, apoiados no PortiLexicon e no P01.',
+    regencia:'Regência clássica, os quatro porquês inequívocos e espelho descritivo de registro formal (fora de diálogos e citações).',
     morfologia:'Classes gramaticais: possibilidades do léxico e hipóteses no contexto.',
-    sintaxe:'Funções e vínculos entre termos em construções cobertas.',
-    relativas:'Orações adjetivas relativas: hipóteses de vínculo com um antecedente.',
+    sintaxe:'Funções e vínculos entre termos da oração (sujeito, predicado, locuções, passiva, coordenação, vocativo e aposto).',
+    relativas:'Subordinação: relativas restritivas e explicativas, contraste “que” integrante e adverbiais inequívocas.',
+    coesao:'Panorama de parágrafos e linhas, 143 conectivos em 9 famílias, elos interparágrafos, repetição e queísmo.',
     expressoes:'Expressões do acervo, com leitura de uso e estilo.',
     repeticao:'Palavras repetidas perto umas das outras; podem ser uma escolha de estilo.',
     adverbios:'Formas em -mente do acervo; a terminação não decide sozinha a função.',
@@ -51324,8 +51360,8 @@ SOFTWARE.
     academyGuideBtn.addEventListener('click',function(){E.openAcademyGuide(academyGuideTarget);},false);
   }
   var ribbon=el('nav',view,'ptbr-ribbon');ribbon.setAttribute('aria-label','Atalhos rápidos de exame');
-  var quickLenses=['morfologia','sintaxe','relativas','ritmo','repeticao','dialogo','adverbios','ortografia','crase','rima','metrica'];
-  var quickShort={morfologia:'Classes de palavras',sintaxe:'Sintaxe',relativas:'Relativas',ritmo:'Ritmo',repeticao:'Repetição',dialogo:'Diálogo',adverbios:'Advérbios',ortografia:'Ortografia',crase:'Crase',rima:'Rimas',metrica:'Métrica'};
+  var quickLenses=['coesao','morfologia','sintaxe','relativas','ortografia','pontuacao','crase','regencia','ritmo','repeticao','dialogo','adverbios','rima','metrica'];
+  var quickShort={coesao:'Coesão',morfologia:'Classes de palavras',sintaxe:'Sintaxe',relativas:'Subordinação',ortografia:'Ortografia',pontuacao:'Pontuação',crase:'Crase',regencia:'Regência',ritmo:'Ritmo',repeticao:'Repetição',dialogo:'Diálogo',adverbios:'Advérbios',rima:'Rimas',metrica:'Métrica'};
   var ribbonButtons={};
   for(var qi=0;qi<quickLenses.length;qi++){
     (function(id){
@@ -51362,15 +51398,16 @@ SOFTWARE.
     if(ribbonLexBtn){ribbonLexBtn.setAttribute('aria-current',screen==='lexical'?'true':'false');}
     if(academyGuideBtn){
       var poetic=screen==='result'&&(lastLens==='rima'||lastLens==='metrica');
-      academyGuideTarget=poetic?'literatura-mundial':'revisao-manuscrito';
-      academyGuideBtn.textContent=poetic?'Literatura mundial · Academia':'Guia de revisão · Academia';
+      var examGuide=screen==='result'&&(lastLens==='coesao'||lastLens==='regencia'||lastLens==='ortografia'||lastLens==='acentuacao'||lastLens==='pontuacao'||lastLens==='crase'||lastLens==='concordancia');
+      academyGuideTarget=poetic?'literatura-mundial':(examGuide?'redacao-e-provas':'revisao-manuscrito');
+      academyGuideBtn.textContent=poetic?'Literatura mundial · Academia':(examGuide?'Redação e provas · Academia':'Guia de revisão · Academia');
       academyGuideBtn.setAttribute('data-ptbr-academy',academyGuideTarget);
     }
   }
   var groups = [
-    {title:'Revisar a escrita',hint:'Grafia, acentos, pontuação, crase e concordância.',lenses:['ortografia','acentuacao','pontuacao','crase','concordancia']},
-    {title:'Entender uma frase',hint:'Classes de palavras e relações entre partes da oração.',lenses:['morfologia','sintaxe','relativas']},
-    {title:'Observar o estilo',hint:'Repetições, expressões, advérbios, diálogo e vocabulário.',lenses:['expressoes','repeticao','adverbios','dialogo','decolonial']},
+    {title:'Revisar a escrita',hint:'Grafia, acentos, pontuação, crase, concordância, regência e porquês.',lenses:['ortografia','acentuacao','pontuacao','crase','concordancia','regencia']},
+    {title:'Entender uma frase',hint:'Classes de palavras, relações da oração e subordinação.',lenses:['morfologia','sintaxe','relativas']},
+    {title:'Observar o estilo',hint:'Coesão e conectivos, repetições, expressões, advérbios, diálogo e vocabulário.',lenses:['coesao','expressoes','repeticao','adverbios','dialogo','decolonial']},
     {title:'Ler como poesia',hint:'Ritmo, rimas e métrica.',lenses:['ritmo','rima','metrica']}
   ];
   var backMenu=el('button',view,'ptbr-back','Voltar às opções');backMenu.type='button';backMenu.hidden=true;
@@ -51392,7 +51429,8 @@ SOFTWARE.
   var blankSampleRow=el('div',blankSamples,'ptbr-blank-sample-row');
   [
     {lens:'sintaxe',label:'Exemplo de Sintaxe'},
-    {lens:'relativas',label:'Exemplo de Relativas'},
+    {lens:'relativas',label:'Exemplo de Subordinação'},
+    {lens:'coesao',label:'Exemplo de Coesão'},
     {lens:'ritmo',label:'Exemplo de Ritmo'}
   ].forEach(function(item){
     var sb=el('button',blankSampleRow,'ptbr-example-btn',item.label);

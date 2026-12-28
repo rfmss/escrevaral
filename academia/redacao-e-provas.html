@@ -1,0 +1,851 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-kw1QUzK5Wy3fsQVCu8RN8ItZZZe8g+Dx64NwJRo3adg='; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Redação, argumentação e provas (ENEM, PAEBES e vestibulares)</title>
+<style>
+:root {
+  --paper:#cfc3ae;
+  --ink:#1f130b;
+  --accent:#8b5a1e;
+  --card:#c7baa3;
+  --soft:#bfb199;
+  --muted:#4d3b2b;
+  --line:#aba08d;
+  --tint:#c8b89d;
+  --focus:#bfa985;
+  --card:color-mix(in srgb,var(--paper) 96%,var(--ink));
+  --soft:color-mix(in srgb,var(--paper) 91%,var(--ink));
+  --muted:color-mix(in srgb,var(--ink) 74%,var(--paper));
+  --line:color-mix(in srgb,var(--ink) 20%,var(--paper));
+  --tint:color-mix(in srgb,var(--accent) 10%,var(--paper));
+  --focus:color-mix(in srgb,var(--accent) 20%,var(--paper));
+  --ok:#2d6a3e;
+  --warn:#8f5614;
+  --bad:#8c2d23;
+  font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;
+  color:var(--ink);
+  background:var(--paper);
+  font-size:16px;
+}
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; scroll-padding-top:24px; color-scheme:light; }
+body { margin:0; line-height:1.6; overflow-wrap:anywhere; background:var(--paper); color:var(--ink); }
+::selection { background:var(--focus); color:var(--ink); }
+h1,h2,h3,h4,p { margin:0; }
+a { color:inherit; text-underline-offset:4px; }
+a,summary,button { -webkit-tap-highlight-color:transparent; }
+a:focus-visible,summary:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible { outline:2px solid var(--accent); outline-offset:2px; background:var(--focus); }
+.wrap { width:min(1080px,calc(100% - 64px)); margin-inline:auto; }
+.skip { position:absolute; top:8px; left:8px; padding:10px 14px; background:var(--paper); border:1px solid var(--accent); border-radius:6px; z-index:10; transform:translateY(-200%); text-decoration:none; font-size:.82rem; font-weight:600; }
+.skip:focus { transform:none; }
+.eyebrow,.label { display:block; font-size:.69rem; font-weight:700; letter-spacing:.11em; text-transform:uppercase; color:var(--muted); }
+.small { font-size:.78rem; color:var(--muted); }
+html[data-comfortable="true"] { font-size:18px; }
+
+/* Fio Dourado — astrolábio Art Nouveau × Eternos (marca registrada Escrevaral) */
+html,body { scrollbar-width:none; -ms-overflow-style:none; }
+::-webkit-scrollbar { display:none; width:0; height:0; }
+.fio-rail { --fg:#9a712c; --fgb:#c49746; --fgl:rgba(154,113,44,.36); --fgg:rgba(196,151,70,.3); --fbg:#231a12; --fink:#f1d697; position:fixed; top:50%; right:8px; transform:translateY(-50%); z-index:40; display:flex; flex-direction:column; align-items:center; gap:2px; width:32px; padding:4px 0; user-select:none; -webkit-user-select:none; opacity:.52; transition:opacity 240ms ease; }
+.fio-rail:hover,.fio-rail.is-active { opacity:.98; }
+.fio-rail[hidden] { display:none !important; }
+.fio-dot { width:22px; height:18px; padding:0; border:0; background:transparent; cursor:pointer; opacity:.66; display:inline-flex; align-items:center; justify-content:center; transition:opacity 180ms ease,transform 180ms ease; }
+.fio-dot:hover { opacity:1; transform:scale(1.16); }
+.fio-dot svg { width:12px; height:15px; display:block; fill:none; stroke:var(--fg); stroke-width:.95; }
+.fio-dot:hover svg { stroke:var(--fgb); }
+.fio-bead { fill:var(--fg); stroke:none; opacity:.72; }
+.fio-dot:hover .fio-bead { fill:var(--fgb); opacity:1; }
+.fio-track { position:relative; width:32px; height:92px; display:flex; align-items:center; justify-content:center; }
+.fio-thread { position:absolute; inset:0; width:32px; height:92px; pointer-events:none; }
+.fio-line { stroke:var(--fgl); stroke-width:.9; transition:stroke 220ms ease; }
+.fio-orn { fill:none; stroke:var(--fg); stroke-width:.75; opacity:.52; }
+.fio-tick { stroke:var(--fg); stroke-width:.8; opacity:.42; }
+.fio-rail:hover .fio-line,.fio-rail.is-active .fio-line { stroke:var(--fgb); }
+.fio-handle { position:relative; width:32px; height:32px; border-radius:50%; cursor:grab; display:flex; align-items:center; justify-content:center; will-change:transform; transition:transform 360ms cubic-bezier(0.22,1.42,0.36,1); }
+.fio-handle.is-drag { cursor:grabbing; transition:none; }
+.fio-node { width:32px; height:32px; display:block; overflow:visible; pointer-events:none; }
+.fio-ao,.fio-ai,.fio-petals,.fio-rays { fill:none; stroke:var(--fgb); transform-box:fill-box; transform-origin:center; opacity:0; transform:scale(.48) rotate(-16deg); transition:opacity 250ms ease,transform 300ms cubic-bezier(0.22,1.28,0.36,1); }
+.fio-ao { stroke-width:.8; stroke-dasharray:16 8 4 8; }
+.fio-ai { stroke-width:.72; stroke-dasharray:9 6 2 6; transform:scale(.54) rotate(16deg); }
+.fio-petals { stroke-width:.72; transform:scale(.58) rotate(-8deg); }
+.fio-rays { stroke-width:.85; stroke-linecap:round; }
+.fio-ring { fill:none; stroke:var(--fg); stroke-width:.85; opacity:.82; transition:stroke 200ms ease,filter 200ms ease; }
+.fio-loz { fill:none; stroke:var(--fg); stroke-width:.95; transition:stroke 200ms ease; }
+.fio-core { fill:var(--fg); transition:fill 200ms ease,transform 220ms ease; transform-box:fill-box; transform-origin:center; }
+.fio-rail:hover .fio-ao,.fio-rail.is-active .fio-ao,.fio-handle.is-drag .fio-ao { opacity:.86; transform:scale(1) rotate(0deg); }
+.fio-rail:hover .fio-ai,.fio-rail.is-active .fio-ai,.fio-handle.is-drag .fio-ai { opacity:.74; transform:scale(1) rotate(0deg); }
+.fio-rail:hover .fio-petals,.fio-rail.is-active .fio-petals,.fio-handle.is-drag .fio-petals { opacity:.76; transform:scale(1) rotate(0deg); }
+.fio-rail:hover .fio-rays,.fio-rail.is-active .fio-rays,.fio-handle.is-drag .fio-rays { opacity:.82; transform:scale(1) rotate(0deg); }
+.fio-rail:hover .fio-ring,.fio-rail.is-active .fio-ring,.fio-handle.is-drag .fio-ring,.fio-rail:hover .fio-loz,.fio-rail.is-active .fio-loz,.fio-handle.is-drag .fio-loz { stroke:var(--fgb); filter:drop-shadow(0 0 3px var(--fgg)); }
+.fio-rail:hover .fio-core,.fio-rail.is-active .fio-core,.fio-handle.is-drag .fio-core { fill:var(--fgb); transform:scale(1.16); }
+.fio-pill { position:absolute; right:32px; top:50%; transform:translateY(-50%); padding:2px 8px; border-radius:99px; background:var(--fbg); color:var(--fink); border:1px solid rgba(216,179,106,.48); font:600 10.5px/1.3 Arial,sans-serif; white-space:nowrap; pointer-events:none; box-shadow:0 2px 8px rgba(18,12,6,.22); }
+.fio-pill[hidden] { display:none !important; }
+html[data-theme="dark"] .fio-rail { --fg:#d4ad62; --fgb:#f3d79b; --fgl:rgba(212,173,98,.38); --fgg:rgba(243,215,155,.32); }
+
+/* === AFK-REAL-GABINETE-ORNAMENTS-START === */
+:root {
+  --afk-wing:#8b5a1e;
+  --afk-gold:#c99a47;
+  --afk-mahogany:#331b10;
+  --afk-card:#c9bca6;
+  --afk-card-hover:#c0b198;
+  --afk-card:color-mix(in srgb,var(--paper,#cfc3ae) 92%,var(--ink,#1f130b));
+  --afk-card-hover:color-mix(in srgb,var(--paper,#cfc3ae) 86%,var(--ink,#1f130b));
+  --afk-chalk:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='84' height='84' viewBox='0 0 84 84'%3E%3Cg fill='%23634118' fill-opacity='0.055'%3E%3Ccircle cx='7' cy='11' r='0.9'/%3E%3Ccircle cx='23' cy='6' r='0.7'/%3E%3Ccircle cx='41' cy='15' r='1.0'/%3E%3Ccircle cx='59' cy='8' r='0.8'/%3E%3Ccircle cx='76' cy='19' r='0.9'/%3E%3Ccircle cx='14' cy='29' r='1.0'/%3E%3Ccircle cx='33' cy='25' r='0.7'/%3E%3Ccircle cx='51' cy='32' r='0.9'/%3E%3Ccircle cx='68' cy='28' r='0.9'/%3E%3Ccircle cx='25' cy='43' r='1.0'/%3E%3Ccircle cx='63' cy='46' r='1.0'/%3E%3Ccircle cx='17' cy='64' r='0.9'/%3E%3Ccircle cx='37' cy='69' r='1.0'/%3E%3Ccircle cx='72' cy='71' r='0.9'/%3E%3C/g%3E%3C/svg%3E");
+  --afk-orn-wing:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 14' fill='none'%3E%3Cpath d='M3 7 L6.5 3.5 L10 7 L6.5 10.5 Z' stroke='%238b5a1e' stroke-width='1.1'/%3E%3Cpath d='M18 1.2 L19.8 5.4 L24 7 L19.8 8.6 L18 12.8 L16.2 8.6 L12 7 L16.2 5.4 Z' fill='%238b5a1e'/%3E%3C/svg%3E");
+  --afk-orn-star:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' fill='none'%3E%3Cpath d='M9 1.5 L10.7 7.3 L16.5 9 L10.7 10.7 L9 16.5 L7.3 10.7 L1.5 9 L7.3 7.3 Z' fill='%238b5a1e' fill-opacity='0.42'/%3E%3C/svg%3E");
+  --afk-orn-rod:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 18' preserveAspectRatio='xMidYMid meet' fill='none'%3E%3Ccircle cx='12' cy='9' r='2.5' fill='%238b5a1e' fill-opacity='0.78'/%3E%3Cpath d='M18 5 L18 13 M22 6.5 L22 11.5' stroke='%238b5a1e' stroke-opacity='0.72' stroke-width='1.1'/%3E%3Cline x1='22' y1='9' x2='264' y2='9' stroke='%238b5a1e' stroke-opacity='0.48' stroke-width='1'/%3E%3Cpath d='M274 5.5 L278 9 L274 12.5 L270 9 Z' stroke='%238b5a1e' stroke-width='1.1'/%3E%3Cpath d='M300 2 L303 7.2 L309 9 L303 10.8 L300 16 L297 10.8 L291 9 L297 7.2 Z' fill='%238b5a1e' fill-opacity='0.88'/%3E%3Cpath d='M326 5.5 L330 9 L326 12.5 L322 9 Z' stroke='%238b5a1e' stroke-width='1.1'/%3E%3Cline x1='336' y1='9' x2='578' y2='9' stroke='%238b5a1e' stroke-opacity='0.48' stroke-width='1'/%3E%3Cpath d='M578 6.5 L578 11.5 M582 5 L582 13' stroke='%238b5a1e' stroke-opacity='0.72' stroke-width='1.1'/%3E%3Ccircle cx='588' cy='9' r='2.5' fill='%238b5a1e' fill-opacity='0.78'/%3E%3C/svg%3E");
+}
+body {
+  background-color:var(--paper);
+  background-image:var(--afk-chalk);
+  background-repeat:repeat;
+  background-size:84px 84px;
+}
+
+/* Prancha iluminada com detalhe discreto Alphonse Mucha × Eternos (livro aberto + penas cruzadas) */
+.hero-mold {
+  position:relative;
+  margin-top:48px;
+  margin-bottom:24px;
+  overflow:visible;
+}
+.hero {
+  display:grid;
+  grid-template-columns:1.35fr 1fr;
+  gap:26px;
+  align-items:end;
+  position:relative;
+  isolation:isolate;
+  margin:0;
+  padding:30px 36px 24px;
+  border-radius:8px;
+  border:1.5px solid rgba(196,151,70,.78);
+  background-color:var(--afk-mahogany);
+  background-image:url("../assets/library/banner-redacao-provas.webp");
+  background-size:cover;
+  background-position:right center;
+  color:#f4ead6;
+  overflow:hidden;
+  box-shadow:0 8px 22px rgba(24,12,6,.22),inset 0 0 0 3px rgba(24,12,6,.42),inset 0 0 0 4px rgba(212,168,92,.26);
+}
+.hero::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  background:linear-gradient(96deg,rgba(24,12,6,.92) 0%,rgba(28,14,7,.80) 48%,rgba(24,12,6,.36) 78%,rgba(24,12,6,.18) 100%);
+}
+.hero-mold::after {
+  content:"";
+  position:absolute;
+  left:50%;
+  top:-41px;
+  width:198px;
+  height:53px;
+  transform:translateX(-50%);
+  z-index:3;
+  pointer-events:none;
+  opacity:.94;
+  background:url("../assets/library/academy-mucha-crest.webp") center/contain no-repeat;
+  filter:drop-shadow(0 2px 6px rgba(24,15,7,.22));
+}
+html[data-theme="dark"] .hero-mold::after {
+  filter:drop-shadow(0 3px 10px rgba(0,0,0,.48)) brightness(1.06) contrast(1.04);
+}
+.hero-copy,.hero-note { position:relative; z-index:2; }
+.hero .eyebrow { display:inline-block; padding:3px 11px; border-radius:99px; border:1px solid rgba(230,198,126,.55); background:rgba(24,12,6,.62); color:#f2cf88; letter-spacing:.12em; }
+.hero h1 { font-family:Georgia,"Times New Roman",serif; font-size:clamp(1.75rem,3.1vw,2.55rem); line-height:1.14; font-weight:650; margin:12px 0 12px; color:#f8eed9; text-shadow:0 2px 10px rgba(10,5,2,.75); letter-spacing:-.02em; }
+.hero .intro { color:#ebd9bc; max-width:48ch; font-size:.92rem; line-height:1.55; }
+.hero-meta { display:flex; flex-wrap:wrap; gap:8px; margin-top:14px; }
+.hero-chip { display:inline-flex; align-items:center; gap:5px; font-size:.72rem; font-weight:600; color:#f3dca8; background:rgba(24,12,6,.66); border:1px solid rgba(230,198,126,.42); border-radius:99px; padding:4px 10px; }
+.hero-note { background:rgba(24,12,6,.78); border:1px solid rgba(230,198,126,.44); border-left:3px solid #d9ae62; border-radius:8px; padding:16px 18px; color:#f4ead6; box-shadow:0 6px 18px rgba(10,5,2,.35); }
+.hero-note .label { color:#f0c675; margin-bottom:6px; }
+.hero-note > p { font:400 1.04rem/1.48 Georgia,serif; color:#f8eed9; margin:0 0 8px; }
+.hero-note .small { color:#dfd0b4; font-size:.76rem; }
+.hero-place { grid-column:1/-1; justify-self:end; max-width:100%; margin:-12px 0 -6px; padding:5px 12px; border-radius:14px; background:rgba(24,12,6,.74); border:1px solid rgba(230,198,126,.38); color:#e4d3b4; font-size:.73rem; line-height:1.38; position:relative; z-index:2; }
+.hero-place strong { color:#f2cf88; font-weight:700; }
+
+/* Cabeçalhos de seção e mapa */
+.section-heading { display:flex; justify-content:space-between; align-items:baseline; gap:12px; padding-bottom:10px; margin-bottom:16px; border-bottom:1px solid rgba(139,90,30,.28); }
+.section-heading h2 { display:inline-flex; align-items:center; gap:8px; font-family:Georgia,"Times New Roman",serif; font-size:1.12rem; font-weight:650; color:var(--ink); }
+.section-heading h2::before { content:""; display:inline-block; width:24px; height:14px; background:var(--afk-orn-wing) center/contain no-repeat; flex-shrink:0; }
+.section-heading p { font-size:.78rem; color:var(--muted); }
+
+/* Cartas cartográficas do percurso (.route) — sem fio quebrado nem colisão de breakpoints */
+.route { display:grid; grid-template-columns:repeat(var(--route-cols,4),minmax(0,1fr)); list-style:none; padding:0; margin:0; gap:12px; }
+.route li { min-width:0; }
+.route a,.route .tab-btn {
+  position:relative;
+  height:100%;
+  width:100%;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  padding:15px 15px 14px;
+  background-color:var(--afk-card);
+  border:1.5px solid rgba(139,90,30,.42);
+  border-top:3px solid var(--afk-wing);
+  border-radius:8px;
+  text-decoration:none;
+  text-align:left;
+  color:var(--ink);
+  font:inherit;
+  cursor:pointer;
+  box-shadow:0 3px 10px rgba(42,24,12,.08),inset 0 0 0 3px rgba(207,195,174,.38),inset 0 0 0 4px rgba(139,90,30,.14);
+  transition:transform 140ms ease,border-color 140ms ease,background-color 140ms ease,box-shadow 140ms ease;
+}
+.route a::after,.route .tab-btn::after { content:""; position:absolute; top:8px; right:8px; width:13px; height:13px; pointer-events:none; background:var(--afk-orn-star) center/contain no-repeat; }
+.route a:hover,.route .tab-btn:hover,.route .tab-btn.active {
+  transform:translateY(-2px);
+  background-color:var(--afk-card-hover);
+  border-color:var(--afk-wing);
+  box-shadow:0 7px 16px rgba(42,24,12,.14),inset 0 0 0 3px rgba(207,195,174,.4),inset 0 0 0 4px rgba(139,90,30,.34);
+}
+.route .tab-btn.active { border-top-color:var(--afk-gold); background-color:var(--tint); }
+.step-no { display:inline-flex; align-items:center; align-self:flex-start; gap:6px; padding:3px 10px 3px 8px; border-radius:99px; background:var(--afk-mahogany); border:1px solid var(--afk-gold); color:#f0c675; font-size:.72rem; font-weight:700; font-variant-numeric:tabular-nums; }
+.academy-phosphor { display:inline-block; width:14px; height:14px; flex-shrink:0; fill:currentColor; }
+.route strong { font-family:Georgia,"Times New Roman",serif; font-size:1rem; line-height:1.22; color:var(--ink); }
+.route a>span:not(.step-no),.route .tab-btn>span:not(.step-no) { font-size:.77rem; line-height:1.4; color:var(--muted); }
+
+/* Capítulos com varão vitoriano e medalhão numérico */
+.chapters { padding-top:16px; }
+.chapter { position:relative; padding-block:44px 28px; scroll-margin-top:20px; }
+.chapter::before { content:""; position:absolute; top:10px; left:0; right:0; height:18px; pointer-events:none; background:var(--afk-orn-rod) center/100% 18px no-repeat; }
+.chapter-head { display:flex; gap:16px; margin-bottom:20px; align-items:flex-start; }
+.chapter-no { display:inline-flex; align-items:center; justify-content:center; min-width:48px; height:48px; padding:0 8px; border-radius:8px; background:var(--afk-mahogany); border:1.5px solid var(--afk-gold); color:#f0c675; font:700 1.35rem/1 Georgia,serif; box-shadow:0 4px 10px rgba(32,16,8,.18),inset 0 0 0 2px rgba(240,198,117,.22); flex-shrink:0; cursor:pointer; }
+.chapter-head h2 { font-family:Georgia,"Times New Roman",serif; font-size:clamp(1.25rem,2.1vw,1.65rem); line-height:1.22; font-weight:650; color:var(--ink); margin:2px 0 4px; cursor:pointer; }
+.chapter-head h2:hover,.chapter-no:hover { opacity:.82; }
+.chapter-lead { font-size:.9rem; color:var(--muted); max-width:68ch; }
+.back-map { margin-left:auto; flex-shrink:0; border:1px solid rgba(139,90,30,.45); background:var(--afk-card); border-radius:99px; padding:6px 12px; font-size:.73rem; font-weight:600; text-decoration:none; color:var(--ink); transition:background 140ms ease,color 140ms ease; }
+.back-map:hover { background:var(--afk-mahogany); border-color:var(--afk-gold); color:#f4ead6; }
+
+/* Tipografia solta de respiro (sem caixa desnecessária) */
+.prose-lead { max-width:70ch; font-size:.94rem; line-height:1.65; color:var(--ink); margin:0 0 18px; }
+.prose-lead + .prose-lead { margin-top:-6px; }
+.prose-note { max-width:70ch; font-size:.86rem; line-height:1.6; color:var(--muted); margin:12px 0 18px; }
+
+/* 1. Epígrafe Dourada Limpa (sem caixa pesada, respiro puro) */
+.epigraph { margin:20px 0 24px; padding:4px 0 4px 20px; border-left:3px solid var(--afk-gold); max-width:68ch; }
+.epigraph p { font:400 1.08rem/1.58 Georgia,"Times New Roman",serif; color:var(--ink); margin:0; }
+.epigraph cite { display:block; margin-top:8px; font-style:normal; font-size:.76rem; font-weight:600; color:var(--muted); letter-spacing:.02em; }
+
+/* 2. Bastidor Real (história comprovada de autor) */
+.backstage-card { margin:22px 0; padding:18px 20px; border-radius:10px; background:var(--tint); border:1px solid rgba(139,90,30,.38); border-left:4px solid var(--afk-gold); }
+.backstage-badge { display:inline-block; font-size:.66rem; font-weight:750; letter-spacing:.12em; text-transform:uppercase; color:var(--accent); margin-bottom:6px; }
+.backstage-card h3 { font-family:Georgia,serif; font-size:1.04rem; line-height:1.3; margin:0 0 8px; color:var(--ink); }
+.backstage-card p { font-size:.88rem; line-height:1.6; color:var(--ink); max-width:74ch; margin:0; }
+.backstage-card p + p { margin-top:8px; }
+.backstage-source { display:block; margin-top:10px; padding-top:8px; border-top:1px dashed rgba(139,90,30,.32); font-size:.74rem; color:var(--muted); }
+
+/* 3. Contraste Real Lado a Lado (.contrast-pair) — ANTES | DEPOIS, MITO | OFÍCIO, etc. */
+.contrast-pair { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:18px 0; align-items:stretch; }
+.contrast-col { padding:18px 20px; border-radius:9px; border:1px solid var(--line); min-width:0; display:flex; flex-direction:column; gap:8px; }
+.contrast-col.is-before { background:var(--soft); border-color:var(--line); }
+.contrast-col.is-after { background:var(--afk-card); border:1.5px solid rgba(139,90,30,.46); border-left:4px solid var(--afk-gold); }
+.contrast-tag { display:inline-block; align-self:flex-start; font-size:.66rem; font-weight:750; letter-spacing:.11em; text-transform:uppercase; padding:3px 9px; border-radius:99px; }
+.contrast-col.is-before .contrast-tag { background:rgba(31,19,11,.1); color:var(--muted); }
+.contrast-col.is-after .contrast-tag { background:var(--afk-mahogany); color:#f0c675; border:1px solid var(--afk-gold); }
+.contrast-col h4 { font-family:Georgia,serif; font-size:1rem; line-height:1.3; color:var(--ink); }
+.contrast-col p { font-size:.87rem; line-height:1.58; color:var(--ink); }
+.contrast-col .quote-sample { font:400 .96rem/1.55 Georgia,serif; padding:10px 12px; background:var(--paper); border-radius:6px; border-left:2px solid var(--line); }
+.contrast-col.is-after .quote-sample { border-left-color:var(--afk-gold); }
+.contrast-col .small { margin-top:auto; padding-top:6px; }
+
+/* 4. Pranchas equilibradas (.clean-grid) — nunca deixa buraco ímpar */
+.clean-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin:18px 0; }
+.clean-grid.cols-3 { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.clean-grid > .card:last-child:nth-child(odd) { grid-column:1 / -1; }
+.clean-grid.cols-3 > .card:last-child:nth-child(odd) { grid-column:auto; }
+.card { position:relative; padding:18px 20px; border-radius:9px; background:var(--afk-card); border:1.5px solid rgba(139,90,30,.38); box-shadow:0 3px 10px rgba(42,24,12,.09); min-width:0; }
+.card::after { content:""; position:absolute; top:10px; right:10px; width:12px; height:12px; pointer-events:none; background:var(--afk-orn-star) center/contain no-repeat; }
+.card-kicker { display:block; font-size:.67rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--accent); margin-bottom:6px; }
+.card h3 { font-family:Georgia,serif; font-size:1.04rem; line-height:1.3; margin:0 0 8px; color:var(--ink); }
+.card p { font-size:.87rem; line-height:1.58; color:var(--ink); }
+.card p + p { margin-top:8px; }
+.card ul { margin:8px 0 0; padding-left:18px; font-size:.86rem; line-height:1.55; }
+.card li + li { margin-top:5px; }
+
+/* 5. Lista numerada calma / trilha passo a passo (ideal para TDAH) */
+.step-track { list-style:none; padding:0; margin:18px 0; display:grid; gap:10px; }
+.step-track li { display:grid; grid-template-columns:36px 1fr; gap:12px; align-items:start; padding:14px 16px; border-radius:8px; background:var(--afk-card); border:1px solid rgba(139,90,30,.34); }
+.step-badge { display:inline-flex; align-items:center; justify-content:center; width:30px; height:30px; border-radius:6px; background:var(--afk-mahogany); color:#f0c675; border:1px solid var(--afk-gold); font:700 .8rem/1 Georgia,serif; }
+.step-track strong { display:block; font-size:.94rem; color:var(--ink); margin-bottom:3px; }
+.step-track p { font-size:.85rem; line-height:1.55; color:var(--muted); }
+
+/* 6. Acordeão de 1 coluna com chevron explícito (zero buracos de 2 colunas) */
+.accordion-list { display:grid; gap:10px; margin:18px 0; }
+.acc-item { border:1px solid rgba(139,90,30,.38); border-radius:9px; background:var(--afk-card); overflow:hidden; }
+.acc-trigger { width:100%; display:flex; align-items:baseline; gap:12px; padding:14px 18px; background:transparent; border:0; color:var(--ink); font:inherit; text-align:left; cursor:pointer; }
+.acc-trigger:hover { background:var(--afk-card-hover); }
+.acc-num { font-size:.74rem; font-weight:700; color:var(--accent); font-variant-numeric:tabular-nums; flex-shrink:0; }
+.acc-quote { font:400 1.02rem/1.45 Georgia,serif; flex:1; min-width:0; }
+.acc-meta { font-size:.75rem; color:var(--muted); flex-shrink:0; }
+.acc-chev { font-size:.82rem; color:var(--accent); flex-shrink:0; transition:transform 160ms ease; margin-left:4px; }
+.acc-item.is-open .acc-chev { transform:rotate(180deg); }
+.acc-body { display:none; padding:14px 18px 16px; border-top:1px solid var(--line); background:var(--paper); }
+.acc-item.is-open .acc-body { display:block; }
+.acc-body p { font-size:.87rem; line-height:1.6; max-width:74ch; }
+.acc-body p + p { margin-top:8px; }
+.acc-pill { display:inline-block; margin-top:10px; font-size:.72rem; font-weight:650; color:var(--accent); background:var(--tint); border:1px solid rgba(139,90,30,.3); border-radius:99px; padding:3px 10px; }
+
+/* 7. Abas e Diagrama Proporcional Real */
+.tabs-bar { display:flex; gap:8px; flex-wrap:wrap; margin:16px 0 14px; }
+.tab-pill { padding:8px 14px; border-radius:99px; border:1px solid rgba(139,90,30,.42); background:var(--afk-card); color:var(--ink); font:inherit; font-size:.82rem; font-weight:600; cursor:pointer; }
+.tab-pill:hover { background:var(--afk-card-hover); }
+.tab-pill.is-active { background:var(--afk-mahogany); border-color:var(--afk-gold); color:#f4ead6; }
+.tab-panel { display:none; padding:20px; border-radius:10px; background:var(--afk-card); border:1.5px solid rgba(139,90,30,.42); }
+.tab-panel.is-active { display:block; }
+.prop-bar { display:flex; gap:8px; margin-bottom:18px; }
+.prop-seg { padding:12px 10px; border-radius:7px; background:var(--soft); border:1px solid var(--line); text-align:center; min-width:0; }
+.prop-seg.is-highlight { background:var(--tint); border-color:var(--afk-gold); }
+.prop-seg strong { display:block; font-size:.76rem; letter-spacing:.06em; text-transform:uppercase; color:var(--ink); }
+.prop-seg span { display:block; font-size:.74rem; color:var(--muted); margin-top:3px; }
+.panel-cols { display:grid; grid-template-columns:1.15fr 1fr; gap:18px; align-items:start; }
+.panel-cols h3 { font-family:Georgia,serif; font-size:1.08rem; margin:0 0 8px; }
+.panel-cols p { font-size:.88rem; line-height:1.6; }
+.panel-cols p + p { margin-top:8px; }
+.panel-aside { padding:14px 16px; border-radius:8px; background:var(--paper); border:1px solid var(--line); border-left:3px solid var(--afk-gold); }
+.panel-aside strong { display:block; font-size:.72rem; letter-spacing:.09em; text-transform:uppercase; color:var(--accent); margin-bottom:6px; }
+.panel-aside ul { margin:0; padding-left:18px; font-size:.84rem; line-height:1.55; }
+.panel-aside li + li { margin-top:5px; }
+
+/* Tabelas editoriais limpas */
+.table-wrap { overflow-x:auto; margin:18px 0; border-radius:10px; border:1.5px solid rgba(139,90,30,.42); background:var(--afk-card); }
+.ed-table { width:100%; border-collapse:collapse; font-size:.84rem; }
+.ed-table th,.ed-table td { padding:12px 14px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; line-height:1.5; }
+.ed-table th { font-size:.72rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); background:var(--soft); }
+.ed-table tr:last-child td { border-bottom:0; }
+.ed-table strong { color:var(--ink); }
+
+/* Timeline, capa simulada, details, formulários interativos */
+.timeline { list-style:none; padding:0 0 0 18px; margin:18px 0; border-left:2px solid var(--afk-gold); }
+.timeline li { position:relative; padding:0 0 16px 8px; }
+.timeline li:last-child { padding-bottom:0; }
+.timeline li::before { content:""; position:absolute; width:9px; height:9px; border-radius:50%; background:var(--afk-gold); border:2px solid var(--paper); top:5px; left:-24px; }
+.timeline strong { display:block; font-size:.9rem; color:var(--ink); }
+.timeline span { display:block; font-size:.84rem; color:var(--muted); margin-top:2px; line-height:1.55; }
+.cover-example { display:grid; grid-template-columns:120px 1fr; gap:20px; align-items:center; margin-top:12px; }
+.book-cover { aspect-ratio:2/3; display:flex; flex-direction:column; align-items:flex-start; padding:15px 12px; background:var(--afk-mahogany); color:#f4ead6; border:1px solid var(--afk-gold); border-left:5px solid #59351e; box-shadow:5px 6px 0 rgba(31,19,11,.22); border-radius:2px 5px 5px 2px; }
+.book-cover > span { font-size:7px; letter-spacing:.16em; color:#e6c67e; }
+.book-cover strong { font:400 21px/1.08 Georgia,serif; margin-top:16px; color:#f8eed9; }
+.book-cover small { font-size:6.5px; letter-spacing:.12em; margin-top:auto; color:#dfd0b4; }
+.plain-list { list-style:none; padding:0; margin:12px 0 0; font-size:.83rem; }
+.plain-list li { display:flex; gap:14px; justify-content:space-between; padding:8px 0; border-bottom:1px solid var(--line); }
+.plain-list li:last-child { border-bottom:0; }
+.plain-list span { color:var(--muted); }
+.plain-list strong { font-weight:600; text-align:right; color:var(--ink); }
+.depth { border:1px solid rgba(139,90,30,.38); border-radius:8px; margin-top:14px; background:var(--afk-card); }
+.depth summary { cursor:pointer; padding:13px 16px; font-size:.86rem; font-weight:650; color:var(--ink); }
+.depth summary:hover,.depth[open] summary { background:var(--soft); }
+.depth > div { padding:14px 16px 16px; border-top:1px solid var(--line); font-size:.85rem; line-height:1.6; max-width:74ch; }
+.depth p + p { margin-top:10px; }
+.depth pre { white-space:pre-wrap; overflow-wrap:anywhere; font:.8rem/1.75 ui-monospace,monospace; padding:14px; background:var(--paper); border:1px solid var(--line); border-radius:6px; margin:8px 0 0; color:var(--ink); }
+
+/* Campos interativos e exercícios */
+.lab-box { padding:20px; border-radius:10px; background:var(--afk-card); border:1.5px solid rgba(139,90,30,.42); margin:18px 0; }
+.lab-box h3 { font-family:Georgia,serif; font-size:1.05rem; margin:0 0 6px; }
+.lab-box > p { font-size:.86rem; color:var(--muted); margin-bottom:14px; }
+.lab-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.lab-field label { display:block; font-size:.74rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); margin-bottom:5px; }
+.lab-box input[type="text"],.lab-box textarea,.lab-box select { width:100%; padding:10px 12px; border:1px solid rgba(139,90,30,.42); border-radius:6px; background:var(--paper); color:var(--ink); font:inherit; font-size:.88rem; }
+.lab-box textarea { min-height:84px; resize:vertical; }
+.btn-primary { display:inline-flex; align-items:center; gap:6px; margin-top:12px; padding:9px 16px; border-radius:7px; border:1px solid var(--afk-gold); background:var(--afk-mahogany); color:#f4ead6; font:inherit; font-size:.83rem; font-weight:600; cursor:pointer; }
+.btn-primary:hover { filter:brightness(1.1); }
+.btn-soft { display:inline-flex; align-items:center; gap:6px; padding:8px 13px; border-radius:7px; border:1px solid rgba(139,90,30,.4); background:var(--paper); color:var(--ink); font:inherit; font-size:.8rem; font-weight:600; cursor:pointer; text-decoration:none; }
+.btn-soft:hover { background:var(--soft); }
+.lab-result { display:none; margin-top:14px; padding:14px 16px; border-radius:8px; background:var(--paper); border:1px solid rgba(139,90,30,.34); border-left:3px solid var(--afk-gold); font-size:.86rem; line-height:1.58; }
+.lab-result.is-visible { display:block; }
+
+/* Takeaway de 1 minuto + Encerramento + Rodapé */
+.takeaway { display:flex; gap:14px; align-items:baseline; margin-top:20px; padding:14px 18px; border-radius:8px; background:var(--soft); border-left:3px solid var(--accent); font-size:.86rem; }
+.takeaway span { flex-shrink:0; font-size:.7rem; font-weight:750; letter-spacing:.1em; text-transform:uppercase; color:var(--accent); }
+.closing { position:relative; padding:24px 26px; border-radius:10px; background:var(--afk-card); border:1.5px solid #9c7233; box-shadow:0 6px 18px rgba(42,24,12,.1),inset 0 0 0 4px rgba(207,195,174,.42),inset 0 0 0 5px rgba(156,114,51,.3); margin-block:18px 32px; }
+.closing h2 { font-family:Georgia,serif; font-size:1.3rem; margin:6px 0 8px; color:var(--ink); }
+.closing > p { font-size:.89rem; color:var(--muted); max-width:66ch; }
+.related { display:flex; flex-wrap:wrap; gap:10px; margin-top:16px; }
+.footer { display:flex; justify-content:space-between; align-items:center; gap:14px; padding-block:20px 34px; border-top:1px dashed rgba(139,90,30,.45); font-size:.76rem; color:var(--muted); }
+
+/* Modo Noturno calibrado (Nogueira Opaca #211a14 + Ouro Iluminado) */
+html[data-theme="dark"] {
+  color-scheme:dark;
+  --paper:#211a14;
+  --ink:#d9cebc;
+  --accent:#d4aa62;
+  --card:#2b221a;
+  --soft:#33281f;
+  --muted:#b7a78f;
+  --line:#4a3b2c;
+  --tint:#30251b;
+  --focus:#453422;
+  --afk-wing:#d4aa62;
+  --afk-gold:#d4aa62;
+  --afk-card:#2b221a;
+  --afk-card-hover:#362b21;
+  --ok:#7cc48e;
+  --warn:#e4b363;
+  --bad:#e08278;
+  --afk-chalk:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='84' height='84' viewBox='0 0 84 84'%3E%3Cg fill='%23d4aa62' fill-opacity='0.045'%3E%3Ccircle cx='7' cy='11' r='0.9'/%3E%3Ccircle cx='23' cy='6' r='0.7'/%3E%3Ccircle cx='41' cy='15' r='1.0'/%3E%3Ccircle cx='59' cy='8' r='0.8'/%3E%3Ccircle cx='76' cy='19' r='0.9'/%3E%3Ccircle cx='14' cy='29' r='1.0'/%3E%3Ccircle cx='51' cy='32' r='0.9'/%3E%3Ccircle cx='25' cy='43' r='1.0'/%3E%3Ccircle cx='63' cy='46' r='1.0'/%3E%3Ccircle cx='37' cy='69' r='1.0'/%3E%3C/g%3E%3C/svg%3E");
+  --afk-orn-wing:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 14' fill='none'%3E%3Cpath d='M3 7 L6.5 3.5 L10 7 L6.5 10.5 Z' stroke='%23d4aa62' stroke-width='1.1'/%3E%3Cpath d='M18 1.2 L19.8 5.4 L24 7 L19.8 8.6 L18 12.8 L16.2 8.6 L12 7 L16.2 5.4 Z' fill='%23d4aa62'/%3E%3C/svg%3E");
+  --afk-orn-star:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' fill='none'%3E%3Cpath d='M9 1.5 L10.7 7.3 L16.5 9 L10.7 10.7 L9 16.5 L7.3 10.7 L1.5 9 L7.3 7.3 Z' fill='%23d4aa62' fill-opacity='0.48'/%3E%3C/svg%3E");
+  --afk-orn-rod:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 18' preserveAspectRatio='xMidYMid meet' fill='none'%3E%3Ccircle cx='12' cy='9' r='2.5' fill='%23d4aa62' fill-opacity='0.72'/%3E%3Cpath d='M18 5 L18 13 M22 6.5 L22 11.5' stroke='%23d4aa62' stroke-opacity='0.65' stroke-width='1.1'/%3E%3Cline x1='22' y1='9' x2='264' y2='9' stroke='%23d4aa62' stroke-opacity='0.42' stroke-width='1'/%3E%3Cpath d='M274 5.5 L278 9 L274 12.5 L270 9 Z' stroke='%23d4aa62' stroke-width='1.1'/%3E%3Cpath d='M300 2 L303 7.2 L309 9 L303 10.8 L300 16 L297 10.8 L291 9 L297 7.2 Z' fill='%23d4aa62' fill-opacity='0.86'/%3E%3Cpath d='M326 5.5 L330 9 L326 12.5 L322 9 Z' stroke='%23d4aa62' stroke-width='1.1'/%3E%3Cline x1='336' y1='9' x2='578' y2='9' stroke='%23d4aa62' stroke-opacity='0.42' stroke-width='1'/%3E%3Cpath d='M578 6.5 L578 11.5 M582 5 L582 13' stroke='%23d4aa62' stroke-opacity='0.65' stroke-width='1.1'/%3E%3Ccircle cx='588' cy='9' r='2.5' fill='%23d4aa62' fill-opacity='0.72'/%3E%3C/svg%3E");
+}
+html[data-theme="dark"],html[data-theme="dark"] body { scrollbar-color:#6b5238 #211a14; }
+html[data-theme="dark"] ::-webkit-scrollbar-track { background:#211a14; }
+html[data-theme="dark"] ::-webkit-scrollbar-thumb { background:#6b5238; border-color:#211a14; }
+html[data-theme="dark"] .route a,html[data-theme="dark"] .route .tab-btn,html[data-theme="dark"] .closing { box-shadow:0 4px 14px rgba(0,0,0,.35),inset 0 0 0 3px rgba(33,26,20,.6),inset 0 0 0 4px rgba(212,170,98,.2); }
+html[data-theme="dark"] .contrast-col.is-before .contrast-tag { background:rgba(217,206,188,.14); color:#d9cebc; }
+/* === AFK-REAL-GABINETE-ORNAMENTS-END === */
+
+/* Responsividade limpa sem conflito de breakpoints */
+@media(max-width:860px) {
+  .wrap { width:calc(100% - 36px); }
+  .hero-mold { margin-top:42px; margin-bottom:22px; }
+  .hero { grid-template-columns:1fr; gap:18px; padding:24px 22px; }
+  .hero-mold::after { width:160px; height:43px; top:-33px; }
+  .hero-place { justify-self:stretch; margin:-4px 0 0; }
+  .route { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .panel-cols,.contrast-pair,.clean-grid.cols-3 { grid-template-columns:1fr; }
+}
+@media(max-width:600px) {
+  .wrap { width:calc(100% - 28px); }
+  .hero { padding:22px 18px; }
+  .route,.clean-grid,.lab-grid { grid-template-columns:1fr; }
+  .prop-bar { flex-direction:column; }
+  .chapter-head { flex-wrap:wrap; }
+  .back-map { margin-left:0; }
+  .acc-trigger { flex-wrap:wrap; }
+  .cover-example { grid-template-columns:1fr; }
+  .book-cover { max-width:130px; }
+  .takeaway { flex-direction:column; gap:4px; }
+  .footer { flex-direction:column; align-items:flex-start; }
+}
+@media(prefers-reduced-motion:reduce) {
+  html { scroll-behavior:auto; }
+  *,*::before,*::after { transition:none !important; animation:none !important; }
+}
+@media(forced-colors:active) {
+  .route a,.card,.contrast-col,.backstage-card,.closing,.tab-panel { border-color:CanvasText; }
+}
+@media print {
+  .skip,.back-map,.footer,.related { display:none; }
+  .wrap { width:100%; }
+  .card,.contrast-pair,.backstage-card { break-inside:avoid; }
+}
+
+</style>
+</head>
+<body class="visual-guide">
+<a class="skip" href="#mapa">Ir para o mapa</a>
+<main>
+<div class="hero-mold wrap" id="inicio">
+<header class="hero">
+  <div class="hero-copy">
+    <p class="eyebrow">Academia · Escrita dissertativa e exames</p>
+    <h1>Redação, argumentação e provas</h1>
+    <p class="intro">ENEM, PAEBES e vestibulares sem receitas engessadas nem notas inventadas: escreva com autonomia, estude a arquitetura da língua e revise com clareza usando as 18 lentes locais.</p>
+    <div class="hero-meta">
+      <span class="hero-chip">4 blocos</span><span class="hero-chip">~6 min de leitura</span><span class="hero-chip">ENEM · PAEBES · Vestibulares</span>
+    </div>
+  </div>
+  <aside class="hero-note" aria-label="Ideia central">
+    <span class="label">Princípio de honestidade</span>
+    <p>Nenhuma ferramenta offline finge saber sua nota final. O Escrevaral mede com rigor o que é verificável na língua — e devolve o pensamento crítico para você.</p>
+    <span class="small">100% offline · manuscrito sempre intacto · zero correção automática</span>
+  </aside>
+  <p class="hero-place"><strong>Biblioteca Mário de Andrade</strong> · São Paulo, SP — salão de leitura inspirado na tradição das bibliotecas públicas brasileiras.</p>
+</header>
+</div>
+
+<section class="wrap" id="mapa" aria-labelledby="mapa-title">
+  <div class="section-heading">
+    <h2 id="mapa-title">Mapa do estudo</h2>
+    <p>Escolha o bloco que você precisa agora — clique em qualquer título de capítulo para voltar aqui.</p>
+  </div>
+  <ol class="route" style="--route-cols:4">
+    <li><a href="#cap-1"><span class="step-no">01</span><strong>O que cada prova avalia</strong><span>Matrizes oficiais do ENEM (C1–C5), do PAEBES (C1–C4) e dos vestibulares.</span></a></li>
+    <li><a href="#cap-2"><span class="step-no">02</span><strong>Lentes vs. olhar humano</strong><span>Onde as engines locais são cirúrgicas e onde só o seu juízo decide.</span></a></li>
+    <li><a href="#cap-3"><span class="step-no">03</span><strong>Costura e norma formal</strong><span>Coesão, queísmo, vírgula sujeito-verbo, porquês e registro sem perder a voz.</span></a></li>
+    <li><a href="#cap-4"><span class="step-no">04</span><strong>Ritual em 5 passagens</strong><span>Checklist calmo para revisar sua folha antes de passar a limpo.</span></a></li>
+  </ol>
+</section>
+
+<div class="chapters wrap">
+
+<section class="chapter" id="cap-1" aria-labelledby="c1-title">
+  <div class="chapter-head">
+    <span class="chapter-no">01</span>
+    <div>
+      <h2 id="c1-title">O que cada prova realmente avalia</h2>
+      <p class="chapter-lead">Entender a régua oficial tira o medo da folha em branco e transforma a revisão em ofício concreto.</p>
+    </div>
+    <a class="back-map" href="#mapa">↑ Mapa</a>
+  </div>
+  <p class="prose-lead">No Brasil, as grandes avaliações escritas não procuram palavras difíceis nem frases decoradas. Elas avaliam se você domina a convenção da escrita formal, sustenta um projeto claro de sentido e costura bem seus parágrafos dentro do gênero pedido.</p>
+
+  <div class="table-wrap">
+    <table class="ed-table">
+      <thead>
+        <tr>
+          <th>Exame</th>
+          <th>Gênero / extensão</th>
+          <th>Competências oficiais</th>
+          <th>Lentes mais úteis no Escrevaral</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>ENEM (INEP)</strong></td>
+          <td>Dissertativo-argumentativo em prosa · 8 a 30 linhas</td>
+          <td><strong>C1</strong> Norma formal e sintaxe · <strong>C2</strong> Tema, gênero e repertório · <strong>C3</strong> Projeto de texto e argumentação · <strong>C4</strong> Coesão inter/intraparágrafos · <strong>C5</strong> Proposta de intervenção (agente, ação, meio, efeito, detalhamento + direitos humanos).</td>
+          <td><em>Ortografia</em>, <em>Acentuação</em>, <em>Pontuação</em>, <em>Crase</em>, <em>Concordância</em>, <em>Regência e registro</em>, <em>Coesão e conectivos</em>, <em>Subordinação</em> e <em>Repetição</em>.</td>
+        </tr>
+        <tr>
+          <td><strong>PAEBES (SEDU-ES / CAEd)</strong></td>
+          <td>Produção textual escolar (forte presença narrativa e dissertativa conforme a etapa; mínimo de linhas autorais na triagem)</td>
+          <td><strong>C1</strong> Registro (convenções, gramática e adequação ao registro escrito) · <strong>C2</strong> Coerência temática · <strong>C3</strong> Tipologia textual (introdução, conflito/desenvolvimento e desfecho) · <strong>C4</strong> Coesão (conectores, retomadas e pontuação).</td>
+          <td><em>Coesão e conectivos</em>, <em>Pontuação</em>, <em>Ortografia</em>, <em>Acentuação</em>, <em>Regência e registro</em>, <em>Diálogo</em> (em narrativas) e <em>Ritmo</em>.</td>
+        </tr>
+        <tr>
+          <td><strong>Vestibulares e concursos</strong><br><span class="small">FUVEST, UNICAMP, UERJ, redações técnicas</span></td>
+          <td>Dissertação, crônica, carta, manifesto ou síntese conforme edital</td>
+          <td>Leitura crítica da coletânea, autoria argumentativa, clareza sintática, precisão vocabular e adequação de registro ao interlocutor.</td>
+          <td><em>Coesão e conectivos</em>, <em>Relações da oração</em>, <em>Subordinação</em>, <em>Expressões</em>, <em>Ritmo</em> e o <em>Cartão de Sinônimos</em> (P01 offline).</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="takeaway">
+    <span>Resumo</span>
+    <p>Use o modelo <strong>7. Redação do Enem</strong> na Estante do Escrevaral para organizar tese, rascunho e checklist — e combine o planejamento humano com o exame determinístico de <strong>C1</strong> e <strong>C4</strong>.</p>
+  </div>
+</section>
+
+<section class="chapter" id="cap-2" aria-labelledby="c2-title">
+  <div class="chapter-head">
+    <span class="chapter-no">02</span>
+    <div>
+      <h2 id="c2-title">O que as lentes medem de verdade vs. o que depende de você</h2>
+      <p class="chapter-lead">Transparência total: saiba exatamente onde o motor offline entrega precisão e onde só o seu olhar crítico pode julgar.</p>
+    </div>
+    <a class="back-map" href="#mapa">↑ Mapa</a>
+  </div>
+
+  <div class="contrast-pair">
+    <div class="contrast-col is-after">
+      <span class="contrast-tag">O Escrevaral mede com rigor (C1 · C4)</span>
+      <h4>Verificação simbólica determinística, 100% offline</h4>
+      <p><strong>Convenções (M05):</strong> 336 grafias inequívocas e formas pré-Acordo 1990, 380 acentos livres de homografia (todos validados contra 92.404 formas válidas do P01), pontuação tipográfica + <em>vírgula solitária entre sujeito e verbo</em> via M03, 6 regras proibitivas de crase, concordância de <em>haver/existir/fazer</em>, regências clássicas, os quatro porquês em contextos inequívocos e espelho de marcas orais fora de diálogos.</p>
+      <p><strong>Coesão e arquitetura (M06 · M04):</strong> 143 conectivos em 9 famílias lógicas, operadores de abertura interparágrafo, repetição do mesmo conectivo, queísmo (3+ “que” na frase), estimativa de linhas em folha de 60 caracteres/linha, parágrafos longos de período único e contraste entre “que” relativo e “que” conjunção integrante.</p>
+      <span class="small">Nunca altera seu texto; na dúvida, abstém-se em vez de chutar.</span>
+    </div>
+    <div class="contrast-col is-before">
+      <span class="contrast-tag">Consciência crítica do escritor (C2 · C3 · C5)</span>
+      <h4>O que nenhum algoritmo offline deve fingir julgar</h4>
+      <p><strong>Recorte temático e tese:</strong> responder integralmente à frase temática sem tangenciar o problema central nem copiar trechos dos textos motivadores.</p>
+      <p><strong>Repertório sociocultural produtivo:</strong> trazer fatos históricos, literatura, dados, sociologia ou filosofia que realmente sustentem o argumento — e não citações soltas decoradas.</p>
+      <p><strong>Proposta de intervenção (ENEM C5) e coerência narrativa (PAEBES C2/C3):</strong> conferir se existem os cinco elementos (agente, ação, meio/modo, efeito e detalhamento) respeitando os direitos humanos, ou se o enredo fecha o conflito anunciado.</p>
+      <span class="small">Sem “nota 920 simulada”: confiança nasce de honestidade técnica.</span>
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="cap-3" aria-labelledby="c3-title">
+  <div class="chapter-head">
+    <span class="chapter-no">03</span>
+    <div>
+      <h2 id="c3-title">Costura do texto e registro formal sem perder a voz</h2>
+      <p class="chapter-lead">Os quatro pontos técnicos que mais elevam a clareza de uma redação — sem transformar o português em prisão.</p>
+    </div>
+    <a class="back-map" href="#mapa">↑ Mapa</a>
+  </div>
+
+  <div class="clean-grid">
+    <article class="card">
+      <span class="card-kicker">Coesão · ENEM C4 e PAEBES C4</span>
+      <h3>Operadores interparágrafos e variedade</h3>
+      <p>Abrir o desenvolvimento e a conclusão com elos nítidos (<em>Em primeiro plano</em>, <em>Ademais</em>, <em>Em contrapartida</em>, <em>Diante disso</em>, <em>Portanto</em>) orienta o leitor sobre o rumo do argumento. A lente <strong>Coesão e conectivos</strong> mostra sua distribuição por família e sinaliza quando o mesmo conector se repete demais.</p>
+    </article>
+    <article class="card">
+      <span class="card-kicker">Fluidez sintática</span>
+      <h3>Vencer o queísmo e o parágrafo de um só período</h3>
+      <p>Três ou mais ocorrências de “que” na mesma frase travam o fôlego; um parágrafo inteiro de 50 palavras sem ponto final interno também cansa a leitura. Dividir em dois períodos claros ou usar pronomes relativos variados (<em>o qual</em>, <em>onde</em>) devolve ritmo imediato.</p>
+    </article>
+    <article class="card">
+      <span class="card-kicker">Pontuação · ENEM C1</span>
+      <h3>Nunca separar sujeito e verbo com vírgula solitária</h3>
+      <p>Um deslize clássico em provas é escrever <em>“A escola pública, precisa de investimento”</em>. Quando há apenas uma vírgula entre sujeito e predicado (sem termo intercalado entre duas vírgulas), a lente <strong>Pontuação</strong> apoia-se no motor sintático M03 para sinalizar o ponto exato.</p>
+    </article>
+    <article class="card">
+      <span class="card-kicker">Adequação · sem preconceito linguístico</span>
+      <h3>Oralidade legítima vs. registro de prova</h3>
+      <p>Formas como <em>“Me disse”</em>, <em>“chegou na escola”</em> ou <em>“pra”</em> são vivas e naturais no português brasileiro e na literatura — mas bancas formais cobram ênclise inicial (<em>“Observa-se”</em>) e regência padrão (<em>“chegou à escola”</em>). A lente <strong>Regência e registro</strong> aponta essas marcas apenas como espelho informativo e silencia dentro de diálogos e citações.</p>
+    </article>
+  </div>
+
+  <details class="depth">
+    <summary>Guia relâmpago: os quatro porquês sem decoreba</summary>
+    <div>
+      <p><strong>por que</strong> (separado, sem acento): em perguntas diretas/indiretas (<em>Por que o acesso caiu?</em>) ou quando equivale a <em>pelo qual / pela qual</em> (<em>a razão por que lutamos</em>).</p>
+      <p><strong>por quê</strong> (separado, com acento): antes de pontuação final ou pausa forte (<em>O índice caiu e ninguém explicou por quê.</em>).</p>
+      <p><strong>porque</strong> (junto, sem acento): explicação ou causa, equivalente a <em>pois / uma vez que</em> (<em>Leu mais porque tinha biblioteca no bairro.</em>).</p>
+      <p><strong>porquê</strong> (junto, com acento): substantivo, quase sempre precedido de artigo ou pronome (<em>o porquê dessa desigualdade</em>).</p>
+    </div>
+  </details>
+</section>
+
+<section class="chapter" id="cap-4" aria-labelledby="c4-title">
+  <div class="chapter-head">
+    <span class="chapter-no">04</span>
+    <div>
+      <h2 id="c4-title">Ritual de revisão em 5 passagens antes de passar a limpo</h2>
+      <p class="chapter-lead">Uma camada por vez no botão Examinar — calmo, rápido e sem sobrecarregar a atenção.</p>
+    </div>
+    <a class="back-map" href="#mapa">↑ Mapa</a>
+  </div>
+
+  <ol class="step-track">
+    <li><span class="step-badge">1</span><div><strong>Arquitetura e extensão (lente Coesão e conectivos)</strong><p>Confira a estimativa de linhas (no ENEM, mire entre 22 e 30 linhas; no PAEBES, evite textos curtos insuficientes), cheque se os parágrafos de desenvolvimento e conclusão têm operadores claros e observe se há queísmo ou parágrafo de período único.</p></div></li>
+    <li><span class="step-badge">2</span><div><strong>Ortografia, Acentuação e Pontuação</strong><p>Limpe deslizes de pressa (grafias, pré-AO 1990, acentos inequívocos, espaços deslocados, aspas ou parênteses abertos e eventual vírgula solitária entre sujeito e verbo).</p></div></li>
+    <li><span class="step-badge">3</span><div><strong>Crase, Concordância e Regência/Registro</strong><p>Revise proibitivos de crase, concordâncias de <em>haver/existir/fazer</em>, os quatro porquês e confirme se alguma marca oral escapou fora de citação ou diálogo.</p></div></li>
+    <li><span class="step-badge">4</span><div><strong>Eco lexical e precisão (Repetição + Sinônimos P01)</strong><p>Use <em>Repetição próxima</em> para ouvir ecos involuntários no mesmo parágrafo e consulte o Cartão de Sinônimos offline (clique duplo ou atalho) para escolher uma palavra mais precisa.</p></div></li>
+    <li><span class="step-badge">5</span><div><strong>Leitura final em voz alta (Modo Leitura — seu olhar humano)</strong><p>Abra o <em>Modo Leitura</em> e confira com autonomia: a tese responde ao tema inteiro? Os argumentos foram explicados e não só citados? Se for ENEM, a conclusão traz agente, ação, meio, efeito e detalhamento?</p></div></li>
+  </ol>
+
+  <div class="takeaway">
+    <span>Próximo passo</span>
+    <p>Volte à folha, abra <strong>Examinar</strong> e rode primeiro <em>Coesão e conectivos</em>, depois <em>Pontuação</em> e <em>Regência e registro</em>.</p>
+  </div>
+</section>
+
+</div>
+<section class="closing wrap">
+  <p class="eyebrow">Autonomia na escrita</p>
+  <h2>Provas passam; a clareza de pensar por escrito fica para a vida inteira</h2>
+  <p>Escrever bem para o ENEM, para o PAEBES ou para um livro nasce do mesmo gesto: dizer o que se pensa com honestidade, estrutura e respeito pelo leitor.</p>
+  <div class="related"><a class="btn-soft" href="revisao-manuscrito.html" data-academia-open="revisao-manuscrito">Revisar o manuscrito →</a><a class="btn-soft" href="ponto-de-vista-e-voz.html" data-academia-open="ponto-de-vista-e-voz">Ponto de vista e voz →</a><a class="btn-soft" href="biblioteca-escrita.html" data-academia-open="biblioteca-escrita">Biblioteca da escrita →</a></div>
+</section>
+</main>
+<footer class="footer wrap">
+  <span>Academia Escrevaral · Real Gabinete de Estudos</span>
+  <a href="#" data-academia-back>← Voltar à Academia</a>
+</footer>
+<script>(function () {
+  'use strict';
+  var root = document.documentElement;
+  function hexIsDark(hex) {
+    if (typeof hex !== 'string') return false;
+    var m = /^#([0-9a-f]{6})$/i.exec(hex.trim());
+    if (!m) return false;
+    var n = parseInt(m[1], 16);
+    var r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
+    return (0.299 * r + 0.587 * g + 0.114 * b) < 128;
+  }
+  window.addEventListener('message', function (event) {
+    if (event.source !== window.parent || !event.data || event.data.channel !== 'escrevaral-academia-theme') return;
+    var c = event.data.colors || {};
+    var isDark = event.data.dark === true || hexIsDark(c.paper);
+    root.setAttribute('data-theme', isDark ? 'dark' : 'light');
+    if (c.paper) root.style.setProperty('--paper', c.paper);
+    if (c.ink) root.style.setProperty('--ink', c.ink);
+    if (c.accent) root.style.setProperty('--accent', c.accent);
+    root.dataset.comfortable = String(event.data.comfortable === true);
+  });
+  if (window.parent !== window) {
+    window.parent.postMessage({ channel: 'escrevaral-academia', action: 'theme' }, '*');
+  }
+
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+  function scrollToTarget(el) {
+    if (!el) return;
+    el.scrollIntoView({ behavior: (reduced && reduced.matches) ? 'auto' : 'smooth', block: 'start' });
+  }
+
+  document.addEventListener('click', function (ev) {
+    var t = ev.target;
+    if (!t || !t.closest) return;
+
+    var link = t.closest('a[href^="#"]');
+    if (link) {
+      var hash = link.getAttribute('href');
+      if (hash && hash.length > 1) {
+        var dest = document.querySelector(hash);
+        if (dest) { ev.preventDefault(); scrollToTarget(dest); return; }
+      }
+    }
+
+    var chHead = t.closest('.chapter-head h2, .chapter-head .chapter-no');
+    if (chHead) {
+      var mapEl = document.querySelector('#mapa') || document.querySelector('#inicio');
+      if (mapEl) { ev.preventDefault(); scrollToTarget(mapEl); return; }
+    }
+
+    var accBtn = t.closest('.acc-trigger');
+    if (accBtn) {
+      var item = accBtn.closest('.acc-item');
+      if (item) {
+        var open = item.classList.toggle('is-open');
+        accBtn.setAttribute('aria-expanded', String(open));
+      }
+      return;
+    }
+
+    var tabBtn = t.closest('[data-tab-group][data-tab-target]');
+    if (tabBtn) {
+      var group = tabBtn.getAttribute('data-tab-group');
+      var targetId = tabBtn.getAttribute('data-tab-target');
+      var allBtns = document.querySelectorAll('[data-tab-group="' + group + '"]');
+      for (var i = 0; i < allBtns.length; i += 1) {
+        var active = allBtns[i] === tabBtn;
+        allBtns[i].classList.toggle('is-active', active);
+        allBtns[i].classList.toggle('active', active);
+        allBtns[i].setAttribute('aria-selected', String(active));
+      }
+      var allPanels = document.querySelectorAll('[data-tab-panel="' + group + '"]');
+      for (var j = 0; j < allPanels.length; j += 1) {
+        allPanels[j].classList.toggle('is-active', allPanels[j].id === targetId);
+      }
+      return;
+    }
+  });
+
+  var headTriggers = document.querySelectorAll('.chapter-head h2, .chapter-head .chapter-no');
+  for (var k = 0; k < headTriggers.length; k += 1) {
+    headTriggers[k].tabIndex = 0;
+    headTriggers[k].setAttribute('role', 'button');
+    headTriggers[k].setAttribute('title', 'Voltar ao mapa do guia');
+    headTriggers[k].addEventListener('keydown', function (ev) {
+      if (ev.key === 'Enter' || ev.key === ' ') {
+        ev.preventDefault();
+        scrollToTarget(document.querySelector('#mapa') || document.querySelector('#inicio'));
+      }
+    });
+  }
+
+  function send(action, extra) {
+    if (window.parent === window) return;
+    var payload = { channel: 'escrevaral-academia', action: action };
+    if (extra) { for (var key in extra) { if (Object.prototype.hasOwnProperty.call(extra, key)) payload[key] = extra[key]; } }
+    window.parent.postMessage(payload, '*');
+  }
+  window.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Escape' && !ev.isComposing && ev.keyCode !== 229) {
+      ev.preventDefault();
+      ev.stopImmediatePropagation();
+      send('close');
+    }
+  }, true);
+  var backs = document.querySelectorAll('a[data-academia-back]');
+  for (var b = 0; b < backs.length; b += 1) {
+    backs[b].addEventListener('click', function (ev) { ev.preventDefault(); send('back'); });
+  }
+  var opens = document.querySelectorAll('a[data-academia-open]');
+  for (var o = 0; o < opens.length; o += 1) {
+    opens[o].addEventListener('click', function (ev) {
+      ev.preventDefault();
+      send('open', { id: this.getAttribute('data-academia-open') });
+    });
+  }
+  var closes = document.querySelectorAll('a[data-academia-close]');
+  for (var cl = 0; cl < closes.length; cl += 1) {
+    closes[cl].addEventListener('click', function (ev) { ev.preventDefault(); send('close'); });
+  }
+
+  /* Fio Dourado (marca registrada de rolagem por gesto Escrevaral) */
+  (function initFioDourado() {
+    var rail = document.createElement('div');
+    rail.className = 'fio-rail';
+    rail.setAttribute('aria-hidden', 'true');
+    rail.innerHTML =
+      '<button type="button" class="fio-dot" data-dir="-1" tabindex="-1" title="Subir"><svg viewBox="0 0 14 18"><path d="M7 1.6 L9.6 7.4 L7 12.2 L4.4 7.4 Z"/><path d="M4.2 14.2 H9.8"/><circle class="fio-bead" cx="7" cy="16.4" r="0.9"/></svg></button>' +
+      '<div class="fio-track">' +
+        '<svg class="fio-thread" viewBox="0 0 32 92" preserveAspectRatio="none"><line class="fio-line" x1="16" y1="2" x2="16" y2="90"/><path class="fio-orn" d="M13.5 14 Q16 11.5 18.5 14 M13.5 78 Q16 80.5 18.5 78"/><circle class="fio-bead" cx="16" cy="21" r="0.95"/><circle class="fio-bead" cx="16" cy="71" r="0.95"/><line class="fio-tick" x1="12.5" y1="46" x2="19.5" y2="46"/></svg>' +
+        '<div class="fio-handle" title="Arraste para cima ou para baixo para rolar"><svg class="fio-node" viewBox="0 0 36 36"><circle class="fio-ao" cx="18" cy="18" r="14.6"/><circle class="fio-ai" cx="18" cy="18" r="10.4"/><path class="fio-petals" d="M11.6 11.6 Q14.5 9.2 16 10.6 M24.4 11.6 Q21.5 9.2 20 10.6 M11.6 24.4 Q14.5 26.8 16 25.4 M24.4 24.4 Q21.5 26.8 20 25.4"/><path class="fio-rays" d="M18 1.4 V5.6 M18 30.4 V34.6 M1.4 18 H5.6 M30.4 18 H34.6"/><circle class="fio-ring" cx="18" cy="18" r="6.1"/><path class="fio-loz" d="M18 9.8 L21.9 18 L18 26.2 L14.1 18 Z"/><circle class="fio-core" cx="18" cy="18" r="1.85"/><circle class="fio-bead" cx="18" cy="11.9" r="0.7"/><circle class="fio-bead" cx="18" cy="24.1" r="0.7"/></svg></div>' +
+      '</div>' +
+      '<button type="button" class="fio-dot" data-dir="1" tabindex="-1" title="Descer"><svg viewBox="0 0 14 18"><circle class="fio-bead" cx="7" cy="1.6" r="0.9"/><path d="M4.2 3.8 H9.8"/><path d="M7 5.8 L9.6 10.6 L7 16.4 L4.4 10.6 Z"/></svg></button>' +
+      '<span class="fio-pill" hidden></span>';
+    document.body.appendChild(rail);
+    var handle = rail.querySelector('.fio-handle');
+    var pill = rail.querySelector('.fio-pill');
+    var lastY = window.scrollY || 0, springT = null, fadeT = null, drag = false, startY = 0, off = 0, raf = 0;
+    function clamp(v, a, b) { return v < a ? a : (v > b ? b : v); }
+    function setY(y, inst) { handle.classList.toggle('is-drag', !!inst); handle.style.transform = 'translate3d(0,' + Math.round(y) + 'px,0)'; }
+    function sync() { rail.hidden = (document.documentElement.scrollHeight <= window.innerHeight + 6); }
+    function showPill() {
+      var max = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+      if (max <= 0) { pill.hidden = true; return; }
+      var top = clamp(window.scrollY || 0, 0, max);
+      pill.textContent = top <= 2 ? 'Topo' : (top >= max - 2 ? 'Fim' : Math.round((top / max) * 100) + '%');
+      pill.hidden = false;
+      rail.classList.add('is-active');
+      clearTimeout(fadeT);
+      fadeT = setTimeout(function () { if (!drag) { pill.hidden = true; rail.classList.remove('is-active'); } }, 900);
+    }
+    window.addEventListener('scroll', function () {
+      sync();
+      var cur = window.scrollY || 0, d = cur - lastY;
+      lastY = cur;
+      if (rail.hidden) return;
+      showPill();
+      if (drag || !d) return;
+      var mag = Math.min(18, 5 + Math.sqrt(Math.abs(d)) * 1.45);
+      setY(d > 0 ? mag : -mag, false);
+      clearTimeout(springT);
+      springT = setTimeout(function () { if (!drag) setY(0, false); }, 170);
+    }, { passive: true });
+    function tick() {
+      if (!drag) { raf = 0; return; }
+      var m = Math.abs(off);
+      if (m > 3) {
+        var norm = (m - 3) / 25;
+        var v = (1.6 + norm * norm * 24) * (off > 0 ? 1 : -1);
+        window.scrollBy(0, v);
+        lastY = window.scrollY || 0;
+        showPill();
+      }
+      raf = requestAnimationFrame(tick);
+    }
+    function cy(ev) { return (ev.touches && ev.touches.length) ? ev.touches[0].clientY : ev.clientY; }
+    function onMove(ev) { if (!drag) return; ev.preventDefault(); off = clamp(cy(ev) - startY, -28, 28); setY(off, true); }
+    function stop() {
+      if (!drag) return;
+      drag = false; off = 0;
+      if (raf) { cancelAnimationFrame(raf); raf = 0; }
+      setY(0, false);
+      document.removeEventListener('mousemove', onMove, false);
+      document.removeEventListener('mouseup', stop, false);
+      document.removeEventListener('touchmove', onMove, false);
+      document.removeEventListener('touchend', stop, false);
+      showPill();
+    }
+    function start(ev) {
+      ev.preventDefault(); drag = true; startY = cy(ev); off = 0;
+      clearTimeout(springT); setY(0, true); rail.classList.add('is-active');
+      document.addEventListener('mousemove', onMove, false);
+      document.addEventListener('mouseup', stop, false);
+      document.addEventListener('touchmove', onMove, { passive: false });
+      document.addEventListener('touchend', stop, false);
+      if (!raf) raf = requestAnimationFrame(tick);
+    }
+    handle.addEventListener('mousedown', start, false);
+    handle.addEventListener('touchstart', start, { passive: false });
+    var dots = rail.querySelectorAll('.fio-dot');
+    for (var i = 0; i < dots.length; i += 1) {
+      dots[i].addEventListener('click', function () {
+        var dir = Number(this.getAttribute('data-dir')) || 1;
+        window.scrollBy({ top: dir * Math.round(window.innerHeight * 0.55), behavior: 'smooth' });
+        setY(dir * 14, false);
+        clearTimeout(springT);
+        springT = setTimeout(function () { if (!drag) setY(0, false); }, 180);
+      }, false);
+    }
+    window.addEventListener('resize', sync, false);
+    sync();
+  }());
+}());</script>
+</body>
+</html>

@@ -75,6 +75,13 @@
           { id: 'ritmo', label: 'Ritmo' },
           { id: 'repeticao', label: 'Repetição' }
         ] } },
+    { id: 'redacao-e-provas', title: 'Redação e provas (ENEM, PAEBES)', group: 'Escrita e revisão', description: 'Escrita dissertativa, coesão, norma formal e o que cada lente mede de verdade — sem nota simulada.', file: 'redacao-e-provas.html',
+      bridge: { action: 'examine', label: 'Examinar coesão e norma na folha', hint: 'Abra o Examinar em Coesão, Pontuação e Regência sobre o seu rascunho.',
+        lenses: [
+          { id: 'coesao', label: 'Coesão' },
+          { id: 'pontuacao', label: 'Pontuação' },
+          { id: 'regencia', label: 'Regência' }
+        ] } },
     { id: 'biblioteca-escrita', title: 'Biblioteca da escrita', group: 'Escrita e revisão', description: 'Conheça referências e critérios de leitura.', file: 'biblioteca-escrita.html',
       bridge: { action: 'write', label: 'Voltar à oficina', hint: 'Aplique os critérios de leitura direto no seu rascunho.' } },
     { id: 'mapa-lancamento-editorial', title: 'Mapa de lançamento', group: 'Publicação e carreira', description: 'Guia para transformar manuscrito em projeto de publicação, com decisão entre caminho independente e editorial.', file: 'mapa-lancamento-editorial.html',

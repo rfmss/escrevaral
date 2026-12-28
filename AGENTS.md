@@ -19,23 +19,18 @@ Quando o autor escrever **`tier`** (mesmo sozinha, sem contexto extra, num chat 
 1. Leia imediatamente `docs/jornada/TIER-PRIORIDADES.md`.
 2. Mostre o panorama curto dos itens pendentes por Tier (destacando o próximo passo natural no primeiro Tier aberto) e pergunte se pode começar por ele — ou execute direto se o autor já indicar o item/tier.
 
-## Estado da pausa registrada (02/12/2026)
+## Estado da pausa registrada (28/12/2026)
 
-- **Concluído e publicado em `main` (`badbb750`, Plano v4 `20/25 DONE`, 85 verificações essenciais + CI/Pages `success`):**
-  - **Tier 0, Tier 1 e Tier 2 100% fechados** e **Fases 0–10 de `docs/PLANO-VOO-TRANSPLANTE-ES5.md` 100% concluídas**:
-    - Sync de `plano-voo.json`/`estado.json`/`/jornada/` (`5d1c8980`);
-    - `M00` decisão formal Portparser.v2 fora do núcleo v1, plug CoNLL-U preservado (`40df06ea`);
-    - `M07` Estilo e poesia da v1 (`85a870f0`);
-    - `M01` Léxico e flexões em 3 camadas OWN-PT + PortiLexicon + P01 92.148 chaves / 64 blocos SHA-256 (`7b1d8892`);
-    - `U01` + `U02` + Fases 8–9 (`Escape`/foco no *Examinar* e escopo *"Só esta pasta"* em impressão, `.DOCX` e `.EPUB`) (`c915b4e4`);
-    - `Q01` auditoria estática de simplicidade/acessibilidade travada no CI + foco visível em `#esc-new-project` (`14d6d3a5`);
-    - **Fase 7** Papel paginado por lauda (30×60) no Superfoco com a Máquina (`f9e93e19`);
-    - `M03` Relações da oração (`P05`) fechadas no corpus `m03-consolidacao.json` (`20 úteis / 20 abstenções / 0 erradas`) (`ed09023c`);
-    - `A03` Preparação incremental por regiões com prova cancelável de proteções (`<= 8.000 chars` / `<= 4 fatias`) (`badbb750`).
-  - **Base anterior já publicada (`aec2be95`):** máquina mecânica de 10 quadros + 5 sons MP3 com tablet/IME; Examinar redesenhado; Modo de Leitura editorial marfim; Cartório do Escrevaral com SHA-256 ES5 e conferência `.scrvrl`; ponte offline P01; ornamentos das Belas Letras; Galeria de Dioramas (15 monumentos, I–V em 3D, VI–XV retroativos, `docs/BIBLIA-DO-DIORAMA.md`).
-- **Próximos passos naturais ao retomar:** digitar **`tier`** para seguir os 5 itens restantes em `docs/jornada/TIER-PRIORIDADES.md`:
-  - **Tier 3:** Item 10 `M05` (Convenções da v1 `P07`) → Item 11 `M04` (Subordinação `P06`) → Item 12 `A02` (IndexedDB para pacotes grandes, só se necessário).
-  - **Tier 4:** Item 13 `M06` (Sentido, coesão e texto `P08`) → Item 14 `Q02` (Avaliação reservada + Beta Fechado de 15 dias).
+- **Concluído e publicado em `main` (Release 31/12 — Plano v4 `23/25 DONE`, 18 lentes integradas no Cofre e no Examinar, 91 verificações essenciais + E2E de navegador):**
+  - **Lotes 1–6 de `docs/PLANO-RELEASE-31-12.md` 100% concluídos:**
+    - `M05` (`P07`) fechado (`39aba7e2`, `02053b11`, `03c02379`): Oráculo Anti-Colisão sobre 92.404 formas válidas (`ferramentas/validar-listas-ptbr.cjs`), 716 formas de ortografia/pré-AO 1990/acentuação, pontuação editorial + vírgula sujeito-predicado via M03 (`PTBR-PON-001..008`), crase 6 IDs, concordância ligada ao PortiLexicon/P01 e lente `regencia` (regência clássica, 4 porquês e espelho de registro desativado em diálogos e citações);
+    - `M06` v1 (`P08`) fechado (`bcb86f31`): lente `coesao` (`PTBR-COE-001..005`) com 143 conectivos/operadores em 9 famílias, panorama de parágrafos/linhas, elos interparágrafos, repetição e queísmo sem nota artificial;
+    - `M04` v1 (`P06`) fechado (`23bcc4c6`): `subordinacao-v1` (`PTBR-ORA-001..006`) com relativas restritivas e explicativas entre vírgulas, contraste `que` integrante vs. relativo e subordinadas adverbiais por 25 conjunções/locuções inequívocas (`18 úteis / 18 abstenções / 0 erradas`);
+    - Lote 6: 18 lentes expostas no *Examinar* com 54 exemplos humanos + 18 guias rápidos, guia offline `academia/redacao-e-provas.html` (ENEM C1–C5, PAEBES C1–C4, vestibulares) com pintura dedicada `banner-redacao-provas.webp`, auditoria multi-gênero `tests/release-auditoria-31-12.cjs` e governança sincronizada.
+  - **Base anterior já publicada (Tiers 0–2 e Fases 0–10 ES5 100% fechados):** P01 92.148 chaves / 64 blocos SHA-256, `M00`, `M01`, `M02`, `M03`, `M07`, `A03`, `U01`, `U02`, `Q01`, máquina mecânica, Modo Leitura marfim, Cartório SHA-256, `.docx`/`.epub`/impressão 3 escopos, Papel Paginado por Lauda, Galeria de Dioramas.
+- **Próximos passos naturais ao retomar:** digitar **`tier`** para acompanhar os 2 itens restantes em `docs/jornada/TIER-PRIORIDADES.md`:
+  - **Tier 4 (próximo passo principal):** Item 14 `Q02` — Avaliação reservada blindada + **Beta Fechado de 15 dias** (escritores e estudantes ENEM/PAEBES).
+  - **Tier 3 (condicional):** Item 12 `A02` — IndexedDB para pacotes grandes (só se pós-v1 exigir pacotes de centenas de MB).
 
 ## Leia antes de alterar
 

@@ -4,15 +4,15 @@
   "assets": [
     {
       "id": "cofre",
-      "path": "assets/20261014-scrvrl-exame-v6-65/cofre.1d1ef1d43fbacbd3.js",
-      "sha256": "1d1ef1d43fbacbd3acdd74f2f7e36485a4635e123b3d0850634496db6b445a8a",
-      "bytes": 920423
+      "path": "assets/20261014-scrvrl-exame-v6-65/cofre.9027dd8892d4d0af.js",
+      "sha256": "9027dd8892d4d0af608beaba22659eac6642fcc78f406b96b34af7cf6fd3d3eb",
+      "bytes": 921391
     },
     {
       "id": "app",
-      "path": "assets/20261014-scrvrl-exame-v6-65/app.7b264db15272e317.js",
-      "sha256": "7b264db15272e317024a95a3480c0cff8a86f8ca1edc799d9ac9b84148e0f52a",
-      "bytes": 1441444
+      "path": "assets/20261014-scrvrl-exame-v6-65/app.bd8b0bd5a1020bd1.js",
+      "sha256": "bd8b0bd5a1020bd126bade3bb7714164e29c5e88ceec8f83982d43465aff30ed",
+      "bytes": 1445978
     },
     {
       "id": "styles",

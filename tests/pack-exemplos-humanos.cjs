@@ -17,8 +17,8 @@ const E = ctx.Escr;
 const vault = E.createVault(E.knowledge);
 
 const expectedLenses = [
-  'relativas', 'sintaxe', 'morfologia', 'ritmo', 'repeticao', 'dialogo',
-  'adverbios', 'rima', 'metrica', 'crase', 'concordancia', 'ortografia',
+  'relativas', 'sintaxe', 'morfologia', 'coesao', 'ritmo', 'repeticao', 'dialogo',
+  'adverbios', 'rima', 'metrica', 'crase', 'concordancia', 'regencia', 'ortografia',
   'acentuacao', 'pontuacao', 'expressoes', 'decolonial'
 ];
 
@@ -37,7 +37,7 @@ for (const lens of expectedLenses) {
     total += 1;
   }
 }
-assert.equal(total, 48);
+assert.equal(total, 54);
 
 function all(n, cls) {
   const hit = n.className && n.className.split(/\s+/).includes(cls) ? [n] : [];
@@ -79,4 +79,4 @@ blankBtn.click();
 assert.equal(blankPanel.manuscript.value, '', 'folha em branco continua em branco após simular exemplo');
 assert.equal(all(blankPanel.board, 'ptbr-example-banner').length, 1, 'exemplo funciona mesmo a partir da folha em branco');
 
-console.log('PACK EXEMPLOS HUMANOS OK: 48 exemplos (16 lentes x 3) verificados no motor real + simulação interativa sem alterar o manuscrito.');
+console.log('PACK EXEMPLOS HUMANOS OK: 54 exemplos (18 lentes x 3) verificados no motor real + simulação interativa sem alterar o manuscrito.');

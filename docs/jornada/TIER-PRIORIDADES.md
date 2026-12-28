@@ -1,12 +1,13 @@
 # Ranking de Prioridades em Tiers — Escrevaral
 
 - **Palavra-chave de retomada:** `tier`
-- **Fotografia atualizada em:** 02/12/2026 · **Base de referência:** `badbb750`
-- **Estado no registro:** 16 lentes síncronas no Cofre + P01 (92.148 chaves / 7.661 verbetes) + Cartório SHA-256 + Exportação `.docx`/`.epub` + Estúdio de Impressão (3 escopos: folha/pasta/caderno) + Superfoco com **Papel Paginado por Lauda (30×60)** + Estante Diorama + **Galeria de Dioramas (I–V em 3D + retroatividade VI–XV + `docs/BIBLIA-DO-DIORAMA.md`)** + Academia (15 guias) · 85 verificações essenciais (`npm test`) + 11 suítes E2E de navegador.
+- **Fotografia atualizada em:** 28/12/2026 · **Base de referência:** Release 31/12 (`Lotes 1–6`)
+- **Estado no registro:** **18 lentes síncronas no Cofre e no Examinar** + P01 (92.148 chaves / 7.661 verbetes) + Oráculo Anti-Colisão (92.404 formas válidas) + Cartório SHA-256 + Exportação `.docx`/`.epub` + Estúdio de Impressão (3 escopos) + Superfoco com **Papel Paginado por Lauda (30×60)** + Estante Diorama + **Galeria de Dioramas (I–V em 3D + retroatividade VI–XV)** + Academia (**16 guias editoriais**, incluindo *Redação e provas — ENEM/PAEBES*) · **91 verificações essenciais (`npm test`)** + E2E de navegador.
 - **Planos reconciliados neste ranking:**
-  - `docs/jornada/plano-voo.json` / `docs/PLANO-MESTRE.md` / `docs/jornada/estado.json` / `/jornada/` (sincronizados em 02/12/2026, **20/25 `DONE`**, **Tier 0, Tier 1 e Tier 2 100% fechados**).
+  - `docs/jornada/plano-voo.json` / `docs/PLANO-MESTRE.md` / `docs/jornada/estado.json` / `/jornada/` (sincronizados em 28/12/2026, **23/25 `DONE`**, **Tiers 0–3 de linguagem e `M06` v1 fechados**).
+  - `docs/PLANO-RELEASE-31-12.md` (**6/6 lotes concluídos**).
   - `docs/PLANO-VOO-TRANSPLANTE-ES5.md` (**Fases 0–10 100% concluídas**).
-  - `docs/PLANO-LANCAMENTO-BETA.md` (3 pré-requisitos técnicos prontos; faltam os 15 dias de Beta Fechado).
+  - `docs/PLANO-LANCAMENTO-BETA.md` (pré-requisitos técnicos e maturidade de release prontos; faltam os 15 dias de Beta Fechado).
 
 ---
 
@@ -43,27 +44,26 @@
 
 ---
 
-## Tier 3 — Esforço alto (curadoria linguística densa ou infra pesada)
+## Tier 3 — Concluído no núcleo linguístico (28/12/2026 · `A02` condicional)
 
-- [ ] **10. `M05` — Convenções completas da v1 (`P07`)**
-  - Ampliar regência verbal/nominal, colocação pronominal e pontuação sintática com baixíssimo falso positivo e corpus de contrastes.
-- [ ] **11. `M04` — Subordinação completa (`P06`)** (`ptbr/relativas.js`)
-  - Expandir de relativas/reduzidas para substantivas, adverbiais e contrastes gerais de `que` com abstenção segura.
+- [x] **10. `M05` — Convenções completas da v1 (`P07`)** (`ptbr/CONVENCOES-V1.md`, `ferramentas/validar-listas-ptbr.cjs`, `resources/pt-BR/local/conhecimento.js`, `packages/cofre/src/lentes/pontuacao-editorial.js`, `packages/cofre/src/lentes/concordancia-crase.js`, `packages/cofre/src/lentes/regencia-registro.js`)
+  - Concluído em 28/12/2026 (`39aba7e2`, `02053b11`, `03c02379`): 716 formas de ortografia/pré-AO 1990/acentuação certificadas pelo Oráculo Anti-Colisão sobre 92.404 formas válidas, pontuação editorial + vírgula sujeito-predicado via M03, crase 6 IDs, concordância ligada ao PortiLexicon/P01 e lente `regencia` (regência clássica, 4 porquês e espelho descritivo de registro desativado em diálogos/citações).
+- [x] **11. `M04` — Subordinação v1 (`P06`)** (`ptbr/SUBORDINACAO-V1.md`, `ptbr/relativas.js`, `ptbr/corpus/m04-consolidacao.json`, `tests/consolidacao-m04.cjs`)
+  - Concluído em 28/12/2026 (`23bcc4c6`): relativas restritivas e explicativas entre duas vírgulas, contraste explícito `que` integrante vs. relativo (sem antecedente nominal) e subordinadas adverbiais por 25 conjunções/locuções inequívocas (`18 úteis / 18 abstenções / 0 erradas` + 84 casos históricos preservados).
 - [ ] **12. `A02` — Instalação persistente de pacotes grandes (IndexedDB/addressed-store)** (`src/storage/pacotes.js`)
-  - Catálogo em arquivo + coordenador sequencial + UI. *Observação:* o P01 (11 MB) já roda bem no Service Worker; só priorizar se a v1 precisar de pacotes de centenas de MB.
+  - *Condicional:* o P01 (11 MB) já roda bem no Service Worker; só priorizar se pós-v1 exigir pacotes de centenas de MB.
 
 ---
 
-## Tier 4 — Mais difíceis / fronteira ou dependentes de campo real
+## Tier 4 — Fronteira concluída na v1 (`M06` v1) e campo real (`Q02`)
 
-- [ ] **13. `M06` — Sentido, coesão e texto (`P08`)**
-  - Cadeias referenciais, conectores, progressão temática e ambiguidade textual em ES5 offline sem LLM — preferir recorte modesto (conectores e sinais locais) ou mover ambição maior para pós-v1.
+- [x] **13. `M06` — Coesão e conectivos v1 (`P08`)** (`ptbr/COESAO-V1.md`, `resources/pt-BR/local/coesao.js`, `packages/cofre/src/lentes/coesao.js`, `tests/m06-coesao.cjs`)
+  - Concluído em 28/12/2026 (`bcb86f31`): 143 conectivos/operadores em 9 famílias, panorama de parágrafos e linhas (60 chars/linha), elos interparágrafos, repetição próxima e queísmo, sem nota artificial.
 - [ ] **14. `Q02` — Avaliação reservada + Beta Fechado (15 dias)** (`docs/PLANO-LANCAMENTO-BETA.md`)
-  - Corpus inédito blindado + 15 dias com 15–25 beta testers validando `.docx`, `.epub`, `.scrvrl` e *Examinar*.
+  - Corpus inédito blindado + 15 dias com 15–25 beta testers (escritores e estudantes ENEM/PAEBES) validando `.docx`, `.epub`, `.scrvrl` e as 18 lentes do *Examinar*.
 
 ---
 
-## Ordem sugerida ao retomar
+## Próximo passo natural
 
-1. **Sequência direta (Tier 3):** iniciar pelo **Item 10 (`M05` — Convenções da v1 `P07`)**, depois **Item 11 (`M04` — Subordinação `P06`)** e avaliar se **Item 12 (`A02` — IndexedDB)** entra agora ou fica condicionado a pacotes maiores.
-2. **Alternativa guiada por campo real:** abrir já o **Beta Fechado (`Q02`, 15 dias)** — os 3 pré-requisitos técnicos já estão prontos — e usar o retorno real dos escritores para priorizar `M05`/`M04`/`M06`.
+- Abrir o **Beta Fechado (`Q02`, 15 dias)** com os 18 motores de release, guia *Redação e Provas (ENEM/PAEBES)* na Academia e auditoria `tests/release-auditoria-31-12.cjs` verdes. `A02` segue condicional a pacotes de centenas de MB.

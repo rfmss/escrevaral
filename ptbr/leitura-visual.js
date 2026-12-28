@@ -96,6 +96,7 @@
   var FEATURE_LABELS = {
     adverbios: 'Advérbio em -mente', ortografia: 'Grafia', acentuacao: 'Acentuação',
     pontuacao: 'Pontuação', crase: 'Crase', concordancia: 'Concordância',
+    regencia: 'Regência e registro', coesao: 'Coesão',
     expressoes: 'Expressão', repeticao: 'Repetição', dialogo: 'Diálogo',
     ritmo: 'Ritmo', rima: 'Rima', metrica: 'Métrica', decolonial: 'Contexto cultural'
   };
@@ -198,6 +199,16 @@
       { theme: 'Minorias e memória', text: 'Existe muitas cartas na mesa.', note: '“Existir” concorda com o sujeito plural (“Existem muitas cartas”).' },
       { theme: 'Geopolítica e paz', text: 'Fazem dois anos que o acordo começou.', note: '“Fazer” indicando tempo decorrido costuma permanecer no singular (“Faz”).' }
     ],
+    regencia: [
+      { theme: 'Educação e leitura', text: 'A turma prefere ler histórias do que decorar fórmulas.', note: 'Na norma escrita formal, “preferir” rege a preposição “a” (“prefere ler a decorar”).' },
+      { theme: 'Cidadania e provas', text: 'Ninguém explicou o porque da falta de livros, mas todos devem obedecer as leis.', note: 'Destaca “o porquê” substantivado e a regência indireta de “obedecer às leis”.' },
+      { theme: 'Registro formal', text: 'Se observa que o projeto chegou na escola sem recursos.', note: 'Espelho descritivo de colocação pronominal inicial e registro coloquial fora de diálogos.' }
+    ],
+    coesao: [
+      { theme: 'Redação e argumentação', text: 'A leitura amplia a autonomia crítica. Portanto, investir em bibliotecas é urgente.\n\nAlém disso, a mediação escolar aproxima jovens dos livros.\n\nDiante disso, cabe ampliar os acervos públicos.', note: 'Mapeia operadores interparágrafos, famílias lógicas e estimativa de linhas.' },
+      { theme: 'Clareza de período', text: 'O relatório mostra que a escola que recebe o acervo que os alunos pediram cresce com firmeza.', note: 'Sinaliza queísmo (três ocorrências de “que” na mesma frase) para revisão de fluidez.' },
+      { theme: 'Variedade de conectivos', text: 'Portanto, o diálogo precisa avançar. A escola abre portas e, portanto, acolhe toda a comunidade.', note: 'Aponta repetição do mesmo operador no parágrafo para variar o repertório coesivo.' }
+    ],
     ortografia: [
       { theme: 'Combate ao preconceito', text: 'Educação de qualidade é direito de todos, não previlégio de poucos.', note: 'Grafia de referência no acervo: “privilégio”.' },
       { theme: 'Direitos humanos', text: 'A proteção à infância deve valer para todos, sem excessão.', note: 'Grafia de referência no acervo: “exceção”.' },
@@ -228,7 +239,7 @@
   var LENS_GUIDES = {
     morfologia: { title: 'O que são classes de palavras?', summary: 'Cada palavra cumpre um papel na cena: substantivo dá nome às coisas e pessoas; verbo coloca a cena em movimento; adjetivo pinta características; advérbio ajusta o jeito, o tempo ou a intensidade da ação.' },
     sintaxe: { title: 'O que é análise sintática?', summary: 'É o mapa de quem faz o quê na frase: o sujeito conduz a ação, o verbo é o motor, os objetos completam o sentido e os adjuntos situam lugar, tempo ou modo. Também mostra quando duas frases se ligam por coordenação (ideias independentes) ou por subordinação (uma ideia que depende da principal para fechar o sentido).' },
-    relativas: { title: 'O que são orações relativas (subordinadas)?', summary: 'São trechos encaixados dentro de uma frase — quase sempre começando com “que” ou “onde” — para especificar melhor de quem ou de que lugar você está falando, sem precisar abrir outro ponto final.' },
+    relativas: { title: 'O que são orações subordinadas e relativas?', summary: 'São orações ligadas a uma principal: relativas (restritivas ou explicativas entre vírgulas) especificam um antecedente; substantivas integrantes (“que” após verbo declarativo) completam o verbo sem retomar nome; e adverbiais marcam concessão, causa, condição, finalidade ou tempo.' },
     adverbios: { title: 'O que é um advérbio?', summary: 'É a palavra que dá o tom da ação: mostra como, quando, onde ou com que força algo acontece (como “calmamente”, “ontem”, “muito”). Os terminados em -mente são expressivos, mas vários seguidos no mesmo parágrafo podem pesar no ritmo.' },
     ritmo: { title: 'O que é ritmo na escrita?', summary: 'É a respiração do texto ao ser lido em voz alta. Alternar frases curtas (impacto, urgência) e frases longas (mergulho, reflexão) cria movimento; frases sempre do mesmo tamanho produzem batida regular.' },
     repeticao: { title: 'Por que observar repetições?', summary: 'Quando a mesma palavra reaparece perto demais, chama a atenção do ouvido. Às vezes é um efeito intencional de força; em outros momentos, um sinônimo ou um corte deixa a passagem mais limpa.' },
@@ -237,9 +248,11 @@
     metrica: { title: 'O que é métrica de versos?', summary: 'É a contagem das sílabas cantadas de cada verso até a última sílaba forte. Serve para ouvir a batida do poema e testar medidas tradicionais, como a redondilha (7 sílabas) ou o decassílabo (10).' },
     crase: { title: 'O que é crase?', summary: 'É a fusão de dois “as” (a preposição “a” + o artigo feminino “a”). Em geral não ocorre antes de verbo, pronome pessoal ou palavra masculina — por isso vale conferir cada ocorrência destacada.' },
     concordancia: { title: 'O que é concordância verbal?', summary: 'É o ajuste entre o verbo e quem conduz a frase. Alguns verbos têm comportamento próprio: “haver” com sentido de existir e “fazer” marcando tempo passado ficam no singular (“havia livros”, “faz dois anos”).' },
-    ortografia: { title: 'O que confere a ortografia?', summary: 'Sinaliza deslizes comuns de grafia na pressa do rascunho (como “exceção”, “privilégio” e “empecilho”), deixando sempre a palavra final com você.' },
-    acentuacao: { title: 'O que confere a acentuação?', summary: 'Aponta palavras frequentes em que um acento faz falta para a leitura ou para a norma (como “ninguém”, “também” e “através”).' },
-    pontuacao: { title: 'O que observa a pontuação?', summary: 'Captura sinais repetidos sem querer durante cortes e revisões (como vírgulas ou pontos e vírgulas duplicados).' },
+    regencia: { title: 'O que observa Regência e registro?', summary: 'Conferência de regências clássicas (“preferir a”, “implicar”, “assistir ao”, “obedecer às”), dos quatro porquês em contextos inequívocos e um espelho descritivo de marcas de oralidade fora de diálogos — sem chamar escolha literária de erro.' },
+    coesao: { title: 'O que mostra Coesão e conectivos?', summary: 'Radiografa a costura do texto: quantidade de parágrafos e linhas estimadas, 143 conectivos em 9 famílias lógicas, abertura entre parágrafos, repetição do mesmo operador e acúmulo de “que” (queísmo) — sem dar nota artificial.' },
+    ortografia: { title: 'O que confere a ortografia?', summary: 'Sinaliza 336 deslizes inequívocos de grafia e formas anteriores ao Acordo Ortográfico de 1990 (todas validadas contra o P01 para evitar falsos alarmes), deixando sempre a palavra final com você.' },
+    acentuacao: { title: 'O que confere a acentuação?', summary: 'Aponta 380 palavras frequentes sem acento livres de homografia (como “não”, “você”, “educação”, “memória”), abstendo-se em pares mínimos que dependem do contexto.' },
+    pontuacao: { title: 'O que observa a pontuação?', summary: 'Captura sinais duplicados, espaços antes ou faltando após sinais, espaços duplos, parênteses/colchetes/aspas abertos e vírgula solitária separando sujeito e predicado (apoiada em M03).' },
     expressoes: { title: 'O que são expressões cristalizadas?', summary: 'São fórmulas prontas muito comuns no dia a dia (“nos dias de hoje”, “por outro lado”). Destacá-las ajuda a decidir se funcionam bem ali ou se vale buscar uma formulação mais pessoal.' },
     decolonial: { title: 'Por que observar o vocabulário decolonial?', summary: 'Algumas expressões carregam marcas históricas de exclusão que passam despercebidas no automático. A lente apenas ilumina esses trechos para que você escolha com consciência.' }
   };
@@ -448,9 +461,15 @@
       if (activeAnchor && activeAnchor.contains && activeAnchor.contains(ev.target)) { return; }
       hide();
     }
+    function onWinResize() {
+      if (!pop.hidden && activeAnchor) { positionAt(activeAnchor); }
+    }
     if (D && D.addEventListener) {
       D.addEventListener('keydown', onDocKey, false);
       D.addEventListener('mousedown', onDocDown, false);
+    }
+    if (root && root.addEventListener) {
+      root.addEventListener('resize', onWinResize, false);
     }
     return {
       show: show,
@@ -460,6 +479,9 @@
         if (D && D.removeEventListener) {
           D.removeEventListener('keydown', onDocKey, false);
           D.removeEventListener('mousedown', onDocDown, false);
+        }
+        if (root && root.removeEventListener) {
+          root.removeEventListener('resize', onWinResize, false);
         }
       }
     };

@@ -37,10 +37,10 @@ p.panel.focus();
 assert.equal(all(p.board, 'ptbr-example-banner').length, 1, 'clicar dentro do painel NÃO sai nem reseta o exemplo');
 assert.equal(p.goals.hidden, true, 'não volta à tela inicial ao focar o painel');
 
-/* 2. Todas as 16 lentes têm guia acessível recolhível ("O que é…") */
+/* 2. Todas as 18 lentes têm guia acessível recolhível ("O que é…") */
 const allLenses = [
-  'morfologia', 'sintaxe', 'relativas', 'adverbios', 'ritmo', 'repeticao',
-  'dialogo', 'rima', 'metrica', 'crase', 'concordancia', 'ortografia',
+  'morfologia', 'sintaxe', 'relativas', 'coesao', 'adverbios', 'ritmo', 'repeticao',
+  'dialogo', 'rima', 'metrica', 'crase', 'concordancia', 'regencia', 'ortografia',
   'acentuacao', 'pontuacao', 'expressoes', 'decolonial'
 ];
 for (const lens of allLenses) {
@@ -84,4 +84,4 @@ assert.ok(morphGloss && !morphGloss.hidden && morphGloss.textContent.includes('V
 const css = fs.readFileSync(path.join(root, 'ptbr/leitura-visual.css'), 'utf8');
 assert.ok(css.includes('.ptbr-excerpt[aria-pressed="true"] {') && css.includes('outline:none !important;'), 'seleção sem borda dupla');
 
-console.log('PACK GUIAS & ACABAMENTO OK: clique interno sem reset, seleção limpa sem borda dupla, 16 guias recolhíveis e definições diretas de classes/funções.');
+console.log('PACK GUIAS & ACABAMENTO OK: clique interno sem reset, seleção limpa sem borda dupla, 18 guias recolhíveis e definições diretas de classes/funções.');

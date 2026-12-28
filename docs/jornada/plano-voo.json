@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "planVersion": 4,
-  "updated": "2026-12-02",
+  "updated": "2026-12-28",
   "scope": "Marcos da primeira versão; não são porcentagem da língua, esforço ou precisão. Recortes linguísticos ainda devem ser fechados antes de implementados.",
   "doneDefinition": "Entrega delimitada implementada/documentada e verificada por integridade conforme seu critério. Testes em dispositivos e teste visual não são requisitos de conclusão ou publicação.",
   "tracks": [
@@ -277,36 +277,53 @@
         {
           "id": "M04",
           "title": "Subordinação da primeira versão",
-          "state": "TODO",
+          "state": "DONE",
           "acceptance": "Fechar recortes de substantivas/adjetivas/adverbiais/reduzidas; começar por contrastes de que; ampliar somente com fontes e evidência. P06.",
           "evidence": [
+            "ptbr/SUBORDINACAO-V1.md",
+            "ptbr/corpus/m04-consolidacao.json",
+            "tests/consolidacao-m04.cjs",
+            "ptbr/relativas.js",
             "ptbr/RELATIVAS-1.md",
+            "tests/ptbr-relativas.cjs",
             "tests/pack-linguagem-fase1.cjs",
             "tests/pack-linguagem-fase2.cjs"
           ],
-          "progress": "Ampliado para relativas (que-objeto/onde), adverbiais/integrantes iniciais e reduzidas da Fase 2; expansão completa de substantivas, adverbiais e contrastes gerais de que com abstenção segura segue pendente."
+          "progress": "M04 DONE (28/12/2026): subordinacao-v1 (PTBR-ORA-001..006) consolidada em ptbr/SUBORDINACAO-V1.md com relativas restritivas, relativas explicativas entre duas vírgulas, contraste explícito de que conjunção integrante (sem antecedente nominal) e subordinadas adverbiais por 25 conjunções/locuções inequívocas em 5 valores; 18 úteis / 18 abstenções / 0 erradas em tests/consolidacao-m04.cjs + 84 casos preservados em tests/ptbr-relativas.cjs."
         },
         {
           "id": "M05",
           "title": "Convenções da primeira versão",
-          "state": "TODO",
+          "state": "DONE",
           "acceptance": "Fechar regras de ortografia, pontuação, concordância, regência/crase/pronomes; demonstrar alcance e exceções. P07.",
           "evidence": [
-            "docs/JORNADA-LINGUISTICA.md",
+            "ptbr/CONVENCOES-V1.md",
+            "ferramentas/validar-listas-ptbr.cjs",
+            "resources/pt-BR/local/conhecimento.js",
+            "packages/cofre/src/lentes/pontuacao-editorial.js",
+            "packages/cofre/src/lentes/concordancia-crase.js",
+            "packages/cofre/src/lentes/regencia-registro.js",
+            "tests/m05-ortografia-acentuacao.cjs",
+            "tests/m05-pontuacao.cjs",
+            "tests/m05-consolidacao.cjs",
             "src/storage/dificuldades-ptbr.js",
-            "src/ui/dificuldades-ptbr.js",
-            "tests/pack-linguagem-fase1.cjs"
+            "src/ui/dificuldades-ptbr.js"
           ],
-          "progress": "Crase e concordância ampliadas na Fase 1 e guia Usos da língua PT-BR (ambientes monitorados, sem preconceito linguístico) integrado; regência verbal/nominal ampla, colocação pronominal e pontuação sintática com corpus de contrastes seguem pendentes."
+          "progress": "M05 DONE (28/12/2026): 27 IDs de convenções v1 consolidados em ptbr/CONVENCOES-V1.md — 716 formas de ortografia/pré-AO 1990/acentuação certificadas pelo Oráculo Anti-Colisão sobre 92.404 formas válidas (0 colisões), pontuação editorial + vírgula sujeito-predicado via M03 (PTBR-PON-001..008), crase proibitiva completa (PTBR-CRA-001..006), concordância ligada ao PortiLexicon/P01 e lente regencia (regência clássica, 4 porquês e espelho de registro desativado em diálogos e citações)."
         },
         {
           "id": "M06",
           "title": "Sentido, coesão e texto da primeira versão",
-          "state": "TODO",
+          "state": "DONE",
           "acceptance": "Definir leituras viáveis e limites; avaliar ambiguidades e referências sem atribuir intenção ou certificar coerência geral. P08.",
           "evidence": [
-            "docs/JORNADA-LINGUISTICA.md"
-          ]
+            "ptbr/COESAO-V1.md",
+            "resources/pt-BR/local/coesao.js",
+            "packages/cofre/src/lentes/coesao.js",
+            "tests/m06-coesao.cjs",
+            "tests/release-auditoria-31-12.cjs"
+          ],
+          "progress": "M06 v1 DONE (28/12/2026): lente determinística Coesão e conectivos (PTBR-COE-001..005) consolidada em ptbr/COESAO-V1.md com 143 conectivos/operadores em 9 famílias lógicas, panorama de parágrafos/linhas, elos interparágrafos em prosa dissertativa, repetição próxima de conectivos e queísmo, sem nota artificial e com limites explícitos sobre anáforas/coerência profunda."
         },
         {
           "id": "M07",
@@ -408,16 +425,18 @@
       ]
     }
   ],
-  "next": "M05",
+  "next": "Q02",
   "lastDelivery": {
-    "version": "6.65.0",
+    "version": "6.66.0",
     "completed": [
-      "A03"
+      "M05",
+      "M06",
+      "M04"
     ],
-    "baselineDone": 19,
-    "publication": "A03 concluído em 02/12/2026 (Tier 2 100% fechado; 20/25 DONE): preparação incremental por regiões com prova cancelável de proteções fora do início da folha (ptbr/preparacao.js, ptbr/painel.js, tests/preparacao-regioes-a03.cjs). Consultar CI/Pages pelo SHA em Actions.",
-    "evidence": "tests/preparacao-regioes-a03.cjs",
-    "record": "docs/jornada/entregas/v6-65.json"
+    "baselineDone": 20,
+    "publication": "Release 31/12 concluído em 28/12/2026 (23/25 DONE): M05 (716 formas de ortografia/pré-AO/acentuação validadas pelo Oráculo P01, pontuação editorial + vírgula sujeito-verbo via M03, crase 6 IDs, concordância P01, lente regencia/porquês/registro), M06 v1 (lente coesao com 143 operadores em 9 famílias, queísmo e anatomia de parágrafos), M04 v1 (explicativas, contraste que integrante e adverbiais inequívocas), 18 lentes integradas no Examinar e guia Academia Redação e Provas (ENEM/PAEBES). Restam A02 (condicional a pacotes de centenas de MB) e Q02 (avaliação reservada + Beta Fechado de 15 dias).",
+    "evidence": "tests/release-auditoria-31-12.cjs",
+    "record": "docs/PLANO-RELEASE-31-12.md"
   },
   "scopeChanges": [
     {

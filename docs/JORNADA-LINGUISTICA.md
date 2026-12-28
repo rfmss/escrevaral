@@ -2,11 +2,11 @@
 
 Página permanente: https://escrevaral.com/jornada/
 
-Atualizado em 02/12/2026. Base do produto auditada: `ed09023c1daab65676b48315cfb9167beb4cc0f1`.
+Atualizado em 28/12/2026. Base do produto auditada: `23bcc4c6`.
 
 **Propósito:** Escrever com liberdade. Examinar com clareza. Preservar cada palavra.
 
-**Estado:** Tier 2 100% fechado com A03 concluído em 02/12/2026 (20/25 marcos DONE no plano v4; 85 verificações essenciais): preparação incremental por regiões estendida fora do início da folha reutilizando E.analysisContract.createBoundaryScan em fatias canceláveis (<= 8.000 chars / <= 4 passos de 2.000 visitas), bloqueando sinais em citações/código abertos e mantendo não-verificado acima do orçamento (ptbr/preparacao.js, ptbr/painel.js, tests/preparacao-regioes-a03.cjs). Próxima etapa: Tier 3 (M05, M04, A02) ou abertura do Beta Fechado (Q02).
+**Estado:** Release de maturidade linguística concluído em 28/12/2026 (23/25 marcos DONE no plano v4; 18 lentes integradas no Cofre e no Examinar; 91 verificações essenciais + E2E em navegador): fechados M05 (Oráculo P01 92.404 formas, 716 grafias/pré-AO/acentos, pontuação editorial + vírgula sujeito-predicado via M03, crase 6 IDs, concordância PortiLexicon/P01, lente regencia/porquês/registro), M06 v1 (lente coesao com 143 operadores em 9 famílias, queísmo e anatomia de parágrafos), M04 v1 (explicativas, contraste que integrante e 25 conjunções adverbiais inequívocas) e guia offline Redação e Provas (ENEM/PAEBES) na Academia. Próxima etapa: Q02 (avaliação reservada blindada + 15 dias de Beta Fechado); A02 condicional a pacotes grandes.
 
 Fonte desta página e do mapa: `docs/jornada/estado.json`. Gerar com `python3 ferramentas/gerar-jornada.py`. Não editar as cópias geradas.
 
@@ -16,10 +16,8 @@ O autor escreve; liga Escrevaral; escolhe uma única lente; recebe trechos exato
 
 ## Fila atual
 
-- Tier 3 — M05: ampliar convenções da v1 (P07: regência verbal/nominal, colocação pronominal e pontuação sintática com corpus de contrastes).
-- Tier 3 — M04: expandir subordinação completa (P06: substantivas, adverbiais e contrastes gerais de que com abstenção segura).
-- Tier 3 — A02: instalação persistente de pacotes grandes (IndexedDB/addressed-store) se a v1 demandar acervos de centenas de MB.
-- Tier 4: M06 (recorte local de sentido/coesão P08 ou pós-v1) e Q02 (avaliação reservada blindada + 15 dias de Beta Fechado).
+- Tier 4 — Q02: abrir Beta Fechado de 15 dias com 15–25 escritores e estudantes + avaliação reservada em corpus inédito blindado.
+- Tier 3 (condicional) — A02: instalação persistente de pacotes grandes (IndexedDB/addressed-store) somente se a v1 demandar acervos de centenas de MB.
 
 ## Etapas
 
@@ -109,7 +107,7 @@ Evidências: `ptbr/SINTAXE-V1.md`, `ptbr/corpus/m03-consolidacao.json`, `tests/c
 
 ### P06 — Entregar orações subordinadas
 
-Estado: **Relativas ampliadas, integrantes/adverbiais iniciais e reduzidas publicados; cobertura geral pendente**. Depende de: P05.
+Estado: **Primeira versão concluída (M04 v1 DONE); avaliação reservada em Q02**. Depende de: P05.
 
 Permitir escolher a lente e ler os trechos na própria aba.
 
@@ -117,13 +115,13 @@ Permitir escolher a lente e ler os trechos na própria aba.
 - Mostrar relação com a oração ou termo de referência.
 - Representar orações encaixadas e casos de classificação controversa.
 
-**Condição de conclusão:** Detecção geral aprovada em exemplos inéditos. Relativas (que-sujeito, que-objeto, onde), adverbiais/integrantes iniciais e reduzidas estão testadas em desenvolvimento; expansão geral de substantivas, adverbiais e contrastes de que segue pendente (M04).
+**Condição de conclusão:** M04 v1 concluído: subordinacao-v1 (PTBR-ORA-001..006) cobre relativas restritivas, explicativas entre duas vírgulas, contraste que integrante (substantiva objetiva direta sem antecedente nominal) e subordinadas adverbiais por 25 conjunções/locuções inequívocas em 5 valores, com 18 úteis / 18 abstenções / 0 erradas em tests/consolidacao-m04.cjs e 84 casos preservados em tests/ptbr-relativas.cjs.
 
-Evidências: `docs/jornada/CONTRATO-ANALISE.md`, `docs/jornada/ESTUDO-RELATIVAS-1.md`, `docs/jornada/regras-relativas-1.json`, `ptbr/relativas.js`, `ptbr/RELATIVAS-1.md`, `tests/ptbr-relativas.cjs`, `tests/pack-linguagem-fase1.cjs`, `tests/pack-linguagem-fase2.cjs`.
+Evidências: `ptbr/SUBORDINACAO-V1.md`, `ptbr/corpus/m04-consolidacao.json`, `tests/consolidacao-m04.cjs`, `ptbr/relativas.js`, `tests/ptbr-relativas.cjs`, `ptbr/leitura-visual.js`.
 
 ### P07 — Conferir convenções de escrita
 
-Estado: **Parcial (crase/concordância Fase 1 e guia Usos da língua PT-BR integrados)**. Depende de: P04, P05.
+Estado: **Primeira versão concluída (M05 DONE); avaliação reservada em Q02**. Depende de: P04, P05.
 
 Explicar ocorrências de ortografia e gramática dentro de critérios explícitos.
 
@@ -131,13 +129,13 @@ Explicar ocorrências de ortografia e gramática dentro de critérios explícito
 - Ampliar concordância, regência, crase, pronomes e pontuação.
 - Distinguir variedade, registro, opção estilística e infração de regra aplicável.
 
-**Condição de conclusão:** Toda observação diz o critério, o contexto necessário e as exceções. Nenhuma correção automática ou selo de texto perfeito. Regência ampla, colocação pronominal e pontuação sintática com corpus de contrastes seguem pendentes (M05).
+**Condição de conclusão:** M05 concluído: 27 IDs em 6 lentes de convenções (ortografia + pré-AO 1990 + acentuação com 716 formas certificadas pelo Oráculo P01, pontuação editorial + vírgula sujeito-verbo via M03, crase 6 IDs, concordância ligada ao PortiLexicon/P01 e lente regencia/porquês/registro desativada em diálogos e citações), validados com 0 falsos positivos no corpus multi-gênero.
 
-Evidências: `src/storage/dificuldades-ptbr.js`, `src/ui/dificuldades-ptbr.js`, `tests/pack-linguagem-fase1.cjs`.
+Evidências: `ptbr/CONVENCOES-V1.md`, `ferramentas/validar-listas-ptbr.cjs`, `tests/m05-ortografia-acentuacao.cjs`, `tests/m05-pontuacao.cjs`, `tests/m05-consolidacao.cjs`, `src/storage/dificuldades-ptbr.js`.
 
 ### P08 — Ler o texto e seus efeitos
 
-Estado: **Estilo e poesia da v1 fechados (M07 DONE); sentido e coesão (M06) pendentes**. Depende de: P05, P06.
+Estado: **Primeira versão concluída (M07 e M06 v1 DONE); avaliação de campo em Q02**. Depende de: P05, P06.
 
 Observar relações além de uma palavra isolada.
 
@@ -145,9 +143,9 @@ Observar relações além de uma palavra isolada.
 - Repetição, expressões, figuras, ritmo, rima e métrica com escopo próprio.
 - Adaptar explicações a gêneros e finalidades sem pontuar valor literário.
 
-**Condição de conclusão:** M07 concluído: repetição, 1.448 expressões, ritmo, métrica, rima, versoCore, Soneto e Canção documentados com limites explícitos em ptbr/ESTILO-POESIA-1.md e validados em tests/estilo-poesia-m07.cjs. Falta delimitar o recorte local de sentido/coesão (M06) e rodar avaliação de campo (Q02).
+**Condição de conclusão:** M07 (estilo e poesia) e M06 v1 (lente coesao com 143 operadores em 9 famílias, panorama de parágrafos/linhas, elos interparágrafos, repetição e queísmo) concluídos e validados sem notas artificiais em tests/estilo-poesia-m07.cjs, tests/m06-coesao.cjs e tests/release-auditoria-31-12.cjs.
 
-Evidências: `ptbr/ESTILO-POESIA-1.md`, `tests/estilo-poesia-m07.cjs`, `src/ui/verso-core.js`, `src/ui/soneto.js`, `src/ui/musica.js`, `tests/modelos-e-soneto.cjs`, `tests/pack-linguagem-fase1.cjs`.
+Evidências: `ptbr/ESTILO-POESIA-1.md`, `ptbr/COESAO-V1.md`, `tests/estilo-poesia-m07.cjs`, `tests/m06-coesao.cjs`, `tests/release-auditoria-31-12.cjs`.
 
 ### P09 — Construir a cortina Escrevaral
 

@@ -12,20 +12,23 @@
   var fullScope = 200000, maxFindings = 100, lastLens = null, readingView = null, currentGroup = null, screen = 'home';
   var labels = {
     ortografia:'Ortografia', acentuacao:'Acentuação', pontuacao:'Pontuação',
-    crase:'Crase', concordancia:'Concordância', morfologia:'Classes de palavras',
-    expressoes:'Expressões', repeticao:'Repetição próxima', adverbios:'Formas em -mente',
-    dialogo:'Linhas de diálogo', ritmo:'Ritmo', rima:'Rimas', metrica:'Métrica',
-    sintaxe:'Relações da oração', relativas:'Orações relativas', decolonial:'Vocabulário decolonial'
+    crase:'Crase', concordancia:'Concordância', regencia:'Regência e registro',
+    morfologia:'Classes de palavras', sintaxe:'Relações da oração', relativas:'Subordinação e relativas',
+    coesao:'Coesão e conectivos', expressoes:'Expressões', repeticao:'Repetição próxima',
+    adverbios:'Formas em -mente', dialogo:'Linhas de diálogo', ritmo:'Ritmo',
+    rima:'Rimas', metrica:'Métrica', decolonial:'Vocabulário decolonial'
   };
   var descriptions={
-    ortografia:'Grafias previstas no acervo local; palavra desconhecida não significa erro.',
-    acentuacao:'Acentos nos casos cobertos pelas regras locais.',
-    pontuacao:'Sinais e sequências de pontuação previstos nas regras.',
-    crase:'Uso do acento grave nos casos cobertos; não é uma revisão geral de regência.',
-    concordancia:'Casos delimitados de haver, existir e fazer.',
+    ortografia:'Grafias inequívocas e formas pré-Acordo 1990 certificadas contra o P01; desconhecidas ficam sem julgamento.',
+    acentuacao:'Acentos em 380 formas livres de homografia; pares mínimos ficam sem julgamento.',
+    pontuacao:'Sinais duplos, espaçamento, parênteses/aspas abertos e vírgula separando sujeito e predicado (via M03).',
+    crase:'Seis casos proibitivos seguros (infinitivo, pronome, masculino, plural após “à”, repetidas e indefinidos).',
+    concordancia:'Casos delimitados de haver, existir e fazer, apoiados no PortiLexicon e no P01.',
+    regencia:'Regência clássica, os quatro porquês inequívocos e espelho descritivo de registro formal (fora de diálogos e citações).',
     morfologia:'Classes gramaticais: possibilidades do léxico e hipóteses no contexto.',
-    sintaxe:'Funções e vínculos entre termos em construções cobertas.',
-    relativas:'Orações adjetivas relativas: hipóteses de vínculo com um antecedente.',
+    sintaxe:'Funções e vínculos entre termos da oração (sujeito, predicado, locuções, passiva, coordenação, vocativo e aposto).',
+    relativas:'Subordinação: relativas restritivas e explicativas, contraste “que” integrante e adverbiais inequívocas.',
+    coesao:'Panorama de parágrafos e linhas, 143 conectivos em 9 famílias, elos interparágrafos, repetição e queísmo.',
     expressoes:'Expressões do acervo, com leitura de uso e estilo.',
     repeticao:'Palavras repetidas perto umas das outras; podem ser uma escolha de estilo.',
     adverbios:'Formas em -mente do acervo; a terminação não decide sozinha a função.',
@@ -101,8 +104,8 @@
     academyGuideBtn.addEventListener('click',function(){E.openAcademyGuide(academyGuideTarget);},false);
   }
   var ribbon=el('nav',view,'ptbr-ribbon');ribbon.setAttribute('aria-label','Atalhos rápidos de exame');
-  var quickLenses=['morfologia','sintaxe','relativas','ritmo','repeticao','dialogo','adverbios','ortografia','crase','rima','metrica'];
-  var quickShort={morfologia:'Classes de palavras',sintaxe:'Sintaxe',relativas:'Relativas',ritmo:'Ritmo',repeticao:'Repetição',dialogo:'Diálogo',adverbios:'Advérbios',ortografia:'Ortografia',crase:'Crase',rima:'Rimas',metrica:'Métrica'};
+  var quickLenses=['coesao','morfologia','sintaxe','relativas','ortografia','pontuacao','crase','regencia','ritmo','repeticao','dialogo','adverbios','rima','metrica'];
+  var quickShort={coesao:'Coesão',morfologia:'Classes de palavras',sintaxe:'Sintaxe',relativas:'Subordinação',ortografia:'Ortografia',pontuacao:'Pontuação',crase:'Crase',regencia:'Regência',ritmo:'Ritmo',repeticao:'Repetição',dialogo:'Diálogo',adverbios:'Advérbios',rima:'Rimas',metrica:'Métrica'};
   var ribbonButtons={};
   for(var qi=0;qi<quickLenses.length;qi++){
     (function(id){
@@ -139,15 +142,16 @@
     if(ribbonLexBtn){ribbonLexBtn.setAttribute('aria-current',screen==='lexical'?'true':'false');}
     if(academyGuideBtn){
       var poetic=screen==='result'&&(lastLens==='rima'||lastLens==='metrica');
-      academyGuideTarget=poetic?'literatura-mundial':'revisao-manuscrito';
-      academyGuideBtn.textContent=poetic?'Literatura mundial · Academia':'Guia de revisão · Academia';
+      var examGuide=screen==='result'&&(lastLens==='coesao'||lastLens==='regencia'||lastLens==='ortografia'||lastLens==='acentuacao'||lastLens==='pontuacao'||lastLens==='crase'||lastLens==='concordancia');
+      academyGuideTarget=poetic?'literatura-mundial':(examGuide?'redacao-e-provas':'revisao-manuscrito');
+      academyGuideBtn.textContent=poetic?'Literatura mundial · Academia':(examGuide?'Redação e provas · Academia':'Guia de revisão · Academia');
       academyGuideBtn.setAttribute('data-ptbr-academy',academyGuideTarget);
     }
   }
   var groups = [
-    {title:'Revisar a escrita',hint:'Grafia, acentos, pontuação, crase e concordância.',lenses:['ortografia','acentuacao','pontuacao','crase','concordancia']},
-    {title:'Entender uma frase',hint:'Classes de palavras e relações entre partes da oração.',lenses:['morfologia','sintaxe','relativas']},
-    {title:'Observar o estilo',hint:'Repetições, expressões, advérbios, diálogo e vocabulário.',lenses:['expressoes','repeticao','adverbios','dialogo','decolonial']},
+    {title:'Revisar a escrita',hint:'Grafia, acentos, pontuação, crase, concordância, regência e porquês.',lenses:['ortografia','acentuacao','pontuacao','crase','concordancia','regencia']},
+    {title:'Entender uma frase',hint:'Classes de palavras, relações da oração e subordinação.',lenses:['morfologia','sintaxe','relativas']},
+    {title:'Observar o estilo',hint:'Coesão e conectivos, repetições, expressões, advérbios, diálogo e vocabulário.',lenses:['coesao','expressoes','repeticao','adverbios','dialogo','decolonial']},
     {title:'Ler como poesia',hint:'Ritmo, rimas e métrica.',lenses:['ritmo','rima','metrica']}
   ];
   var backMenu=el('button',view,'ptbr-back','Voltar às opções');backMenu.type='button';backMenu.hidden=true;
@@ -169,7 +173,8 @@
   var blankSampleRow=el('div',blankSamples,'ptbr-blank-sample-row');
   [
     {lens:'sintaxe',label:'Exemplo de Sintaxe'},
-    {lens:'relativas',label:'Exemplo de Relativas'},
+    {lens:'relativas',label:'Exemplo de Subordinação'},
+    {lens:'coesao',label:'Exemplo de Coesão'},
     {lens:'ritmo',label:'Exemplo de Ritmo'}
   ].forEach(function(item){
     var sb=el('button',blankSampleRow,'ptbr-example-btn',item.label);
