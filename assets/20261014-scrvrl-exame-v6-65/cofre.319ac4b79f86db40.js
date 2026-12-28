@@ -714,20 +714,58 @@
     styleSource: { title: 'Critério descritivo local v1, adaptado de analise-engine.js e voz-estilistica.js do legado. Limiares operacionais, sem validação como medida de qualidade literária', url: null },
     crasePronouns: ['ele', 'ela', 'eles', 'elas', 'você', 'vocês', 'mim', 'ti', 'si', 'nós', 'vós'],
     craseInfinitives: [
-      'abrir', 'acabar', 'achar', 'acordar', 'acreditar', 'amar', 'andar', 'aprender', 'brilhar', 'cair',
-      'caminhar', 'cantar', 'chegar', 'chorar', 'começar', 'comer', 'compreender', 'conhecer', 'contar',
-      'continuar', 'correr', 'cortar', 'criar', 'cuidar', 'dar', 'deixar', 'descansar', 'descobrir', 'dizer',
-      'dormir', 'encontrar', 'ensinar', 'entender', 'entrar', 'entregar', 'enviar', 'escrever', 'escutar',
-      'esperar', 'esquecer', 'estar', 'estudar', 'explicar', 'falar', 'fazer', 'fechar', 'ficar', 'fugir',
-      'guardar', 'ir', 'lembrar', 'ler', 'levar', 'morar', 'mostrar', 'narrar', 'nascer', 'observar', 'olhar',
-      'ouvir', 'parar', 'partir', 'passar', 'pensar', 'perceber', 'perder', 'permanecer', 'precisar', 'procurar',
-      'publicar', 'receber', 'revelar', 'revisar', 'saber', 'sair', 'seguir', 'sentir', 'ser', 'sonhar', 'sorrir',
-      'ter', 'terminar', 'trabalhar', 'trazer', 'ver', 'viajar', 'vir', 'visitar', 'viver', 'voltar'
+      'abrir', 'acabar', 'achar', 'acordar', 'acreditar', 'amar', 'analisar', 'andar', 'aprender', 'assegurar',
+      'atingir', 'brilhar', 'cair', 'caminhar', 'cantar', 'chegar', 'chorar', 'combater', 'começar', 'comer',
+      'compreender', 'conhecer', 'construir', 'contar', 'continuar', 'correr', 'cortar', 'criar', 'cuidar', 'dar',
+      'defender', 'deixar', 'descansar', 'descobrir', 'desenvolver', 'discutir', 'dizer', 'dormir', 'encontrar',
+      'enfrentar', 'ensinar', 'entender', 'entrar', 'entregar', 'enviar', 'escrever', 'escutar', 'esperar',
+      'esquecer', 'estar', 'estudar', 'evitar', 'explicar', 'falar', 'fazer', 'fechar', 'ficar', 'fugir',
+      'garantir', 'guardar', 'investir', 'ir', 'lembrar', 'ler', 'levar', 'manter', 'melhorar', 'morar', 'mostrar',
+      'narrar', 'nascer', 'observar', 'oferecer', 'olhar', 'ouvir', 'parar', 'participar', 'partir', 'passar',
+      'pensar', 'perceber', 'perder', 'permanecer', 'permitir', 'precisar', 'procurar', 'promover', 'propor',
+      'publicar', 'realizar', 'receber', 'reconhecer', 'reduzir', 'refletir', 'respeitar', 'revelar', 'revisar',
+      'saber', 'sair', 'seguir', 'sentir', 'ser', 'sonhar', 'sorrir', 'superar', 'ter', 'terminar', 'trabalhar',
+      'trazer', 'valorizar', 'ver', 'viajar', 'vir', 'visitar', 'viver', 'voltar'
     ],
     /* Substantivos estritamente masculinos em expressões frequentes onde não ocorre crase. */
-    craseMasculines: ['pé', 'prazo', 'cavalo', 'lápis', 'óleo', 'bordo', 'gosto', 'tempo', 'ponto', 'rigor', 'sério', 'passo', 'lado', 'modo', 'fogo', 'vento', 'sol', 'mar', 'frio', 'calor'],
-    /* Só estes substantivos entram na concordância; nunca deduzir plural pelo sufixo s. */
-    pluralNouns: ['problemas', 'livros', 'cartas', 'pessoas', 'autores', 'autoras', 'escritores', 'escritoras', 'leitores', 'leitoras', 'meninos', 'meninas', 'crianças', 'casas', 'poemas', 'textos', 'palavras', 'páginas', 'capítulos', 'exemplos', 'dúvidas', 'erros', 'motivos', 'razões', 'possibilidades', 'diferenças', 'mudanças', 'reuniões', 'vagas', 'flores', 'notícias', 'perdas', 'livrarias', 'opções', 'histórias', 'sonhos', 'sombras', 'estrelas', 'folhas', 'árvores', 'caminhos', 'segredos', 'memórias', 'vozes', 'janelas', 'portas', 'ruas', 'chaves', 'nuvens', 'tempestades', 'lágrimas', 'soluções', 'ideias', 'versos', 'cadernos', 'notas', 'rascunhos'],
+    craseMasculines: [
+      'pé', 'prazo', 'cavalo', 'lápis', 'óleo', 'bordo', 'gosto', 'tempo', 'ponto', 'rigor', 'sério', 'passo',
+      'lado', 'modo', 'fogo', 'vento', 'sol', 'mar', 'frio', 'calor', 'olho', 'braço', 'peito', 'corpo', 'chão',
+      'céu', 'cabo', 'termo', 'cargo', 'papel', 'dinheiro', 'crédito', 'serviço', 'preço', 'custo', 'trabalho',
+      'estudo', 'acesso', 'respeito', 'propósito', 'texto', 'livro', 'caderno', 'filme', 'jogo', 'som', 'ar',
+      'gás', 'vapor', 'remo', 'pano', 'vácuo', 'zero', 'juros', 'público'
+    ],
+    /* Artigos indefinidos e pronomes que rejeitam crase (com guarda para "à uma hora / à uma da..."). */
+    craseForbiddenDeterminers: [
+      'um', 'uma', 'uns', 'umas',
+      'este', 'esta', 'estes', 'estas', 'esse', 'essa', 'esses', 'essas', 'isto', 'isso',
+      'quem', 'ninguém', 'alguém', 'tudo', 'nada', 'cada', 'qualquer', 'quaisquer',
+      'cujo', 'cuja', 'cujos', 'cujas', 'nenhum', 'nenhuma',
+      'vários', 'várias', 'muitos', 'muitas', 'poucos', 'poucas', 'todos', 'outros', 'outras'
+    ],
+    /* Palavras em locuções repetidas ("frente a frente", "dia a dia") que não levam crase. */
+    craseRepeatedWords: [
+      'cara', 'frente', 'dia', 'passo', 'lado', 'gota', 'pouco', 'mão', 'olho', 'porta',
+      'casa', 'palmo', 'ponto', 'linha', 'folha', 'par', 'braço', 'peito', 'boca', 'corpo', 'pé'
+    ],
+    /* Substantivos plurais inequívocos (além de PortiLexicon e ponte P01); nunca deduzir plural só pelo sufixo s. */
+    pluralNouns: [
+      'problemas', 'livros', 'cartas', 'pessoas', 'autores', 'autoras', 'escritores', 'escritoras',
+      'leitores', 'leitoras', 'meninos', 'meninas', 'crianças', 'casas', 'poemas', 'textos', 'palavras',
+      'páginas', 'capítulos', 'exemplos', 'dúvidas', 'erros', 'motivos', 'razões', 'possibilidades',
+      'diferenças', 'mudanças', 'reuniões', 'vagas', 'flores', 'notícias', 'perdas', 'livrarias', 'opções',
+      'histórias', 'sonhos', 'sombras', 'estrelas', 'folhas', 'árvores', 'caminhos', 'segredos', 'memórias',
+      'vozes', 'janelas', 'portas', 'ruas', 'chaves', 'nuvens', 'tempestades', 'lágrimas', 'soluções',
+      'ideias', 'versos', 'cadernos', 'notas', 'rascunhos',
+      'desafios', 'políticas', 'direitos', 'escolas', 'investimentos', 'recursos', 'fatores', 'aspectos',
+      'medidas', 'ações', 'obstáculos', 'consequências', 'causas', 'efeitos', 'lacunas', 'desigualdades',
+      'barreiras', 'projetos', 'programas', 'campanhas', 'oficinas', 'bibliotecas', 'professores', 'estudantes',
+      'alunos', 'jovens', 'cidadãos', 'mulheres', 'homens', 'famílias', 'grupos', 'setores', 'meios', 'formas',
+      'modos', 'casos', 'fatos', 'dados', 'números', 'índices', 'taxas', 'leis', 'regras', 'normas', 'valores',
+      'princípios', 'sinais', 'marcas', 'traços', 'elementos', 'itens', 'pontos', 'temas', 'assuntos', 'questões',
+      'vezes', 'dificuldades', 'oportunidades', 'condições', 'situações', 'relações', 'decisões', 'opiniões'
+    ],
+    agreementConnectors: ['que', 'porque', 'pois', 'mas', 'porém', 'contudo', 'todavia', 'entretanto', 'embora', 'onde', 'quando', 'se', 'e', 'portanto', 'logo'],
     quantifiers: ['os', 'as', 'uns', 'umas', 'muitos', 'muitas', 'vários', 'várias', 'alguns', 'algumas', 'poucos', 'poucas', 'outros', 'outras', 'dois', 'duas', 'três', 'quatro', 'cinco', 'seis', 'sete', 'oito', 'nove', 'dez'],
     pluralAdjectives: ['novos', 'novas', 'antigos', 'antigas', 'abertos', 'abertas', 'fechados', 'fechadas', 'importantes', 'diferentes', 'grandes', 'pequenos', 'pequenas', 'silenciosos', 'silenciosas', 'claros', 'claras', 'escuros', 'escuras'],
     adjuncts: ['hoje', 'ontem', 'amanhã', 'aqui', 'ali', 'lá', 'na mesa', 'sobre a mesa', 'no texto', 'no livro', 'no manuscrito', 'na sala', 'na cidade', 'na escola', 'na reunião', 'no jardim', 'na biblioteca', 'no caderno', 'na janela', 'na rua', 'na estrada', 'no quarto', 'na oficina', 'no poema', 'no romance'],
@@ -1117,78 +1155,239 @@ SOFTWARE.
 
 ;
 /* Fonte: packages/cofre/src/lentes/concordancia-crase.js */
+/* Crase proibitiva (PTBR-CRA-001..006) e concordância delimitada (PTBR-CON-001..005).
+ * ES5 estrito, sem DOM/Storage/rede; apoia-se em listas curadas, PortiLexicon e ponte P01 quando aquecida. */
 (function (root) {
   'use strict';
   var E = root.Escr, S = E.instruments, R = E.reading, D = E.maturationData;
-  function has(a, v) { return a && a.indexOf(v) !== -1; }
+  function has(a, v) { return !!(a && a.indexOf(v) !== -1); }
   function get(map, key) { return Object.prototype.hasOwnProperty.call(map, key) ? map[key] : null; }
   function contiguous(text, ts, a, b) {
     for (var i = a + 1; i < b; i += 1) { if (!/^[ \t\u00a0]+$/.test(text.slice(ts[i - 1].end, ts[i].start))) { return false; } }
     return true;
   }
+
+  function isStrictlyInfinitive(word) {
+    if (has(D.craseInfinitives, word)) { return true; }
+    if (!E.lookupMorphology || !/[aei]r$/.test(word)) { return false; }
+    var readings = E.lookupMorphology(word), i, hasInf = false;
+    if (!readings.length) { return false; }
+    for (i = 0; i < readings.length; i += 1) {
+      if (readings[i].pos === 'NOUN' || readings[i].pos === 'ADJ') { return false; }
+      if (readings[i].pos === 'VERB' && readings[i].features.indexOf('VerbForm=Inf') !== -1) { hasInf = true; }
+    }
+    return hasInf;
+  }
+
+  function isPluralNoun(word) {
+    if (!word) { return false; }
+    if (has(D.pluralNouns, word)) { return true; }
+    if (E.lookupMorphology) {
+      var readings = E.lookupMorphology(word), i, hasPlurNoun = false, hasSing = false;
+      for (i = 0; i < readings.length; i += 1) {
+        if (readings[i].features.indexOf('Number=Sing') !== -1) { hasSing = true; }
+        if (readings[i].pos === 'NOUN' && readings[i].features.indexOf('Number=Plur') !== -1) { hasPlurNoun = true; }
+      }
+      if (hasPlurNoun && !hasSing) { return true; }
+    }
+    if (E.getLexicoP01) {
+      var p01 = E.getLexicoP01().peekPos(word);
+      if (p01 && p01.classes && p01.classes.indexOf('substantivo') !== -1 && /s$/.test(word) && word !== p01.lemma) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  function isPluralAdj(word) {
+    if (!word) { return false; }
+    if (has(D.pluralAdjectives, word)) { return true; }
+    if (E.lookupMorphology) {
+      var readings = E.lookupMorphology(word), i, hasPlur = false, hasSing = false;
+      for (i = 0; i < readings.length; i += 1) {
+        if (readings[i].features.indexOf('Number=Sing') !== -1) { hasSing = true; }
+        if (readings[i].pos === 'ADJ' && readings[i].features.indexOf('Number=Plur') !== -1) { hasPlur = true; }
+      }
+      if (hasPlur && !hasSing) { return true; }
+    }
+    return false;
+  }
+
+  function isDialogueOrMeta(text, pos) {
+    var lineStart = text.lastIndexOf('\n', pos) + 1;
+    var before = text.slice(lineStart, pos);
+    if (/^[ \t\u00a0]*(?:[—–]|-[ \t\u00a0]+)/.test(before)) { return true; }
+    var boundary = Math.max(before.lastIndexOf('.'), before.lastIndexOf('!'), before.lastIndexOf('?'));
+    before = before.slice(boundary + 1).toLowerCase();
+    return /(^|\s)(expressão|termo|palavra|rótulo)(\s|$)/.test(before);
+  }
+
   function crase(text, cap) {
-    var clean = E.protectedText(text), ts = R.tokens(clean), out = [], i, t, next, infinitive, masculine, start, ruleId, reason;
+    var clean = E.protectedText(text), ts = R.tokens(clean), out = [], i, t, prev, next, afterNext;
+    var infinitive, masculine, pronoun, repeated, pluralAfterSing, forbiddenDet, start, end, ruleId, reason, refText;
     for (i = 0; i + 1 < ts.length && out.length < cap; i += 1) {
       t = ts[i]; next = ts[i + 1];
       if (!has(['à', 'às'], t.value) || !contiguous(text, ts, i, i + 2)) { continue; }
-      infinitive = t.value === 'à' && has(D.craseInfinitives, next.value);
-      masculine = t.value === 'à' && has(D.craseMasculines, next.value);
-      if (!infinitive && !masculine && !has(D.crasePronouns, next.value)) { continue; }
-      if (S.contextSilence(text, t.start, next.end)) { continue; }
-      /* Nomes, títulos e rótulos no lugar de pronomes/verbos/substantivos exigem outra leitura. */
+      if (isDialogueOrMeta(text, t.start)) { continue; }
+      /* Nomes, títulos e rótulos maiúsculos exigem outra leitura. */
       if (text.slice(next.start, next.end) !== text.slice(next.start, next.end).toLowerCase()) { continue; }
-      start = t.start;
-      if (infinitive) { ruleId = 'PTBR-CRA-001'; reason = 'um infinitivo registrado'; }
-      else if (masculine) { ruleId = 'PTBR-CRA-003'; reason = 'um substantivo masculino registrado'; }
-      else { ruleId = 'PTBR-CRA-002'; reason = 'um pronome pessoal registrado'; }
-      out.push(S.finding('crase', ruleId, text, start, next.end,
+
+      prev = i > 0 ? ts[i - 1] : null;
+      afterNext = i + 2 < ts.length ? ts[i + 2] : null;
+
+      /* 1. Palavras repetidas: "frente à frente", "dia à dia", "cara à cara" */
+      repeated = t.value === 'à' && prev && prev.value === next.value &&
+        has(D.craseRepeatedWords, next.value) && contiguous(text, ts, i - 1, i + 2) &&
+        text.slice(prev.start, prev.end) === text.slice(prev.start, prev.end).toLowerCase();
+
+      if (repeated) {
+        start = prev.start; end = next.end;
+        refText = text.slice(prev.start, prev.end) + ' a ' + text.slice(next.start, next.end);
+        out.push(S.finding('crase', 'PTBR-CRA-005', text, start, end,
+          'Um acento grave para conferir.', 'Há acento grave entre palavras repetidas (“' + text.slice(start, end) + '”).',
+          'Na escrita convencional, locuções com palavras repetidas não levam crase: “' + refText + '”.',
+          'Pode ser escolha estilística ou transcrição literal fora de aspas.',
+          'Examina apenas a lista fechada de locuções repetidas contíguas; não avalia crase obrigatória geral.',
+          D.craseSource, { severity: 'aviso', confidence: 'alta', reference: refText }));
+        continue;
+      }
+
+      /* 2. Artigos indefinidos e pronomes que rejeitam crase (com guarda para "à uma hora / à uma da...") */
+      forbiddenDet = has(D.craseForbiddenDeterminers, next.value);
+      if (forbiddenDet && next.value === 'uma' && t.value === 'à' && afterNext &&
+          contiguous(text, ts, i + 1, i + 3) && has(['hora', 'horas', 'da', 'em'], afterNext.value)) {
+        forbiddenDet = false;
+      }
+      if (forbiddenDet) {
+        refText = 'a ' + text.slice(next.start, next.end);
+        out.push(S.finding('crase', 'PTBR-CRA-006', text, t.start, next.end,
+          'Um acento grave para conferir.', 'Há acento grave antes de determinante ou pronome que rejeita crase (“' + text.slice(next.start, next.end) + '”).',
+          'Na norma escrita convencional, a forma de referência é “' + refText + '”.',
+          'Antes de “uma”, a crase pode ocorrer em indicação de horas (“à uma hora”); fora desse uso ou antes de pronomes indefinidos/demonstrativos como “esta/essa/ninguém/cada”, não se usa crase.',
+          'Examina apenas os casos proibitivos da lista fechada; não identifica crase obrigatória ou facultativa.',
+          D.craseSource, { severity: 'aviso', confidence: 'alta', reference: refText }));
+        continue;
+      }
+
+      infinitive = t.value === 'à' && isStrictlyInfinitive(next.value);
+      masculine = t.value === 'à' && has(D.craseMasculines, next.value);
+      pronoun = has(D.crasePronouns, next.value);
+      pluralAfterSing = t.value === 'à' && !infinitive && !masculine && !pronoun && (isPluralNoun(next.value) || isPluralAdj(next.value));
+
+      if (!infinitive && !masculine && !pronoun && !pluralAfterSing) { continue; }
+
+      start = t.start; end = next.end;
+      if (infinitive) { ruleId = 'PTBR-CRA-001'; reason = 'um infinitivo registrado'; refText = 'a ' + text.slice(next.start, next.end); }
+      else if (masculine) { ruleId = 'PTBR-CRA-003'; reason = 'um substantivo masculino registrado'; refText = 'a ' + text.slice(next.start, next.end); }
+      else if (pronoun) { ruleId = 'PTBR-CRA-002'; reason = 'um pronome pessoal registrado'; refText = 'a ' + text.slice(next.start, next.end); }
+      else { ruleId = 'PTBR-CRA-004'; reason = 'uma palavra no plural com “à” no singular'; refText = 'a ' + text.slice(next.start, next.end) + ' (ou às ' + text.slice(next.start, next.end) + ')'; }
+
+      out.push(S.finding('crase', ruleId, text, start, end,
         'Um acento grave para conferir.', 'Há acento grave antes de ' + reason + '.',
-        'Na leitura convencional desse trecho, a referência é “a ' + text.slice(next.start, next.end) + '”.',
-        'Pode ser nome, fala, citação sem marcação ou uso substantivado (ou elipse como “à moda de”). A observação não determina sua intenção.',
-        'Só examina este encontro local. Não identifica crase obrigatória, facultativa, elipse de à moda de nem regência geral.', D.craseSource,
-        { severity: 'aviso', confidence: 'moderada', reference: 'a ' + text.slice(next.start, next.end) }));
+        pluralAfterSing
+          ? 'Quando “a” está no singular antes de palavra no plural, não há crase (“a ' + text.slice(next.start, next.end) + '”); se houver artigo plural definido, usa-se “às ' + text.slice(next.start, next.end) + '”.'
+          : 'Na leitura convencional desse trecho, a referência é “' + refText + '”.',
+        'Pode ser nome, fala, citação sem marcação, uso substantivado ou elipse (“à moda de”). A observação não determina sua intenção.',
+        'Só examina encontros locais proibitivos (infinitivo, pronome, masculino, plural após “à”, repetidas e indefinidos). Não identifica crase obrigatória nem regência geral.',
+        D.craseSource, { severity: 'aviso', confidence: 'moderada', reference: refText }));
     }
     return out;
   }
-  function nominalTail(ts, start) {
-    var i = start, values = ts.map(function (t) { return t.value; });
-    if (has(D.quantifiers, values[i]) || /^[0-9]+$/.test(values[i] || '')) { i += 1; }
-    if (!has(D.pluralNouns, values[i])) { return false; }
+
+  /* Verifica sintagma nominal plural logo após o verbo (início de frase estrito ou núcleo plural em cláusula interna). */
+  function nominalTail(ts, start, allowContinuation) {
+    var i = start;
+    if (i >= ts.length) { return false; }
+    if (has(D.quantifiers, ts[i].value) || /^[0-9]+$/.test(ts[i].value || '')) { i += 1; }
+    if (i >= ts.length || !isPluralNoun(ts[i].value)) { return false; }
+    if (allowContinuation) { return true; }
     i += 1;
-    if (has(D.pluralAdjectives, values[i])) { i += 1; }
-    return i === values.length || has(D.adjuncts, values.slice(i).join(' '));
+    if (i < ts.length && isPluralAdj(ts[i].value)) { i += 1; }
+    var rest = [];
+    for (var j = i; j < ts.length; j += 1) { rest.push(ts[j].value); }
+    return i === ts.length || has(D.adjuncts, rest.join(' '));
   }
+
+  function matchVerbAt(raw, ts, idx, allowContinuation) {
+    var v = ts[idx].value, replacement = '', id = '', kind = '', startIdx = idx, endIdx = idx + 1;
+    if (idx + 1 >= ts.length) { return null; }
+    /* Exigir contiguidade sem vírgula entre o verbo e o termo seguinte. */
+    if (!contiguous(raw, ts, idx, idx + 2)) { return null; }
+    if (get(D.haver, v) && nominalTail(ts, idx + 1, allowContinuation)) {
+      replacement = get(D.haver, v); id = '001'; kind = 'haver no sentido de existir';
+    } else if (get(D.existir, v) && nominalTail(ts, idx + 1, allowContinuation)) {
+      replacement = get(D.existir, v); id = '002'; kind = 'existir com sujeito plural';
+    } else if (idx + 2 < ts.length && contiguous(raw, ts, idx, idx + 3) && get(D.haverAux, v) && ts[idx + 1].value === 'haver' && nominalTail(ts, idx + 2, allowContinuation)) {
+      replacement = get(D.haverAux, v) + ' haver'; id = '003'; kind = 'auxiliar de haver existencial'; endIdx = idx + 2;
+    } else if (idx + 2 < ts.length && contiguous(raw, ts, idx, idx + 3) && get(D.existirAux, v) && ts[idx + 1].value === 'existir' && nominalTail(ts, idx + 2, allowContinuation)) {
+      replacement = get(D.existirAux, v) + ' existir'; id = '004'; kind = 'auxiliar de existir com sujeito plural'; endIdx = idx + 2;
+    } else if (get(D.fazer, v) && idx + 2 < ts.length && contiguous(raw, ts, idx, idx + 3) &&
+               (has(D.amounts, ts[idx + 1].value) || /^[0-9]+$/.test(ts[idx + 1].value)) &&
+               has(D.timeUnits, ts[idx + 2].value) &&
+               ((idx + 3 < ts.length && ts[idx + 3].value === 'que') || idx + 3 === ts.length)) {
+      replacement = get(D.fazer, v); id = '005'; kind = 'fazer indicando tempo decorrido';
+    }
+    if (!id) { return null; }
+    return { id: id, kind: kind, replacement: replacement, startIdx: startIdx, endIdx: endIdx };
+  }
+
   function agreement(text, cap) {
-    var clean = E.protectedText(text), slices = R.sentences(text), out = [], i, s, raw, ts, v, replacement, id, kind, startIdx, endIdx, at, headIdx;
+    var clean = E.protectedText(text), slices = R.sentences(text), out = [], i, s, raw, ts, headIdx, hit, k, between;
     for (i = 0; i < slices.length && out.length < cap; i += 1) {
       s = slices[i]; raw = text.slice(s.start, s.end);
       if (raw.length > 1000 || raw !== clean.slice(s.start, s.end) || /^\s*[—–-]/.test(raw)) { continue; }
-      ts = R.tokens(raw); if (ts.length < 3 || !/^\s*$/.test(raw.slice(0, ts[0].start)) || !contiguous(raw, ts, 0, ts.length) || !/^[.!?…;\s]*$/.test(raw.slice(ts[ts.length - 1].end))) { continue; }
-      headIdx = (ts.length >= 4 && has(D.agreementPrefixes, ts[0].value)) ? 1 : 0;
-      v = ts[headIdx].value; replacement = ''; id = ''; kind = ''; startIdx = headIdx; endIdx = headIdx + 1;
-      if (get(D.haver, v) && nominalTail(ts, headIdx + 1)) { replacement = get(D.haver, v); id = '001'; kind = 'haver no sentido de existir'; }
-      else if (get(D.existir, v) && nominalTail(ts, headIdx + 1)) { replacement = get(D.existir, v); id = '002'; kind = 'existir com sujeito plural'; }
-      else if (ts.length > headIdx + 2 && get(D.haverAux, v) && ts[headIdx + 1].value === 'haver' && nominalTail(ts, headIdx + 2)) { replacement = get(D.haverAux, v) + ' haver'; id = '003'; kind = 'auxiliar de haver existencial'; endIdx = headIdx + 2; }
-      else if (ts.length > headIdx + 2 && get(D.existirAux, v) && ts[headIdx + 1].value === 'existir' && nominalTail(ts, headIdx + 2)) { replacement = get(D.existirAux, v) + ' existir'; id = '004'; kind = 'auxiliar de existir com sujeito plural'; endIdx = headIdx + 2; }
-      else {
-        at = has(D.agreementPrefixes, ts[0].value) ? 1 : 0;
-        v = ts[at].value;
-        if (get(D.fazer, v) && ts.length > at + 4 && (has(D.amounts, ts[at + 1].value) || /^[0-9]+$/.test(ts[at + 1].value)) && has(D.timeUnits, ts[at + 2].value) && ts[at + 3].value === 'que') {
-          replacement = get(D.fazer, v); id = '005'; kind = 'fazer indicando tempo decorrido'; startIdx = at; endIdx = at + 1;
+      ts = R.tokens(raw); if (ts.length < 2) { continue; }
+
+      /* 1. Padrão clássico de início de frase (com advérbio/prefixo opcional) */
+      hit = null;
+      if (/^\s*$/.test(raw.slice(0, ts[0].start))) {
+        headIdx = (ts.length >= 3 && has(D.agreementPrefixes, ts[0].value)) ? 1 : 0;
+        if (headIdx === 0 || contiguous(raw, ts, 0, 2) || /^,[ \t\u00a0]+$/.test(raw.slice(ts[0].end, ts[1].start))) {
+          hit = matchVerbAt(raw, ts, headIdx, true);
         }
       }
-      if (!id) { continue; }
-      out.push(S.finding('concordancia', 'PTBR-CON-' + id, text, s.start + ts[startIdx].start, s.start + ts[endIdx - 1].end,
-        'Concordância para conferir: “' + replacement + '”.',
-        'O trecho cabe no padrão local de ' + kind + '.',
-        'Se esse é o sentido pretendido, a forma de referência é “' + replacement + '”.',
-        'Fala brasileira, elipse, personificação e usos pessoais de haver podem sustentar outra leitura. Não é uma ordem de correção.',
-        'Recorte de início de frase (com advérbio/conjunção inicial opcional), vocabulário nominal explícito e complementos delimitados. Não faz concordância geral nem condena ter existencial.', D.verbSource,
-        { severity: 'aviso', confidence: 'moderada', reference: replacement }));
+      var startSearch = 1;
+      if (hit) {
+        out.push(S.finding('concordancia', 'PTBR-CON-' + hit.id, text, s.start + ts[hit.startIdx].start, s.start + ts[hit.endIdx - 1].end,
+          'Concordância para conferir: “' + hit.replacement + '”.',
+          'O trecho cabe no padrão local de ' + hit.kind + '.',
+          'Se esse é o sentido pretendido, a forma de referência é “' + hit.replacement + '”.',
+          'Fala brasileira, elipse, personificação e usos pessoais de haver podem sustentar outra leitura. Não é uma ordem de correção.',
+          'Recorte de haver existencial, existir pessoal e fazer temporal apoiado no inventário local, PortiLexicon e P01 aquecido. Não faz concordância geral nem condena ter existencial.',
+          D.verbSource, { severity: 'aviso', confidence: 'moderada', reference: hit.replacement }));
+        startSearch = hit.endIdx;
+      }
+
+      /* 2. Padrão interno após conjunção/relativo ("... que houveram problemas...", "..., pois existem...") */
+      for (k = startSearch; k + 1 < ts.length && out.length < cap; k += 1) {
+        between = raw.slice(ts[k - 1].end, ts[k].start);
+        var afterClauseBoundary = has(D.agreementConnectors, ts[k - 1].value) && /^[ \t\u00a0]+$/.test(between);
+        var afterPunct = /^[,;:][ \t\u00a0]+$/.test(between);
+        if (!afterClauseBoundary && !afterPunct) { continue; }
+        /* Se houver prefixo adverbial logo após a fronteira ("que ainda houveram..."), avançar 1 token. */
+        var targetIdx = k;
+        if (has(D.agreementPrefixes, ts[k].value) && k + 2 < ts.length && contiguous(raw, ts, k, k + 2)) {
+          targetIdx = k + 1;
+        }
+        hit = matchVerbAt(raw, ts, targetIdx, true);
+        if (!hit) { continue; }
+        out.push(S.finding('concordancia', 'PTBR-CON-' + hit.id, text, s.start + ts[hit.startIdx].start, s.start + ts[hit.endIdx - 1].end,
+          'Concordância para conferir: “' + hit.replacement + '”.',
+          'O trecho cabe no padrão local de ' + hit.kind + '.',
+          'Se esse é o sentido pretendido, a forma de referência é “' + hit.replacement + '”.',
+          'Fala brasileira, elipse, personificação e usos pessoais de haver podem sustentar outra leitura. Não é uma ordem de correção.',
+          'Recorte de haver existencial, existir pessoal e fazer temporal apoiado no inventário local, PortiLexicon e P01 aquecido. Não faz concordância geral nem condena ter existencial.',
+          D.verbSource, { severity: 'aviso', confidence: 'moderada', reference: hit.replacement }));
+        k = hit.endIdx;
+      }
     }
     return out;
   }
-  (E.extensions = E.extensions || []).push(function (register) { register({ id: 'crase', analyze: crase }); register({ id: 'concordancia', analyze: agreement }); });
+
+  (E.extensions = E.extensions || []).push(function (register) {
+    register({ id: 'crase', analyze: crase });
+    register({ id: 'concordancia', analyze: agreement });
+  });
 }(typeof window !== 'undefined' ? window : this));
 
 ;
@@ -4270,6 +4469,287 @@ SOFTWARE.
   }
 
   E.editorialPunctuation = { version: 'pontuacao-editorial-1', analyze: analyze };
+}(typeof window !== 'undefined' ? window : this));
+
+;
+/* Fonte: packages/cofre/src/lentes/regencia-registro.js */
+/* Regência clássica (PTBR-REG-001..004), porquês inequívocos (PTBR-PRQ-001..003)
+ * e espelho de registro/pronomes (PTBR-PRN-001..002). ES5 estrito, sem DOM/Storage/rede.
+ * Observações de registro usam severidade "informação" e jamais disparam em diálogos ou citações. */
+(function (root) {
+  'use strict';
+  var E = root.Escr;
+  if (!E || !E.instruments || !E.reading) { return; }
+  var S = E.instruments, R = E.reading;
+
+  var REG_SOURCE = {
+    title: 'Cunha e Cintra, Nova gramática do português contemporâneo, 7ª ed., 2ª imp., 2017 (regência verbal e emprego de porquês); Bechara, Moderna Gramática Portuguesa. Critério editorial local, sem imposição prescritiva.',
+    url: null
+  };
+  var REGISTRO_SOURCE = {
+    title: 'Adequação de registro escrito formal (ENEM C1 / PAEBES C1) em contraste com a oralidade brasileira legítima (Marcos Bagno; Cunha e Cintra). Observação descritiva, desativada em diálogos e citações.',
+    url: null
+  };
+
+  var PREFERIR = ['prefiro', 'preferes', 'prefere', 'preferimos', 'preferem', 'preferia', 'preferias', 'preferíamos', 'preferiam', 'preferi', 'preferiu', 'preferiram', 'preferir', 'preferindo'];
+  var IMPLICAR = ['implica', 'implicam', 'implicou', 'implicaram', 'implicava', 'implicavam', 'implicará', 'implicarão', 'implicaria', 'implicariam', 'implicar', 'implicando'];
+  var EM_PREPS = ['em', 'no', 'na', 'nos', 'nas', 'num', 'numa'];
+  var REFLEXIVES = ['se', 'me', 'te', 'nos'];
+  var ASSISTIR = ['assisto', 'assistes', 'assiste', 'assistimos', 'assistem', 'assistia', 'assistiam', 'assisti', 'assistiu', 'assistiram', 'assistirá', 'assistirão', 'assistir', 'assistindo'];
+  var MEDIA_OBJECTS = [
+    'filme', 'filmes', 'série', 'séries', 'jogo', 'jogos', 'peça', 'peças', 'espetáculo', 'espetáculos',
+    'concerto', 'concertos', 'aula', 'aulas', 'palestra', 'palestras', 'sessão', 'sessões', 'novela', 'novelas',
+    'programa', 'programas', 'documentário', 'documentários', 'show', 'shows', 'vídeo', 'vídeos',
+    'debate', 'debates', 'discurso', 'discursos', 'festival', 'festivais', 'apresentação', 'apresentações'
+  ];
+  var OBEDECER = [
+    'obedeço', 'obedeces', 'obedece', 'obedecemos', 'obedecem', 'obedecia', 'obedeciam', 'obedeceu', 'obedeceram', 'obedecerá', 'obedecerão', 'obedecer', 'obedecendo',
+    'desobedeço', 'desobedeces', 'desobedece', 'desobedecemos', 'desobedecem', 'desobedecia', 'desobedeciam', 'desobedeceu', 'desobedeceram', 'desobedecer', 'desobedecendo'
+  ];
+  var PORQUE_DETS = ['o', 'os', 'um', 'uns', 'este', 'esse', 'aquele', 'meu', 'teu', 'seu', 'nosso', 'nenhum', 'algum', 'outro', 'cada'];
+  var OBLIQUE_INIT = ['me', 'te', 'lhe', 'lhes'];
+  var COMMON_FINITE_VERBS = [
+    'disse', 'diz', 'falou', 'fala', 'passa', 'empresta', 'ajuda', 'conta', 'contou', 'mostra', 'mostrou',
+    'diga', 'dê', 'deu', 'manda', 'mandou', 'envia', 'enviou', 'responde', 'respondeu', 'parece', 'pareceu',
+    'importa', 'lembra', 'lembrou', 'faz', 'fez', 'ama', 'amo', 'espera', 'ouve', 'escute', 'sinto', 'chamo',
+    'pediu', 'pede', 'entregou', 'entrega', 'escreveu', 'escreve', 'leu', 'lê', 'viu', 'vê', 'deixa', 'deixou'
+  ];
+  var SE_INDICATIVE_VERBS = [
+    'observa', 'percebe', 'nota', 'vê', 'diz', 'fala', 'trata', 'faz', 'busca', 'espera', 'acredita', 'sabe',
+    'encontra', 'torna', 'apresenta', 'destaca', 'constata', 'verifica', 'conclui', 'perpetua', 'evidencia',
+    'cria', 'mantém', 'discute', 'questiona', 'valoriza', 'precisa', 'necessita', 'recomenda', 'exige'
+  ];
+  var CHEGAR = ['chego', 'chega', 'chegam', 'chegamos', 'cheguei', 'chegou', 'chegaram', 'chegava', 'chegavam', 'chegará', 'chegarão', 'chegar', 'chegando'];
+  var CHEGAR_PLACES = [
+    'casa', 'escola', 'cidade', 'trabalho', 'sala', 'quarto', 'praça', 'rua', 'estação', 'porto', 'aeroporto',
+    'brasil', 'país', 'lugar', 'ponto', 'fim', 'final', 'conclusão', 'consenso', 'acordo', 'resultado', 'solução',
+    'universidade', 'faculdade', 'hospital', 'mercado', 'escritório', 'oficina', 'biblioteca', 'cinema', 'teatro',
+    'igreja', 'parque', 'campo', 'praia'
+  ];
+  var NAMORAR = ['namoro', 'namora', 'namoram', 'namoramos', 'namorei', 'namorou', 'namoraram', 'namorava', 'namoravam', 'namorar', 'namorando'];
+  var ORAL_WORDS = { 'pra': 'para a / para', 'pro': 'para o', 'pras': 'para as', 'pros': 'para os', 'tá': 'está', 'tô': 'estou', 'né': 'não é' };
+
+  function has(list, value) { return list.indexOf(value) !== -1; }
+  function own(obj, key) { return Object.prototype.hasOwnProperty.call(obj, key); }
+  function contiguous(text, ts, a, b) {
+    for (var i = a + 1; i < b; i += 1) {
+      if (!/^[ \t\u00a0]+$/.test(text.slice(ts[i - 1].end, ts[i].start))) { return false; }
+    }
+    return true;
+  }
+  function isDialogueLine(text, pos) {
+    var lineStart = text.lastIndexOf('\n', pos) + 1;
+    var prefix = text.slice(lineStart, Math.min(text.length, lineStart + 12));
+    return /^[ \t\u00a0]*(?:[—–]|-[ \t\u00a0]+)/.test(prefix);
+  }
+  function isKnownFiniteVerb(word) {
+    if (has(COMMON_FINITE_VERBS, word)) { return true; }
+    if (E.verbData && E.verbData.forms && own(E.verbData.forms, '$' + word)) { return true; }
+    if (E.syntaxLexicon && E.syntaxLexicon.verbReadings && E.syntaxLexicon.verbReadings(word).length > 0) { return true; }
+    if (E.lookupMorphology) {
+      var rs = E.lookupMorphology(word), i;
+      for (i = 0; i < rs.length; i += 1) {
+        if ((rs[i].pos === 'VERB' || rs[i].pos === 'AUX') && rs[i].features.indexOf('VerbForm=Fin') !== -1) { return true; }
+      }
+    }
+    return false;
+  }
+
+  function analyze(text, cap) {
+    if (typeof text !== 'string' || cap <= 0) { return []; }
+    var clean = E.protectedText(text), ts = R.tokens(clean), out = [], i, t, next, third, gap, k, dlg;
+
+    /* 1. Regência clássica, porquês e marcas coloquiais por token */
+    for (i = 0; i < ts.length && out.length < cap; i += 1) {
+      t = ts[i];
+      next = i + 1 < ts.length ? ts[i + 1] : null;
+      third = i + 2 < ts.length ? ts[i + 2] : null;
+      dlg = isDialogueLine(text, t.start);
+
+      /* PTBR-REG-001: preferir ... do que */
+      if (has(PREFERIR, t.value) && next) {
+        for (k = i + 1; k + 1 < ts.length && k <= i + 7; k += 1) {
+          gap = clean.slice(ts[k - 1].end, ts[k].start);
+          if (/[.!?;:\r\n]/.test(gap)) { break; }
+          if (ts[k].value === 'do' && ts[k + 1].value === 'que' && contiguous(clean, ts, k, k + 2)) {
+            if (!dlg) {
+              out.push(S.finding('regencia', 'PTBR-REG-001', text, t.start, ts[k + 1].end,
+                'Regência para conferir: “preferir ... a”.',
+                'O verbo “' + text.slice(t.start, t.end) + '” aparece seguido da construção “do que”.',
+                'Na norma escrita formal (especialmente em redações e provas), “preferir” rege a preposição “a” (ex.: “prefiro ler a assistir”), sem “do que” nem “mais”.',
+                'Na fala cotidiana e em diálogos literários, “preferir ... do que” é amplamente usado.',
+                'Observa apenas a sequência local de “preferir” seguido de “do que” na mesma frase, fora de citações e diálogos.',
+                REG_SOURCE, { severity: 'aviso', confidence: 'moderada', feature: 'regência verbal' }));
+            }
+            break;
+          }
+        }
+      }
+
+      /* PTBR-REG-002: implicar em / no / na (excluindo uso reflexivo "se implicou em") */
+      if (has(IMPLICAR, t.value) && next && has(EM_PREPS, next.value) && contiguous(clean, ts, i, i + 2)) {
+        var prevTok = i > 0 ? ts[i - 1] : null;
+        var reflexive = prevTok && has(REFLEXIVES, prevTok.value) && contiguous(clean, ts, i - 1, i + 1);
+        if (!reflexive && !dlg) {
+          out.push(S.finding('regencia', 'PTBR-REG-002', text, t.start, next.end,
+            'Regência para conferir: “implicar” sem “em”.',
+            'O trecho traz “' + text.slice(t.start, next.end) + '”.',
+            'No sentido de “acarretar” ou “trazer como consequência”, a norma editorial recomenda “implicar” como transitivo direto (ex.: “isso implica mudanças”, sem “em”).',
+            'Em contextos jurídicos ou pronominais (“implicar-se em”), a preposição “em” é cabível.',
+            'Atua sobre formas não reflexivas de “implicar” seguidas de “em/no/na/nos/nas/num/numa”.',
+            REG_SOURCE, { severity: 'aviso', confidence: 'moderada', feature: 'regência verbal' }));
+        }
+      }
+
+      /* PTBR-REG-003: assistir o/os/a/as + objeto inequívoco de mídia/espetáculo */
+      if (has(ASSISTIR, t.value) && next && third && has(['o', 'os', 'a', 'as'], next.value) &&
+          has(MEDIA_OBJECTS, third.value) && contiguous(clean, ts, i, i + 3) && !dlg) {
+        var refPrep = next.value === 'o' ? 'ao' : (next.value === 'os' ? 'aos' : (next.value === 'a' ? 'à' : 'às'));
+        out.push(S.finding('regencia', 'PTBR-REG-003', text, t.start, third.end,
+          'Regência para conferir: “' + text.slice(t.start, t.end) + ' ' + refPrep + ' ' + text.slice(third.start, third.end) + '”.',
+          'O verbo “assistir” aparece sem preposição “a” diante de “' + text.slice(third.start, third.end) + '”.',
+          'No sentido de “ver/presenciar”, a norma formal recomenda a preposição “a” (“' + text.slice(t.start, t.end) + ' ' + refPrep + ' ' + text.slice(third.start, third.end) + '”).',
+          'No português brasileiro falado e literário, o uso direto (“assistir o filme”) é muito corrente; no sentido de “ajudar/prestar assistência”, o uso direto é inclusive a norma.',
+          'Atua apenas diante de lista fechada de substantivos de mídia/espetáculo; abstém-se em “assistir o paciente/cliente”.',
+          REG_SOURCE, { severity: 'aviso', confidence: 'moderada', feature: 'regência verbal', reference: text.slice(t.start, t.end) + ' ' + refPrep + ' ' + text.slice(third.start, third.end) }));
+      }
+
+      /* PTBR-REG-004: obedecer / desobedecer + o / os / as (artigo sem preposição "a") */
+      if (has(OBEDECER, t.value) && next && third && has(['o', 'os', 'as'], next.value) &&
+          contiguous(clean, ts, i, i + 3) && text.slice(third.start, third.end) === text.slice(third.start, third.end).toLowerCase() &&
+          !dlg) {
+        var obPrep = next.value === 'o' ? 'ao' : (next.value === 'os' ? 'aos' : 'às');
+        out.push(S.finding('regencia', 'PTBR-REG-004', text, t.start, third.end,
+          'Regência para conferir: “' + text.slice(t.start, t.end) + ' ' + obPrep + ' ' + text.slice(third.start, third.end) + '”.',
+          '“' + text.slice(t.start, t.end) + '” aparece seguido de artigo sem a preposição “a”.',
+          'Na norma escrita formal, “obedecer” e “desobedecer” regem preposição “a” (“' + text.slice(t.start, t.end) + ' ' + obPrep + ' ' + text.slice(third.start, third.end) + '”).',
+          'No uso coloquial, a transitividade direta é frequente.',
+          'Examina apenas “o/os/as” contíguos (abstém-se em “a” isolado para não confundir preposição correta como “obedecer a regras”).',
+          REG_SOURCE, { severity: 'aviso', confidence: 'moderada', feature: 'regência verbal', reference: text.slice(t.start, t.end) + ' ' + obPrep + ' ' + text.slice(third.start, third.end) }));
+      }
+
+      /* PTBR-PRQ-001: "por que" imediatamente antes de pontuação final (. ? ! ; …) -> "por quê" */
+      if (t.value === 'por' && next && next.value === 'que' && contiguous(clean, ts, i, i + 2)) {
+        var afterChar = clean.charAt(next.end);
+        if (/[.?!;…]/.test(afterChar)) {
+          out.push(S.finding('regencia', 'PTBR-PRQ-001', text, t.start, next.end,
+            'Uso de “por que” antes de pontuação: conferir “por quê”.',
+            'A sequência “por que” aparece imediatamente antes de “' + afterChar + '”.',
+            'Em fim de frase ou antes de pontuação final, o monossílabo “que” torna-se tônico e recebe acento circunflexo: “por quê”.',
+            'Pode pertencer a frase interrompida ou transcrição estilística.',
+            'Verifica apenas “por que” imediatamente seguido de ponto, interrogação, exclamação, ponto e vírgula ou reticências.',
+            REG_SOURCE, { severity: 'aviso', confidence: 'alta', feature: 'emprego dos porquês', reference: 'por quê' }));
+        }
+      }
+
+      /* PTBR-PRQ-002: determinante + "porque"/"porques" -> "porquê"/"porquês" */
+      if (has(PORQUE_DETS, t.value) && next && (next.value === 'porque' || next.value === 'porques') &&
+          contiguous(clean, ts, i, i + 2)) {
+        var pqRef = next.value === 'porques' ? 'porquês' : 'porquê';
+        out.push(S.finding('regencia', 'PTBR-PRQ-002', text, t.start, next.end,
+          'Substantivo para conferir: “' + text.slice(t.start, t.end) + ' ' + pqRef + '”.',
+          '“' + text.slice(next.start, next.end) + '” aparece precedido do determinante “' + text.slice(t.start, t.end) + '”.',
+          'Quando substantivado (com o sentido de “motivo/razão” e precedido de artigo ou pronome), escreve-se junto e com acento: “' + pqRef + '”.',
+          'Confira se o trecho realmente equivale a “o motivo / os motivos”.',
+          'Atua apenas diante de determinantes nominais explícitos contíguos.',
+          REG_SOURCE, { severity: 'aviso', confidence: 'alta', feature: 'emprego dos porquês', reference: text.slice(t.start, t.end) + ' ' + pqRef }));
+      }
+
+      /* PTBR-PRQ-003: "porquê" no início de frase ou logo após vírgula/ponto e vírgula (sem determinante) */
+      if (t.value === 'porquê') {
+        var beforeSlice = clean.slice(Math.max(0, t.start - 4), t.start);
+        var atSentenceStart = t.start === 0 || /(?:^|[\r\n]|[.!?…][ \t\u00a0]+)$/.test(beforeSlice);
+        var afterComma = /[,;][ \t\u00a0]+$/.test(beforeSlice);
+        if (atSentenceStart || afterComma) {
+          out.push(S.finding('regencia', 'PTBR-PRQ-003', text, t.start, t.end,
+            'Conferir emprego de “porquê” sem determinante.',
+            '“' + text.slice(t.start, t.end) + '” aparece sem artigo ou pronome anterior (em abertura de frase ou logo após pausa).',
+            '“Porquê” (junto e acentuado) é substantivo (“o porquê”). Para explicação/causa usa-se “porque”; para pergunta ou “pelo qual”, usa-se “por que”.',
+            'Em respostas elípticas ou títulos isolados, o substantivo pode aparecer sem artigo.',
+            'Sinaliza apenas ocorrências em abertura de frase ou logo após vírgula/ponto e vírgula; abstém-se em “sem porquê” e com determinantes.',
+            REG_SOURCE, { severity: 'aviso', confidence: 'moderada', feature: 'emprego dos porquês' }));
+        }
+      }
+
+      /* === ESPELHO DE REGISTRO (desativado em diálogos e regiões protegidas) === */
+      if (dlg) { continue; }
+
+      /* PTBR-PRN-002a: "chegar em/no/na" + lugar delimitado */
+      if (has(CHEGAR, t.value) && next && third && has(EM_PREPS, next.value) &&
+          has(CHEGAR_PLACES, third.value) && contiguous(clean, ts, i, i + 3)) {
+        var aRef = next.value === 'no' ? 'ao' : (next.value === 'na' ? 'à' : (next.value === 'nos' ? 'aos' : (next.value === 'nas' ? 'às' : 'a')));
+        out.push(S.finding('regencia', 'PTBR-PRN-002', text, t.start, third.end,
+          'Registro coloquial para situar: “' + text.slice(t.start, third.end) + '”.',
+          '“' + text.slice(t.start, t.end) + '” aparece com a preposição “' + text.slice(next.start, next.end) + '” indicando destino.',
+          'É natural e legítimo na fala brasileira e na literatura; em redações formais e provas (ENEM C1 / PAEBES C1), a norma de referência emprega “a” (“' + text.slice(t.start, t.end) + ' ' + aRef + ' ' + text.slice(third.start, third.end) + '”).',
+          'Em crônicas, memórias ou narrador em primeira pessoa, manter a oralidade pode ser a melhor escolha estilística.',
+          'Observação de registro desativada em diálogos com travessão e citações; cobre apenas lista fechada de destinos.',
+          REGISTRO_SOURCE, { severity: 'informação', confidence: 'moderada', feature: 'registro formal' }));
+      }
+
+      /* PTBR-PRN-002b: "namorar com" */
+      if (has(NAMORAR, t.value) && next && next.value === 'com' && contiguous(clean, ts, i, i + 2)) {
+        out.push(S.finding('regencia', 'PTBR-PRN-002', text, t.start, next.end,
+          'Registro coloquial para situar: “' + text.slice(t.start, next.end) + '”.',
+          '“' + text.slice(t.start, t.end) + '” aparece seguido de “com”.',
+          'Uso corrente no português brasileiro; na norma gramatical tradicional de provas, “namorar” costuma ser empregado sem a preposição “com”.',
+          'Na ficção, em crônicas e na fala natural, “namorar com” é amplamente aceito e expressivo.',
+          'Observação de registro desativada em diálogos com travessão e citações.',
+          REGISTRO_SOURCE, { severity: 'informação', confidence: 'moderada', feature: 'registro formal' }));
+      }
+
+      /* PTBR-PRN-002c: formas estritamente orais ("pra", "pro", "tá", "tô", "né") fora de diálogos e citações */
+      var rawTok = text.slice(t.start, t.end);
+      if (own(ORAL_WORDS, t.value) && rawTok === rawTok.toLowerCase()) {
+        out.push(S.finding('regencia', 'PTBR-PRN-002', text, t.start, t.end,
+          'Marca de oralidade para situar: “' + rawTok + '”.',
+          'A forma “' + rawTok + '” é própria da oralidade brasileira.',
+          'Em textos literários, crônicas ou voz íntima, pode ser escolha deliberada; em redações formais e provas (ENEM C1 / PAEBES C1), recomenda-se “' + ORAL_WORDS[t.value] + '”.',
+          'Não é um erro absoluto: depende inteiramente do gênero e da voz do seu texto.',
+          'Desativada em linhas de diálogo, citações, código e siglas maiúsculas.',
+          REGISTRO_SOURCE, { severity: 'informação', confidence: 'alta', feature: 'registro formal', reference: ORAL_WORDS[t.value] }));
+      }
+
+      /* PTBR-PRN-002d: "tipo assim" fora de diálogos e citações */
+      if (t.value === 'tipo' && next && next.value === 'assim' && contiguous(clean, ts, i, i + 2)) {
+        out.push(S.finding('regencia', 'PTBR-PRN-002', text, t.start, next.end,
+          'Marca de oralidade para situar: “' + text.slice(t.start, next.end) + '”.',
+          'A expressão “tipo assim” marca registro oral espontâneo.',
+          'Em redações dissertativas e provas formais, costuma-se preferir conectores como “por exemplo” ou “isto é”.',
+          'Em narrativas juvenis, crônicas ou fluxo de consciência, pode sustentar a voz pretendida.',
+          'Desativada em linhas de diálogo e citações.',
+          REGISTRO_SOURCE, { severity: 'informação', confidence: 'alta', feature: 'registro formal' }));
+      }
+    }
+
+    /* 2. PTBR-PRN-001: pronome oblíquo átono em abertura de período (fora de diálogos e citações) */
+    var segs = R.sentences(clean), sIdx, seg, raw, sTs;
+    for (sIdx = 0; sIdx < segs.length && out.length < cap; sIdx += 1) {
+      seg = segs[sIdx];
+      raw = text.slice(seg.start, seg.end);
+      if (raw.length > 600 || raw !== clean.slice(seg.start, seg.end)) { continue; }
+      if (isDialogueLine(text, seg.start)) { continue; }
+      sTs = R.tokens(raw);
+      if (sTs.length < 2 || !contiguous(raw, sTs, 0, 2)) { continue; }
+      var first = sTs[0], second = sTs[1];
+      var isOblique = has(OBLIQUE_INIT, first.value) && isKnownFiniteVerb(second.value);
+      var isSeIndicative = first.value === 'se' && has(SE_INDICATIVE_VERBS, second.value);
+      if (!isOblique && !isSeIndicative) { continue; }
+      out.push(S.finding('regencia', 'PTBR-PRN-001', text, seg.start + first.start, seg.start + second.end,
+        'Colocação pronominal em início de período: “' + text.slice(seg.start + first.start, seg.start + second.end) + '”.',
+        'O período abre com o pronome oblíquo átono “' + text.slice(seg.start + first.start, seg.start + first.end) + '” antes do verbo “' + text.slice(seg.start + second.start, seg.start + second.end) + '”.',
+        'É construção plenamente natural no português brasileiro e na literatura; porém, em redações formais e provas (ENEM C1 / PAEBES C1), a norma de referência recomenda iniciar com ênclise (ex.: “Observa-se...”, “Disse-me...”) ou sujeito explícito.',
+        'Em ficção, crônica ou voz coloquial, iniciar o período com próclise é uma escolha literária consagrada desde o Modernismo.',
+        'Atua apenas em abertura de período fora de diálogos e citações; exclui “Nos” (contração) e “Se” condicional.',
+        REGISTRO_SOURCE, { severity: 'informação', confidence: 'moderada', feature: 'colocação pronominal' }));
+    }
+
+    return out;
+  }
+
+  (E.extensions = E.extensions || []).push(function (register) {
+    register({ id: 'regencia', analyze: analyze });
+  });
 }(typeof window !== 'undefined' ? window : this));
 
 ;

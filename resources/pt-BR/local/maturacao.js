@@ -8,20 +8,58 @@
     styleSource: { title: 'Critério descritivo local v1, adaptado de analise-engine.js e voz-estilistica.js do legado. Limiares operacionais, sem validação como medida de qualidade literária', url: null },
     crasePronouns: ['ele', 'ela', 'eles', 'elas', 'você', 'vocês', 'mim', 'ti', 'si', 'nós', 'vós'],
     craseInfinitives: [
-      'abrir', 'acabar', 'achar', 'acordar', 'acreditar', 'amar', 'andar', 'aprender', 'brilhar', 'cair',
-      'caminhar', 'cantar', 'chegar', 'chorar', 'começar', 'comer', 'compreender', 'conhecer', 'contar',
-      'continuar', 'correr', 'cortar', 'criar', 'cuidar', 'dar', 'deixar', 'descansar', 'descobrir', 'dizer',
-      'dormir', 'encontrar', 'ensinar', 'entender', 'entrar', 'entregar', 'enviar', 'escrever', 'escutar',
-      'esperar', 'esquecer', 'estar', 'estudar', 'explicar', 'falar', 'fazer', 'fechar', 'ficar', 'fugir',
-      'guardar', 'ir', 'lembrar', 'ler', 'levar', 'morar', 'mostrar', 'narrar', 'nascer', 'observar', 'olhar',
-      'ouvir', 'parar', 'partir', 'passar', 'pensar', 'perceber', 'perder', 'permanecer', 'precisar', 'procurar',
-      'publicar', 'receber', 'revelar', 'revisar', 'saber', 'sair', 'seguir', 'sentir', 'ser', 'sonhar', 'sorrir',
-      'ter', 'terminar', 'trabalhar', 'trazer', 'ver', 'viajar', 'vir', 'visitar', 'viver', 'voltar'
+      'abrir', 'acabar', 'achar', 'acordar', 'acreditar', 'amar', 'analisar', 'andar', 'aprender', 'assegurar',
+      'atingir', 'brilhar', 'cair', 'caminhar', 'cantar', 'chegar', 'chorar', 'combater', 'começar', 'comer',
+      'compreender', 'conhecer', 'construir', 'contar', 'continuar', 'correr', 'cortar', 'criar', 'cuidar', 'dar',
+      'defender', 'deixar', 'descansar', 'descobrir', 'desenvolver', 'discutir', 'dizer', 'dormir', 'encontrar',
+      'enfrentar', 'ensinar', 'entender', 'entrar', 'entregar', 'enviar', 'escrever', 'escutar', 'esperar',
+      'esquecer', 'estar', 'estudar', 'evitar', 'explicar', 'falar', 'fazer', 'fechar', 'ficar', 'fugir',
+      'garantir', 'guardar', 'investir', 'ir', 'lembrar', 'ler', 'levar', 'manter', 'melhorar', 'morar', 'mostrar',
+      'narrar', 'nascer', 'observar', 'oferecer', 'olhar', 'ouvir', 'parar', 'participar', 'partir', 'passar',
+      'pensar', 'perceber', 'perder', 'permanecer', 'permitir', 'precisar', 'procurar', 'promover', 'propor',
+      'publicar', 'realizar', 'receber', 'reconhecer', 'reduzir', 'refletir', 'respeitar', 'revelar', 'revisar',
+      'saber', 'sair', 'seguir', 'sentir', 'ser', 'sonhar', 'sorrir', 'superar', 'ter', 'terminar', 'trabalhar',
+      'trazer', 'valorizar', 'ver', 'viajar', 'vir', 'visitar', 'viver', 'voltar'
     ],
     /* Substantivos estritamente masculinos em expressões frequentes onde não ocorre crase. */
-    craseMasculines: ['pé', 'prazo', 'cavalo', 'lápis', 'óleo', 'bordo', 'gosto', 'tempo', 'ponto', 'rigor', 'sério', 'passo', 'lado', 'modo', 'fogo', 'vento', 'sol', 'mar', 'frio', 'calor'],
-    /* Só estes substantivos entram na concordância; nunca deduzir plural pelo sufixo s. */
-    pluralNouns: ['problemas', 'livros', 'cartas', 'pessoas', 'autores', 'autoras', 'escritores', 'escritoras', 'leitores', 'leitoras', 'meninos', 'meninas', 'crianças', 'casas', 'poemas', 'textos', 'palavras', 'páginas', 'capítulos', 'exemplos', 'dúvidas', 'erros', 'motivos', 'razões', 'possibilidades', 'diferenças', 'mudanças', 'reuniões', 'vagas', 'flores', 'notícias', 'perdas', 'livrarias', 'opções', 'histórias', 'sonhos', 'sombras', 'estrelas', 'folhas', 'árvores', 'caminhos', 'segredos', 'memórias', 'vozes', 'janelas', 'portas', 'ruas', 'chaves', 'nuvens', 'tempestades', 'lágrimas', 'soluções', 'ideias', 'versos', 'cadernos', 'notas', 'rascunhos'],
+    craseMasculines: [
+      'pé', 'prazo', 'cavalo', 'lápis', 'óleo', 'bordo', 'gosto', 'tempo', 'ponto', 'rigor', 'sério', 'passo',
+      'lado', 'modo', 'fogo', 'vento', 'sol', 'mar', 'frio', 'calor', 'olho', 'braço', 'peito', 'corpo', 'chão',
+      'céu', 'cabo', 'termo', 'cargo', 'papel', 'dinheiro', 'crédito', 'serviço', 'preço', 'custo', 'trabalho',
+      'estudo', 'acesso', 'respeito', 'propósito', 'texto', 'livro', 'caderno', 'filme', 'jogo', 'som', 'ar',
+      'gás', 'vapor', 'remo', 'pano', 'vácuo', 'zero', 'juros', 'público'
+    ],
+    /* Artigos indefinidos e pronomes que rejeitam crase (com guarda para "à uma hora / à uma da..."). */
+    craseForbiddenDeterminers: [
+      'um', 'uma', 'uns', 'umas',
+      'este', 'esta', 'estes', 'estas', 'esse', 'essa', 'esses', 'essas', 'isto', 'isso',
+      'quem', 'ninguém', 'alguém', 'tudo', 'nada', 'cada', 'qualquer', 'quaisquer',
+      'cujo', 'cuja', 'cujos', 'cujas', 'nenhum', 'nenhuma',
+      'vários', 'várias', 'muitos', 'muitas', 'poucos', 'poucas', 'todos', 'outros', 'outras'
+    ],
+    /* Palavras em locuções repetidas ("frente a frente", "dia a dia") que não levam crase. */
+    craseRepeatedWords: [
+      'cara', 'frente', 'dia', 'passo', 'lado', 'gota', 'pouco', 'mão', 'olho', 'porta',
+      'casa', 'palmo', 'ponto', 'linha', 'folha', 'par', 'braço', 'peito', 'boca', 'corpo', 'pé'
+    ],
+    /* Substantivos plurais inequívocos (além de PortiLexicon e ponte P01); nunca deduzir plural só pelo sufixo s. */
+    pluralNouns: [
+      'problemas', 'livros', 'cartas', 'pessoas', 'autores', 'autoras', 'escritores', 'escritoras',
+      'leitores', 'leitoras', 'meninos', 'meninas', 'crianças', 'casas', 'poemas', 'textos', 'palavras',
+      'páginas', 'capítulos', 'exemplos', 'dúvidas', 'erros', 'motivos', 'razões', 'possibilidades',
+      'diferenças', 'mudanças', 'reuniões', 'vagas', 'flores', 'notícias', 'perdas', 'livrarias', 'opções',
+      'histórias', 'sonhos', 'sombras', 'estrelas', 'folhas', 'árvores', 'caminhos', 'segredos', 'memórias',
+      'vozes', 'janelas', 'portas', 'ruas', 'chaves', 'nuvens', 'tempestades', 'lágrimas', 'soluções',
+      'ideias', 'versos', 'cadernos', 'notas', 'rascunhos',
+      'desafios', 'políticas', 'direitos', 'escolas', 'investimentos', 'recursos', 'fatores', 'aspectos',
+      'medidas', 'ações', 'obstáculos', 'consequências', 'causas', 'efeitos', 'lacunas', 'desigualdades',
+      'barreiras', 'projetos', 'programas', 'campanhas', 'oficinas', 'bibliotecas', 'professores', 'estudantes',
+      'alunos', 'jovens', 'cidadãos', 'mulheres', 'homens', 'famílias', 'grupos', 'setores', 'meios', 'formas',
+      'modos', 'casos', 'fatos', 'dados', 'números', 'índices', 'taxas', 'leis', 'regras', 'normas', 'valores',
+      'princípios', 'sinais', 'marcas', 'traços', 'elementos', 'itens', 'pontos', 'temas', 'assuntos', 'questões',
+      'vezes', 'dificuldades', 'oportunidades', 'condições', 'situações', 'relações', 'decisões', 'opiniões'
+    ],
+    agreementConnectors: ['que', 'porque', 'pois', 'mas', 'porém', 'contudo', 'todavia', 'entretanto', 'embora', 'onde', 'quando', 'se', 'e', 'portanto', 'logo'],
     quantifiers: ['os', 'as', 'uns', 'umas', 'muitos', 'muitas', 'vários', 'várias', 'alguns', 'algumas', 'poucos', 'poucas', 'outros', 'outras', 'dois', 'duas', 'três', 'quatro', 'cinco', 'seis', 'sete', 'oito', 'nove', 'dez'],
     pluralAdjectives: ['novos', 'novas', 'antigos', 'antigas', 'abertos', 'abertas', 'fechados', 'fechadas', 'importantes', 'diferentes', 'grandes', 'pequenos', 'pequenas', 'silenciosos', 'silenciosas', 'claros', 'claras', 'escuros', 'escuras'],
     adjuncts: ['hoje', 'ontem', 'amanhã', 'aqui', 'ali', 'lá', 'na mesa', 'sobre a mesa', 'no texto', 'no livro', 'no manuscrito', 'na sala', 'na cidade', 'na escola', 'na reunião', 'no jardim', 'na biblioteca', 'no caderno', 'na janela', 'na rua', 'na estrada', 'no quarto', 'na oficina', 'no poema', 'no romance'],

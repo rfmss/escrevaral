@@ -97,27 +97,27 @@
 - **Entregues:** `ferramentas/validar-listas-ptbr.cjs` (92.404 formas válidas), `ptbr/corpus/release-multigenero.json` (5 manuscritos limpos), `resources/pt-BR/local/conhecimento.js` (716 formas certificadas: ORT-001=209, ORT-002=127, ACE-001=380), `tests/m05-ortografia-acentuacao.cjs`.
 
 ### Lote 2 — Pontuação Editorial v1 + Vírgula Sujeito-Predicado via M03 (28/12/2026)
+- **Status:** `DONE` (`02053b11` · CI `✓` 38s · GitHub Pages `✓` 46s)
+- **Entregues:** `packages/cofre/src/lentes/pontuacao-editorial.js` (`PTBR-PON-003..008`, máscara sentinela `\u0007`, vírgula sujeito-verbo via M03), gancho em `protecao-e-ortografia.js`, `build/modules.json`, `tests/m05-pontuacao.cjs`.
+
+### Lote 3 — Crase Completa + Concordância PortiLexicon/P01 + Regência, Porquês e Registro — Fecha `M05 / P07` (28/12/2026)
 - **Status:** `DONE`
 - **Entregues:**
-  - `packages/cofre/src/lentes/pontuacao-editorial.js` *(novo, ES5 estrito, sem DOM/Storage/rede)* — implementa:
-    - `PTBR-PON-003`: espaço horizontal antes de `, . ; : ? !` (usa máscara sentinela `\u0007` sobre regiões protegidas para nunca confundir citação/código mascarado com espaço; ignora reticências, `.5` e `:)`);
-    - `PTBR-PON-004`: sinal `, ; : ? !` (e `.` com guarda rigorosa de >=2 letras + Maiúscula+minúsculas + exclusão de abreviações) colado à palavra seguinte sem espaço (ignora `3,14`, `14:30`, `v1.0`, `index.html`, `E.U.A.`, `Dr.Silva`, `...então`);
-    - `PTBR-PON-005`: espaços múltiplos internos na linha (ignora indentação, tabelas com `|` ou `\t`, e citações/código mascarados com `\u0007`);
-    - `PTBR-PON-006`: parênteses `(...)` e colchetes `[...]` desbalanceados por parágrafo (ignora marcadores de lista `1)`, `a)` e emoticons `:)`, `;)` / `:(`);
-    - `PTBR-PON-007`: aspas `“...”`, `«...»` e `"..."` abertas/sem par no parágrafo (mascara apenas código/URL/e-mail, respeita citação multiparágrafo quando o próximo parágrafo reabre a mesma aspa, ignora polegadas `12"` e apóstrofos);
-    - `PTBR-PON-008`: **vírgula única separando sujeito simples/composto/paciente e predicado**, com prova positiva dupla via `E.syntaxRelations.analyze` (`M03`), exclusão rigorosa de vocativos, apostos (2+ vírgulas), adjuntos/predicativos antepostos, orações reduzidas/subordinadas, coordenação, diálogos e citações.
-  - `packages/cofre/src/protecao-e-ortografia.js` — delega `E.editorialPunctuation.analyze(text, cap - out.length)` no final de `builtin('pontuacao')`, preservando `PTBR-PON-001`/`002` e o teto `cap`.
-  - `build/modules.json` — `pontuacao-editorial.js` adicionado logo após `estudio.js` em `sourceOrder` e `cofre` (antes de `src/editor/contrato-analise.js` / `contagem.js` para manter `tests/cofre-portabilidade.cjs` e `tests/lexico-v1-m01.cjs` alinhados).
-  - `tests/m05-pontuacao.cjs` — valida ES5 (`acorn`), positivos de `PTBR-PON-001..008` (9 construções sujeito-verbo incluindo composto, passiva, locução e negação), 22 abstenções sintáticas obrigatórias, armadilhas tipográficas, UTF-16/NFD e os 5 manuscritos limpos do corpus multi-gênero (0 falsos positivos).
+  - `resources/pt-BR/local/maturacao.js` — expandido com `craseInfinitives`, `craseMasculines`, `craseForbiddenDeterminers`, `craseRepeatedWords`, `pluralNouns` (redações/provas) e `agreementConnectors`.
+  - `packages/cofre/src/lentes/concordancia-crase.js` — crase ampliada para **6 IDs (`PTBR-CRA-001..006`)** incluindo `à` + plural (`004`), locuções repetidas (`frente à frente`, `005`), determinantes/pronomes proibidos (`006`, com guarda em `à uma hora / à uma da...`), e silenciamento próprio de diálogo/metalinguagem (sem calar frases negativas com `não/nunca`); concordância ampliada com **PortiLexicon + ponte P01 (`E.getLexicoP01().peekPos`, `word !== p01.lemma`)** e suporte a cláusulas internas após conjunção/pontuação.
+  - `packages/cofre/src/lentes/regencia-registro.js` *(novo, ES5 estrito, registra lente `'regencia'` no Cofre)* — `PTBR-REG-001..004` (`preferir ... do que`, `implicar em` não reflexivo, `assistir o/os/a/as` + lista fechada de mídia/espetáculo, `obedecer/desobedecer o/os/as`), `PTBR-PRQ-001..003` (4 porquês em contextos inequívocos) e espelho descritivo de registro `PTBR-PRN-001..002` (próclise inicial `Me/Te/Lhe/Se` indicativo; `chegar em/no/na`, `namorar com`, `pra/pro/tá/tô/né/tipo assim`, severidade `informação`, **desativado em diálogos e citações**).
+  - `build/modules.json` — `regencia-registro.js` adicionado após `pontuacao-editorial.js` em `sourceOrder` e `cofre`.
+  - `ptbr/CONVENCOES-V1.md` *(novo)* — consolidação oficial do marco **`M05 / P07`** (27 IDs de regra e exclusões obrigatórias).
+  - `tests/m05-consolidacao.cjs` *(novo)* — ES5, crase 6 IDs, concordância + prova da ponte P01 + invariável `ônibus`, regência/porquês/registro, UTF-16/NFD e 0 falsos positivos nos 5 manuscritos multi-gênero.
   - Distribuições regeneradas via `npm run build`.
-- **Verificação:** `npm run build && npm run build:check` OK (7 arquivos); `node tests/m05-pontuacao.cjs` OK; `npm test` **87/87 OK** (incluindo `COFRE OK` e `Q01 OK`).
-- **Ressalvas para o Lote 3:**
-  - Ao adicionar novo módulo ES5 no Cofre (ex.: `packages/cofre/src/lentes/regencia-registro.js`), colocá-lo em **ambas** as listas `sourceOrder` e `cofre` de `build/modules.json` logo após `pontuacao-editorial.js` (sempre antes de `src/editor/contrato-analise.js` e `packages/cofre/src/contagem.js`).
-  - **Cuidado com a UI do painel (`ptbr/painel.js`) e testes de UI/E2E (`tests/ptbr-browser.cjs`, `tests/pack-guias-e-acabamento.cjs`, `tests/pack-exemplos-humanos.cjs`):** no Lote 3, registre a nova lente `regencia` no Cofre e valide-a por completo via `vault.analyze('regencia', ...)` em `tests/m05-consolidacao.cjs`; deixe a exposição conjunta de `regencia` + `coesao` em `ptbr/painel.js`, `ptbr/leitura-visual.js`, `E.lensCatalog` e `tests/ptbr-browser.cjs` para o **Lote 6** (evitando tocar em testes de painel duas vezes).
-  - Em `packages/cofre/src/lentes/concordancia-crase.js`, lembrar que no Cofre puro (sem app) `E.lexicoP01` pode ser `undefined` — sempre checar `E.lexicoP01 && typeof E.lexicoP01.peekPos === 'function'` e usar `E.lookupMorphology` (PortiLexicon) como camada síncrona garantida!
-  - Regras de registro coloquial (`PTBR-PRN-001`, `PTBR-PRN-002`) **nunca** podem disparar em linhas de diálogo (`^\s*[—–-]`) nem dentro de regiões protegidas (`E.protectedText`).
-- **Próximo passo:** **Lote 3** — Crase proibitiva completa (`PTBR-CRA-004..006`) + Concordância ligada a PortiLexicon/P01 + Nova lente `regencia` (Regência clássica, 4 Porquês inequívocos e Espelho de Registro/Pronomes) + `ptbr/CONVENCOES-V1.md` + `tests/m05-consolidacao.cjs` (**fecha `M05 / P07`**).
-- **Modelo recomendado para o Lote 3:** **Alto / Pro (High)** — regras determinísticas com listas fechadas e corpus de contrastes bem delimitado.
+- **Verificação:** `npm run build && npm run build:check` OK (7 arquivos); `node tests/m05-consolidacao.cjs` OK; `npm test` **88/88 OK** (incluindo `COFRE OK`, `Q01 OK`, Oráculo P01 OK).
+- **Ressalvas para o Lote 4:**
+  - Adicionar `resources/pt-BR/local/coesao.js` e `packages/cofre/src/lentes/coesao.js` em **ambas** as listas `sourceOrder` e `cofre` de `build/modules.json` logo após `regencia-registro.js` (sempre antes de `src/editor/contrato-analise.js` e `packages/cofre/src/contagem.js`).
+  - Lente `id: 'coesao'` no Cofre: construir Trie determinística (ou reaproveitar `E.instruments.matches` / longest match por tokens) sobre ~120 conectivos/operadores em 9 famílias lógicas, preservando spans UTF-16 exatos.
+  - Cuidado com `PTBR-COE-002` (elos interparágrafos): no conto literário e no poema do `release-multigenero.json`, é normal abrir parágrafos sem conector dissertativo — portanto, emitir observação estritamente **descritiva/informativa** (nunca acusar erro!) e distinguir prosa com diálogos/poesia de prosa dissertativa longa (`>= 3` parágrafos sem maioria de versos curtos ou diálogos).
+  - Deixar a integração visual de `regencia` e `coesao` em `ptbr/painel.js`, `ptbr/leitura-visual.js`, `E.lensCatalog` e `tests/ptbr-browser.cjs` para o **Lote 6**.
+- **Próximo passo:** **Lote 4** — Nova lente `Coesão e conectivos` (`resources/pt-BR/local/coesao.js`, `packages/cofre/src/lentes/coesao.js`, `ptbr/COESAO-V1.md`, `tests/m06-coesao.cjs`) — **fecha `M06` v1**.
+- **Modelo recomendado para o Lote 4:** **Alto / Pro (High)** — motor determinístico de operadores/conectivos (Trie/longest match), contagem de queísmo e anatomia de parágrafos/linhas.
 
 ---
 
