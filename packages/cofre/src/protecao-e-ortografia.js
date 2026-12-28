@@ -41,6 +41,10 @@
             if (out.length >= cap) { return out; }
           }
         }
+        if (id === 'pontuacao' && root.Escr.editorialPunctuation && out.length < cap) {
+          var extra = root.Escr.editorialPunctuation.analyze(text, cap - out.length);
+          for (i = 0; i < extra.length && out.length < cap; i += 1) { out.push(extra[i]); }
+        }
         return out;
       };
       register({id:id,analyze:full,incremental:root.Escr.createIncrementalLexical?root.Escr.createIncrementalLexical(id,full,knowledge):null});

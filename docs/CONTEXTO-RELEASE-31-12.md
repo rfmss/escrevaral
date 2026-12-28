@@ -93,20 +93,31 @@
 - **Entregues:** `docs/PLANO-RELEASE-31-12.md`, `docs/CONTEXTO-RELEASE-31-12.md`.
 
 ### Lote 1 — Oráculo Anti-Colisão P01 + Corpus Multi-Gênero + Ortografia & Acentuação v1 (28/12/2026)
+- **Status:** `DONE` (`39aba7e2` · CI `✓` 38s · GitHub Pages `✓` 59s)
+- **Entregues:** `ferramentas/validar-listas-ptbr.cjs` (92.404 formas válidas), `ptbr/corpus/release-multigenero.json` (5 manuscritos limpos), `resources/pt-BR/local/conhecimento.js` (716 formas certificadas: ORT-001=209, ORT-002=127, ACE-001=380), `tests/m05-ortografia-acentuacao.cjs`.
+
+### Lote 2 — Pontuação Editorial v1 + Vírgula Sujeito-Predicado via M03 (28/12/2026)
 - **Status:** `DONE`
 - **Entregues:**
-  - `ferramentas/validar-listas-ptbr.cjs` — Oráculo determinístico que valida `conhecimento.js` contra **92.404 formas válidas** (P01=92.148, PortiLexicon=3.220, OWN-PT=179, `verbData`, `grammarData`), lista negra de homógrafos e corpus multi-gênero limpo. Permite `vôo` e `vêem` exclusivamente em `PTBR-ORT-002` (flexões legadas pré-AO no snapshot Wikcionário).
-  - `ptbr/corpus/release-multigenero.json` — 5 manuscritos autorais limpos (`conto-literario`, `redacao-enem`, `narrativa-paebes`, `poema-classico`, `ensaio-citacoes-codigo`).
-  - `resources/pt-BR/local/conhecimento.js` — versão `local-20261228-m05-lote1`: **`PTBR-ORT-001` (209 grafias)**, **`PTBR-ORT-002` (127 formas pré-AO 1990)** e **`PTBR-ACE-001` (380 formas sem acento livres de homografia)** = **716 entradas certificadas** (antes: 12), com 0 colisões (o Oráculo barrou `porem`, `contem`, `provem`, `ferias`, `arvore/arvores`, `acoes`, `alem`, `sofa`; revisão manual barrou também `advinha` [v. *advir*] e `detem/mantem/obtem/intervem/convem` [ambiguidade sg/pl]).
-  - `tests/m05-ortografia-acentuacao.cjs` — trava o Oráculo no `npm test` + positivos + armadilhas de abstenção + UTF-16/NFD + modo `incremental-lexical` + corpus multi-gênero.
-  - Distribuições regeneradas via `npm run build` (`index.html`, `escrevaral.html`, `service-worker.js`, `assets/`, `packages/cofre/dist/`).
-- **Verificação:** `node ferramentas/validar-listas-ptbr.cjs` OK; `npm run build && npm run build:check` OK (7 arquivos); `npm test` **86/86 OK**.
-- **Ressalvas para o Lote 2:**
-  - Para `PTBR-PON-007` (aspas abertas sem fecho no parágrafo), **não** rodar sobre `E.protectedText(text)`, pois `protectionPattern()` mascara aspas abertas até `$`. Mascarar apenas código (`` `...` `` / ```` ```...``` ````), URLs e e-mails antes de checar paridade de aspas!
-  - Se criar novo módulo `packages/cofre/src/lentes/pontuacao-editorial.js`, adicioná-lo em **ambas** as listas `sourceOrder` e `cofre` de `build/modules.json` **após** `ptbr/relacoes-sintaticas.js` (pois `PTBR-PON-008` usa `E.syntaxRelations.analyze`).
-  - Conferir também se `PTBR-PON-003/004/005` ou o novo módulo interfere no modo `incremental` (nota: `incremental.js` só ativa para `ortografia` e `acentuacao`, então `pontuacao` roda integral normalmente).
-- **Próximo passo:** **Lote 2** — Pontuação editorial v1 (`PTBR-PON-003`..`007`) + Vírgula entre sujeito e predicado via `M03` (`PTBR-PON-008`) + `tests/m05-pontuacao.cjs`.
-- **Modelo recomendado para o Lote 2:** **Raciocínio Máximo (XHigh)** — fronteira sintática delicada (distinguir vírgula sujeito-verbo de vocativo, aposto, adjunto anteposto e oração intercalada com 0 falso positivo).
+  - `packages/cofre/src/lentes/pontuacao-editorial.js` *(novo, ES5 estrito, sem DOM/Storage/rede)* — implementa:
+    - `PTBR-PON-003`: espaço horizontal antes de `, . ; : ? !` (usa máscara sentinela `\u0007` sobre regiões protegidas para nunca confundir citação/código mascarado com espaço; ignora reticências, `.5` e `:)`);
+    - `PTBR-PON-004`: sinal `, ; : ? !` (e `.` com guarda rigorosa de >=2 letras + Maiúscula+minúsculas + exclusão de abreviações) colado à palavra seguinte sem espaço (ignora `3,14`, `14:30`, `v1.0`, `index.html`, `E.U.A.`, `Dr.Silva`, `...então`);
+    - `PTBR-PON-005`: espaços múltiplos internos na linha (ignora indentação, tabelas com `|` ou `\t`, e citações/código mascarados com `\u0007`);
+    - `PTBR-PON-006`: parênteses `(...)` e colchetes `[...]` desbalanceados por parágrafo (ignora marcadores de lista `1)`, `a)` e emoticons `:)`, `;)` / `:(`);
+    - `PTBR-PON-007`: aspas `“...”`, `«...»` e `"..."` abertas/sem par no parágrafo (mascara apenas código/URL/e-mail, respeita citação multiparágrafo quando o próximo parágrafo reabre a mesma aspa, ignora polegadas `12"` e apóstrofos);
+    - `PTBR-PON-008`: **vírgula única separando sujeito simples/composto/paciente e predicado**, com prova positiva dupla via `E.syntaxRelations.analyze` (`M03`), exclusão rigorosa de vocativos, apostos (2+ vírgulas), adjuntos/predicativos antepostos, orações reduzidas/subordinadas, coordenação, diálogos e citações.
+  - `packages/cofre/src/protecao-e-ortografia.js` — delega `E.editorialPunctuation.analyze(text, cap - out.length)` no final de `builtin('pontuacao')`, preservando `PTBR-PON-001`/`002` e o teto `cap`.
+  - `build/modules.json` — `pontuacao-editorial.js` adicionado logo após `estudio.js` em `sourceOrder` e `cofre` (antes de `src/editor/contrato-analise.js` / `contagem.js` para manter `tests/cofre-portabilidade.cjs` e `tests/lexico-v1-m01.cjs` alinhados).
+  - `tests/m05-pontuacao.cjs` — valida ES5 (`acorn`), positivos de `PTBR-PON-001..008` (9 construções sujeito-verbo incluindo composto, passiva, locução e negação), 22 abstenções sintáticas obrigatórias, armadilhas tipográficas, UTF-16/NFD e os 5 manuscritos limpos do corpus multi-gênero (0 falsos positivos).
+  - Distribuições regeneradas via `npm run build`.
+- **Verificação:** `npm run build && npm run build:check` OK (7 arquivos); `node tests/m05-pontuacao.cjs` OK; `npm test` **87/87 OK** (incluindo `COFRE OK` e `Q01 OK`).
+- **Ressalvas para o Lote 3:**
+  - Ao adicionar novo módulo ES5 no Cofre (ex.: `packages/cofre/src/lentes/regencia-registro.js`), colocá-lo em **ambas** as listas `sourceOrder` e `cofre` de `build/modules.json` logo após `pontuacao-editorial.js` (sempre antes de `src/editor/contrato-analise.js` e `packages/cofre/src/contagem.js`).
+  - **Cuidado com a UI do painel (`ptbr/painel.js`) e testes de UI/E2E (`tests/ptbr-browser.cjs`, `tests/pack-guias-e-acabamento.cjs`, `tests/pack-exemplos-humanos.cjs`):** no Lote 3, registre a nova lente `regencia` no Cofre e valide-a por completo via `vault.analyze('regencia', ...)` em `tests/m05-consolidacao.cjs`; deixe a exposição conjunta de `regencia` + `coesao` em `ptbr/painel.js`, `ptbr/leitura-visual.js`, `E.lensCatalog` e `tests/ptbr-browser.cjs` para o **Lote 6** (evitando tocar em testes de painel duas vezes).
+  - Em `packages/cofre/src/lentes/concordancia-crase.js`, lembrar que no Cofre puro (sem app) `E.lexicoP01` pode ser `undefined` — sempre checar `E.lexicoP01 && typeof E.lexicoP01.peekPos === 'function'` e usar `E.lookupMorphology` (PortiLexicon) como camada síncrona garantida!
+  - Regras de registro coloquial (`PTBR-PRN-001`, `PTBR-PRN-002`) **nunca** podem disparar em linhas de diálogo (`^\s*[—–-]`) nem dentro de regiões protegidas (`E.protectedText`).
+- **Próximo passo:** **Lote 3** — Crase proibitiva completa (`PTBR-CRA-004..006`) + Concordância ligada a PortiLexicon/P01 + Nova lente `regencia` (Regência clássica, 4 Porquês inequívocos e Espelho de Registro/Pronomes) + `ptbr/CONVENCOES-V1.md` + `tests/m05-consolidacao.cjs` (**fecha `M05 / P07`**).
+- **Modelo recomendado para o Lote 3:** **Alto / Pro (High)** — regras determinísticas com listas fechadas e corpus de contrastes bem delimitado.
 
 ---
 

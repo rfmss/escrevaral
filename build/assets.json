@@ -4,9 +4,9 @@
   "assets": [
     {
       "id": "cofre",
-      "path": "assets/20261014-scrvrl-exame-v6-65/cofre.66b477243f316650.js",
-      "sha256": "66b477243f316650dac4adc3c2f2c5c48baba7b0cb9c4b388f56353fa0bdfbe0",
-      "bytes": 811497
+      "path": "assets/20261014-scrvrl-exame-v6-65/cofre.1513e6af44297bed.js",
+      "sha256": "1513e6af44297beda94a6b82d18958e3c75e4aed0a906ffbc092ee64580f7b8e",
+      "bytes": 836581
     },
     {
       "id": "app",
